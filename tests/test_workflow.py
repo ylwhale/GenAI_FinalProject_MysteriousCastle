@@ -198,12 +198,13 @@ def test_scripted_peaceful_epilogue_respects_history():
     from tests.conftest import PEACEFUL_ROUTE, play
     eng = Engine()
     play(eng, PEACEFUL_ROUTE[:17] + [("fight_shadow", {}, "player"), ("negotiate_shadow", {}, "shadow")])
-    svc = Services(eng, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG))
+    # v1 ("free") scripted fallback, kept as the evaluation baseline; the grounded default is in test_narrator.py.
+    svc = Services(eng, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG, epilogue_mode="free"))
     out = narrator.epilogue(svc)
     assert out["used_model"] is False and "without a single blow" not in out["text"]
     eng2 = Engine()
     play(eng2, PEACEFUL_ROUTE)
-    out2 = narrator.epilogue(Services(eng2, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG)))
+    out2 = narrator.epilogue(Services(eng2, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG, epilogue_mode="free")))
     assert "without a single blow" in out2["text"]
 
 
@@ -232,3 +233,202 @@ def test_consistency_check_only_runs_when_an_action_was_applied(world):
     svc, g = make(world, llm)
     r = say(svc, g, "aldric", "Cold night, isn't it?")
     assert r["applied_action"] is None and r["used_model"] and r["diagnostics"]["consistency"] is None
+
+
+# ---------------------------------------------------------------- deterministic action sentences
+ACTION_STATES = {  # outcome key -> (route prefix that makes the action applicable, npc, action)
+    "outcome:give_iron_key": (PEACEFUL_ROUTE[:1], "aldric", "give_iron_key"),
+    "outcome:steal_key": (PEACEFUL_ROUTE[:1], "aldric", "steal_key"),
+    "outcome:offend_aldric": (PEACEFUL_ROUTE[:1], "aldric", "offend_aldric"),
+    "outcome:forgive_player": ([PEACEFUL_ROUTE[0], ("offend_aldric", {}, "aldric")], "aldric", "forgive_player"),
+    "outcome:forgive_player:trust": ([PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")], "aldric", "forgive_player"),
+    "outcome:reveal_fountain_hint": (PEACEFUL_ROUTE[:5], "tomas", "reveal_fountain_hint"),
+    "outcome:reveal_brazier_order": (PEACEFUL_ROUTE[:9], "elowen", "reveal_brazier_order"),
+    "outcome:negotiate_shadow:peace": (PEACEFUL_ROUTE[:17], "shadow", "negotiate_shadow"),
+    "outcome:negotiate_shadow:rejected": ([PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")] + PEACEFUL_ROUTE[2:17], "shadow", "negotiate_shadow"),
+    "outcome:fight_shadow": (PEACEFUL_ROUTE[:17], "shadow", "fight_shadow"),
+    "outcome:fight_shadow:final": (PEACEFUL_ROUTE[:17] + [("fight_shadow", {}, "player")] * 2, "shadow", "fight_shadow"),
+}
+
+
+def test_every_action_sentence_passes_the_output_checks_in_its_state(world):
+    from backend.ai.retrieval import get_retriever
+    from backend.ai.validation import check_npc_line
+    from backend.ai.workflow import load_action_lines
+    lines = load_action_lines()
+    covered = set()
+    for key, (route, npc, action) in ACTION_STATES.items():
+        eng = Engine(world)
+        play(eng, route)
+        out = eng.apply(action, {}, actor=npc if action != "fight_shadow" else "player")
+        assert out.ok, (key, out.reason)
+        granted = out.effects.get("items_added", [])
+        for sentence in lines[npc][key]:
+            check = check_npc_line(sentence, npc_name=world.npc_name(npc), known_names=world.entity_names(),
+                                   hidden_secrets=get_retriever().hidden_secret_patterns(npc, eng.state), items_granted=granted)
+            assert check.ok, (key, sentence, check.problems, check.unknown_entities)
+        covered.add(key)
+    assert covered == {k for v in lines.values() for k in v}, "every action sentence key has a state test"
+
+
+def test_action_turn_line_starts_with_the_fixed_sentence_and_uses_the_short_prompt(world):
+    from backend.ai.workflow import load_action_lines
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Go carefully, stranger.", "emotion": "stern"}))
+    svc, g = make(world, llm)
+    r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    assert r["applied_action"] == "give_iron_key" and r["used_model"]
+    sentence = r["diagnostics"]["action_sentence"]
+    assert sentence in load_action_lines()["aldric"]["outcome:give_iron_key"]
+    assert r["line"] == f"{sentence} Go carefully, stranger."
+    assert r["diagnostics"]["prompt"] == "npc_action_followup.v1"
+    gen_prompt = [p for p in llm.prompts if "You have just said" in p][-1]
+    assert world.npcs["aldric"]["persona"] not in gen_prompt and world.npcs["aldric"]["goals"] not in gen_prompt
+
+
+def test_turn_without_an_action_keeps_the_full_prompt(world):
+    llm = FakeLLM(world, lambda t: "ask_lore")
+    svc, g = make(world, llm)
+    r = say(svc, g, "aldric", "Who was Lady Isolde?")
+    assert r["applied_action"] is None and r["diagnostics"]["action_sentence"] is None
+    assert r["diagnostics"]["prompt"] == "npc_dialogue.v2"
+
+
+def test_forgiveness_after_theft_uses_the_trust_sentence(world):
+    from backend.ai.workflow import load_action_lines
+    llm = FakeLLM(world, keyword_intent)
+    svc, g = make(world, llm)
+    play(svc.engine, [PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")])
+    r = say(svc, g, "aldric", "I'm sorry, Sir Aldric. I should not have taken it.")
+    assert r["applied_action"] == "forgive_player"
+    assert r["diagnostics"]["action_sentence"] in load_action_lines()["aldric"]["outcome:forgive_player:trust"]
+
+
+def test_action_sentence_can_be_switched_off(world):
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Take my iron key, and be careful.", "emotion": "stern"}))
+    svc, g = make(world, llm, action_sentence=False)
+    r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    assert r["line"] == "Take my iron key, and be careful." and r["diagnostics"]["prompt"] == "npc_dialogue.v2"
+
+
+def _give_key_turn(world, reply_fn):
+    llm = FakeLLM(world, keyword_intent, reply_fn)
+    svc, g = make(world, llm)
+    return say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse."), llm
+
+
+def test_follow_up_is_checked_on_its_own_for_a_speaker_label(world):
+    # Review finding: the speaker-label check saw only the start of the combined line (the fixed sentence).
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "Old Tomas: Guard it well.", "emotion": "stern"}))
+    assert r["applied_action"] == "give_iron_key" and r["used_model"] is False
+    assert "wrong_speaker" in r["diagnostics"]["output_problems"]
+
+
+def test_follow_up_after_a_quoted_verse_is_split_as_its_own_sentence(world):
+    # Review finding: Elowen's sentences end with ".'", so "Remember" was taken for an unknown name.
+    from backend.ai.workflow import load_action_lines
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Remember it well, traveller.", "emotion": "neutral"}))
+    svc, g = make(world, llm)
+    play(svc.engine, PEACEFUL_ROUTE[:9])
+    r = say(svc, g, "elowen", "Do you know the order of the braziers?")
+    assert r["applied_action"] == "reveal_brazier_order" and r["used_model"], r["diagnostics"]["output_problems"]
+    sentence = r["diagnostics"]["action_sentence"]
+    assert sentence in load_action_lines()["elowen"]["outcome:reveal_brazier_order"] and sentence.endswith(".'")
+    assert r["line"] == f"{sentence} Remember it well, traveller."
+    # The splitter itself: a sentence that ends inside a closing quote is still a sentence end.
+    from backend.ai.validation import unknown_entities
+    assert unknown_entities(f"{sentence} Remember it well, traveller.", world.entity_names()) == []
+
+
+def test_follow_up_that_repeats_the_action_sentence_or_is_empty_is_rejected(world):
+    # Review finding: a follow-up that only repeated the fixed sentence (or said nothing) was accepted.
+    from backend.ai.workflow import load_action_lines
+    options = load_action_lines()["aldric"]["outcome:give_iron_key"]
+
+    def repeat(prompt, n):
+        said = next(o for o in options if o in prompt)
+        return json.dumps({"line": said, "emotion": "neutral"})
+    r, llm = _give_key_turn(world, repeat)
+    assert r["used_model"] is False and "repeats_action_sentence" in r["diagnostics"]["output_problems"]
+    gens = [p for p in llm.prompts if "You have just said" in p]
+    assert "Add one NEW sentence" in gens[-1] and "Add one NEW sentence" not in gens[0]  # the retry was told why
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "  ", "emotion": "neutral"}))
+    assert r["used_model"] is False and "empty_followup" in r["diagnostics"]["output_problems"]
+
+
+def test_follow_up_false_claims_are_still_caught(world):
+    # The fixed sentence may give the key; the follow-up may not give anything else.
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "Here, take this healing potion as well.", "emotion": "friendly"}))
+    assert r["used_model"] is False and "false_claim" in r["diagnostics"]["output_problems"]
+
+
+
+def test_follow_up_own_name_label_is_stripped_and_lead_ins_are_accepted(world):
+    # Second review: "Sir Aldric: ..." landed mid-line after the fixed sentence; "Listen: ..." was rejected as a label.
+    from backend.ai.workflow import load_action_lines
+    options = load_action_lines()["aldric"]["outcome:give_iron_key"]
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "Sir Aldric: Guard it well, stranger.", "emotion": "stern"}))
+    assert r["used_model"] and r["line"].endswith(" Guard it well, stranger.") and "Aldric:" not in r["line"]
+    assert any(r["line"].startswith(o) for o in options)
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "Listen: guard it well, stranger.", "emotion": "stern"}))
+    assert r["used_model"], r["diagnostics"]["output_problems"]
+
+
+def test_follow_up_with_only_punctuation_is_rejected(world):
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "...", "emotion": "neutral"}))
+    assert r["used_model"] is False and "empty_followup" in r["diagnostics"]["output_problems"]
+
+
+def test_follow_up_prompt_states_the_outcome_without_generator_instructions(world):
+    # Second review: "Say that you give it." contradicted the follow-up prompt's "do not repeat it".
+    _, llm = _give_key_turn(world, lambda p, n: json.dumps({"line": "Guard it well, stranger.", "emotion": "stern"}))
+    prompt = [p for p in llm.prompts if "You have just said" in p][-1]
+    assert "handed the player your iron key" in prompt and "Say that you give it" not in prompt
+
+
+def test_wrong_speaker_retry_gets_feedback(world):
+    r, llm = _give_key_turn(world, lambda p, n: json.dumps({"line": "Old Tomas: Guard it well.", "emotion": "stern"}))
+    gens = [p for p in llm.prompts if "You have just said" in p]
+    assert "Speak only as yourself" in gens[-1]
+
+
+def test_action_variant_rotates_the_sentence_for_the_evaluation(world):
+    from backend.ai.workflow import load_action_lines
+    seen = set()
+    for k in range(3):
+        llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Guard it well.", "emotion": "stern"}))
+        svc, g = make(world, llm, action_variant=k)
+        seen.add(say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")["diagnostics"]["action_sentence"])
+    assert seen == set(load_action_lines()["aldric"]["outcome:give_iron_key"])
+
+
+
+def test_secret_spanning_the_fixed_sentence_and_the_follow_up_is_caught(world):
+    # Third review: Aldric's fixed sentence names the key; a follow-up naming the fountain completes the secret.
+    r, _ = _give_key_turn(world, lambda p, n: json.dumps({"line": "Its twin lies in the old fountain.", "emotion": "neutral"}))
+    assert r["applied_action"] == "give_iron_key" and r["used_model"] is False
+    assert "secret_leak" in r["diagnostics"]["output_problems"]
+
+
+def test_every_fixed_sentence_with_a_plain_follow_up_passes(world):
+    # The spanning check must not reject the fixed sentences themselves.
+    from backend.ai.retrieval import get_retriever
+    from backend.ai.workflow import load_action_lines
+    import re
+    lines = load_action_lines()
+    for key, (route, npc, action) in ACTION_STATES.items():
+        eng = Engine(world)
+        play(eng, route)
+        eng.apply(action, {}, actor=npc if action != "fight_shadow" else "player")
+        hidden = get_retriever().hidden_secret_patterns(npc, eng.state)
+        for sentence in lines[npc][key]:
+            for follow in ("Guard it well, stranger.", "Remember it well, traveller.", "Go carefully.", "Rest now."):
+                full = f"{sentence} {follow}"
+                assert not [d for d, p in hidden if re.search(p, full, re.I) and not re.search(p, sentence, re.I)], (key, full)
+
+
+def test_contradiction_retry_on_an_action_turn_gets_the_fact_not_the_instruction(world):
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Guard it well.", "emotion": "stern"}), consistent=False)
+    svc, g = make(world, llm)
+    say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    gens = [p for p in llm.prompts if "You have just said" in p]
+    assert len(gens) == 2 and "contradicted what just happened" in gens[1] and "Say that you give it" not in gens[1]

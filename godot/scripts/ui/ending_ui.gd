@@ -79,6 +79,11 @@ func show_ending(ending: String, stats: String) -> void:
 	create_tween().tween_property(self, "modulate:a", 1.0, 1.2)
 
 
-func set_epilogue(text: String, used_model: bool) -> void:
+func set_epilogue(text: String, used_model: bool, retold: bool = true) -> void:
 	body.text = text
-	source.text = "Epilogue written by the local language model from your actual choices." if used_model else "Epilogue (scripted fallback)."
+	if not retold:
+		source.text = "The epilogue could not be loaded."
+	elif used_model:
+		source.text = "Your choices are retold from the game's record; the opening and closing lines are by the local language model."
+	else:
+		source.text = "Your choices are retold from the game's record (scripted opening and closing)."

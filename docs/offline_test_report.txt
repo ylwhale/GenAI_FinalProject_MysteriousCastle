@@ -1,5 +1,5 @@
 Mysterious Castle - offline test report
-date: 2026-12-06 12:58:10 CST
+date: 2026-12-06 14:44:33 CST
 macOS: 26.6.2 (arm64)
 app: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app
 sandbox profile:
@@ -23,31 +23,32 @@ note: outside the sandbox the internet IS reachable, so the block above is cause
 
 == Automated playthrough inside the sandbox ==
 exit code: 0  (0 = expected ending reached with no autoplay failures)
-duration: 121 s
-    [    4.4s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
-    [  104.3s] AUTOPLAY_RESULT ending=peaceful_victory failures=0
+duration: 107 s
+    [    4.6s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+    [   89.8s] AUTOPLAY_RESULT ending=peaceful_victory failures=0
 
 == Sockets observed (lsof every 2 s, game + backend processes) ==
-samples with sockets: 128
-       3 Mysteriou TCP 127.0.0.1:53086->127.0.0.1:47835 (ESTABLISHED)
-       5 Mysteriou TCP 127.0.0.1:53089->127.0.0.1:47835 (ESTABLISHED)
-       3 Mysteriou TCP 127.0.0.1:53094->127.0.0.1:47835 (ESTABLISHED)
-       5 Mysteriou TCP 127.0.0.1:53098->127.0.0.1:47835 (ESTABLISHED)
-       3 Mysteriou TCP 127.0.0.1:53108->127.0.0.1:47835 (ESTABLISHED)
-       6 Mysteriou TCP 127.0.0.1:53112->127.0.0.1:47835 (ESTABLISHED)
-       3 Mysteriou TCP 127.0.0.1:53130->127.0.0.1:47835 (ESTABLISHED)
-       4 Mysteriou TCP 127.0.0.1:53135->127.0.0.1:47835 (ESTABLISHED)
-       7 Mysteriou TCP 127.0.0.1:53140->127.0.0.1:47835 (ESTABLISHED)
-      50 castle_ba TCP 127.0.0.1:47835 (LISTEN)
-       3 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53086 (ESTABLISHED)
-       5 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53089 (ESTABLISHED)
-       3 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53094 (ESTABLISHED)
-       5 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53098 (ESTABLISHED)
-       3 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53108 (ESTABLISHED)
-       6 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53112 (ESTABLISHED)
-       3 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53130 (ESTABLISHED)
-       4 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53135 (ESTABLISHED)
-       7 castle_ba TCP 127.0.0.1:47835->127.0.0.1:53140 (ESTABLISHED)
+samples with sockets: 106
+       3 Mysteriou TCP 127.0.0.1:54476->127.0.0.1:48233 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:54482->127.0.0.1:48233 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:54487->127.0.0.1:48233 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:54491->127.0.0.1:48233 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:54497->127.0.0.1:48233 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:54499->127.0.0.1:48233 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:54502->127.0.0.1:48233 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:54516->127.0.0.1:48233 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:54524->127.0.0.1:48233 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:54527->127.0.0.1:48233 (ESTABLISHED)
+      43 castle_ba TCP 127.0.0.1:48233 (LISTEN)
+       3 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54476 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54482 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54487 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54491 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54499 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54502 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54516 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54524 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48233->127.0.0.1:54527 (ESTABLISHED)
 non-loopback endpoints: 0
 listeners not bound to loopback: 0
 RESULT: PASS - played to the ending with outbound network denied; only loopback sockets were used

@@ -1,60 +1,60 @@
-2026-12-06 12:58:27,761 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app/Contents/Resources/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
-CASTLE_BACKEND_READY port=47835 model=loading
-2026-12-06 12:58:28,439 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 0.68s
-2026-12-06 12:58:35,858 castle.narrator INFO area intro castle_gate by model in 4.83s
-2026-12-06 12:58:54,665 castle.narrator INFO area intro courtyard by model in 5.40s
-2026-12-06 12:59:14,180 castle.narrator INFO area intro library by model in 5.49s
-2026-12-06 12:59:41,982 castle.narrator INFO area intro crypt by model in 5.15s
-2026-12-06 13:00:09,000 castle.narrator INFO epilogue by model in 14.20s
-WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 1 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
+2026-12-06 14:44:51,057 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app/Contents/Resources/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+CASTLE_BACKEND_READY port=48233 model=loading
+2026-12-06 14:44:51,836 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 0.78s
+2026-12-06 14:44:59,965 castle.narrator INFO area intro castle_gate by model in 5.71s
+2026-12-06 14:45:16,319 castle.narrator INFO area intro courtyard by model in 5.31s
+2026-12-06 14:45:33,218 castle.narrator INFO area intro library by model in 5.36s
+2026-12-06 14:45:57,379 castle.narrator INFO area intro crypt by model in 4.66s
+2026-12-06 14:46:17,623 castle.narrator INFO epilogue framing by model in 7.17s
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
 
 AUTOPLAY menu: waiting for backend
 AUTOPLAY menu: screenshot 00_main_menu
-AUTOPLAY [    4.4s] autoplay start, route=peaceful, shots=true
-AUTOPLAY [    4.4s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
-AUTOPLAY [    7.7s] screenshot 01_castle_gate
-AUTOPLAY [    8.3s] used npc_aldric
-AUTOPLAY [   18.4s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "Good evening, traveler. You speak of the curse with a voice I have not heard in forty years. If your heart is true, take this key." intent=offer_help route=decision_model action=give_iron_key model=true 10.1s
-AUTOPLAY [   18.8s] screenshot 02_dialogue_aldric
-AUTOPLAY [   19.1s] screenshot 03_ai_debug_overlay
-AUTOPLAY [   20.0s] used door_courtyard_gate
-AUTOPLAY [   22.7s] screenshot 04_portcullis_open
-AUTOPLAY [   22.8s] entered courtyard
-AUTOPLAY [   25.7s] screenshot 05_courtyard
-AUTOPLAY [   26.0s] screenshot 06_pause_menu
-AUTOPLAY [   26.9s] used npc_tomas
-AUTOPLAY [   37.4s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> ""Ah, bless me! You seek that brass key? Mind you, I dropped it into the broken fountain years ago while weeding. Go look there if you wish to find it!"" intent=request_item route=decision_model action=reveal_fountain_hint model=true 10.5s
-AUTOPLAY [   37.8s] screenshot 07_dialogue_tomas
-AUTOPLAY [   38.8s] used fountain
-AUTOPLAY [   39.5s] used chest
-AUTOPLAY [   39.9s] screenshot 08_inventory
-AUTOPLAY [   40.5s] used door_library_door
-AUTOPLAY [   42.4s] entered library
-AUTOPLAY [   45.3s] screenshot 09_library
-AUTOPLAY [   45.9s] used npc_elowen
-AUTOPLAY [   57.8s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Recall the Vigil Verse: First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night. Light them in this order, and the reliquary shall reveal its light." intent=ask_hint route=decision_model action=reveal_brazier_order model=true 11.9s
-AUTOPLAY [   58.2s] screenshot 10_dialogue_elowen
-AUTOPLAY [   59.2s] used book_hollow_night
-AUTOPLAY [   59.6s] screenshot 11_book
-AUTOPLAY [   60.2s] used brazier_sun
-AUTOPLAY [   61.5s] used brazier_moon
-AUTOPLAY [   62.8s] used brazier_star
-AUTOPLAY [   66.0s] screenshot 12_braziers_reliquary
-AUTOPLAY [   66.5s] used reliquary
-AUTOPLAY [   66.9s] screenshot 13_journal
-AUTOPLAY [   67.1s] entered courtyard
-AUTOPLAY [   67.8s] used door_crypt_seal
-AUTOPLAY [   70.5s] entered crypt
-AUTOPLAY [   73.5s] screenshot 14_crypt_shadow
-AUTOPLAY [   74.5s] screenshot 15_combat
-AUTOPLAY [   76.1s] used npc_shadow
-AUTOPLAY [   84.2s] say(shadow): "Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace." -> "Corvin remembers... The dawn is warm. My binding breaks." intent=offer_peace route=decision_model action=negotiate_shadow model=true 8.1s
-AUTOPLAY [   84.6s] screenshot 16_dialogue_shadow
-AUTOPLAY [  104.3s] screenshot 17_ending
-AUTOPLAY [  104.3s] ending: peaceful_victory | epilogue: You step into the courtyard, where Sir Aldric waits with a relieved smile. The Rune of Dawn glows warmly in your hand, its light fading the heavy stone seal before you enter the crypt. There, The Shadow kneels, remembering Corvin's name and laying down his burden at last. As the darkness recedes, Elowen whispers gratitude to Archivist Elowen for her verse that guided your path through the library. You return to Old Tomas by the fountain, offering him the healing potion from the chest you opened earlier. The castle breathes easy now, thanks to the morning light Isolde carved so long ago. | Epilogue written by the local language model from your actual choices.
-AUTOPLAY [  104.3s] AUTOPLAY_RESULT ending=peaceful_victory failures=0
+AUTOPLAY [    4.5s] autoplay start, route=peaceful, shots=true
+AUTOPLAY [    4.6s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+AUTOPLAY [    7.8s] screenshot 01_castle_gate
+AUTOPLAY [    8.4s] used npc_aldric
+AUTOPLAY [   17.1s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "By my oath, I give you my iron key. Your words bear no sign of honor, stranger." intent=offer_help route=decision_model action=give_iron_key model=true 8.7s
+AUTOPLAY [   17.4s] screenshot 02_dialogue_aldric
+AUTOPLAY [   17.7s] screenshot 03_ai_debug_overlay
+AUTOPLAY [   18.7s] used door_courtyard_gate
+AUTOPLAY [   21.3s] screenshot 04_portcullis_open
+AUTOPLAY [   21.4s] entered courtyard
+AUTOPLAY [   24.3s] screenshot 05_courtyard
+AUTOPLAY [   24.5s] screenshot 06_pause_menu
+AUTOPLAY [   25.5s] used npc_tomas
+AUTOPLAY [   33.5s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. Ah, the brass key? Well, it's likely resting in that broken fountain I cleared years ago." intent=request_item route=decision_model action=reveal_fountain_hint model=true 8.0s
+AUTOPLAY [   33.9s] screenshot 07_dialogue_tomas
+AUTOPLAY [   34.8s] used fountain
+AUTOPLAY [   35.5s] used chest
+AUTOPLAY [   35.9s] screenshot 08_inventory
+AUTOPLAY [   36.5s] used door_library_door
+AUTOPLAY [   38.4s] entered library
+AUTOPLAY [   41.4s] screenshot 09_library
+AUTOPLAY [   42.0s] used npc_elowen
+AUTOPLAY [   50.6s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' I have recited the Vigil Verse, which orders them Sun, then Moon, and last Star." intent=ask_hint route=decision_model action=reveal_brazier_order model=true 8.6s
+AUTOPLAY [   51.0s] screenshot 10_dialogue_elowen
+AUTOPLAY [   51.9s] used book_hollow_night
+AUTOPLAY [   52.3s] screenshot 11_book
+AUTOPLAY [   52.9s] used brazier_sun
+AUTOPLAY [   54.2s] used brazier_moon
+AUTOPLAY [   55.5s] used brazier_star
+AUTOPLAY [   58.7s] screenshot 12_braziers_reliquary
+AUTOPLAY [   59.3s] used reliquary
+AUTOPLAY [   59.7s] screenshot 13_journal
+AUTOPLAY [   59.9s] entered courtyard
+AUTOPLAY [   60.6s] used door_crypt_seal
+AUTOPLAY [   63.3s] entered crypt
+AUTOPLAY [   66.2s] screenshot 14_crypt_shadow
+AUTOPLAY [   67.3s] screenshot 15_combat
+AUTOPLAY [   68.9s] used npc_shadow
+AUTOPLAY [   76.7s] say(shadow): "Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace." -> "Light, at last. Corvin remembers, and lays down the dark. The Rune of Dawn rests in the stone reliquary, lit by three braziers." intent=offer_peace route=decision_model action=negotiate_shadow model=true 7.9s
+AUTOPLAY [   77.1s] screenshot 16_dialogue_shadow
+AUTOPLAY [   89.8s] screenshot 17_ending
+AUTOPLAY [   89.8s] ending: peaceful_victory | epilogue: In the silent crypt, the Shadow of Warden Corvin rests in the glow of your light, having laid down its heavy burden. At the gate Sir Aldric trusted you and gave you his iron key. In the courtyard Old Tomas admitted he had dropped the library key in the fountain, and you fished it out. You found a healing potion in the courtyard chest. In the library Archivist Elowen recited the Vigil Verse for you. You lit the braziers in the order Sun, Moon, Star, and took the Rune of Dawn from the open reliquary. In the crypt you struck the Shadow once, then offered the Shadow the Rune of Dawn; it remembered that it was Warden Corvin and laid down its burden. Castle Morvane stands safe, its darkness bound by a guardian who finally remembered his name. The rising tide is held back forever. | Your choices arWARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+e retold from the game's record; the opening and closing lines are by the local language model.
+AUTOPLAY [   89.8s] AUTOPLAY_RESULT ending=peaceful_victory failures=0

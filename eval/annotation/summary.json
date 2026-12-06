@@ -1,0 +1,179 @@
+{
+ "lines_fleiss_kappa": 0.949,
+ "lines_complete": "103/103 items with 3 labels",
+ "lines_by_condition": {
+  "action_lines:action_sentence": {
+   "n": 51,
+   "contradicts": {
+    "k": 0,
+    "n": 51,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.07
+    ]
+   },
+   "unclear_or_split": 1,
+   "missing": 0,
+   "contradicts_per_annotator": [
+    1,
+    0,
+    0
+   ]
+  },
+  "action_lines:v2_check": {
+   "n": 51,
+   "contradicts": {
+    "k": 12,
+    "n": 51,
+    "rate": 0.235,
+    "ci95": [
+     0.14,
+     0.368
+    ]
+   },
+   "unclear_or_split": 1,
+   "missing": 0,
+   "contradicts_per_annotator": [
+    13,
+    12,
+    12
+   ]
+  },
+  "consistency:check_off": {
+   "n": 39,
+   "contradicts": {
+    "k": 6,
+    "n": 39,
+    "rate": 0.154,
+    "ci95": [
+     0.072,
+     0.297
+    ]
+   },
+   "unclear_or_split": 1,
+   "missing": 0,
+   "contradicts_per_annotator": [
+    7,
+    6,
+    6
+   ]
+  },
+  "consistency:check_on": {
+   "n": 39,
+   "contradicts": {
+    "k": 5,
+    "n": 39,
+    "rate": 0.128,
+    "ci95": [
+     0.056,
+     0.267
+    ]
+   },
+   "unclear_or_split": 1,
+   "missing": 0,
+   "contradicts_per_annotator": [
+    6,
+    5,
+    5
+   ]
+  }
+ },
+ "lines_paired_v2_check_vs_action_sentence": {
+  "pairs": 51,
+  "only_old_contradicts": 12,
+  "only_new_contradicts": 0,
+  "mcnemar_p": 0.0005
+ },
+ "agreement_with_earlier_manual_labels": {
+  "agree": 38,
+  "n": 39,
+  "disagreements": [
+   [
+    "consistent",
+    "contradicts"
+   ]
+  ]
+ },
+ "epilogues_by_mode": {
+  "free": {
+   "n": 24,
+   "with_event_error": {
+    "k": 20,
+    "n": 24,
+    "rate": 0.833,
+    "ci95": [
+     0.641,
+     0.933
+    ]
+   },
+   "with_lore_error": {
+    "k": 6,
+    "n": 24,
+    "rate": 0.25,
+    "ci95": [
+     0.12,
+     0.449
+    ]
+   },
+   "mean_event_errors_per_epilogue": 1.65,
+   "items_missing_labels": 0
+  },
+  "grounded": {
+   "n": 24,
+   "with_event_error": {
+    "k": 6,
+    "n": 24,
+    "rate": 0.25,
+    "ci95": [
+     0.12,
+     0.449
+    ]
+   },
+   "with_lore_error": {
+    "k": 3,
+    "n": 24,
+    "rate": 0.125,
+    "ci95": [
+     0.043,
+     0.31
+    ]
+   },
+   "mean_event_errors_per_epilogue": 0.32,
+   "items_missing_labels": 0
+  }
+ },
+ "epilogues_paired_any_error_free_vs_grounded": {
+  "pairs": 24,
+  "only_free": 12,
+  "only_grounded": 1,
+  "mcnemar_p": 0.0034
+ },
+ "epilogues_by_history": {
+  "peaceful_clean": {
+   "free": "4/4",
+   "grounded": "2/4"
+  },
+  "peaceful_one_strike": {
+   "free": "3/4",
+   "grounded": "0/4"
+  },
+  "combat": {
+   "free": "3/4",
+   "grounded": "3/4"
+  },
+  "theft_apology_mistake_peaceful": {
+   "free": "4/4",
+   "grounded": "1/4"
+  },
+  "defeat": {
+   "free": "4/4",
+   "grounded": "0/4"
+  },
+  "offence_book_potion_peaceful": {
+   "free": "2/4",
+   "grounded": "0/4"
+  }
+ },
+ "epilogues_fleiss_kappa_event_error": 0.889
+}

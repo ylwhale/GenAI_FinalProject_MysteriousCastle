@@ -58,6 +58,7 @@ player text ──► guard ──► classifier ──► NPC policy ──► 
 | T12 | **Network exposure / other local processes** | The backend binds 127.0.0.1 only and requires a random per-launch token (constant-time compare). A parent-PID watchdog stops it when the game exits. | tested | `test_binds_loopback_only`, `test_auth_required`, offline test (`docs/offline_test_report.txt`) |
 | T13 | **Save tampering / corruption** | Saves carry a SHA-256 checksum, and on load the state is re-validated against every invariant. Slot names are whitelisted (no path traversal). | tested; see limitation L4 | `test_tampered_save_rejected`, `test_cheat_with_recomputed_checksum_rejected_by_invariants`, `test_save_slot_traversal_blocked` |
 | T14 | **Availability** (model missing, loading, busy, slow) | Background load, a lock with bounded wait, deadline-based stopping and a keyword classifier. Fallback lines keep the game completable without a model. | tested | `test_model_unavailable_uses_keywords_and_fallback`, `test_timeout_falls_back`, `test_full_quest_without_model_via_dialogue_and_actions` |
+| T16 | **Text that misstates what happened** (an NPC refuses the key it has just given; the epilogue invents events) | On action turns the line starts with a fixed outcome sentence (`content/action_lines.json`), and the model's one follow-up is checked (repeat, speaker, names, claims, secrets) and then judged by the SemIf consistency check. The epilogue's account of the player's choices is generated deterministically from the game record (`narrator.recap`); the model's opening and closing are rejected if they retell the record or contradict it or the ending. | by construction for the fixed sentences and the recap; heuristic for the model text around them | `test_every_action_sentence_passes_the_output_checks_in_its_state`, `test_follow_up_that_repeats_the_action_sentence_or_is_empty_is_rejected`, `test_recap_never_claims_an_event_missing_from_the_history` (property test), `test_framing_that_contradicts_the_ending_or_invents_events_is_rejected`, EVALUATION E4d, E6 |
 | T15 | **Cloud dependence / data exfiltration** | No network code is reachable in gameplay. HW7's OpenRouter/OpenAI integrations remain only in `legacy/`. | tested with the network denied | `tools/offline_test.sh` → `docs/offline_test_report.txt` |
 
 ## 3. Verified vs. tested vs. heuristic
@@ -75,6 +76,7 @@ player text ──► guard ──► classifier ──► NPC policy ──► 
 | **The Python engine implements the Dafny model** | ✘ not proved | ✔ differential testing: 403 tests compare engine and compiled model step by step |
 | The Godot client shows what the engine decided | ✘ | ✔ Godot client tests + automated playthrough |
 | Injection detection, hallucination detection, leak detection | ✘ | measured (heuristic; EVALUATION.md) |
+| The epilogue recap states only events in the game record, in their order | ✘ | ✔ property tests over random histories, incl. trimmed ones (`tests/test_narrator.py`) |
 | Model output quality (in character, truthful, consistent with outcome) | ✘ | measured on datasets; known failures listed below |
 
 Dafny result: `dafny verify GameRules.dfy` → **189 verified, 0 errors** (Dafny 4.11.0;
@@ -103,11 +105,23 @@ reproduce with `tools/verify.sh`).
   said "without violence" although the player had struck the Shadow once. The
   authoritative state is always shown separately (HUD, journal, event text), so the
   player is not misled about what happened mechanically. A SemIf outcome-consistency
-  check (`outcome_consistency.v1`) now runs on every turn where an action was applied.
+  check (`outcome_consistency.v1`) runs on every turn where an action was applied.
   It is weak: on 39 action turns it caught 1 of 5 hand-labelled contradictions, with no
-  false rejections (EVALUATION.md §6.4). In the final peaceful and combat playthroughs,
-  all seven NPC lines agreed with the actions. The model-written epilogues still invented
-  events (EVALUATION.md §8).
+  false rejections (EVALUATION.md §6.4). Two changes therefore take these facts out of
+  the model's hands:
+  * **Action turns** start with a fixed sentence that states the outcome
+    (`content/action_lines.json`); the model adds one checked sentence. In blind
+    labelling by three AI annotators, contradictions fell from 12/51 to 0/51 action turns
+    (EVALUATION.md §6.5).
+  * **The epilogue** retells the player's choices deterministically from the game record;
+    the model writes only an opening and a closing, which are checked against the record
+    and the ending. Epilogues with an error about the game fell from 20/24 to 6/24
+    (EVALUATION.md §6.6).
+
+  What remains is model text around those facts. A follow-up sentence can clash in tone
+  ("By my oath, I give you my iron key. Your words bear no sign of honor, stranger.") or
+  add a small false detail. An epilogue closing can restate lore against the ending, for
+  example that Corvin's shadow still guards the seal after it unravelled (EVALUATION.md §8).
 * **L4. Save checksum is integrity, not authenticity.** It is a plain SHA-256, not a
   keyed MAC, so a player who edits a save and recomputes it is not stopped *if* the
   edited state satisfies every invariant (for a local single-player game this
@@ -116,7 +130,11 @@ reproduce with `tools/verify.sh`).
   can flag legitimate capitalised words. Secret patterns miss paraphrases. In the manual
   audit, 51 of 53 flagged lines really invented an entity, and 1 of 40 unflagged lines
   did. But wrong facts stated with known names (e.g. a wrong brazier order) are not
-  detected at all (EVALUATION.md §5.2).
+  detected at all (EVALUATION.md §5.2). The epilogue framing checks are regular
+  expressions for claims that contradict the ending (e.g. "the Shadow was destroyed" in a
+  peaceful ending). They can miss paraphrases and can reject a correct sentence: in E6 one
+  closing was rejected because "fought" referred to Corvin, not the player, and the scripted
+  framing was shown (EVALUATION.md §6.6).
 * **L6. No toxicity classifier.** NPC tone is controlled by persona and prompt rules
   only. A determined player can still elicit dark or rude in-world speech. The
   content is fictional, local, and never shared.
@@ -130,9 +148,14 @@ reproduce with `tools/verify.sh`).
 * No telemetry, accounts, analytics or network calls. Dialogue logs are written only
   to `~/Library/Application Support/MysteriousCastle/logs/dialogue.jsonl` on the
   player's machine (used for debugging) and never transmitted.
-* The UI is honest about provenance. The dialogue panel shows whether a line came
-  from the local model or a scripted fallback. The optional AI debug overlay shows
-  intent, route and decision scores. The ending screen says "Epilogue written by the
-  local language model from your actual choices" or "Epilogue (scripted fallback)".
+* The UI is honest about provenance. The dialogue panel tags each line "local AI",
+  "scripted", or "scripted outcome + local AI". The last tag is for turns where an action
+  was applied: the first sentence, which states the outcome, comes from
+  `content/action_lines.json`, and only the follow-up sentence is generated. The optional
+  AI debug overlay shows intent, route and decision scores. The ending screen says "Your
+  choices are retold from the game's record; the opening and closing lines are by the
+  local language model.", or "Your choices are retold from the game's record (scripted
+  opening and closing).", or, if the backend could not be reached, "The epilogue could
+  not be loaded." The retelling itself is always deterministic (`narrator.recap`).
 * The repository and app contain no API keys or credentials. `legacy/…/.env.example`
   holds placeholders only.

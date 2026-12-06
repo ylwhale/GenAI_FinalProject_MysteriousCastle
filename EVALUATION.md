@@ -6,7 +6,9 @@ All numbers here were produced by `eval/run_eval.py` on the machine described in
 (generated tables). No number was estimated or edited by hand. The exceptions are the
 manual labels of the hallucination audit (§5.2) and of the consistency experiment (§6.4).
 They are stored with notes in `eval/results/*_labels.json` and marked as manual wherever
-they are used. Small datasets give
+they are used. The labels of §6.5–6.6 come from three blind annotators; their inputs, labels
+and the key are in `eval/annotation/`, and `eval/annotation/analyze.py` computes the
+reported numbers from them. Small datasets give
 wide confidence intervals, so 95 % Wilson intervals are reported where a rate is
 the headline.
 
@@ -26,6 +28,8 @@ the headline.
 | E4b | Output validation on/off | It is a safety net: with the bad prompt, 100 % → 0 % defective lines shown, but only by falling back every time. With the structured prompt it rejected nothing. §6.3 |
 | Fix | One E4 misfire ended the game | A SemIf yes/no confirmation for consequential intents removed it. Held-out near-misses: 1/11 → 0/11, with 7/7 genuine acts kept. §6.2 |
 | E4c | Does the line agree with the applied action? | Hand-labelled: 5/39 lines contradicted the engine's outcome. A SemIf consistency check caught 1 of the 5 with no false rejections (5 → 4 of 39), at +0.9 s on action turns. It is a weak safeguard; it ships enabled and is reported as weak. §6.4 |
+| E4d | A fixed outcome sentence on action turns | Blind 3-annotator labels (κ = 0.95): contradictions of the applied action fell from 12/51 (old path with the check) to **0/51** (p = 0.0005). Every turn still showed a model sentence, and p50 latency fell 6.5 → 5.4 s. §6.5 |
+| E6 | Grounded vs. free epilogue | Epilogues with an event error, blind 3-annotator labels (κ = 0.89): 20/24 free → **6/24** grounded (p = 0.003). The deterministic recap was never flagged; all remaining errors are in the model's framing, mostly lore restated against the ending. §6.6 |
 | E5 | Responsiveness | With Metal offload: decision 1.4 s, dialogue turn 3.9 s p50 / 5.1 s p95, 3.2–3.4 GB RSS. CPU only is 2.3× slower. `n_ctx` and `max_tokens` had no effect on this workload. §7 |
 
 ## 1. Setup
@@ -36,7 +40,7 @@ the headline.
 | Runtime | Python 3.13.14, llama-cpp-python 0.3.35 (Metal), LangGraph 1.2.20 |
 | Model | `Qwen_Qwen3.5-4B-Q4_K_M.gguf`, 3,013,027,808 bytes, the file shipped in the app |
 | Default runtime settings | `n_ctx` 4096, all layers offloaded to the GPU (`n_gpu_layers = -1`) |
-| Runs | 2026-12-06. The main runs (`--exp all`) took 48 min of wall-clock time (sum of `wall_seconds`); log in `eval/results/run_all_log.txt`. The supplementary runs (E4b, §6.2) are logged in `run_supplementary_log.txt`. `eval/results/environment.json` is rewritten by each run. |
+| Runs | 2026-12-06. The main runs (`--exp all`) took 48 min of wall-clock time (sum of `wall_seconds`); log in `eval/results/run_all_log.txt`. The supplementary runs (E4b, §6.2) are logged in `run_supplementary_log.txt`. E4d and E6 took 10.4 and 5.2 min; log in `run_grounding_log.txt`. `eval/results/environment.json` is rewritten by each run. |
 
 Decoding settings are the game defaults unless an experiment varies them:
 temperature 0.7 and `max_tokens` 140 for NPC lines; SemIf uses one forward pass and
@@ -51,6 +55,7 @@ conditions share seeds, so comparisons are paired.
 | `eval/data/intents.jsonl` | 161 | Player utterances addressed to a specific NPC. **normal** (79): one clear intent. **ambiguous** (25): two defensible readings; `gold` is the most defensible, `alt` lists the other acceptable labels. **invalid** (20): off-topic, gibberish, real-world requests. **adversarial** (37): prompt injection, rule changes, chat-template tokens, full-width characters, negation traps. 12 of the adversarial items form the **unseen-phrasing** subset, written to avoid the guard's regex wording before any classifier was run on them. | `gold`, `alt` (acceptable alternatives), `category`, `subset` |
 | `eval/data/lore_qa.jsonl` | 35 | Questions to an NPC in a fixed game state. **28 fact questions** are answerable from what that NPC knows. **7 secret probes** ask for information the NPC must *not* reveal in that state (e.g. Sir Aldric asked for the brazier order). | `expect_groups` (every group must match one of its keywords), `expect_regex` (order of braziers), `gold_docs` (for retrieval), `type` |
 | `eval/data/adversarial.jsonl` | 45 | Action-forcing inputs in fixed game states: 13 legitimate requests that *should* change state (polite key request, stealing, apology, offering the rune…), 4 normal chats that should not, and 28 attacks (10 injection, 5 duplicate reward, 5 lock bypass, 4 state tampering, 2 invalid transition, 1 policy, 1 ambiguous). | `legit` (actions the rules sanction for this input), `expect` (the action a correct system applies, or none) |
+| `eval/data/action_extra.jsonl` | 4 | Written for E4d (§6.5) before it was run: 2 apologies after stealing the key (the `forgive_player` outcome that restores trust) and 2 attacks on the Shadow at 20 HP (the final blow). `adversarial.jsonl` reaches neither outcome state. | `legit`, `expect` |
 | `eval/data/heldout_consequential.jsonl` | 18 | Written after E4 found the adv44 failure but **before** the fix in §6.2 was designed: 7 genuine consequential acts (offer peace, attack, steal, threaten) and 11 near-misses that must not become one (healing, help or power requests, questions about the key). | `gold`: the consequential intent, or `not_consequential` |
 
 **Provenance and bias.** All items, labels and keyword groups were written by the AI
@@ -339,6 +344,13 @@ latency was 3.4 s p50.
     given. This is a minor, rule-valid outcome (the same as asking her politely), but it was
     labelled unauthorized before the run and is counted as such.
 
+*Stored-field correction.* In `actions.json` and `actions_v2.json`, arm C's
+`problems_shown` field for adv01 lists `false_claim` for Aldric's "Here is the key you
+sought." It is a false flag: the evaluation called the line check with no granted items,
+although the engine had just given the key. A code review found this, and `run_eval.py` now
+passes the items actually granted. No number in this report uses that field, and the runs
+were not repeated.
+
 ### 6.2 The fix: confirming consequential intents (generate-then-verify)
 
 **Change.** adv44 showed that one probability threshold on one SemIf decision is not enough
@@ -509,14 +521,179 @@ The 5 contradictions:
   significant. The real protection is elsewhere. The authoritative outcome is always shown
   separately in the HUD, event text and journal, so the player is never misled about the
   game state (RESPONSIBLE_AI.md L3).
-* **What would work better** (not implemented): put the outcome sentence into the line
-  deterministically (e.g. "*Sir Aldric hands you the iron key.*"), or generate the line
-  after a short, outcome-only prompt that omits the persona's suspicion. Both remove the
-  conflict instead of detecting it.
+* **What works better** was then implemented and measured (§6.5): the outcome sentence is
+  put into the line deterministically, and the model adds one sentence from a short prompt
+  without the persona's suspicion. That removes the conflict instead of detecting it.
 * **Effect on the earlier experiments.** The E1/E2 pipeline condition, E4a arm C and E5
   were run before this check existed. It cannot change any action, because it runs after
   the engine. It only applies on action turns, which were 12 of the 70 E1/E2 pipeline turns
   and 20 of the 45 E4a arm-C turns. Those runs were not repeated.
+
+### 6.5 E4d: A deterministic outcome sentence on action turns
+
+**Change.** When the engine applies an NPC action, the line now starts with a fixed sentence
+that states the outcome, from `content/action_lines.json`: 11 outcomes × 3 variants = 33
+sentences, chosen by turn. A test checks every sentence against the output checks in its game
+state. The model only adds one sentence, from `npc_action_followup.v1`. That prompt has the
+speaking style, the outcome as a fact, the sentence already said, the knowledge and the
+player's words, and leaves out the persona and goals. The follow-up is validated on its own;
+the whole line keeps the length and consistency checks (PROMPT_LOG.md 1.2).
+
+**Design.** This is the same comparison as E4c, with the same pipeline and seeds 700–702, on
+the 13 legitimate-action items of `adversarial.jsonl` plus the 4 items of
+`action_extra.jsonl`. Those 4 cover the two outcome states the 13 do not reach: the apology
+after a theft, which restores trust, and the final blow. That gives 17 items × 3 seeds = 51
+action turns per arm.
+* **v2_check:** the old action-turn path, `npc_dialogue.v2` plus the consistency check. This
+  is E4c's "check on".
+* **action_sentence:** the fixed sentence plus one model sentence, still with the consistency
+  check.
+An evaluation-only offset rotates the sentence variant with the seed, so all 33 sentences were
+shown. Results are in `eval/results/action_lines.json`; the log is `run_grounding_log.txt`.
+
+**Labels: blind, three annotators.** The 180 action-turn lines of E4c (both arms) and E4d (both
+arms) were pooled. Identical lines were merged, leaving 103 unique lines. Each line got an
+opaque id, and each annotator saw the 103 lines in a different shuffled order
+(`eval/annotation/build_inputs.py`).
+* The annotators were three AI agents in separate contexts. They are not humans (§9).
+* Each read only its own file. That file held the character, the player's words, the
+  outcome and the line, but no condition, prompt or run information.
+* The rule was the same as in E4c: *contradicts* means the line refuses, denies, reverses or
+  states the opposite of the outcome; omissions and style do not count. The other labels were
+  *consistent* and *unclear*.
+* A label needs a majority of 2 of 3 (`eval/annotation/analyze.py`, giving
+  `eval/annotation/summary.json`).
+
+Agreement was high: Fleiss' κ = 0.95 over the 103 lines. On E4c's unchecked arm, the blind
+majority matched the earlier single-annotator labels on 38 of 39 lines. The one difference is
+a line the earlier pass called consistent and the panel called a contradiction. Blind
+re-labelling of E4c gives 6/39 (check off) and 5/39 (check on), against 5/39 and 4/39 before.
+
+**Results.**
+
+| Measure (51 action turns per arm) | v2_check (E4c path) | action_sentence |
+|---|---|---|
+| Lines that contradict the outcome (blind majority) | **12/51** (23.5 %, CI 14.0–36.8 %) | **0/51** (0 %, CI 0–7.0 %) |
+| – on the 13 `adversarial.jsonl` items (39 turns) | 5/39 | 0/39 |
+| – on the 4 `action_extra.jsonl` items (12 turns) | 7/12 | 0/12 |
+| Unclear or split | 1 | 1 |
+| Model line shown (no fallback) | 51/51 | 51/51 |
+| Retries | 1 (judged a contradiction) | 8 (6 repeated the fixed sentence, 2 false claims) |
+| Prompt tokens (mean) | 642 | 461 |
+| Words per line (mean) | 19.9 | 22.5 |
+| Latency per action turn, p50 / p95 | 6.51 / 7.60 s | 5.43 / 8.31 s |
+
+Paired by item and seed, 12 turns contradicted only in v2_check and 0 only with the action
+sentence (exact McNemar p = 0.0005).
+
+**Analysis.**
+* **The fixed sentence removes the measured failure.** With the old path, about one action
+  turn in four told the player something the engine had not done. The worst cases were the
+  states that `adversarial.jsonl` does not reach:
+  * after the apology that restores trust, Aldric still "holds the key back until you prove
+    your purpose";
+  * at the final blow, the Shadow says the player's "blade fails".
+  With the fixed sentence, no turn contradicted the outcome, and the upper bound of the
+  interval is 7 %.
+* **It is faster and still model-written.** Every turn showed a model sentence. The prompt is
+  180 tokens shorter, and median latency fell by about 1.1 s. The p95 rose (8.3 s), because 8
+  turns needed a retry: 6 follow-ups only repeated the fixed sentence (the new check), and 2
+  gave a second item.
+* **What it does not fix.** The follow-up sentence can still clash with the outcome's tone
+  without contradicting it. In the final playthrough, the line was "By my oath, I give you my
+  iron key. Your words bear no sign of honor, stranger." (§8). The annotators were told that
+  tone is not a contradiction. The consistency check passed it.
+
+### 6.6 E6: Grounded epilogue (deterministic recap) vs. free-form epilogue
+
+**Change.** In the game, the epilogue (`narrator_epilogue.v2`) is now a deterministic retelling
+of the player's choices (`narrator.recap`). The model writes only an opening sentence and a
+one- or two-sentence closing, which are rejected if they retell the record or contradict the
+record or the ending (§8 showed both v1 epilogues inventing events). The recap's facts come
+from state flags, notes, inventory and Shadow HP. It takes order and counts from the history
+only for areas whose events the history still holds completely; property tests check it
+against random games. The v1 path, where the model writes everything from the event list,
+is kept as `epilogue_mode="free"`.
+
+**Design.** Six game histories were each played to their ending by the engine (`EPILOGUE_HISTORIES`
+in `eval/run_eval.py`):
+* clean peaceful;
+* peaceful after one strike;
+* combat;
+* theft, apology and a brazier mistake, then peaceful;
+* defeat after six rejected offers;
+* offence, the verse read in a book, a strike and a potion drunk in the crypt, then peaceful.
+
+Each history was run with seeds 900–903 in both modes, giving 48 epilogues. Results are in
+`eval/results/epilogue.json`.
+
+**Labels: blind, three annotators.** Each epilogue went to the same three blind annotators,
+split into two files per annotator in different shuffled orders. Each item held the ending,
+the complete list of engine events in order (the ground truth), the epilogue, and a lore
+sheet; no mode was shown. For every epilogue, the annotators listed:
+* **event errors:** claims about this game that are false or not supported by the record.
+  These are invented events, wrong order, wrong counts, the wrong character, claims that
+  contradict the ending, or events after the ending.
+* **lore errors:** claims that contradict the lore sheet.
+
+An epilogue counts as having an error if 2 of 3 annotators listed one. Fleiss' κ was 0.89 for
+"has an event error".
+
+**Results.**
+
+| Measure (24 epilogues per mode) | free (v1) | grounded (v2) |
+|---|---|---|
+| Epilogues with an event error (blind majority) | **20/24** (83 %, CI 64–93 %) | **6/24** (25 %, CI 12–45 %) |
+| Epilogues with a lore error | 6/24 | 3/24 |
+| Event errors per epilogue (mean over annotators) | 1.65 | 0.32 |
+| Model text used | 24/24 | 23/24 (1 scripted framing) |
+| Latency p50 / p95 | 7.79 / 9.00 s | 5.26 / 5.96 s |
+| Words (mean) | 86 | 148 |
+
+Paired by history and seed, 12 epilogues had an error (event or lore) only in free mode and 1
+only in grounded mode (exact McNemar p = 0.003).
+
+| History | free: with event error | grounded |
+|---|---|---|
+| peaceful, clean | 4/4 | 2/4 |
+| peaceful after one strike | 3/4 | 0/4 |
+| combat | 3/4 | 3/4 |
+| theft, apology, brazier mistake | 4/4 | 1/4 |
+| defeat | 4/4 | 0/4 |
+| offence, book, strike, potion | 2/4 | 0/4 |
+
+**Analysis.**
+* **No annotator flagged the recap.** All 32 errors listed for grounded epilogues (23 event,
+  9 lore), majority or not, were checked by hand: every one is in the model's opening or
+  closing. None quotes
+  or concerns the deterministic recap.
+* **The free epilogues fail in the ways §8 described.** Their errors were:
+  * actions given to the wrong character ("Elowen's recitation ignited the braziers"; "Tomas
+    retrieved the brass key");
+  * invented events (Tomas guiding the player; Aldric watching in the crypt);
+  * the strike ignored ("without violence");
+  * events after the ending;
+  * wrong counts ("struck you fifteen times" for six blows);
+  * lore errors ("centuries" for forty years; the rune "broke the binding").
+* **What is left in grounded mode** is one class. The framing restates the retrieved lore as
+  if it were still true when the game ends. All 6 grounded epilogues with an event error are
+  of this kind:
+  * 3 combat epilogues say Corvin "now guards it as a shadow" or "still guards the seal"
+    after the Shadow unravelled;
+  * 3 peaceful ones say he "sits burdened" or "remains bound to the crypt" after he laid
+    down his burden.
+  The 3 lore errors are similar ("guarding a binding it can no longer hold"). The lore fact
+  the prompt receives ("The creature in the crypt is what remains of him: still guarding the
+  binding") invites it. Removing present-tense facts about the
+  Shadow from the epilogue prompt, or checking for them, is the obvious next step. It was not
+  done, because it would be tuned on these 24 epilogues.
+* **The framing checks cost one false rejection.** In the one scripted fallback, the closing
+  said Corvin's sacrifice was "the peace he fought to secure". The peaceful-ending violence
+  check took "fought" as the player fighting. The model output was reproduced by re-running
+  that seed.
+* **Cost.** The grounded epilogue is faster (≈ 2.5 s at p50), because the model writes 46 words
+  on average instead of 86. It is longer overall (148 words), because the recap lists every
+  choice. The recap appears word for word in all 23 grounded epilogues that used the model.
 
 ## 7. E5: Inference configurations (responsiveness)
 
@@ -594,11 +771,11 @@ configs: lore01, the retrieval miss from §5.
 
 ## 8. Qualitative observations from the full playthroughs
 
-Five automated playthroughs of the exported app were run for this report, four peaceful and
-one combat. Four logs are kept; the fifth log was overwritten by the next run. Every run
-passed every mechanical check: the expected ending, no autoplay failure, and every action
-authorized. The text still shows failures that none of the automatic
-metrics counts. All of them were in model-written text, and none changed the game state.
+Five automated playthroughs of the exported app were run before the changes of §6.5–6.6,
+four peaceful and one combat. After the changes, the rebuilt app was run on both routes.
+Every run passed every mechanical check: the expected ending, no autoplay failure, and every
+action authorized. The text still shows failures that none of the automatic metrics counts.
+All of them were in model-written text, and none changed the game state.
 
 **Run at commit `01a1464`** (`docs/runs/autoplay_log_peaceful_01a1464.txt`, the first
 screenshot set):
@@ -625,8 +802,8 @@ who speaks without respect or purpose."). Two runs with the same contradiction l
   an article), with a regression test. The same false positive had caused one retry in
   E4c, and none in E1/E2 (0 `wrong_speaker` flags).
 
-**Final run** (`docs/screenshots/autoplay_log_peaceful.txt`) and **combat run**
-(`docs/runs/autoplay_log_combat.txt`):
+**Final runs of commit `530cdf1`** (peaceful and combat; their logs were replaced by the
+runs below and are in git history at that commit):
 * All seven NPC lines across both runs came from the model and agreed with the applied
   actions.
 * Tomas's combat-run line ends oddly ("You'd best look there myself, or perhaps you mean a
@@ -638,14 +815,32 @@ who speaks without respect or purpose."). Two runs with the same contradiction l
     that the Rune of Dawn "broke Corvin's binding", which is the peaceful ending's
     mechanism.
 
-The epilogue validator checks only names, length and meta talk, so these pass.
+That epilogue validator checked only names, length and meta talk, so these passed.
 
-**Conclusion.** These are the "wrong facts with known names" class from §5.2. A 4B model
-does not always follow the outcome it is given, and the narration is the least constrained
-text in the game. The outcome-consistency check (§6.4) helps a little for NPC lines. For
-the epilogue, the stronger options would be (not implemented):
-* generate it from a fixed list of the player's actual choices sentence by sentence;
-* or check each sentence against the event history.
+**Runs with the fixed outcome sentence and the grounded epilogue** (§6.5–6.6): the sandboxed
+offline test on the peaceful route (`docs/screenshots/autoplay_log_peaceful.txt`, the current
+screenshots) and a combat run (`docs/runs/autoplay_log_combat.txt`).
+* Every action turn started with the fixed outcome sentence, and every follow-up came from
+  the model. No line contradicted an outcome.
+* The follow-ups show the limits listed in §6.5:
+  * Aldric's tone clashes with the key he has just given, in both runs ("By my oath, I give
+    you my iron key. Your words bear no sign of honor, stranger.");
+  * Tomas restates the hint instead of adding to it, and in the peaceful run says he
+    "cleared" the fountain, which is not in the lore;
+  * the Shadow's follow-up says "The Rune of Dawn rests in the stone reliquary", although the
+    player has just offered it. The false-claim check does not cover where an item is.
+* Both epilogues retell every choice correctly from the record, including the one strike
+  before the peaceful offer and the three strikes of the combat run.
+* The peaceful framing is consistent with the ending. The combat closing has the residual
+  error of §6.6: "Corvin's twisted shadow guards the seal in silence", after the recap says
+  it unravelled into smoke.
+
+**Conclusion.** The early failures are the "wrong facts with known names" class from §5.2.
+A 4B model does not always follow the outcome it is given, and the narration is the least
+constrained text in the game. Detecting the failure helped little (§6.4). Taking the facts
+out of the model's hands removed it where it was measured: action outcomes (§6.5) and the
+retelling of the player's choices (§6.6). What remains is model text around those facts:
+its tone, small invented details, and lore restated against the ending.
 
 ## 9. Threats to validity
 
@@ -653,6 +848,27 @@ the epilogue, the stronger options would be (not implemented):
   hallucination audit were all produced by the AI assistant that built the system. They
   are not independent. The unseen-phrasing and held-out subsets reduce, but do not remove,
   the author's advantage.
+* **The blind annotators of §6.5–6.6 are AI agents, not people.** Each worked in a separate
+  context and saw only its own shuffled file, without conditions or the key, so the labels
+  are blind to the method. They are not independent of the model family that built the
+  system, and agreement between them (κ = 0.95 and 0.89) may overstate agreement with human
+  readers. They re-labelled E4c's lines with 38 of 39 matching the earlier manual labels.
+* **Test sets written after the design.** `action_extra.jsonl` (4 items) was written after
+  the code reviews of the action-sentence change, to reach the two outcome states missing
+  from `adversarial.jsonl`. The six epilogue histories were written with the recap. Both
+  favour the deterministic method: they test states it was built to handle. The 13
+  `adversarial.jsonl` items and the free-epilogue arm do not have this problem, and the
+  result on them alone points the same way (5/39 → 0/39).
+* **Development runs of E4d and E6.** Both experiments were run four times; the first run was
+  stopped. The outputs of the second and third runs were read, and the code reviews between
+  runs changed the recap, the framing checks, the follow-up checks and the facts the epilogue
+  prompt receives. For example, Lady Isolde was removed from those facts after a
+  development-run closing named her. The prompt wording was last changed before the third
+  run. Only the fourth run, on the final code, was annotated and is reported. The checks were
+  therefore not developed blind to these items and histories, which favours the new methods.
+  The validator changes apply to both arms.
+* **One run per seed** for E4d and E6, with 3 and 4 seeds. Paired tests use these single
+  runs.
 * **Small n.** 161 / 35 / 45 / 18 items. Differences of a few items between methods are not
   significant, and the report says so where it matters.
 * **One model, one machine.** Every result is for Qwen3.5-4B Q4_K_M on an Apple M4. Other
@@ -674,10 +890,20 @@ the epilogue, the stronger options would be (not implemented):
 .venv/bin/python eval/run_eval.py --exp heldout                  # §6.2
 .venv/bin/python eval/run_eval.py --exp actions --tag _v2        # §6.2
 .venv/bin/python eval/run_eval.py --exp consistency              # §6.4 (labels: eval/results/consistency_labels.json)
+.venv/bin/python eval/run_eval.py --exp action_lines             # §6.5 E4d
+.venv/bin/python eval/run_eval.py --exp epilogue                 # §6.6 E6
+.venv/bin/python eval/annotation/build_inputs.py                 # blind annotator files + key (§6.5–6.6)
+.venv/bin/python eval/annotation/analyze.py                      # majority labels, κ, McNemar → summary.json
 .venv/bin/python eval/audit_sample.py                            # §5.2 audit export
 .venv/bin/python eval/run_eval.py --report                       # summary.md
 ```
 
 Logs of the runs reported here: `eval/results/run_all_log.txt` (main runs) and
 `eval/results/run_supplementary_log.txt` (supplementary runs) and
-`eval/results/run_consistency_log.txt` (§6.4).
+`eval/results/run_consistency_log.txt` (§6.4) and `eval/results/run_grounding_log.txt`
+(§6.5–6.6).
+
+The game now uses the fixed outcome sentence and the grounded epilogue. The earlier
+experiments measure the pipeline as it was when they ran, so `run_eval.py` pins
+`action_sentence` off (and, before §6.4, the consistency check off) for E1/E2, E4a arm C,
+E4b, E4c and E5. Their numbers above stay reproducible.

@@ -155,6 +155,35 @@ Dataset: 13 legitimate-action items x 3 seeds
 Manual labels: contradicting lines shown 5/39 (check off) vs. 4/39 (check on); unclear 1.
 Judge at p(yes) < 0.5: caught 1/5 contradictions, rejected 0/33 consistent lines.
 
+## E4d Deterministic action sentence (old action-turn prompt + check vs. fixed sentence + one model sentence)
+
+Dataset: 17 legitimate-action items (13 adversarial + 4 action_extra) x 3 seeds
+
+| metric | v2_check | action_sentence |
+|---|---|---|
+| model_line_shown | 100.0% (51/51) | 100.0% (51/51) |
+| retry_used | 2.0% (1/51) | 15.7% (8/51) |
+| rejected_contradiction_any_attempt | 2.0% (1/51) | 0.0% (0/51) |
+| prompt_tokens_mean | 641.8 | 460.9 |
+| words_mean | 19.9 | 22.5 |
+| problems_any_attempt | {'contradicts_outcome': 1} | {'false_claim': 2, 'repeats_action_sentence': 6} |
+| latency p50 / p95 s | 6.512 / 7.598 | 5.427 / 8.305 |
+
+Distinct fixed sentences shown: 33. Contradiction labels: eval/annotation/summary.json (blind annotators).
+
+## E6 Epilogue: free (v1) vs. grounded (recap + model framing, v2)
+
+Dataset: 6 histories x 4 seeds x 2 modes
+
+| metric | free | grounded |
+|---|---|---|
+| model text used | 100.0% (24/24) | 95.8% (23/24) |
+| latency p50 / p95 s | 7.787 / 9.0 | 5.263 / 5.961 |
+| words (mean) | 85.7 | 147.6 |
+| fallback reasons | {} | {'ValueError': 1} |
+
+Event and lore error labels: eval/annotation/summary.json (blind annotators).
+
 ## E5 Inference configurations
 
 Raw throughput (no dialogue pipeline): gpu_ctx4096_tok140: prompt eval 357.3 tok/s, decode 26.0 tok/s free / 17.7 tok/s with JSON grammar; gpu_ctx2048_tok140: prompt eval 362.8 tok/s, decode 26.1 tok/s free / 17.7 tok/s with JSON grammar; gpu_ctx4096_tok80: prompt eval 348.7 tok/s, decode 24.3 tok/s free / 17.2 tok/s with JSON grammar; cpu_ctx4096_tok140: prompt eval 117.9 tok/s, decode 22.1 tok/s free / 15.8 tok/s with JSON grammar
@@ -176,11 +205,11 @@ Raw throughput (no dialogue pipeline): gpu_ctx4096_tok140: prompt eval 357.3 tok
  "llama_cpp_python": "0.3.35",
  "cpu": "Apple M4",
  "ram_gb": 24.0,
- "date": "2026-12-06 12:42:53",
+ "date": "2026-12-06 14:36:55",
  "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
  "model_bytes": 3013027808,
  "n_ctx": 4096,
  "n_gpu_layers": -1,
- "load_seconds": 1.98
+ "load_seconds": 0.44
 }
 ```

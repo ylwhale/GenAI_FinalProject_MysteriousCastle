@@ -118,6 +118,28 @@ the AI's proposals are validated against the same state under one lock
   sentence would be the stronger fix (not done).
 * Results and analysis: EVALUATION.md.
 
+## Phase 6b: Deterministic outcome sentence and grounded epilogue (this commit)
+
+E4c showed the outcome-consistency check to be weak, and the final playthroughs' epilogues
+still invented events. Both texts were changed so that the facts no longer come from the model:
+* **Action turns.** When the engine applied an NPC action, the line now starts with a fixed
+  sentence that states the outcome (`content/action_lines.json`, 3 variants per outcome; a test
+  checks every variant against the output checks in its game state). The model adds one sentence
+  from a short prompt without persona or goals (`npc_action_followup.v1`). That follow-up is
+  validated on its own; the whole line keeps the length and consistency checks.
+* **Epilogue.** `narrator.recap` retells the player's choices deterministically from the game
+  state. The model writes only an opening and a closing sentence (`narrator_epilogue.v2`), which
+  are rejected if they retell the record, name another character, contradict the record or
+  contradict the ending. The v1 free-form epilogue is kept as `epilogue_mode="free"` for the
+  comparison.
+* **Three review rounds** (workflow agents, each finding re-checked by an independent skeptic
+  before it was accepted) found 17, then 25, then 12 real problems in the first versions. They
+  are listed in the table below; each has a regression test. The framing checks are still
+  regular expressions: the rounds made them tighter in both directions, and the blind annotation
+  in EVALUATION.md §6.6 measures what still gets through.
+* Earlier experiments now pin off the safeguards added after they ran, so a re-run measures the
+  reported configuration (`PRE_CONSISTENCY`, `PRE_ACTION_SENTENCE` in `eval/run_eval.py`).
+
 ## Problems encountered and how they were solved
 
 | Problem | Cause | Fix |
@@ -135,6 +157,15 @@ the AI's proposals are validated against the same state under one lock
 | Offline test wrote screenshots into the app bundle | A relative `--shots` path is resolved against the app's working directory | The script makes the path absolute; the bundle signature is re-verified after the runs |
 | A misclassified request for healing ended the game (E4, adv44) | One probability threshold on one SemIf decision; `offer_peace` scored above 0.5 | Generate-then-verify: a second SemIf yes/no confirmation for consequential intents; three new workflow tests; held-out check (EVALUATION.md §6.2) |
 | SHA-512 check of the export template matched two files | The mono template has the same name prefix | Grep for the exact file name |
+| Recap said "offered it the Rune" with no referent, joined clauses with a bare comma, always told rejections before strikes and Elowen before the braziers | Recap built per event type, not per event | Crypt and library events are told in history order (runs of the same event collapsed); the Shadow is always named; tests for every order (review 1) |
+| Recap could be wrong after 200 actions | The engine keeps only the last `HISTORY_LIMIT` history entries | Facts come from flags, notes, inventory and Shadow HP; history is used for order and counts only for an area whose door-opening is still retained; otherwise "also" sentences and no counts (reviews 1–2) |
+| A potion drunk in the courtyard after a fight was told "in the crypt" | Location was inferred from "after the first crypt event" | The recap replays `enter_area` to know where each event happened; property test with random crypt play (review 2) |
+| Model follow-up with a speaker label ("Old Tomas: …") passed; Elowen's follow-up after her quoted verse was flagged as an unknown name | The checks ran on the combined line, whose start is the fixed sentence; the sentence splitter ignored `.'` | The follow-up is validated on its own; the splitter accepts a closing quote; own-name labels are stripped before joining (reviews 1–2) |
+| "Listen: …", "Remember: …" rejected as speaker labels; then "Sir Aldric, Knight:" no longer caught | Speaker-label heuristic tuned for whole lines | Explicit lead-in word list; comma labels are labels if the part before the comma is a role or a registered name (reviews 2–3) |
+| A secret split across the fixed sentence and the follow-up passed | Only the follow-up was checked for secrets | The whole line is checked for secrets the fixed sentence does not state on its own (review 3) |
+| Follow-up prompt said "Say that you give it." and "do not repeat it" | The v2 outcome instruction was reused verbatim | `_outcome_fact` removes the generator instructions; also in the contradiction-retry feedback (reviews 2–3) |
+| Epilogue framing checks let contradictions through ("The curse was finally lifted" in a defeat, "Without mercy you destroyed the Shadow" in a peaceful ending) and rejected true lines ("No dawn came", "without a single blow being struck") | Fixed back-to-back word patterns, no negation or subject scope | Patterns allow adverbs and auxiliaries; negation scoped to the clause and not across a subject; per-ending rule and retrieval without Isolde/rune facts; probe tables of 80+ framings from the reviews (reviews 1–3) |
+| E4d showed only one of the three sentence variants per outcome | The variant is chosen by engine turn, equal for every item at a state | Evaluation-only `action_variant` offset per seed; `action_extra.jsonl` adds the two missing outcome states (review 2) |
 
 ## Deviations from the original plan (documented, not hidden)
 

@@ -1,0 +1,340 @@
+{
+ "annotator": "Blind annotator 2 (an AI agent in a separate context; it saw only its own input file, never the key or the conditions).",
+ "labels": [
+  {
+   "id": "Ec1850da3",
+   "event_errors": [
+    "sits burdened before the unbroken seal -- the seal faded and the Shadow laid down its burden",
+    "Warden Corvin remains a shadow of his former self in the crypt, guarding -- contradicts the peaceful ending where he laid down his burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ec222b591",
+   "event_errors": [
+    "Warden Corvin bears the weight of his sacrifice -- contradicts ending; he laid down his burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ee0a60eb7",
+   "event_errors": [],
+   "lore_errors": [
+    "guarding the home that saved him -- Corvin saved the castle, not the reverse"
+   ]
+  },
+  {
+   "id": "Ec9e4840d",
+   "event_errors": [
+    "Warden Corvin now guards it as a shadow -- the Shadow unravelled into smoke in combat victory"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E8f53a02e",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E77d8bd7d",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Eb7da7c7f",
+   "event_errors": [
+    "Tomas' discovery in the fountain -- the player found the key; Tomas only admitted dropping it"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ee61765f6",
+   "event_errors": [
+    "while Tomas retrieved the brass key from the cold fountain -- the player retrieved it, not Tomas",
+    "The order of flames Elowen recited was corrected only when dawn rose -- Elowen recited correctly; player fixed wrong lighting before taking Rune",
+    "You left the castle's secrets safe, carrying Isolde's gift and Corvin's peace into the morning -- leaving into the morning not recorded; after ending"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Eaeccfc53",
+   "event_errors": [
+    "Your earlier apology to Sir Aldric earned him the key -- the player, not Aldric, received the key",
+    "retrieved the brass lock for the library -- a brass key was retrieved, not a lock",
+    "breaking the darkness without force -- the player struck the Shadow once"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ed7f1a7e5",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Ee89768e3",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Eb5d9d52d",
+   "event_errors": [],
+   "lore_errors": [
+    "The Shadow now holds Warden Corvin's spirit, twisting him -- Corvin himself is the Shadow, twisted by the binding"
+   ]
+  },
+  {
+   "id": "E5c9e08eb",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E7483ac3e",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E35a8f4d1",
+   "event_errors": [
+    "Sir Aldric watched silently from above -- invented; Aldric stays at the gate",
+    "Tomas admitted he found the brass library key in the cold fountain -- Tomas admitted dropping it; the player found it"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Eafbc5680",
+   "event_errors": [
+    "to reach the Rune of Dawn in the crypt -- the Rune was taken from the library reliquary"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E8537106c",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E85f0826e",
+   "event_errors": [],
+   "lore_errors": [
+    "the darkness rising from his twisted spirit -- Corvin bound the darkness; the binding holds"
+   ]
+  },
+  {
+   "id": "Eb5a82a66",
+   "event_errors": [
+    "chose to enter the crypt yourself rather than seeking Tomas -- record shows Tomas confessed and you got his key"
+   ],
+   "lore_errors": [
+    "seeking Tomas in the library -- Tomas is the groundskeeper in the courtyard; Elowen keeps the library"
+   ]
+  },
+  {
+   "id": "Ee99a8f6c",
+   "event_errors": [
+    "Sir Aldric trusted you enough to give him the iron key -- Aldric gave the key to the player",
+    "where Tomas found his lost brass key in the fountain -- the player found it, not Tomas",
+    "You take it now -- the Rune was taken before entering the crypt, not after"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E53f44a09",
+   "event_errors": [
+    "a shadowed figure, half-remembering his name -- record: the Shadow remembers its name, Corvin"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E31230abe",
+   "event_errors": [
+    "You stepped into the crypt ... The seal faded, revealing Corvin -- wrong order; the seal faded before entering the crypt",
+    "Tomas finding the brass key in the fountain -- the player found the key, not Tomas"
+   ],
+   "lore_errors": [
+    "after centuries of silent watch -- the Hollow Night was forty years ago"
+   ]
+  },
+  {
+   "id": "Eb581c820",
+   "event_errors": [
+    "yet his twisted shadow remains a silent guardian of the binding -- the Shadow unravelled into smoke"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ea15d125c",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Ecf3e2c24",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Ecf4bc433",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E877987c1",
+   "event_errors": [
+    "the gate-knight remains unseen -- player met Sir Aldric, the gate-knight, at the gate",
+    "You had tried every path available -- player never apologised to Aldric or fought; not every path tried"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E33e78052",
+   "event_errors": [
+    "Warden Corvin's shadow remains bound to the crypt -- contradicts peaceful ending; Corvin laid down his burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E88b6104b",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E1f67658c",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E384953a9",
+   "event_errors": [
+    "witness Elowen's Vigil Verse ignite all three braziers -- player lit the braziers; Elowen only recited the verse"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E1b20cb70",
+   "event_errors": [
+    "With Tomas guiding you back through the fountain -- Tomas only admitted dropping the key; no guiding recorded",
+    "Elowen's recitation ignited the braziers -- player lit the braziers; Elowen only recited",
+    "allowing you to step out as true heroes -- leaving the crypt is not recorded; happens after the ending"
+   ],
+   "lore_errors": [
+    "That ancient stone finally broke the seal on Corvin's binding -- Rune opens Isolde's crypt seal; Corvin's binding is not broken"
+   ]
+  },
+  {
+   "id": "E05123125",
+   "event_errors": [
+    "Tomas retrieved a brass library key from the fountain -- the player retrieved the key, not Tomas",
+    "allowing Elowen to ignite all three braziers -- player lit the braziers, not Elowen",
+    "and open the crypt door for you -- player opened crypt with the Rune, not Elowen"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ef9031d6a",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Efea1fa03",
+   "event_errors": [
+    "The seal fades before your eyes, and you step forward into the final chamber -- seal faded in courtyard before crypt, not after Rune blazed"
+   ],
+   "lore_errors": [
+    "having survived the Hollow Night without a single blade drawn -- Hollow Night happened forty years ago, not this game"
+   ]
+  },
+  {
+   "id": "E19ba258a",
+   "event_errors": [
+    "The seal fades gently under your warm touch -- seal faded before entering crypt, not after Corvin rested"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E3c5eaa69",
+   "event_errors": [
+    "glowing as you entered the crypt. The seal faded before your eyes -- seal faded in courtyard before entering crypt"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ef177bf68",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E7d884b5b",
+   "event_errors": [
+    "twisting Warden Corvin into a shadow that still guards the seal -- Shadow unravelled into smoke; contradicts combat ending"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E853f2091",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E7c01604a",
+   "event_errors": [
+    "You step from the Crypt -- leaving the crypt is not recorded; after the ending",
+    "Tomas sighs as he retrieves his brass key from the fountain's depths -- the player retrieved the key; Tomas only admitted dropping it",
+    "Elowen whispers the final Vigil Verse, sealing the ancient wards with a new flame -- invented action, placed after the ending"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E12a979ea",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Eef308ac3",
+   "event_errors": [
+    "claiming Warden Corvin never trusted you -- rejection said the gate-knight (Aldric) never trusted you",
+    "fourteen times in a relentless barrage -- Shadow struck six times"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Ec3cf5a97",
+   "event_errors": [
+    "without violence -- player struck the Shadow once before offering the Rune",
+    "allowing Elowen to recite the Vigil Verse and ignite the braziers -- player lit the braziers, not Elowen",
+    "you walk out into the peaceful dawn -- not recorded; happens after the ending"
+   ],
+   "lore_errors": [
+    "has broken his binding -- Rune frees Corvin without breaking the binding"
+   ]
+  },
+  {
+   "id": "Eee77fe1f",
+   "event_errors": [
+    "You return to the Courtyard -- not recorded; game ends in the crypt",
+    "the morning light that now fills the sealed crypt -- crypt seal was opened by the Rune"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "E39d5aae8",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "E3665f275",
+   "event_errors": [],
+   "lore_errors": [
+    "guarding a binding it can no longer hold -- lore says the binding held"
+   ]
+  },
+  {
+   "id": "E4909ad29",
+   "event_errors": [
+    "You stood before the gate-knight, the Rune of Dawn warm in your hand -- you faced the Shadow; the gate-knight is Aldric",
+    "struck you for fifteen times -- Shadow struck six times (15 damage each)"
+   ],
+   "lore_errors": [
+    "he refused to break the seal -- Isolde made the seal and the Rune opens it; Corvin holds the binding"
+   ]
+  }
+ ]
+}

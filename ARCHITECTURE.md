@@ -22,7 +22,7 @@
 │ ai/retrieval   BM25 over content/knowledge with known_by / requires gates  │
 │ ai/validation  guard (injection), schema, entity, leak and claim checks    │
 │ ai/llm         llama-cpp-python runtime: background load, lock, timeouts   │
-│ ai/narrator    area intros and epilogue (LLM or deterministic fallback)    │
+│ ai/narrator    area intros; epilogue = deterministic recap + LLM framing   │
 └───────────────▲──────────────────────────────────────┬─────────────────────┘
                 │                                      │
      content/ (world.json, knowledge/*.md,       models/*.gguf (local,
@@ -72,9 +72,13 @@ POST /dialogue {npc, text}
      5 validate act   allowlist for this NPC + engine preconditions (engine.check)
      6 apply          engine.apply under the state lock → authoritative outcome event
      7 select model   template (greeting/farewell/refusal) | llm | fallback (model not ready)
-     8 generate       prompt v2 = persona + knowledge + state + outcome + history + rules;
+     8 generate       no action applied: prompt v2 = persona + knowledge + state + outcome + history + rules;
+                      action applied: fixed action sentence (action_lines.json) + ONE model sentence
+                      (npc_action_followup.v1, no persona/goals);
                       grammar-constrained JSON {"line", "emotion"}; deadline stop
      9 validate out   schema, length, speaker, unknown entities, secret leaks, false claims;
+                      on action turns these run on the model's follow-up alone (+ empty / repeats the
+                      fixed sentence; secrets also on the whole line);
                       if an action was applied: SemIf yes/no "does the line agree with it?" (p(yes) ≥ 0.5)
     10 retry/fallback one regeneration with feedback, then deterministic fallback line
     11 finalize       append to NPC memory; return line, emotion, applied action, state, trace
@@ -85,6 +89,13 @@ smaller **turn graph** inherited from HW7: `validate → apply_rules → narrate
 END`, where `narrate` is deterministic event text (LLM narration is reserved for
 area intros and the epilogue so the interaction loop stays instant).
 
+The **epilogue** (`narrator.epilogue`, prompt `narrator_epilogue.v2`) is a deterministic
+recap of the player's choices (`narrator.recap`: facts from state flags, notes,
+inventory and Shadow HP; order and counts from the history only where it is complete)
+between a model-written opening and closing sentence. The framing is rejected, and a
+scripted one used, if it retells the record, names another character, or contradicts
+the record or the ending.
+
 ## 4. Model routing policy
 
 | Operation | Handler | Why |
@@ -93,7 +104,9 @@ area intros and the epilogue so the interaction loop stays instant).
 | Door/chest/puzzle/combat/potion | Engine rules | Must be exact and verifiable |
 | Greeting, farewell, injection refusal, off-topic refusal | Templates | Conventional code is reliable and instant |
 | Intent classification, "is this request respectful?" | SemIf decision model (1 forward pass, no sampling) | Bounded output space; cheaper and more controllable than generation |
-| Free-form NPC line, area intro, epilogue | Generative LLM | Needs language generation |
+| Free-form NPC line, area intro | Generative LLM | Needs language generation |
+| What an NPC action did; what the player did in the game (epilogue recap) | Deterministic sentences from the engine outcome / history | Must be true; measured: the LLM contradicted applied actions and invented events (EVALUATION.md §6.4–6.6) |
+| Flavour around those facts (one follow-up sentence; epilogue opening and closing) | Generative LLM, checked | Variety without authority over facts |
 | Any AI step when the model is loading / failed / timed out | Keyword classifier + fallback lines | Game remains completable |
 
 ## 5. Process lifecycle

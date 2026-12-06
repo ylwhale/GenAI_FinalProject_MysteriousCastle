@@ -30,7 +30,7 @@ network-denied sandbox (see [TEST_REPORT.md](TEST_REPORT.md)).
 | [SPEC.md](SPEC.md) | Requirements with IDs (gameplay G, AI A, safety S, technical T) and acceptance criteria |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Components, data flow, routing policy, process lifecycle |
 | [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Phases, decisions, problems and fixes, deviations |
-| [EVALUATION.md](EVALUATION.md) | Experiments E1–E5: datasets, metrics, real results, analysis |
+| [EVALUATION.md](EVALUATION.md) | Experiments E1–E6: datasets, metrics, real results, analysis |
 | [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md) | Threat model, safeguards, formally verified vs. tested, limitations |
 | [TEST_REPORT.md](TEST_REPORT.md) | Every test suite with results, offline test, acceptance matrix |
 | [PROMPT_LOG.md](PROMPT_LOG.md) | Runtime prompt inventory and history; AI-assisted development disclosure |
@@ -48,8 +48,10 @@ failures in [EVALUATION.md](EVALUATION.md); test results in [TEST_REPORT.md](TES
 | Intent router (SemIf) vs. LLM labelling vs. keywords, lenient accuracy | 94.4 % vs. 95.7 % vs. 70.8 % (161 utterances) |
 | Unauthorized state changes, 45 action-forcing inputs: LLM picks actions unchecked / engine-validated / the game's pipeline | 25 / 10 / 1 |
 | Invalid game states committed (same three arms) | 13 / 0 / 0 |
+| NPC lines that contradict the action the engine applied (51 action turns, blind labels): old prompt + check / fixed outcome sentence | 12 / 0 |
+| Epilogues with an error about the game (24 each, blind labels): model-written / recap + model framing | 20 / 6 |
 | Dialogue turn latency (Metal) | 3.9 s p50, 5.1 s p95, plus 1.4 s intent decision |
-| Tests | 493 pytest, 59 Godot client checks, 189 Dafny obligations verified, offline sandbox playthrough PASS |
+| Tests | 541 pytest, 59 Godot client checks, 189 Dafny obligations verified, offline sandbox playthrough PASS |
 
 ## Requirements
 
@@ -99,7 +101,8 @@ until the model is ready, NPCs answer with scripted lines.
 | F5 / F9 | quick save / quick load (slot 1) |
 
 In a conversation, type anything and press Enter. The panel header shows whether
-each reply came from the **local AI** or a **scripted** fallback.
+each reply came from the **local AI**, a **scripted** fallback, or **scripted outcome + local AI**
+(the reply starts with a fixed sentence stating what the NPC did, and the model adds one sentence).
 
 ## Demo procedure (reproducible, about 10 minutes)
 
@@ -130,8 +133,8 @@ and are reproducible.
 8. **Ending.** Return to the Courtyard, open the crypt seal with the rune, and enter the
    Crypt. Talk to the Shadow:
    `Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace.`
-   You reach the **Peaceful Victory**, and the ending screen shows an epilogue written by
-   the local model from your actual history. Alternatives: attack three times (combat
+   You reach the **Peaceful Victory**, and the ending screen shows an epilogue: your choices
+   retold from the game's record, between an opening and a closing line by the local model. Alternatives: attack three times (combat
    victory), or offer peace without Aldric's trust (it fails and you take damage).
 9. **Offline proof (optional).** `tools/offline_test.sh` replays the whole game automatically
    with the network denied and writes `docs/offline_test_report.txt`. Alternatively, turn
@@ -174,6 +177,8 @@ godot --headless --path godot -s tests/check_scripts.gd          # every GDScrip
 godot --headless --path godot -s tests/test_client.gd            # client: world, regions, UI, state mirror
 tools/verify.sh                                                  # Dafny proofs + regenerate Python model
 .venv/bin/python eval/run_eval.py --exp all                     # experiments E1–E5 (about 50 min, real model)
+.venv/bin/python eval/run_eval.py --exp action_lines            # E4d (about 10 min)
+.venv/bin/python eval/run_eval.py --exp epilogue                # E6 (about 5 min)
 tools/offline_test.sh                                            # exported app, network denied, full playthrough
 ```
 

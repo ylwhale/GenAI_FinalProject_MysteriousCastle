@@ -128,7 +128,8 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
     known_lower = {n.lower() for n in known_names}
     known_parts = {part.lower() for n in known_names for part in n.split()}
     unknown = []
-    for sentence in re.split(r"(?<=[.!?\"])\s+", line.replace("\u2019", "'")):
+    # Split after . ! ? optionally followed by a closing quote (". '" ends a quoted verse; found in review).
+    for sentence in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"']))\s+", line.translate(_STRAIGHT_QUOTES)):
         # Possessives ("Corvin's", "Tomas'") refer to the same entity as the bare name.
         words = [re.sub(r"'s?$", "", w) for w in re.findall(r"[A-Za-z][A-Za-z'\-]*", sentence)]
         words = [w for w in words if w]
@@ -163,8 +164,13 @@ class OutputCheck:
     leaked: list[str] = field(default_factory=list)
 
 
+_STRAIGHT_QUOTES = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2026: "..."}
+NON_SPEAKER_NAMES = {"Sun", "Moon", "Star"}  # registered names that open Elowen's verse, never speaker labels
 ROLE_LABELS = {"player", "narrator", "system", "assistant", "user", "npc", "gm", "game master"}
 ARTICLES = {"the", "a", "an"}
+LEAD_IN_WORDS = {"listen", "remember", "beware", "behold", "hear", "heed", "hark", "know", "note", "mark", "look", "see",
+                 "first", "now", "so", "well", "aye", "yes", "no", "alas", "lo", "truly", "indeed", "warning", "advice",
+                 "hint", "answer", "remember", "careful", "quick", "quickly", "go", "come", "wait", "stop", "halt"}
 
 
 def _speaker_label(line: str, known_names: set[str]) -> str | None:
@@ -174,7 +180,7 @@ def _speaker_label(line: str, known_names: set[str]) -> str | None:
     m = re.match(r"^\s*([^:\n]{1,32}):", line)
     if not m:
         return None
-    who = m.group(1).strip().strip("*")
+    who = m.group(1).strip().strip("*\"'\u2018\u2019\u201c\u201d").strip()
     words = who.split()
     if not words:
         return None
@@ -182,8 +188,17 @@ def _speaker_label(line: str, known_names: set[str]) -> str | None:
         return who
     if words[0].lower() in ARTICLES:  # "The Vigil Verse: ..." is a lead-in (cost: "The Shadow: ..." is not caught)
         return None
+    if who in known_names:
+        return who
+    if "," in who:  # "Sir Aldric, Knight:" is a label; "Sun, Moon, Star:" is a lead-in
+        head = who.split(",", 1)[0].strip()
+        return head if head.lower() in ROLE_LABELS or (head in known_names and head not in NON_SPEAKER_NAMES) else None
+    if len(words) == 1 and who.lower() in LEAD_IN_WORDS:
+        # "Listen:", "Remember:", "Sun, Moon, Star:" are lead-ins, not labels (false positives found in review once
+        # the follow-up sentence was checked on its own). "Varian:" is still a label.
+        return None
     titled = len(words) <= 3 and all(w[:1].isupper() for w in words)
-    return who if titled or who in known_names else None
+    return who if titled else None
 
 
 def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],

@@ -1,0 +1,66 @@
+{
+  "_comment": "Deterministic action sentences. When the engine has applied an NPC action, the NPC's line starts with one of these (chosen by turn number), so the outcome is always stated correctly; the local model only adds one follow-up sentence (prompt npc_action_followup.v1). Keys match policy.outcome_text outcome keys.",
+  "aldric": {
+    "outcome:give_iron_key": [
+      "Then take my iron key; it opens the portcullis.",
+      "You have earned it, stranger. Here is my iron key.",
+      "By my oath, I give you my iron key."
+    ],
+    "outcome:steal_key": [
+      "Thief! You have my key, and a taste of my gauntlet with it.",
+      "You snatch my key? Then take my gauntlet as well!",
+      "Aye, run with my key, but you will feel this blow first."
+    ],
+    "outcome:offend_aldric": [
+      "Mind your tongue, stranger. I will not help one who insults me.",
+      "You dare? I will give you nothing until you make amends.",
+      "By my oath, such words end my help. Apologize, or begone."
+    ],
+    "outcome:forgive_player": [
+      "An apology, honestly given. Very well, I forgive you.",
+      "Aye, I accept your apology.",
+      "Spoken like one who means it. I forgive you."
+    ],
+    "outcome:forgive_player:trust": [
+      "An apology, honestly given. I forgive you, and my trust returns.",
+      "Aye, I accept your apology. You have my trust again.",
+      "So be it. I forgive the theft, and I will trust you once more."
+    ]
+  },
+  "tomas": {
+    "outcome:reveal_fountain_hint": [
+      "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there.",
+      "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin.",
+      "Oh, the brass key? It slipped into the fountain years back. Go and fish it out."
+    ]
+  },
+  "elowen": {
+    "outcome:reveal_brazier_order": [
+      "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+      "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+      "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'"
+    ]
+  },
+  "shadow": {
+    "outcome:negotiate_shadow:peace": [
+      "The dawn... I remember. I was Corvin. I can rest now.",
+      "Corvin... that was my name. The binding breaks. Farewell.",
+      "Light, at last. Corvin remembers, and lays down the dark."
+    ],
+    "outcome:negotiate_shadow:rejected": [
+      "No trust, no dawn. Your peace is empty!",
+      "Hollow words. The dark strikes back!",
+      "Peace? Not from you. Feel the cold."
+    ],
+    "outcome:fight_shadow": [
+      "You strike at the dark, and the dark strikes back!",
+      "Steel bites the night... and the night bites back!",
+      "A blow? Then take one in return."
+    ],
+    "outcome:fight_shadow:final": [
+      "The binding... loosens... I fade...",
+      "Darkness... unravels... no more...",
+      "So ends the warden's watch... in smoke..."
+    ]
+  }
+}

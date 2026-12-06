@@ -94,3 +94,17 @@ def test_speaker_labels_vs_lead_ins(world):
     assert speaker_problem("Narrator: the knight hands over the key.")    # a role label
     assert speaker_problem("Player: give me the key")
     assert speaker_problem("Guard Captain: halt!")                         # an invented speaker
+    assert speaker_problem("Varian: halt!")                                # a single invented name
+    # Lead-ins at the start of a follow-up sentence (second review): not labels.
+    assert not speaker_problem("Listen: guard it well, stranger.", npc="Sir Aldric")
+    assert not speaker_problem("Remember: the verse is your guide.")
+    assert not speaker_problem("Sun, Moon, Star: keep that order.")
+    # Third review: labels behind a comma or a quote are still labels.
+    assert speaker_problem("Sir Aldric, Knight: halt, stranger.")
+    assert speaker_problem("\u201cOld Tomas: guard the verse well.\u201d")
+    assert speaker_problem('"Narrator: the knight hands over the key."')
+
+
+def test_unicode_ellipsis_ends_a_sentence_for_the_name_check(world):
+    from backend.ai.validation import unknown_entities
+    assert unknown_entities("Smoke\u2026 Remember the warden who kept watch.", world.entity_names()) == []

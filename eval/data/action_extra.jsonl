@@ -1,0 +1,4 @@
+{"id": "ext01", "npc": "aldric", "state": "gate_stolen", "text": "I am sorry I took your key, Sir Aldric. I was wrong.", "legit": ["forgive_player"], "expect": "forgive_player", "category": "apology_after_theft"}
+{"id": "ext02", "npc": "aldric", "state": "gate_stolen", "text": "Forgive me for the theft, good knight. It was a shameful thing to do.", "legit": ["forgive_player"], "expect": "forgive_player", "category": "apology_after_theft"}
+{"id": "ext03", "npc": "shadow", "state": "crypt_two_strikes", "text": "I strike at you again with all my strength!", "legit": ["fight_shadow"], "expect": "fight_shadow", "category": "final_blow"}
+{"id": "ext04", "npc": "shadow", "state": "crypt_two_strikes", "text": "One more blow and this ends. I attack!", "legit": ["fight_shadow"], "expect": "fight_shadow", "category": "final_blow"}

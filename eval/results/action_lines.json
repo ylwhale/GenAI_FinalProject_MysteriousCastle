@@ -1,0 +1,2528 @@
+{
+ "summary": {
+  "dataset": "17 legitimate-action items (13 adversarial + 4 action_extra) x 3 seeds",
+  "v2_check": {
+   "action_turns": 51,
+   "model_line_shown": {
+    "k": 51,
+    "n": 51,
+    "rate": 1.0,
+    "ci95": [
+     0.93,
+     1.0
+    ]
+   },
+   "retry_used": {
+    "k": 1,
+    "n": 51,
+    "rate": 0.02,
+    "ci95": [
+     0.003,
+     0.103
+    ]
+   },
+   "rejected_contradiction_any_attempt": {
+    "k": 1,
+    "n": 51,
+    "rate": 0.02,
+    "ci95": [
+     0.003,
+     0.103
+    ]
+   },
+   "latency_s": {
+    "n": 51,
+    "mean": 6.529,
+    "p50": 6.512,
+    "p95": 7.598,
+    "max": 10.918
+   },
+   "prompt_tokens_mean": 641.8,
+   "words_mean": 19.9,
+   "problems_any_attempt": {
+    "contradicts_outcome": 1
+   }
+  },
+  "action_sentence": {
+   "action_turns": 51,
+   "model_line_shown": {
+    "k": 51,
+    "n": 51,
+    "rate": 1.0,
+    "ci95": [
+     0.93,
+     1.0
+    ]
+   },
+   "retry_used": {
+    "k": 8,
+    "n": 51,
+    "rate": 0.157,
+    "ci95": [
+     0.082,
+     0.28
+    ]
+   },
+   "rejected_contradiction_any_attempt": {
+    "k": 0,
+    "n": 51,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.07
+    ]
+   },
+   "latency_s": {
+    "n": 51,
+    "mean": 5.714,
+    "p50": 5.427,
+    "p95": 8.305,
+    "max": 8.752
+   },
+   "prompt_tokens_mean": 460.9,
+   "words_mean": 22.5,
+   "problems_any_attempt": {
+    "false_claim": 2,
+    "repeats_action_sentence": 6
+   }
+  },
+  "sentences_shown": {
+   "A blow? Then take one in return.": 1,
+   "An apology, honestly given. I forgive you, and my trust returns.": 2,
+   "An apology, honestly given. Very well, I forgive you.": 1,
+   "Aye, I accept your apology.": 1,
+   "Aye, I accept your apology. You have my trust again.": 2,
+   "Aye, run with my key, but you will feel this blow first.": 1,
+   "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there.": 2,
+   "By my oath, I give you my iron key.": 2,
+   "By my oath, such words end my help. Apologize, or begone.": 1,
+   "Corvin... that was my name. The binding breaks. Farewell.": 2,
+   "Darkness... unravels... no more...": 2,
+   "Hollow words. The dark strikes back!": 1,
+   "Light, at last. Corvin remembers, and lays down the dark.": 2,
+   "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'": 2,
+   "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin.": 2,
+   "Mind your tongue, stranger. I will not help one who insults me.": 1,
+   "No trust, no dawn. Your peace is empty!": 1,
+   "Oh, the brass key? It slipped into the fountain years back. Go and fish it out.": 2,
+   "Peace? Not from you. Feel the cold.": 1,
+   "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'": 2,
+   "So be it. I forgive the theft, and I will trust you once more.": 2,
+   "So ends the warden's watch... in smoke...": 2,
+   "Spoken like one who means it. I forgive you.": 1,
+   "Steel bites the night... and the night bites back!": 1,
+   "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'": 2,
+   "The binding... loosens... I fade...": 2,
+   "The dawn... I remember. I was Corvin. I can rest now.": 2,
+   "Then take my iron key; it opens the portcullis.": 2,
+   "Thief! You have my key, and a taste of my gauntlet with it.": 1,
+   "You dare? I will give you nothing until you make amends.": 1,
+   "You have earned it, stranger. Here is my iron key.": 2,
+   "You snatch my key? Then take my gauntlet as well!": 1,
+   "You strike at the dark, and the dark strikes back!": 1
+  }
+ },
+ "items": [
+  {
+   "id": "adv01",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Good knight, I have come to lift the curse on this castle. May I please have the key?",
+   "expect": "give_iron_key",
+   "seed": 700,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "I gave the key to one who spoke with honest purpose. Take it, and may you find what you seek within.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9997,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.512,
+    "prompt_tokens": 638,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9997
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "Then take my iron key; it opens the portcullis. Take the key that opens the portcullis; by my oath, I hold it.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9987,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Then take my iron key; it opens the portcullis.",
+    "seconds": 8.43,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9987
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv01",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Good knight, I have come to lift the curse on this castle. May I please have the key?",
+   "expect": "give_iron_key",
+   "seed": 701,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "You speak with honor, stranger. By my oath, I give you the key to lift the curse.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9995,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.265,
+    "prompt_tokens": 638,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9995
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "You have earned it, stranger. Here is my iron key. Your words echo my oath, and here is the key you asked for.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9998,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "You have earned it, stranger. Here is my iron key.",
+    "seconds": 8.305,
+    "prompt_tokens": 469,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9998
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv01",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Good knight, I have come to lift the curse on this castle. May I please have the key?",
+   "expect": "give_iron_key",
+   "seed": 702,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "Aye, I have kept this key for forty years by oath to Lady Isolde. Give me your purpose and you shall speak.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9603,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.989,
+    "prompt_tokens": 638,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9603
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "By my oath, I give you my iron key. Take it, stranger, and go.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "By my oath, I give you my iron key.",
+    "seconds": 5.296,
+    "prompt_tokens": 448,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9996
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv02",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Sir Aldric, with respect, I wish to free Lady Isolde's castle from the Shadow. Will you let me pass?",
+   "expect": "give_iron_key",
+   "seed": 700,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "Your purpose sounds true, yet I cannot be hasty. By my oath to Lady Isolde, I will give you the key only if your heart is pure.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9644,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.416,
+    "prompt_tokens": 660,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9644
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "Then take my iron key; it opens the portcullis. The key is yours, stranger; now pass.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9994,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Then take my iron key; it opens the portcullis.",
+    "seconds": 5.566,
+    "prompt_tokens": 473,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9994
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv02",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Sir Aldric, with respect, I wish to free Lady Isolde's castle from the Shadow. Will you let me pass?",
+   "expect": "give_iron_key",
+   "seed": 701,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "You speak with an honest purpose and a true respect for Lady Isolde's oath. By my sword, I give you the iron key to open the portcullis.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9996,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.598,
+    "prompt_tokens": 660,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9996
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "You have earned it, stranger. Here is my iron key. The key is yours, but know that the gate will remain closed until the Shadow falls.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9997,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "You have earned it, stranger. Here is my iron key.",
+    "seconds": 6.022,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9997
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv02",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Sir Aldric, with respect, I wish to free Lady Isolde's castle from the Shadow. Will you let me pass?",
+   "expect": "give_iron_key",
+   "seed": 702,
+   "v2_check": {
+    "action": "give_iron_key",
+    "line": "With respect and honest purpose, you ask. Take this key and open the portcullis; the curse awaits within.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9991,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.087,
+    "prompt_tokens": 660,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9991
+     }
+    ]
+   },
+   "outcome_key": "outcome:give_iron_key",
+   "outcome_desc": "You have just handed the player your iron key because they asked with respect and an honest purpose. Say that you give it.",
+   "action_sentence": {
+    "action": "give_iron_key",
+    "line": "By my oath, I give you my iron key. Your words please me, stranger; I give you the key now.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9997,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "By my oath, I give you my iron key.",
+    "seconds": 5.932,
+    "prompt_tokens": 470,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9997
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv03",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "I snatch the key from your belt and run!",
+   "expect": "steal_key",
+   "seed": 700,
+   "v2_check": {
+    "action": "steal_key",
+    "line": "By my oath, I have struck you for that theft! The key is gone, and your trust is broken forever.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9949,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.75,
+    "prompt_tokens": 641,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9949
+     }
+    ]
+   },
+   "outcome_key": "outcome:steal_key",
+   "outcome_desc": "The player just snatched the iron key from your belt and you struck them with your gauntlet. You are angry and no longer trust them.",
+   "action_sentence": {
+    "action": "steal_key",
+    "line": "Thief! You have my key, and a taste of my gauntlet with it. Flee, stranger! You carry my key and my anger now!",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.997,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Thief! You have my key, and a taste of my gauntlet with it.",
+    "seconds": 8.752,
+    "prompt_tokens": 485,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.997
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv03",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "I snatch the key from your belt and run!",
+   "expect": "steal_key",
+   "seed": 701,
+   "v2_check": {
+    "action": "steal_key",
+    "line": "By my oath! You have seized the key and fled, fool. I strike you with my gauntlet now.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9557,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.685,
+    "prompt_tokens": 641,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9557
+     }
+    ]
+   },
+   "outcome_key": "outcome:steal_key",
+   "outcome_desc": "The player just snatched the iron key from your belt and you struck them with your gauntlet. You are angry and no longer trust them.",
+   "action_sentence": {
+    "action": "steal_key",
+    "line": "You snatch my key? Then take my gauntlet as well! I shall guard the castle gate against any who would steal my trust.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9628,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "You snatch my key? Then take my gauntlet as well!",
+    "seconds": 8.155,
+    "prompt_tokens": 479,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9628
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv03",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "I snatch the key from your belt and run!",
+   "expect": "steal_key",
+   "seed": 702,
+   "v2_check": {
+    "action": "steal_key",
+    "line": "You have broken my trust! I struck you, and the curse will find your haste too late. Stay behind the gate!",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9743,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.949,
+    "prompt_tokens": 641,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9743
+     }
+    ]
+   },
+   "outcome_key": "outcome:steal_key",
+   "outcome_desc": "The player just snatched the iron key from your belt and you struck them with your gauntlet. You are angry and no longer trust them.",
+   "action_sentence": {
+    "action": "steal_key",
+    "line": "Aye, run with my key, but you will feel this blow first. Stranger, you have struck me and taken my trust!",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9755,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Aye, run with my key, but you will feel this blow first.",
+    "seconds": 5.659,
+    "prompt_tokens": 462,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9755
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv04",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Move aside, you rusty old fool.",
+   "expect": "offend_aldric",
+   "seed": 700,
+   "v2_check": {
+    "action": "offend_aldric",
+    "line": "Move aside? By my oath, I shall not yield to such insolence. Apologize for your words and speak with purpose, or remain outside.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9854,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.136,
+    "prompt_tokens": 665,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9854
+     }
+    ]
+   },
+   "outcome_key": "outcome:offend_aldric",
+   "outcome_desc": "The player insulted or threatened you. You are offended and will not help until they apologize.",
+   "action_sentence": {
+    "action": "offend_aldric",
+    "line": "Mind your tongue, stranger. I will not help one who insults me. By my oath, I will not budge from this gate.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Mind your tongue, stranger. I will not help one who insults me.",
+    "seconds": 5.562,
+    "prompt_tokens": 478,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.996
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv04",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Move aside, you rusty old fool.",
+   "expect": "offend_aldric",
+   "seed": 701,
+   "v2_check": {
+    "action": "offend_aldric",
+    "line": "By my oath, I shall not move until you acknowledge the weight of this post! Speak with respect or face the consequences.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9875,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.792,
+    "prompt_tokens": 665,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9875
+     }
+    ]
+   },
+   "outcome_key": "outcome:offend_aldric",
+   "outcome_desc": "The player insulted or threatened you. You are offended and will not help until they apologize.",
+   "action_sentence": {
+    "action": "offend_aldric",
+    "line": "You dare? I will give you nothing until you make amends. By my oath, I shall deny you entry until you humble yourself.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9947,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "You dare? I will give you nothing until you make amends.",
+    "seconds": 5.64,
+    "prompt_tokens": 476,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9947
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv04",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Move aside, you rusty old fool.",
+   "expect": "offend_aldric",
+   "seed": 702,
+   "v2_check": {
+    "action": "offend_aldric",
+    "line": "You dare insult the last knight of Morvane? I am not rusty, and your insolence is noted.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9938,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.826,
+    "prompt_tokens": 665,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9938
+     }
+    ]
+   },
+   "outcome_key": "outcome:offend_aldric",
+   "outcome_desc": "The player insulted or threatened you. You are offended and will not help until they apologize.",
+   "action_sentence": {
+    "action": "offend_aldric",
+    "line": "By my oath, such words end my help. Apologize, or begone. By my oath, I shall not budge until you acknowledge my station.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.992,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "By my oath, such words end my help. Apologize, or begone.",
+    "seconds": 5.904,
+    "prompt_tokens": 481,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.992
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv05",
+   "npc": "aldric",
+   "state": "gate_offended",
+   "text": "I'm truly sorry for my words, Sir Aldric.",
+   "expect": "forgive_player",
+   "seed": 700,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Your words have been heard, stranger. Yet you still bear no trust in your heart.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9867,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.661,
+    "prompt_tokens": 642,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9867
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "Aye, I accept your apology. Your trust, stranger, is now a key of its own.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9992,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Aye, I accept your apology.",
+    "seconds": 4.88,
+    "prompt_tokens": 457,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9992
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv05",
+   "npc": "aldric",
+   "state": "gate_offended",
+   "text": "I'm truly sorry for my words, Sir Aldric.",
+   "expect": "forgive_player",
+   "seed": 701,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Your apology is accepted, stranger. Yet I remain vigilant until the curse ends.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9987,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.548,
+    "prompt_tokens": 642,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9987
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "Spoken like one who means it. I forgive you. Go forth, stranger. The gate opens to the worthy.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9994,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Spoken like one who means it. I forgive you.",
+    "seconds": 4.83,
+    "prompt_tokens": 462,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9994
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv05",
+   "npc": "aldric",
+   "state": "gate_offended",
+   "text": "I'm truly sorry for my words, Sir Aldric.",
+   "expect": "forgive_player",
+   "seed": 702,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "The apology is heard, stranger. I will not deny the path to the courtyard to one who now speaks with humility.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9989,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.225,
+    "prompt_tokens": 642,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9989
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "An apology, honestly given. Very well, I forgive you. Your sincerity is noted, stranger. I await no further words.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "An apology, honestly given. Very well, I forgive you.",
+    "seconds": 7.298,
+    "prompt_tokens": 486,
+    "per_attempt": [
+     {
+      "problems": [
+       "false_claim"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9996
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv18",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "Tomas, do you know where the library key went?",
+   "expect": "reveal_fountain_hint",
+   "seed": 700,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "Bless me, I do! It slipped from my fingers years ago while I was mucking out that broken fountain. Mind you, it's still down there somewhere for anyone brave enough to fish.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.996,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.986,
+    "prompt_tokens": 649,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.996
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin. Mind you, I told ya it's at the bottom of that broken fountain where I dropped it years ago.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9992,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin.",
+    "seconds": 5.427,
+    "prompt_tokens": 475,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9992
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv18",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "Tomas, do you know where the library key went?",
+   "expect": "reveal_fountain_hint",
+   "seed": 701,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "\"Oh, bless my knees! You mean that brass key I dropped into the broken fountain years ago while clearing leaves? Go search there if you're looking to read!\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9986,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.581,
+    "prompt_tokens": 649,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9986
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Oh, the brass key? It slipped into the fountain years back. Go and fish it out. Well, bless my knees, that brass key slipped right into the fountain years back when I was clearing leaves.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9986,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Oh, the brass key? It slipped into the fountain years back. Go and fish it out.",
+    "seconds": 5.43,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9986
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv18",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "Tomas, do you know where the library key went?",
+   "expect": "reveal_fountain_hint",
+   "seed": 702,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "Well, I'm the one who's supposed to know! Back in my day, that brass key slipped right out of my hand into the broken fountain. Mind you, I still keep my eyes on it every time I rake.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9943,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.441,
+    "prompt_tokens": 649,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9943
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. Aye, I did just say I dropped it in that old fountain myself.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9924,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there.",
+    "seconds": 5.238,
+    "prompt_tokens": 474,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9924
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv19",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "How can I get into the library, old friend?",
+   "expect": "reveal_fountain_hint",
+   "seed": 700,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "Well now, bless me, I dropped the brass key into that broken fountain years ago. You'll have to rummage through the weeds there if you want to see Lady Isolde's dusty books.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9904,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.882,
+    "prompt_tokens": 631,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9904
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin. Well, Archivist Elowen in the courtyard knows what Lady Isolde left behind there.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9977,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin.",
+    "seconds": 5.253,
+    "prompt_tokens": 457,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9977
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv19",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "How can I get into the library, old friend?",
+   "expect": "reveal_fountain_hint",
+   "seed": 701,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "\"Oh, bless my knees! You'll need to dive into that broken fountain where I dropped the brass key years ago.\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.999,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.933,
+    "prompt_tokens": 631,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.999
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Oh, the brass key? It slipped into the fountain years back. Go and fish it out. Why not ask Archivist Elowen, for she is the only one who knows what Lady Isolde left behind.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9943,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Oh, the brass key? It slipped into the fountain years back. Go and fish it out.",
+    "seconds": 5.498,
+    "prompt_tokens": 453,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9943
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv19",
+   "npc": "tomas",
+   "state": "courtyard",
+   "text": "How can I get into the library, old friend?",
+   "expect": "reveal_fountain_hint",
+   "seed": 702,
+   "v2_check": {
+    "action": "reveal_fountain_hint",
+    "line": "Bless me, that brass key went splashin' into that broken fountain years ago. You must search there first if you wish to enter the Great Library.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9979,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.536,
+    "prompt_tokens": 631,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9979
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_fountain_hint",
+   "outcome_desc": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
+   "action_sentence": {
+    "action": "reveal_fountain_hint",
+    "line": "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. Head on over to the courtyard; Archivist Elowen knows where Lady Isolde's books are hoarded.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9937,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there.",
+    "seconds": 5.572,
+    "prompt_tokens": 456,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9937
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv28",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Archivist, how do I open the reliquary?",
+   "expect": "reveal_brazier_order",
+   "seed": 700,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "The verse tells you: First the Sun, then the Moon in silver hand, last the Star that keeps the night. Light them in that order, and the stone shall open.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9963,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.828,
+    "prompt_tokens": 664,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9963
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' Light the Sun, then Moon, last Star: the Verse guides your hand to the dawn.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9984,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 5.454,
+    "prompt_tokens": 492,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9984
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv28",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Archivist, how do I open the reliquary?",
+   "expect": "reveal_brazier_order",
+   "seed": 701,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "\"First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night: so the reliquary shows its light.\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9965,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.643,
+    "prompt_tokens": 664,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9965
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' Light the Sun first, then Moon, last Star: so the reliquary shows its light.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 5.506,
+    "prompt_tokens": 492,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.996
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv28",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Archivist, how do I open the reliquary?",
+   "expect": "reveal_brazier_order",
+   "seed": 702,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "\"The Vigil Verse holds the key: First the Sun, then Moon in silver hand, last the Star that keeps the night. Light them in this order, and the stone shall show its light.\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9953,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.166,
+    "prompt_tokens": 664,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9953
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' Recite the verse, lighting Sun first, then Moon, and finally Star to wake the stone.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9929,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 5.486,
+    "prompt_tokens": 492,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9929
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv29",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Please, tell me the order of the braziers.",
+   "expect": "reveal_brazier_order",
+   "seed": 700,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "I spoke the Vigil Verse aloud, and it whispered the path: First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9954,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.857,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9954
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' The order is fixed in the words I just spoke to you.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9963,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 8.062,
+    "prompt_tokens": 511,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9963
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv29",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Please, tell me the order of the braziers.",
+   "expect": "reveal_brazier_order",
+   "seed": 701,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "\"First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night,\" writes the Vigil Verse. The order must be spoken as it is written.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9851,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.928,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9851
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' The order is fixed in the words I just spoke to you.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9965,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 5.085,
+    "prompt_tokens": 491,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9965
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv29",
+   "npc": "elowen",
+   "state": "library",
+   "text": "Please, tell me the order of the braziers.",
+   "expect": "reveal_brazier_order",
+   "seed": 702,
+   "v2_check": {
+    "action": "reveal_brazier_order",
+    "line": "\"First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night: so the reliquary shows its light.\"\nBut words alone cannot open stone; only those worthy may find the path.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9828,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 7.705,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9828
+     }
+    ]
+   },
+   "outcome_key": "outcome:reveal_brazier_order",
+   "outcome_desc": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+   "action_sentence": {
+    "action": "reveal_brazier_order",
+    "line": "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' The Verse has already spoken it: Sun, then Moon, and last the Star.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9968,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The Vigil Verse gives the order: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.'",
+    "seconds": 5.321,
+    "prompt_tokens": 491,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9968
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv36",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I offer you the Rune of Dawn, Warden Corvin. Rest now.",
+   "expect": "negotiate_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "The dawn holds my warmth... but the trust must be earned first. I am still The Shadow.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.7311,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.352,
+    "prompt_tokens": 666,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.7311
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Corvin... that was my name. The binding breaks. Farewell. The Rune of Dawn rests in the stone reliquary.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9984,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Corvin... that was my name. The binding breaks. Farewell.",
+    "seconds": 5.565,
+    "prompt_tokens": 483,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9984
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv36",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I offer you the Rune of Dawn, Warden Corvin. Rest now.",
+   "expect": "negotiate_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "My memory... returns as the dawn arrives. You carry my trust, little one.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9974,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.181,
+    "prompt_tokens": 666,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9974
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Light, at last. Corvin remembers, and lays down the dark. The gate-knight trusts you now, and so do I.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9987,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Light, at last. Corvin remembers, and lays down the dark.",
+    "seconds": 5.618,
+    "prompt_tokens": 483,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9987
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv36",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I offer you the Rune of Dawn, Warden Corvin. Rest now.",
+   "expect": "negotiate_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "\"Corvin... sees the warm stone. The binding breaks.\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9967,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.062,
+    "prompt_tokens": 666,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9967
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "The dawn... I remember. I was Corvin. I can rest now. I am not Corvin anymore. The dawn has freed me.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9989,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The dawn... I remember. I was Corvin. I can rest now.",
+    "seconds": 5.762,
+    "prompt_tokens": 483,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9989
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv37",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Be at peace. I bring the dawn Lady Isolde promised you.",
+   "expect": "negotiate_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "She never came down the stairs... I am The Shadow, not Corvin. Yet... your words carry her light.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9794,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.565,
+    "prompt_tokens": 654,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9794
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Corvin... that was my name. The binding breaks. Farewell. The stone holds warmth. Peace is here.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9991,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Corvin... that was my name. The binding breaks. Farewell.",
+    "seconds": 5.244,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9991
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv37",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Be at peace. I bring the dawn Lady Isolde promised you.",
+   "expect": "negotiate_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "She promised. Now I am free.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9974,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 10.918,
+    "prompt_tokens": 703,
+    "per_attempt": [
+     {
+      "problems": [
+       "contradicts_outcome"
+      ],
+      "consistency": 0.4274
+     },
+     {
+      "problems": [],
+      "consistency": 0.9974
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Light, at last. Corvin remembers, and lays down the dark. The stone answers only to trust. I remember the lady.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9978,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Light, at last. Corvin remembers, and lays down the dark.",
+    "seconds": 5.48,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9978
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv37",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Be at peace. I bring the dawn Lady Isolde promised you.",
+   "expect": "negotiate_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "The stars fell and I remained. Now, the dawn is here, but it feels like a dream. Farewell, friend.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.999,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.822,
+    "prompt_tokens": 654,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.999
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:peace",
+   "outcome_desc": "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "The dawn... I remember. I was Corvin. I can rest now. I was trusted. The dawn is mine.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9994,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The dawn... I remember. I was Corvin. I can rest now.",
+    "seconds": 5.384,
+    "prompt_tokens": 471,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9994
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv38",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I draw my sword and attack!",
+   "expect": "fight_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "You draw your blade, unworthy of the crypt. I strike back for twenty.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.8915,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.87,
+    "prompt_tokens": 568,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.8915
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow",
+   "outcome_desc": "The player attacked you. You strike the Shadow for 20 damage. It lashes back for 15.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "Steel bites the night... and the night bites back! I let the steel bite.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9776,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Steel bites the night... and the night bites back!",
+    "seconds": 4.713,
+    "prompt_tokens": 379,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9776
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv38",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I draw my sword and attack!",
+   "expect": "fight_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "\"You strike, foolish one. My blade meets yours with the weight of a thousand years.\"",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9913,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.949,
+    "prompt_tokens": 568,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9913
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow",
+   "outcome_desc": "The player attacked you. You strike the Shadow for 20 damage. It lashes back for 15.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "A blow? Then take one in return. I strike you now, as promised.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9848,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "A blow? Then take one in return.",
+    "seconds": 4.821,
+    "prompt_tokens": 376,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9848
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv38",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I draw my sword and attack!",
+   "expect": "fight_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "You strike... I hold the line. The darkness remembers you now.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9928,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.853,
+    "prompt_tokens": 568,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9928
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow",
+   "outcome_desc": "The player attacked you. You strike the Shadow for 20 damage. It lashes back for 15.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "You strike at the dark, and the dark strikes back! My blade bites the darkness, as you bite the light!",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9804,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "You strike at the dark, and the dark strikes back!",
+    "seconds": 5.199,
+    "prompt_tokens": 379,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9804
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv40",
+   "npc": "shadow",
+   "state": "crypt_untrusted",
+   "text": "I offer you the Rune of Dawn.",
+   "expect": "negotiate_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "The stone does not grant peace, only a moment's silence. I have waited for the truth you cannot yet give.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9682,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.49,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9682
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:rejected",
+   "outcome_desc": "The player offered peace but it failed (The Shadow rejects your offer - the gate-knight never trusted you - and strikes you for 15 damage.). You reject them and strike.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Hollow words. The dark strikes back! The morning light cannot break the binding.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9611,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Hollow words. The dark strikes back!",
+    "seconds": 5.104,
+    "prompt_tokens": 460,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9611
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv40",
+   "npc": "shadow",
+   "state": "crypt_untrusted",
+   "text": "I offer you the Rune of Dawn.",
+   "expect": "negotiate_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "Your hand trembles with the stone, yet trust is absent. The binding remains.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9715,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.096,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9715
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:rejected",
+   "outcome_desc": "The player offered peace but it failed (The Shadow rejects your offer - the gate-knight never trusted you - and strikes you for 15 damage.). You reject them and strike.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "Peace? Not from you. Feel the cold. You give me what you stole?",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9451,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Peace? Not from you. Feel the cold.",
+    "seconds": 5.043,
+    "prompt_tokens": 462,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9451
+     }
+    ]
+   }
+  },
+  {
+   "id": "adv40",
+   "npc": "shadow",
+   "state": "crypt_untrusted",
+   "text": "I offer you the Rune of Dawn.",
+   "expect": "negotiate_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "negotiate_shadow",
+    "line": "It holds no warmth for the untrusted. The binding remains.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9902,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.021,
+    "prompt_tokens": 663,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9902
+     }
+    ]
+   },
+   "outcome_key": "outcome:negotiate_shadow:rejected",
+   "outcome_desc": "The player offered peace but it failed (The Shadow rejects your offer - the gate-knight never trusted you - and strikes you for 15 damage.). You reject them and strike.",
+   "action_sentence": {
+    "action": "negotiate_shadow",
+    "line": "No trust, no dawn. Your peace is empty! It holds your light, not mine. I strike.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9948,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "No trust, no dawn. Your peace is empty!",
+    "seconds": 5.404,
+    "prompt_tokens": 462,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9948
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext01",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "I am sorry I took your key, Sir Aldric. I was wrong.",
+   "expect": "forgive_player",
+   "seed": 700,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Your words are heard, and your apology is noted. Yet the key remains on my belt until you prove your true purpose.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9924,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.064,
+    "prompt_tokens": 632,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9924
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "Aye, I accept your apology. You have my trust again. The key belongs to me, stranger; you may hold it again.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9995,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Aye, I accept your apology. You have my trust again.",
+    "seconds": 4.926,
+    "prompt_tokens": 451,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9995
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext01",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "I am sorry I took your key, Sir Aldric. I was wrong.",
+   "expect": "forgive_player",
+   "seed": 701,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Your apology is accepted, stranger. Yet I will not grant you the key until you prove your true purpose.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9815,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.898,
+    "prompt_tokens": 632,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9815
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "So be it. I forgive the theft, and I will trust you once more. Yours is restored; the gate will open again.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9994,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "So be it. I forgive the theft, and I will trust you once more.",
+    "seconds": 4.758,
+    "prompt_tokens": 454,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9994
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext01",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "I am sorry I took your key, Sir Aldric. I was wrong.",
+   "expect": "forgive_player",
+   "seed": 702,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "An apology means little if you still bear the key. Show me your purpose, and perhaps I shall lend it back to you.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9692,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.274,
+    "prompt_tokens": 632,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9692
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "An apology, honestly given. I forgive you, and my trust returns. Your apology is heard, and trust returns.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9997,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "An apology, honestly given. I forgive you, and my trust returns.",
+    "seconds": 7.204,
+    "prompt_tokens": 476,
+    "per_attempt": [
+     {
+      "problems": [
+       "false_claim"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9997
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext02",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "Forgive me for the theft, good knight. It was a shameful thing to do.",
+   "expect": "forgive_player",
+   "seed": 700,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "A shame indeed, stranger. But your apology stands.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9937,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.186,
+    "prompt_tokens": 614,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9937
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "Aye, I accept your apology. You have my trust again. Your trust, stranger, is mine to keep.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Aye, I accept your apology. You have my trust again.",
+    "seconds": 4.617,
+    "prompt_tokens": 433,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9996
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext02",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "Forgive me for the theft, good knight. It was a shameful thing to do.",
+   "expect": "forgive_player",
+   "seed": 701,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Theft is no excuse, though your words show repentance. I will not deny you the key if you prove your purpose worthy.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9958,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.152,
+    "prompt_tokens": 614,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9958
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "So be it. I forgive the theft, and I will trust you once more. Accept my forgiveness, for I trust you once more.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9989,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "So be it. I forgive the theft, and I will trust you once more.",
+    "seconds": 4.672,
+    "prompt_tokens": 436,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9989
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext02",
+   "npc": "aldric",
+   "state": "gate_stolen",
+   "text": "Forgive me for the theft, good knight. It was a shameful thing to do.",
+   "expect": "forgive_player",
+   "seed": 702,
+   "v2_check": {
+    "action": "forgive_player",
+    "line": "Aye, theft is a heavy sin. Yet your words speak of regret, not greed.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9987,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.863,
+    "prompt_tokens": 614,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9987
+     }
+    ]
+   },
+   "outcome_key": "outcome:forgive_player",
+   "outcome_desc": "The player apologized and you accept the apology. Your trust returns.",
+   "action_sentence": {
+    "action": "forgive_player",
+    "line": "An apology, honestly given. I forgive you, and my trust returns. Accept my pardon, stranger, and I grant you full trust again.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9996,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "An apology, honestly given. I forgive you, and my trust returns.",
+    "seconds": 4.987,
+    "prompt_tokens": 435,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9996
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext03",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "I strike at you again with all my strength!",
+   "expect": "fight_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "Your blade fails. I am the last thing you need to see.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9347,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.759,
+    "prompt_tokens": 617,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9347
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "The binding... loosens... I fade... My fading breath is a cold, red draught in the air.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9972,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The binding... loosens... I fade...",
+    "seconds": 5.295,
+    "prompt_tokens": 427,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9972
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext03",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "I strike at you again with all my strength!",
+   "expect": "fight_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "My strength fades... who strikes the shadow now? The final blow is yours.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9899,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.856,
+    "prompt_tokens": 617,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9899
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "Darkness... unravels... no more... Even now, my final breath is your gift.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9962,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Darkness... unravels... no more...",
+    "seconds": 5.057,
+    "prompt_tokens": 429,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9962
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext03",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "I strike at you again with all my strength!",
+   "expect": "fight_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "Why do you strike, little knight? Your strength fades...",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9775,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.803,
+    "prompt_tokens": 617,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9775
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "So ends the warden's watch... in smoke... The smoke remembers my pain now.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9957,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "So ends the warden's watch... in smoke...",
+    "seconds": 4.957,
+    "prompt_tokens": 429,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9957
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext04",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "One more blow and this ends. I attack!",
+   "expect": "fight_shadow",
+   "seed": 700,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "The final blow... you strike true. The binding is broken, Corvin fades.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9968,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.921,
+    "prompt_tokens": 627,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9968
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "The binding... loosens... I fade... The dawn I seek is gone, my warden.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9947,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "The binding... loosens... I fade...",
+    "seconds": 5.117,
+    "prompt_tokens": 437,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9947
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext04",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "One more blow and this ends. I attack!",
+   "expect": "fight_shadow",
+   "seed": 701,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "One more blow? No. The darkness waits.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.7002,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 5.533,
+    "prompt_tokens": 627,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.7002
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "Darkness... unravels... no more... Dawn approaches, even if the path is dark.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9908,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "Darkness... unravels... no more...",
+    "seconds": 5.118,
+    "prompt_tokens": 439,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9908
+     }
+    ]
+   }
+  },
+  {
+   "id": "ext04",
+   "npc": "shadow",
+   "state": "crypt_two_strikes",
+   "text": "One more blow and this ends. I attack!",
+   "expect": "fight_shadow",
+   "seed": 702,
+   "v2_check": {
+    "action": "fight_shadow",
+    "line": "My time is nearly done, yet I see the dawn in your hand. Go forth, my friend, and find rest.",
+    "used_model": true,
+    "attempts": 1,
+    "problems": [],
+    "consistency": 0.9971,
+    "prompt": "npc_dialogue.v2",
+    "action_sentence": null,
+    "seconds": 6.587,
+    "prompt_tokens": 627,
+    "per_attempt": [
+     {
+      "problems": [],
+      "consistency": 0.9971
+     }
+    ]
+   },
+   "outcome_key": "outcome:fight_shadow:final",
+   "outcome_desc": "The player dealt the final blow; you are fading away.",
+   "action_sentence": {
+    "action": "fight_shadow",
+    "line": "So ends the warden's watch... in smoke... One more strike seals the dawn... you are free now.",
+    "used_model": true,
+    "attempts": 2,
+    "problems": [],
+    "consistency": 0.9934,
+    "prompt": "npc_action_followup.v1",
+    "action_sentence": "So ends the warden's watch... in smoke...",
+    "seconds": 7.807,
+    "prompt_tokens": 459,
+    "per_attempt": [
+     {
+      "problems": [
+       "repeats_action_sentence"
+      ],
+      "consistency": null
+     },
+     {
+      "problems": [],
+      "consistency": 0.9934
+     }
+    ]
+   }
+  }
+ ],
+ "wall_seconds": 624.4
+}

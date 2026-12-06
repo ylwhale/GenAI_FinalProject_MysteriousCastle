@@ -565,6 +565,8 @@ func _on_dialogue_reply(ok: bool, data: Dictionary) -> void:
 	hud.show_debug(data)
 	var d: Dictionary = data.get("diagnostics", {})
 	var tag := "local AI" if bool(data.get("used_model", false)) else "scripted"
+	if bool(data.get("used_model", false)) and str(d.get("prompt", "")) == "npc_action_followup.v1":
+		tag = "scripted outcome + local AI"  # the first sentence states the outcome from content/action_lines.json
 	if dialogue.visible:
 		dialogue.add_npc_line(str(data.get("line", "")), tag)
 		if data.get("event") != null:
@@ -618,7 +620,7 @@ func _on_ending(ending: String) -> void:
 		if ok:
 			ending_ui.set_epilogue(str(data.get("text", "")), bool(data.get("used_model", false)))
 		else:
-			ending_ui.set_epilogue("The tale is told.", false), 60.0)
+			ending_ui.set_epilogue("The tale is told.", false, false), 60.0)
 
 
 # -------------------------------------------------------- pause, save, load

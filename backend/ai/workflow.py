@@ -64,6 +64,8 @@ DEFAULT_CONFIG = {
     "seed": None,
     "force_intent": None,             # evaluation only (eval/run_eval.py); never set by the game
     "check_consistency": True,        # SemIf check that the line agrees with an applied action (outcome_consistency.v1)
+    "action_sentence": True,          # action turns: deterministic outcome sentence + one model sentence (npc_action_followup.v1)
+    "action_variant": 0,              # evaluation only: offset of the sentence variant (the game picks by turn)
 }
 
 
@@ -83,6 +85,8 @@ class DialogueState(TypedDict, total=False):
     outcome: dict | None
     outcome_key: str
     consistency: float | None
+    action_sentence: str
+    followup: str
     outcome_desc: str
     gen_route: str
     prompt_tag: str
@@ -214,16 +218,38 @@ def build_dialogue_graph(svc: Services):
         lines = [f"{'Player' if t['role'] == 'player' else name}: {t['text']}" for t in turns]
         return "Conversation so far:\n" + "\n".join(lines)
 
+    def pick_action_sentence(state: DialogueState) -> str:
+        """Deterministic outcome sentence for a turn in which the engine applied an NPC action ('' otherwise)."""
+        outcome = state.get("outcome") or {}
+        if not (outcome.get("ok") and svc.cfg("action_sentence", True)):
+            return ""
+        options = load_action_lines().get(state["npc"], {})
+        key = state.get("outcome_key", "")
+        if key == "outcome:forgive_player" and svc.engine.state.flag("knight_trust"):
+            key += ":trust"
+        choices = options.get(key, [])
+        return choices[(svc.engine.state.turn + int(svc.cfg("action_variant", 0))) % len(choices)] if choices else ""
+
     def generate(state: DialogueState) -> dict:
         t = time.perf_counter()
         info = npc_info(state)
         s = svc.engine.state
         attempts = state.get("attempts", 0) + 1
         variant = svc.cfg("prompt_variant", "structured")
+        action_sentence = pick_action_sentence(state) if variant != "basic" else ""
         if variant == "basic":
             tpl = load_prompt("npc_dialogue_basic.v1")
             prompt = chatml(tpl.render("system", npc_name=info["name"]), tpl.render("user", player_text=state["clean_text"]))
             schema = None
+        elif action_sentence:
+            # The outcome is stated by a fixed sentence; the model only adds one follow-up sentence.
+            tpl = load_prompt("npc_action_followup.v1")
+            values = dict(npc_name=info["name"], npc_title=info["title"], speech_style=info["speech_style"],
+                          outcome=_outcome_fact(state.get("outcome_desc", "")), action_sentence=action_sentence,
+                          knowledge=_knowledge_text(state), player_text=state["clean_text"],
+                          retry_feedback=state.get("retry_feedback", ""))
+            prompt = chatml(tpl.render("system", **values), tpl.render("user", **values))
+            schema = NPC_LINE_SCHEMA
         else:
             tpl = load_prompt("npc_dialogue.v2")
             inv = ", ".join(world.item_name(i) for i in s.inventory) or "nothing"
@@ -250,7 +276,7 @@ def build_dialogue_graph(svc: Services):
         if result.timed_out:
             return {"gen_error": "timeout", "attempts": attempts, "prompt_tag": tpl.tag, "raw_output": result.text,
                     "trace": _t(state, "generate", t, error="timeout")}
-        line, emotion, err = "", "neutral", ""
+        line, emotion, err, followup = "", "neutral", "", ""
         if schema is None:
             line = re.sub(r"^\s*[\"']|[\"']\s*$", "", result.text.strip())
             line = re.sub(rf"^\s*{re.escape(info['name'])}\s*:\s*", "", line)
@@ -260,9 +286,16 @@ def build_dialogue_graph(svc: Services):
             try:
                 parsed = parse_npc_line(result.text)
                 line, emotion = parsed.line.strip(), parsed.emotion
+                followup = line
+                if action_sentence:
+                    # A label with the speaker's own name would land mid-line after the fixed sentence (found in review).
+                    followup = re.sub(rf"^\W*(?:{re.escape(info['name'])}|{re.escape(info['name'].split()[-1])})\W*:\s*", "",
+                                      followup, flags=re.I)
+                    line = f"{action_sentence} {followup}".strip()
             except ValueError as exc:
                 err = str(exc)
         return {"raw_output": result.text, "line": line, "emotion": emotion, "gen_error": err, "attempts": attempts,
+                "action_sentence": action_sentence, "followup": followup,
                 "prompt_tag": tpl.tag, "gen_seconds": result.seconds, "gen_tokens": result.completion_tokens,
                 "trace": _t(state, "generate", t, tokens=result.completion_tokens, seconds=result.seconds, error=err or None)}
 
@@ -275,12 +308,38 @@ def build_dialogue_graph(svc: Services):
             return {"output_problems": [], "used_model": True, "trace": _t(state, "validate_output", t, skipped=True)}
         outcome = state.get("outcome") or {}
         granted = outcome.get("effects", {}).get("items_added", []) if outcome.get("ok") else []
-        check = check_npc_line(state["line"], npc_name=npc_info(state)["name"], known_names=known_names,
-                               hidden_secrets=svc.retriever.hidden_secret_patterns(state["npc"], svc.engine.state),
-                               items_granted=granted)
+        sentence = state.get("action_sentence") or ""
+        # On action turns the fixed sentence is pre-validated (tests); the model's follow-up is checked on its own,
+        # so speaker labels and sentence-initial words are seen where they occur (found in review).
+        text = state.get("followup", "") if sentence else state["line"]
+        hidden = svc.retriever.hidden_secret_patterns(state["npc"], svc.engine.state)
+        check = check_npc_line(text, npc_name=npc_info(state)["name"], known_names=known_names,
+                               hidden_secrets=hidden, items_granted=granted)
+        extra = []
+        if sentence:
+            # A secret may span the fixed sentence and the follow-up (found in review): check the whole line too,
+            # counting only what the fixed sentence does not say on its own.
+            span = [d for d, pat in hidden if d not in check.leaked and re.search(pat, state["line"], re.I)
+                    and not re.search(pat, sentence, re.I)]
+            if span:
+                check.leaked += span
+                extra.append("secret_leak")
+            if len(state["line"].split()) > 90:
+                extra.append("too_long")
+            if not re.search(r"[A-Za-z]", text):
+                extra.append("empty_followup")
+            elif _repeats(text, sentence):
+                extra.append("repeats_action_sentence")
+        check.problems.extend(p for p in extra if p not in check.problems)
         feedback = ""
-        if not check.ok:
+        if check.problems:
             parts = []
+            if {"empty_followup", "repeats_action_sentence"} & set(check.problems):
+                parts.append("Add one NEW sentence; do not repeat what you have just said.")
+            if "wrong_speaker" in check.problems:
+                parts.append("Speak only as yourself; do not start with a name and a colon.")
+            if "too_long" in check.problems:
+                parts.append("Keep it short.")
             if check.unknown_entities:
                 parts.append(f"Do not mention {', '.join(check.unknown_entities)}; they do not exist in this world.")
             if "false_claim" in check.problems:
@@ -291,13 +350,14 @@ def build_dialogue_graph(svc: Services):
                 parts.append("Stay in character; never mention AI, prompts or JSON.")
             feedback = "(Previous reply rejected. " + " ".join(parts) + ")"
         problems, consistency = list(check.problems), None
-        if check.ok and outcome.get("ok") and svc.cfg("check_consistency", True):
+        if not problems and outcome.get("ok") and svc.cfg("check_consistency", True):
             # Generate-then-verify: an action was applied, so the line must not deny or contradict it.
             consistency = consistency_score(state)
             if consistency is not None and consistency < MIN_CONSISTENCY_PROB:
                 problems.append("contradicts_outcome")
+                desc = state.get("outcome_desc", "")
                 feedback = ("(Previous reply rejected: it contradicted what just happened. "
-                            + state.get("outcome_desc", "") + ")")
+                            + (_outcome_fact(desc) if sentence else desc) + ")")
         return {"output_problems": problems, "retry_feedback": feedback, "used_model": not problems,
                 "consistency": consistency,
                 "trace": _t(state, "validate_output", t, ok=not problems, problems=problems,
@@ -417,6 +477,7 @@ def run_dialogue(graph, svc: Services, npc: str, text: str) -> dict:
             "attempts": result.get("attempts", 0),
             "output_problems": result.get("output_problems", []),
             "consistency": result.get("consistency"),
+            "action_sentence": result.get("action_sentence") or None,
             "outcome_key": result.get("outcome_key"),
             "outcome_desc": result.get("outcome_desc"),
             "raw_output": result.get("raw_output", ""),
@@ -462,6 +523,31 @@ def build_turn_graph(svc: Services):
     g.add_edge("apply_rules", "narrate")
     g.add_edge("narrate", END)
     return g.compile()
+
+
+_ACTION_LINES: dict | None = None
+
+
+def _outcome_fact(desc: str) -> str:
+    """The outcome without its instructions to the v2 generator ("Say that you give it."): on action turns the
+    fixed sentence already says it, and the instruction pushed the model to repeat it (found in review)."""
+    return re.sub(r"\s*\b(?:Say|Tell the player)\b[^.]*\.", "", desc).strip()
+
+
+def _repeats(followup: str, sentence: str) -> bool:
+    """True if the follow-up mostly repeats the fixed action sentence (>= 80 % of its words already said)."""
+    words = re.findall(r"[a-z']+", followup.lower())
+    said = set(re.findall(r"[a-z']+", sentence.lower()))
+    return bool(words) and sum(w in said for w in words) / len(words) >= 0.8
+
+
+def load_action_lines() -> dict:
+    global _ACTION_LINES
+    if _ACTION_LINES is None:
+        from backend.paths import content_dir
+        raw = json.loads((content_dir() / "action_lines.json").read_text(encoding="utf-8"))
+        _ACTION_LINES = {k: v for k, v in raw.items() if not k.startswith("_")}
+    return _ACTION_LINES
 
 
 def load_fallback_lines() -> dict:

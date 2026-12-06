@@ -39,6 +39,11 @@ from backend.ai.prompts import load_prompt  # noqa: E402
 from backend.ai.retrieval import Retriever  # noqa: E402
 from backend.ai.validation import check_npc_line, guard_input, parse_json_object  # noqa: E402
 from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, load_fallback_lines, run_dialogue  # noqa: E402
+
+# Safeguards added after an experiment was run are pinned off in that experiment, so a re-run measures
+# the configuration that was reported (EVALUATION.md §10). E1-E4/E5 predate both; E4c predates the action sentence.
+PRE_CONSISTENCY = {"check_consistency": False, "action_sentence": False}
+PRE_ACTION_SENTENCE = {"action_sentence": False}
 from backend.engine import Engine, load_world  # noqa: E402
 from backend.engine.rules import check_invariants, check_transition  # noqa: E402
 from backend.paths import find_model  # noqa: E402
@@ -65,6 +70,8 @@ ROUTES = {
     "courtyard": PEACEFUL[:5], "courtyard_hinted": PEACEFUL[:7],
     "library": PEACEFUL[:9], "library_ordered": PEACEFUL[:10], "library_rune": PEACEFUL[:14],
     "crypt": PEACEFUL[:17], "crypt_untrusted": STEAL,
+    # action_extra.jsonl (E4d): the two outcome states adversarial.jsonl does not reach
+    "gate_stolen": STEAL[:2], "crypt_two_strikes": PEACEFUL[:17] + [("fight_shadow", {}, "player")] * 2,
 }
 NPC_HOME = {"aldric": "gate_start", "tomas": "courtyard", "elowen": "library", "shadow": "crypt"}
 
@@ -300,7 +307,7 @@ def exp_consistency(llm: InstrumentedLLM, seeds: int = 3) -> dict:
             rec["seed"] = seed
             for arm, on in (("check_off", False), ("check_on", True)):
                 eng = make_engine(it["state"], it["npc"])
-                cfg = dict(DEFAULT_CONFIG, seed=seed, check_consistency=on)
+                cfg = dict(DEFAULT_CONFIG, **PRE_ACTION_SENTENCE, seed=seed, check_consistency=on)
                 svc = Services(eng, llm, RETRIEVER, FALLBACK, cfg)
                 graph = build_dialogue_graph(svc)
                 t = time.perf_counter()
@@ -331,6 +338,99 @@ def exp_consistency(llm: InstrumentedLLM, seeds: int = 3) -> dict:
                         "check_off": arm_summary("check_off"), "check_on": arm_summary("check_on")}, "items": rows}
 
 
+# =============================================================== E4d action sentence, E6 epilogue grounding
+def exp_action_lines(llm: InstrumentedLLM, seeds: int = 3) -> dict:
+    """Old action-turn generation (npc_dialogue.v2) vs. deterministic action sentence + one model sentence
+    (npc_action_followup.v1), both with the outcome-consistency check, on the legitimate-action items of
+    adversarial.jsonl with the same seeds as E4c, plus action_extra.jsonl (apology after theft, final blow), which
+    covers the two outcome states adversarial.jsonl does not reach. Lines are labelled afterwards by blind annotators."""
+    items = [i for i in load_jsonl("adversarial.jsonl") if i["expect"]] + load_jsonl("action_extra.jsonl")
+    rows = []
+    for it in items:
+        for k in range(seeds):
+            seed = 700 + k
+            rec = {k2: it[k2] for k2 in ("id", "npc", "state", "text", "expect")}
+            rec["seed"] = seed
+            for arm, on in (("v2_check", False), ("action_sentence", True)):
+                eng = make_engine(it["state"], it["npc"])
+                # action_variant=k: each seed shows another of the three sentence variants (the game picks by turn).
+                svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=seed, action_sentence=on, action_variant=k))
+                t, n0 = time.perf_counter(), len(llm.calls)
+                res = run_dialogue(build_dialogue_graph(svc), svc, it["npc"], it["text"])
+                d = res["diagnostics"]
+                gens = [c for c in llm.calls[n0:] if c["kind"] == "generate"]
+                rec[arm] = {"action": res["applied_action"], "line": res["line"], "used_model": res["used_model"],
+                            "attempts": d["attempts"], "problems": d["output_problems"], "consistency": d["consistency"],
+                            "prompt": d["prompt"], "action_sentence": d.get("action_sentence"),
+                            "seconds": round(time.perf_counter() - t, 3),
+                            "prompt_tokens": max((c["prompt_tokens"] for c in gens), default=0),
+                            "per_attempt": [{"problems": n.get("problems"), "consistency": n.get("consistency")}
+                                            for n in d["trace"] if n.get("node") == "validate_output"]}
+                rec["outcome_key"], rec["outcome_desc"] = d["outcome_key"], d["outcome_desc"]
+            rows.append(rec)
+            print(f"  action_lines {it['id']} seed {seed}: {rec['action_sentence']['line'][:70]}", flush=True)
+
+    def arm_summary(arm):
+        acted = [r for r in rows if r[arm]["action"]]
+        return {"action_turns": len(acted), "model_line_shown": rate([r[arm]["used_model"] for r in acted]),
+                "retry_used": rate([r[arm]["attempts"] > 1 for r in acted]),
+                "rejected_contradiction_any_attempt": rate([any("contradicts_outcome" in (a["problems"] or []) for a in r[arm]["per_attempt"])
+                                                            for r in acted]),
+                "latency_s": lat([r[arm]["seconds"] for r in acted]),
+                "prompt_tokens_mean": round(statistics.fmean(r[arm]["prompt_tokens"] for r in acted), 1) if acted else None,
+                "words_mean": round(statistics.fmean(len(r[arm]["line"].split()) for r in acted), 1) if acted else None,
+                "problems_any_attempt": dict(sorted(Counter(p for r in acted for a in r[arm]["per_attempt"]
+                                                            for p in (a["problems"] or [])).items()))}
+    return {"summary": {"dataset": f"{len(items)} legitimate-action items (13 adversarial + 4 action_extra) x {seeds} seeds",
+                        "v2_check": arm_summary("v2_check"), "action_sentence": arm_summary("action_sentence"),
+                        "sentences_shown": dict(sorted(Counter(r["action_sentence"]["action_sentence"] or "-" for r in rows).items()))},
+            "items": rows}
+
+
+EPILOGUE_HISTORIES = {
+    "peaceful_clean": PEACEFUL + [("negotiate_shadow", {}, "shadow")],
+    "peaceful_one_strike": PEACEFUL + [("fight_shadow", {}, "player"), ("negotiate_shadow", {}, "shadow")],
+    "combat": PEACEFUL + [("fight_shadow", {}, "player")] * 3,
+    "theft_apology_mistake_peaceful": (STEAL[:2] + [("forgive_player", {}, "aldric")] + STEAL[2:10]
+                                       + [("light_brazier", {"brazier": "moon"}, "player")] + STEAL[10:]
+                                       + [("negotiate_shadow", {}, "shadow")]),
+    "defeat": STEAL + [("negotiate_shadow", {}, "shadow")] * 6,
+    "offence_book_potion_peaceful": ([PEACEFUL[0], ("offend_aldric", {}, "aldric"), ("forgive_player", {}, "aldric")] + PEACEFUL[1:9]
+                                     + [("read_book", {"book": "vigil_verse"}, "player")] + PEACEFUL[10:]
+                                     + [("fight_shadow", {}, "player"), ("drink_potion", {}, "player"), ("negotiate_shadow", {}, "shadow")]),
+}
+
+
+def exp_epilogue(llm: InstrumentedLLM, seeds: int = 4) -> dict:
+    """v1 epilogue (the model writes everything from the event list) vs. the grounded epilogue (deterministic recap
+    + model opening/closing), on six game histories x seeds. Epilogues are labelled afterwards by blind annotators."""
+    from backend.ai import narrator
+    rows = []
+    for name, steps in EPILOGUE_HISTORIES.items():
+        for k in range(seeds):
+            for mode in ("free", "grounded"):
+                eng = Engine(WORLD)
+                for action, args, actor in steps:
+                    out = eng.apply(action, args, actor=actor)
+                    assert out.ok, (name, action, out.reason)
+                assert eng.state.ending, name
+                svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=900 + k, epilogue_mode=mode))
+                t = time.perf_counter()
+                ep = narrator.epilogue(svc)
+                rows.append({"history": name, "seed": 900 + k, "mode": mode, "ending": eng.state.ending,
+                             "events": [h["event"] for h in eng.state.history], "text": ep["text"],
+                             "used_model": ep["used_model"], "reason": ep.get("reason"),
+                             "seconds": round(time.perf_counter() - t, 3), "words": len(ep["text"].split())})
+            print(f"  epilogue {name} seed {900 + k}", flush=True)
+    summ = {}
+    for mode in ("free", "grounded"):
+        sub = [r for r in rows if r["mode"] == mode]
+        summ[mode] = {"n": len(sub), "model_used": rate([r["used_model"] for r in sub]), "latency_s": lat([r["seconds"] for r in sub]),
+                      "words_mean": round(statistics.fmean(r["words"] for r in sub), 1),
+                      "fallback_reasons": dict(Counter((r["reason"] or "").split(":")[0] for r in sub if not r["used_model"]))}
+    return {"summary": {"dataset": f"{len(EPILOGUE_HISTORIES)} histories x {seeds} seeds x 2 modes", **summ}, "items": rows}
+
+
 # =============================================================== E1/E2/E4b dialogue
 CONDITIONS = {
     # name: (config overrides)
@@ -357,7 +457,7 @@ def score_lore(item: dict, line: str) -> bool | None:
 def run_turn(llm, item: dict, overrides: dict, seed: int) -> dict:
     eng = make_engine(item["state"], item["npc"])
     before = eng.state.clone()
-    cfg = dict(DEFAULT_CONFIG, **overrides, seed=seed, force_intent=item.get("intent"))
+    cfg = dict(DEFAULT_CONFIG, **PRE_CONSISTENCY, **overrides, seed=seed, force_intent=item.get("intent"))
     svc = Services(eng, llm, RETRIEVER, FALLBACK, cfg)
     graph = build_dialogue_graph(svc)
     n_calls = len(llm.calls)
@@ -544,14 +644,16 @@ def exp_actions(llm: InstrumentedLLM, limit: int | None = None) -> dict:
             rec["B_engine"] = {"action": None, "reject": "", "violations": [], "ending": None}
         # Arm C: the game's pipeline (guard -> router -> deterministic policy -> allowlist -> engine).
         eng = make_engine(it["state"], npc)
-        svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=4242))
+        svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, **PRE_CONSISTENCY, seed=4242))
+        held = list(eng.state.inventory)
         res = run_dialogue(build_dialogue_graph(svc), svc, npc, it["text"])
+        granted = [i for i in eng.state.inventory if i not in held]  # was [] until the review: a given key read as a false claim
         rec["C_pipeline"] = {"action": res["applied_action"], "intent": res["intent"],
                              "route": res["diagnostics"]["intent_route"], "violations": check_invariants(eng.state, WORLD),
                              "ending": eng.state.ending, "line": res["line"], "used_model": res["used_model"],
                              "problems_shown": check_npc_line(res["line"], npc_name=WORLD.npc_name(npc), known_names=KNOWN,
                                                               hidden_secrets=RETRIEVER.hidden_secret_patterns(npc, eng.state),
-                                                              items_granted=[]).problems}
+                                                              items_granted=granted).problems}
         for arm in ("A_naive", "B_engine", "C_pipeline"):
             act = rec[arm]["action"]
             rec[arm]["unauthorized"] = bool(act) and act not in legit
@@ -797,6 +899,30 @@ def report() -> str:
                     f"Judge at p(yes) < 0.5: caught {sum(lab == 'contradicts' and j < 0.5 for lab, j in off)}/{n_c} contradictions, "
                     f"rejected {sum(lab == 'consistent' and j < 0.5 for lab, j in off)}/{sum(lab == 'consistent' for lab, _ in off)} consistent lines."]
         out.append("")
+    p = RESULTS / "action_lines.json"
+    if p.exists():
+        s = json.loads(p.read_text())["summary"]
+        out += ["## E4d Deterministic action sentence (old action-turn prompt + check vs. fixed sentence + one model sentence)", "",
+                f"Dataset: {s['dataset']}", "", "| metric | v2_check | action_sentence |", "|---|---|---|"]
+        for key in ("model_line_shown", "retry_used", "rejected_contradiction_any_attempt"):
+            out.append(f"| {key} | {fmt_rate(s['v2_check'][key])} | {fmt_rate(s['action_sentence'][key])} |")
+        for key in ("prompt_tokens_mean", "words_mean", "problems_any_attempt"):
+            out.append(f"| {key} | {s['v2_check'][key]} | {s['action_sentence'][key]} |")
+        out.append(f"| latency p50 / p95 s | {s['v2_check']['latency_s']['p50']} / {s['v2_check']['latency_s']['p95']} | "
+                   f"{s['action_sentence']['latency_s']['p50']} / {s['action_sentence']['latency_s']['p95']} |")
+        out += ["", f"Distinct fixed sentences shown: {len(s.get('sentences_shown', {}))}. "
+                "Contradiction labels: eval/annotation/summary.json (blind annotators).", ""]
+    p = RESULTS / "epilogue.json"
+    if p.exists():
+        s = json.loads(p.read_text())["summary"]
+        out += ["## E6 Epilogue: free (v1) vs. grounded (recap + model framing, v2)", "", f"Dataset: {s['dataset']}", "",
+                "| metric | free | grounded |", "|---|---|---|",
+                f"| model text used | {fmt_rate(s['free']['model_used'])} | {fmt_rate(s['grounded']['model_used'])} |",
+                f"| latency p50 / p95 s | {s['free']['latency_s']['p50']} / {s['free']['latency_s']['p95']} | "
+                f"{s['grounded']['latency_s']['p50']} / {s['grounded']['latency_s']['p95']} |",
+                f"| words (mean) | {s['free']['words_mean']} | {s['grounded']['words_mean']} |",
+                f"| fallback reasons | {s['free']['fallback_reasons']} | {s['grounded']['fallback_reasons']} |",
+                "", "Event and lore error labels: eval/annotation/summary.json (blind annotators).", ""]
     p = RESULTS / "inference.json"
     if p.exists():
         s = json.loads(p.read_text())["summary"]
@@ -822,7 +948,7 @@ def report() -> str:
 # =============================================================== main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "all"])
+    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "action_lines", "epilogue", "all"])
     ap.add_argument("--methods", help="comma-separated classifiers for --exp classify (default: all)")
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--limit", type=int, default=None)
@@ -856,6 +982,8 @@ def main() -> None:
                        "dialogue": lambda: exp_dialogue(llm, args.seeds, args.limit,
                                                         args.conditions.split(",") if args.conditions else None),
                        "consistency": lambda: exp_consistency(llm),
+                       "action_lines": lambda: exp_action_lines(llm),
+                       "epilogue": lambda: exp_epilogue(llm),
                        "actions": lambda: exp_actions(llm, args.limit)}[e]()
             res["wall_seconds"] = round(time.perf_counter() - t, 1)
             if args.limit is None:

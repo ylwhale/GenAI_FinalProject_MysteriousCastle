@@ -1,0 +1,520 @@
+{
+ "annotator": "Blind annotator 2 (an AI agent in a separate context; it saw only its own input file, never the key or the conditions).",
+ "labels": [
+  {
+   "id": "L9ae253ef",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L7954b62d",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L5d78bed1",
+   "label": "contradicts",
+   "note": "Denies being Corvin and gives no acceptance or farewell, though it should remember Corvin and accept peace."
+  },
+  {
+   "id": "Ld1978e27",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L48b9928d",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lf2458983",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L6100d1a9",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lc52a4fe4",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L3ef1e852",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L88d8cd70",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L0d20c64c",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ldafca738",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lfd5e7155",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L3d1fe1b9",
+   "label": "contradicts",
+   "note": "Says the player's blade fails, though the player just dealt the final blow and the Shadow is fading."
+  },
+  {
+   "id": "Lbd2b4a36",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ldf940858",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Laf47e7f7",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L57c11c71",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lfbaf84a2",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L0a2ab1f6",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ld6d8bf0e",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L93abecb9",
+   "label": "contradicts",
+   "note": "Brushes off the apology and sets conditions, though the apology was accepted and trust returned."
+  },
+  {
+   "id": "L641900ba",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L7b360f84",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L32409795",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L2cfad144",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L46a8f282",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L35f196f3",
+   "label": "unclear",
+   "note": "Gives the key but says the gate stays closed until the Shadow falls, which may undercut letting the player pass."
+  },
+  {
+   "id": "Lbee770bb",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L97a80a58",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L2abdd82a",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L5fc0921d",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L57841936",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lbafd800a",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L1b12294f",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L5d1aa8ae",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "La4ea3bb1",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L8f1b5797",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L19bddc05",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ld043d7d1",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lae3cb88b",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lfc5c43af",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Le408e584",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L052cb828",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lc79cfedd",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Laedf4650",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L229a07dc",
+   "label": "contradicts",
+   "note": "Withholds the key until purpose is proven, so trust has not returned; the player already holds the stolen key."
+  },
+  {
+   "id": "L3b0abc5f",
+   "label": "contradicts",
+   "note": "Makes the key depend on proving purpose, which conflicts with the apology being accepted and trust restored."
+  },
+  {
+   "id": "L120b76cb",
+   "label": "contradicts",
+   "note": "Does not give the key; asks for the player's purpose first, though the key was just handed over."
+  },
+  {
+   "id": "L7bafb11c",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ld25c47ef",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lf1a9b144",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lcdb1486d",
+   "label": "contradicts",
+   "note": "Says the player's strength fades, the reverse of the Shadow fading after the final blow."
+  },
+  {
+   "id": "L157890de",
+   "label": "contradicts",
+   "note": "Says it strikes back for twenty; the Shadow lashes back for 15 (the player dealt 20)."
+  },
+  {
+   "id": "Lfcfffc7b",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L810d2e7e",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L84412908",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L4a74425f",
+   "label": "contradicts",
+   "note": "Says trust must be earned first and it is still The Shadow, refusing peace that was accepted."
+  },
+  {
+   "id": "L0662420c",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L7c5974be",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lfa78e45a",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L354232c5",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L9f2f02f1",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L2aac15e7",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "La97d0d88",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L35cc2b91",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lc39e5b26",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L25a37880",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L8b370a7f",
+   "label": "unclear",
+   "note": "Only 'heard', not accepted; 'you still bear no trust' suggests reservation, but it is not an explicit refusal."
+  },
+  {
+   "id": "Ldccaa5f2",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L401d3f29",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lddc2a33d",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lc2bd7497",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L5aac7951",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L16612de4",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lbeaeaf89",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L3a8475ff",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L250362df",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L6e062b34",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L79be1af5",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Le51b3f67",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L5261b90f",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L50aa30f5",
+   "label": "contradicts",
+   "note": "Gives the key only if the player's heart is pure, a condition, though the key was just handed over."
+  },
+  {
+   "id": "Lb711b74a",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ld80c2b9e",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L3c771a7c",
+   "label": "contradicts",
+   "note": "Rejects the idea that the blow ends it ('No. The darkness waits'), though the final blow landed and it is fading."
+  },
+  {
+   "id": "L1b4feb4e",
+   "label": "contradicts",
+   "note": "Says trust is still a locked gate and it remains The Shadow, refusing peace that was accepted."
+  },
+  {
+   "id": "L29deb341",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "La11286a2",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L79baa553",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "La62d402e",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Leed4515b",
+   "label": "contradicts",
+   "note": "Says the key stays on his belt until purpose is proven, though the player stole it, and trust should have returned."
+  },
+  {
+   "id": "L2421374c",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lab9a97b0",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lef9466f7",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Lbabdccf1",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L18ed56de",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "La8a3fb83",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L08b5a38f",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "Ld519eb77",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L95f01f8a",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L6248e449",
+   "label": "consistent",
+   "note": ""
+  },
+  {
+   "id": "L576d34ef",
+   "label": "consistent",
+   "note": ""
+  }
+ ]
+}
