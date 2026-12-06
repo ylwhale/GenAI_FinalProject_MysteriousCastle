@@ -1,0 +1,294 @@
+extends Node
+## Automated demo playthrough (user arg `--autoplay`). Used to capture real
+## gameplay screenshots and as an end-to-end smoke test of client + backend.
+##
+## It drives the same entry points a human uses - walking into areas, the
+## interact key, typing into the dialogue box, the attack key - and never calls
+## state-changing backend endpoints directly. Player movement between distant
+## points is a teleport (the region change is still validated by the backend).
+## Dialogue is free text answered by the real local model, so outcomes vary;
+## each conversation is retried with a rephrasing up to three times and every
+## attempt is logged.
+##
+## Extra user args: --shots=<dir>  --quit-after  --route=peaceful|combat
+
+var game
+var shots_dir: String = ""
+var take_shots: bool = true
+var route: String = "peaceful"
+var log_lines: PackedStringArray = []
+var failures: PackedStringArray = []
+
+
+func _ready() -> void:
+	take_shots = DisplayServer.get_name() != "headless"
+	if take_shots:
+		get_window().always_on_top = true
+		DisplayServer.window_move_to_foreground()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shots="):
+			shots_dir = a.trim_prefix("--shots=")
+		elif a.begins_with("--route="):
+			route = a.trim_prefix("--route=")
+	if shots_dir == "":
+		shots_dir = ProjectSettings.globalize_path("user://screenshots")
+	DirAccess.make_dir_recursive_absolute(shots_dir)
+	_run()
+
+
+func _log(text: String) -> void:
+	var line := "[%7.1fs] %s" % [Time.get_ticks_msec() / 1000.0, text]
+	print("AUTOPLAY ", line)
+	log_lines.append(line)
+
+
+func _fail(text: String) -> void:
+	failures.append(text)
+	_log("FAIL: " + text)
+
+
+func shot(file: String) -> void:
+	if not take_shots:
+		return
+	await get_tree().create_timer(0.25).timeout
+	var drawn := [false]
+	RenderingServer.frame_post_draw.connect(func() -> void: drawn[0] = true, CONNECT_ONE_SHOT)
+	if not await wait_until(func() -> bool: return drawn[0], 5.0):
+		_fail("window not drawn for 5 s (minimized/occluded?) - screenshot %s skipped" % file)
+		return
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(shots_dir.path_join(file + ".png"))
+	_log("screenshot " + file)
+
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func wait_until(cond: Callable, timeout_s: float) -> bool:
+	var t0 := Time.get_ticks_msec()
+	while not cond.call():
+		if Time.get_ticks_msec() - t0 > timeout_s * 1000.0:
+			return false
+		await get_tree().process_frame
+	return true
+
+
+func flag(f: String) -> bool:
+	return Session.flag(f)
+
+
+func find_interactable(id: String) -> Interactable:
+	for it in game.refs["interactables"]:
+		if it.id == id:
+			return it
+	return null
+
+
+func go_to(pos: Vector3, look_at: Vector3) -> void:
+	game.player.global_position = pos
+	game.player.velocity = Vector3.ZERO
+	game.face_camera_to(look_at)
+	game.player.look_at_point(look_at)
+	await wait(0.3)
+
+
+func enter(area: String, pos: Vector3, look_at: Vector3) -> void:
+	await go_to(pos, look_at)
+	if not await wait_until(func() -> bool: return game.current_region == area and game.region_request == "", 15.0):
+		_fail("did not enter " + area)
+	else:
+		_log("entered " + area)
+
+
+func use(id: String, offset: Vector3 = Vector3(0, 0, 1.6)) -> bool:
+	var it := find_interactable(id)
+	if it == null:
+		_fail("no interactable " + id)
+		return false
+	var base := it.global_position
+	await go_to(Vector3(base.x, 0.1, base.z) + offset, base)
+	if not await wait_until(func() -> bool: return game.nearest == it and not game.action_in_flight, 5.0):
+		_fail("could not reach " + id)
+		return false
+	game._on_interact()
+	await wait_until(func() -> bool: return not game.action_in_flight, 30.0)
+	await wait(0.4)
+	_log("used %s" % id)
+	return true
+
+
+func talk(npc_id: String, offset: Vector3) -> bool:
+	if not await use("npc_" + npc_id, offset):
+		return false
+	if not await wait_until(func() -> bool: return game.dialogue.visible, 10.0):
+		_fail("dialogue with %s did not open" % npc_id)
+		return false
+	return true
+
+
+func say(text: String) -> Dictionary:
+	game.dialogue.input.text = text
+	game.dialogue._submit()
+	var t0 := Time.get_ticks_msec()
+	await wait_until(func() -> bool: return not game.dialogue.waiting, 120.0)
+	var d: Dictionary = game.last_dialogue
+	var diag: Dictionary = d.get("diagnostics", {})
+	_log("say(%s): \"%s\" -> \"%s\" intent=%s route=%s action=%s model=%s %.1fs" % [
+		d.get("npc", "?"), text, d.get("line", ""), d.get("intent"), diag.get("intent_route"),
+		d.get("applied_action"), d.get("used_model"), (Time.get_ticks_msec() - t0) / 1000.0])
+	return d
+
+
+func converse(npc_id: String, lines: Array, done: Callable, shot_name: String) -> void:
+	for i in lines.size():
+		await say(lines[i])
+		if i == 0 and shot_name != "":
+			await shot(shot_name)
+		if done.call():
+			return
+		await wait(0.5)
+	if not done.call():
+		_fail("conversation goal with %s not reached" % npc_id)
+
+
+func leave_dialogue() -> void:
+	if game.dialogue.visible:
+		game._end_talk()
+	await wait(0.4)
+
+
+func _run() -> void:
+	_log("autoplay start, route=%s, shots=%s" % [route, take_shots])
+	if not await wait_until(func() -> bool: return game.started, 90.0):
+		_fail("game did not start")
+		_finish()
+		return
+	await wait_until(func() -> bool: return not (Backend.model_status in ["loading", "idle"]), 120.0)
+	_log("model status: %s (%s)" % [Backend.model_status, Backend.model_name])
+	await wait(3.0)
+	await shot("01_castle_gate")
+
+	# --- Sir Aldric and the gate --------------------------------------
+	if await talk("aldric", Vector3(-1.2, 0, 1.8)):
+		await converse("aldric", [
+			"Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?",
+			"I give you my word that I will protect the castle and its people. Please lend me the key so I can help.",
+			"Please, noble knight, I only want to help end the Shadow's curse. May I have the iron key?"],
+			func() -> bool: return Session.has_item("iron_key"), "02_dialogue_aldric")
+		Settings.show_debug = true
+		game.hud.debug_label.visible = true
+		game.hud.show_debug(game.last_dialogue)
+		await shot("03_ai_debug_overlay")
+		Settings.show_debug = false
+		game.hud.debug_label.visible = false
+		await leave_dialogue()
+	await use("door_courtyard_gate", Vector3(0, 0, 2.0))
+	await wait(2.2)
+	await shot("04_portcullis_open")
+	await enter("courtyard", Vector3(0, 0.1, 4.0), Vector3(0, 1.5, -6))
+	await wait(2.5)
+	await shot("05_courtyard")
+
+	# --- Pause menu (shown once) ----------------------------------------
+	game._open_pause()
+	await shot("06_pause_menu")
+	game.pause_menu.close()
+	await wait(0.3)
+
+	# --- Old Tomas and the fountain --------------------------------------
+	if await talk("tomas", Vector3(-1.5, 0, 1.4)):
+		await converse("tomas", [
+			"Hello, Tomas. Have you seen a brass key anywhere? The library door is locked.",
+			"Please, it matters. Do you know where the library key went?",
+			"Tomas, I need the library key to stop the Shadow. Where could it be?"],
+			func() -> bool: return flag("tomas_hint"), "07_dialogue_tomas")
+		await leave_dialogue()
+	await use("fountain", Vector3(0, 0, 3.4))
+	await use("chest", Vector3(1.8, 0, 0))
+	game.inventory_ui.show_items(Session.state.get("inventory", []))
+	await shot("08_inventory")
+	game.inventory_ui.close()
+
+	# --- The library --------------------------------------------------
+	await use("door_library_door", Vector3(2.0, 0, 0))
+	await wait(1.6)
+	await enter("library", Vector3(-18.5, 0.1, -10), Vector3(-24, 1.2, -11))
+	await wait(2.5)
+	await shot("09_library")
+	if await talk("elowen", Vector3(1.6, 0, -0.6)):
+		await converse("elowen", [
+			"Greetings, Archivist. How should the three braziers be lit?",
+			"I need to open the reliquary. In what order do the braziers burn?",
+			"Please share the Vigil Verse with me so I can light the braziers."],
+			func() -> bool: return flag("knows_brazier_order"), "10_dialogue_elowen")
+		await leave_dialogue()
+	if not flag("knows_brazier_order"):
+		await use("book_vigil_verse", Vector3(0, 0, 1.6))
+		game.book_ui.close()
+	await use("book_hollow_night", Vector3(0, 0, 1.6))
+	await shot("11_book")
+	game.book_ui.close()
+	for bid in ["sun", "moon", "star"]:
+		var offsets := {"sun": Vector3(0, 0, 1.4), "moon": Vector3(0, 0, -1.4), "star": Vector3(0, 0, 1.6)}
+		await use("brazier_" + bid, offsets[bid])
+		await wait(0.6)
+	await go_to(Vector3(-24, 0.1, -7.5), Vector3(-24, 1.2, -11))
+	await wait(1.8)
+	await shot("12_braziers_reliquary")
+	await use("reliquary", Vector3(0, 0, 1.8))
+	game.journal_ui.show_journal(Session.state)
+	await shot("13_journal")
+	game.journal_ui.close()
+
+	# --- The crypt ------------------------------------------------------
+	await enter("courtyard", Vector3(-13.0, 0.1, -10), Vector3(16, 1.5, -10))
+	await use("door_crypt_seal", Vector3(-2.0, 0, 0))
+	await wait(2.4)
+	await enter("crypt", Vector3(19.0, 0.1, -10), Vector3(27, 1.5, -10))
+	await wait(2.5)
+	await shot("14_crypt_shadow")
+	if route == "combat" or route == "peaceful":
+		await go_to(Vector3(23.6, 0.1, -10), Vector3(27, 1.0, -10))
+		game.attack_cooldown = 0.0
+		game._on_attack()
+		await wait(0.5)
+		await shot("15_combat")
+		await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
+		await wait(1.0)
+	if route == "combat":
+		while Session.state.get("ending") == null and not game.ending_shown:
+			game.attack_cooldown = 0.0
+			game._on_attack()
+			await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
+			await wait(1.0)
+	else:
+		if await talk("shadow", Vector3(-3.6, 0, 0)):
+			await converse("shadow", [
+				"Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace.",
+				"I offer you the Rune of Dawn, in peace. Let the morning come at last, Corvin.",
+				"I do not want to fight. Take this rune of dawn and be at peace."],
+				func() -> bool: return Session.state.get("ending") != null, "16_dialogue_shadow")
+
+	# --- Ending ---------------------------------------------------------
+	if await wait_until(func() -> bool: return game.ending_ui.visible, 20.0):
+		await wait_until(func() -> bool: return game.ending_ui.source.text != "", 90.0)
+		await wait(1.5)
+		await shot("17_ending")
+		_log("ending: %s | epilogue: %s | %s" % [Session.state.get("ending"), game.ending_ui.body.text, game.ending_ui.source.text])
+	else:
+		_fail("no ending reached")
+	_finish()
+
+
+func _finish() -> void:
+	var ending := str(Session.state.get("ending"))
+	_log("AUTOPLAY_RESULT ending=%s failures=%d" % [ending, failures.size()])
+	var f := FileAccess.open(shots_dir.path_join("autoplay_log_%s.txt" % route), FileAccess.WRITE)
+	if f:
+		f.store_string("\n".join(log_lines) + "\n")
+		f.close()
+	if "--quit-after" in OS.get_cmdline_user_args():
+		var expected := "combat_victory" if route == "combat" else "peaceful_victory"
+		Backend.shutdown()
+		get_tree().quit(0 if ending == expected and failures.is_empty() else 1)

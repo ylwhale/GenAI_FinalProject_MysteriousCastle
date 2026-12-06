@@ -161,3 +161,20 @@ def test_turn_graph_matches_hw7_shape(world):
     play(svc.engine, PEACEFUL_ROUTE[:2])
     ok = tg.invoke({"action": "open_door", "args": {"door": "courtyard_gate"}})
     assert ok["valid"] and ok["story"] and svc.engine.state.flag("gate_open")
+
+
+def test_scripted_peaceful_epilogue_respects_history():
+    from backend.ai import narrator
+    from backend.ai.retrieval import get_retriever
+    from backend.ai.workflow import DEFAULT_CONFIG, Services, load_fallback_lines
+    from backend.engine import Engine
+    from tests.conftest import PEACEFUL_ROUTE, play
+    eng = Engine()
+    play(eng, PEACEFUL_ROUTE[:17] + [("fight_shadow", {}, "player"), ("negotiate_shadow", {}, "shadow")])
+    svc = Services(eng, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG))
+    out = narrator.epilogue(svc)
+    assert out["used_model"] is False and "without a single blow" not in out["text"]
+    eng2 = Engine()
+    play(eng2, PEACEFUL_ROUTE)
+    out2 = narrator.epilogue(Services(eng2, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG)))
+    assert "without a single blow" in out2["text"]

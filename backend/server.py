@@ -85,7 +85,8 @@ class Backend:
             greeting = lines["greeting_first"]
         else:
             greeting = lines["greeting_again"]
-        return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "line": greeting,
+        return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "npc_title": self.world.npcs[npc].get("title", ""),
+                "line": greeting,
                 "history": self.engine.state.memory.get(npc, []), "state": self.engine.view()}
 
     def dialogue(self, body) -> dict:

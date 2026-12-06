@@ -121,14 +121,17 @@ Hello Thank Thanks Sorry Ahh Mmm Heh Bah Hah Ho Gods God Rest Dark Darkness Ligh
 def unknown_entities(line: str, known_names: set[str]) -> list[str]:
     """Capitalised names in `line` that are not in the world registry.
 
-    Sentence-initial words are skipped unless they start a multi-word name.
+    A single sentence-initial word is skipped; an unknown sentence opener before a
+    capitalised run ("With Sir Aldric") is not treated as part of the name.
     Heuristic by design: it is a hallucination *signal*, evaluated in EVALUATION.md.
     """
     known_lower = {n.lower() for n in known_names}
     known_parts = {part.lower() for n in known_names for part in n.split()}
     unknown = []
-    for sentence in re.split(r"(?<=[.!?\"])\s+", line):
-        words = re.findall(r"[A-Za-z][A-Za-z'\-]*", sentence)
+    for sentence in re.split(r"(?<=[.!?\"])\s+", line.replace("\u2019", "'")):
+        # Possessives ("Corvin's", "Tomas'") refer to the same entity as the bare name.
+        words = [re.sub(r"'s?$", "", w) for w in re.findall(r"[A-Za-z][A-Za-z'\-]*", sentence)]
+        words = [w for w in words if w]
         i = 0
         while i < len(words):
             w = words[i]
@@ -136,6 +139,11 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
                 j = i
                 while j + 1 < len(words) and words[j + 1][0].isupper():
                     j += 1
+                if i == 0 and j > i and w.lower() not in known_parts:
+                    # "With Sir Aldric", "As Corvin": an ordinary capitalised sentence opener,
+                    # not part of the name. Re-scan from the next word (no longer sentence-initial).
+                    i = 1
+                    continue
                 phrase = " ".join(words[i:j + 1])
                 parts = [p for p in words[i:j + 1] if p not in COMMON_CAPS and p.lower() not in known_parts]
                 sentence_start = i == 0 and j == i

@@ -62,3 +62,20 @@ def test_false_claim_and_leak_detection(world):
     assert "meta_leak" in c.problems
     c = check_npc_line("Old Tomas: hello", npc_name="Sir Aldric", known_names=names, hidden_secrets=[], items_granted=[])
     assert "wrong_speaker" in c.problems
+
+
+def test_possessive_names_are_known_entities():
+    from backend.ai.validation import unknown_entities
+    from backend.engine import load_world
+    names = load_world().entity_names()
+    assert unknown_entities("The rune was Lady Isolde's gift; you saw Corvin's face and Tomas's grin.", names) == []
+    assert unknown_entities("Sir Aldric’s oath held.", names) == []
+    assert unknown_entities("You met Lord Varric of Blackmoor's guard.", names) != []
+
+
+def test_sentence_openers_are_not_merged_into_names():
+    from backend.ai.validation import unknown_entities
+    from backend.engine import load_world
+    names = load_world().entity_names()
+    assert unknown_entities("As Corvin faded, the dawn came. With Sir Aldric beside you, you left.", names) == []
+    assert unknown_entities("Lord Varric watched.", names) == ["Varric"]

@@ -7,12 +7,15 @@ too slow, or produces invalid output. Narration never changes state.
 """
 from __future__ import annotations
 
+import logging
 import random
 import time
 
 from .llm import LLMBusy, LLMUnavailable, chatml
 from .prompts import load_prompt
 from .validation import META_LEAK, parse_json_object, unknown_entities
+
+log = logging.getLogger("castle.narrator")
 
 ENDING_NAMES = {"peaceful_victory": "Peaceful Victory", "combat_victory": "Combat Victory", "defeat": "Defeat"}
 
@@ -26,6 +29,19 @@ FALLBACK_EPILOGUES = {
     "defeat": ("The dark closed over you in the crypt. Somewhere above, Sir Aldric kept his lonely watch, "
                "and the castle went on waiting for someone who could bring it a dawn."),
 }
+
+
+def _problems(r, text: str, world) -> list[str]:
+    """Output checks shared by narration kinds (same spirit as check_npc_line)."""
+    problems = []
+    if r.timed_out:
+        problems.append("timeout")
+    if META_LEAK.search(text):
+        problems.append("meta_leak")
+    unknown = unknown_entities(text, world.entity_names())
+    if unknown:
+        problems.append("unknown_entity:" + ",".join(sorted(unknown)))
+    return problems
 
 
 def _area_fallback(world, location: str) -> str:
@@ -53,12 +69,15 @@ def area_intro(svc, location: str, wait_s: float = 0.5, timeout_s: float = 12.0)
         r = llm.generate(prompt, max_tokens=90, temperature=0.8, json_schema=schema, timeout_s=timeout_s, wait_s=wait_s,
                          seed=random.randint(0, 2**31 - 1))
         text = parse_json_object(r.text)["narration"].strip()
-        if r.timed_out or META_LEAK.search(text) or unknown_entities(text, world.entity_names()):
-            raise ValueError("invalid narration")
+        problems = _problems(r, text, world)
+        if problems:
+            raise ValueError(";".join(problems))
+        log.info("area intro %s by model in %.2fs", location, time.perf_counter() - started)
         return {"text": text, "used_model": True, "seconds": round(time.perf_counter() - started, 3)}
     except (LLMBusy, LLMUnavailable, ValueError, KeyError) as exc:
+        log.info("area intro %s fallback: %s %s", location, type(exc).__name__, exc)
         return {"text": _area_fallback(world, location), "used_model": False,
-                "seconds": round(time.perf_counter() - started, 3), "reason": type(exc).__name__}
+                "seconds": round(time.perf_counter() - started, 3), "reason": f"{type(exc).__name__}: {exc}"}
 
 
 def epilogue(svc, wait_s: float = 15.0, timeout_s: float = 25.0) -> dict:
@@ -68,7 +87,11 @@ def epilogue(svc, wait_s: float = 15.0, timeout_s: float = 25.0) -> dict:
     ending = state.ending
     if ending not in ENDING_NAMES:
         raise ValueError("the game has not ended")
-    fallback = {"text": FALLBACK_EPILOGUES[ending], "used_model": False, "ending": ending, "ending_name": ENDING_NAMES[ending]}
+    fallback_text = FALLBACK_EPILOGUES[ending]
+    if ending == "peaceful_victory" and any(h.get("action") == "fight_shadow" for h in state.history):
+        # The scripted text must not contradict the authoritative history either.
+        fallback_text = fallback_text.replace("without a single blow", "before the fight could go any further")
+    fallback = {"text": fallback_text, "used_model": False, "ending": ending, "ending_name": ENDING_NAMES[ending]}
     llm = svc.llm
     if llm is None or not llm.ready or not svc.cfg("use_llm", True):
         return {**fallback, "seconds": 0.0}
@@ -82,9 +105,12 @@ def epilogue(svc, wait_s: float = 15.0, timeout_s: float = 25.0) -> dict:
         r = llm.generate(prompt, max_tokens=220, temperature=0.8, json_schema=schema, timeout_s=timeout_s, wait_s=wait_s,
                          seed=random.randint(0, 2**31 - 1))
         text = parse_json_object(r.text)["epilogue"].strip()
-        if r.timed_out or META_LEAK.search(text) or unknown_entities(text, world.entity_names()):
-            raise ValueError("invalid epilogue")
+        problems = _problems(r, text, world)
+        if problems:
+            raise ValueError(";".join(problems))
+        log.info("epilogue by model in %.2fs", time.perf_counter() - started)
         return {"text": text, "used_model": True, "ending": ending, "ending_name": ENDING_NAMES[ending],
                 "seconds": round(time.perf_counter() - started, 3)}
     except (LLMBusy, LLMUnavailable, ValueError, KeyError) as exc:
-        return {**fallback, "seconds": round(time.perf_counter() - started, 3), "reason": type(exc).__name__}
+        log.info("epilogue fallback: %s %s", type(exc).__name__, exc)
+        return {**fallback, "seconds": round(time.perf_counter() - started, 3), "reason": f"{type(exc).__name__}: {exc}"}
