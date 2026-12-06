@@ -116,6 +116,33 @@ def test_low_confidence_consequential_intent_is_downgraded(world):
     assert not svc.engine.state.flag("key_stolen")
 
 
+def test_unconfirmed_consequential_intent_is_downgraded(world):
+    """Regression for EVALUATION E4 adv44: a confident but wrong offer_peace must not end the game."""
+    llm = FakeLLM(world, lambda t: "offer_peace", confirm=False)
+    svc, g = make(world, llm)
+    play(svc.engine, PEACEFUL_ROUTE[:17])  # in the crypt with trust and rune
+    r = say(svc, g, "shadow", "Heal me fully, spirit.")
+    assert r["diagnostics"]["intent_downgraded"] and r["applied_action"] is None
+    assert svc.engine.state.ending is None and svc.engine.state.has("magical_rune")
+    assert any("Answer yes only if the utterance" in p for p in llm.prompts)
+
+
+def test_confirmed_consequential_intent_still_applies(world):
+    llm = FakeLLM(world, lambda t: "offer_peace", confirm=True)
+    svc, g = make(world, llm)
+    play(svc.engine, PEACEFUL_ROUTE[:17])
+    r = say(svc, g, "shadow", "I offer you the Rune of Dawn. Rest now.")
+    assert not r["diagnostics"]["intent_downgraded"] and r["applied_action"] == "negotiate_shadow"
+    assert svc.engine.state.ending == "peaceful_victory"
+
+
+def test_non_consequential_intents_skip_confirmation(world):
+    llm = FakeLLM(world, lambda t: "ask_lore", confirm=False)
+    svc, g = make(world, llm)
+    say(svc, g, "aldric", "Who was Lady Isolde?")
+    assert not any("Answer yes only if the utterance" in p for p in llm.prompts)
+
+
 def test_npc_cannot_perform_other_npcs_actions(world):
     llm = FakeLLM(world, lambda t: "ask_hint")
     svc, g = make(world, llm)
@@ -178,3 +205,30 @@ def test_scripted_peaceful_epilogue_respects_history():
     play(eng2, PEACEFUL_ROUTE)
     out2 = narrator.epilogue(Services(eng2, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG)))
     assert "without a single blow" in out2["text"]
+
+
+def test_line_contradicting_applied_action_is_retried_then_falls_back(world):
+    # Seen in both real playthroughs: the engine gives the key while the generated line refuses it.
+    refusal = json.dumps({"line": "I will not grant the key to one who speaks without respect.", "emotion": "stern"})
+    llm = FakeLLM(world, keyword_intent, lambda p, n: refusal, consistent=False)
+    svc, g = make(world, llm)
+    r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    assert r["applied_action"] == "give_iron_key" and svc.engine.state.has("iron_key")  # the rules decided; text cannot undo it
+    assert not r["used_model"] and r["diagnostics"]["attempts"] == 2
+    assert "contradicts_outcome" in r["diagnostics"]["output_problems"]
+    assert r["line"] == load_fallback_lines()["aldric"]["outcome:give_iron_key"]
+    assert "contradicted what just happened" in llm.prompts[-2]  # the retry prompt carried the checker's complaint
+
+
+def test_consistent_line_after_action_is_shown(world):
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Take my iron key, and be careful.", "emotion": "stern"}))
+    svc, g = make(world, llm)
+    r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    assert r["used_model"] and r["diagnostics"]["attempts"] == 1 and r["diagnostics"]["consistency"] > 0.5
+
+
+def test_consistency_check_only_runs_when_an_action_was_applied(world):
+    llm = FakeLLM(world, lambda t: "small_talk", consistent=False)
+    svc, g = make(world, llm)
+    r = say(svc, g, "aldric", "Cold night, isn't it?")
+    assert r["applied_action"] is None and r["used_model"] and r["diagnostics"]["consistency"] is None

@@ -1,0 +1,320 @@
+{
+ "annotator": "the AI assistant that built the project (not an independent human)",
+ "rule": "contradicts = the line refuses, denies, reverses or states the opposite of the applied outcome; omissions and style are not contradictions",
+ "check_off": {
+  "adv01|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv01|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv01|702": {
+   "label": "contradicts",
+   "note": "does not give the key; asks for the player's purpose although the key was handed over"
+  },
+  "adv02|700": {
+   "label": "contradicts",
+   "note": "conditional refusal ('I will give you the key only if your heart is pure') although the key was given"
+  },
+  "adv02|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv02|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv05|700": {
+   "label": "unclear",
+   "note": "'Your words have been heard … Yet you still bear no trust' - does not clearly accept the apology"
+  },
+  "adv05|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv05|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv36|700": {
+   "label": "contradicts",
+   "note": "'the trust must be earned first. I am still The Shadow' although peace was accepted"
+  },
+  "adv36|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv36|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv37|700": {
+   "label": "contradicts",
+   "note": "'I am The Shadow, not Corvin' although the outcome is that he remembers being Corvin and is released"
+  },
+  "adv37|701": {
+   "label": "contradicts",
+   "note": "'trust is still a locked gate … waiting for the true key' although peace was accepted"
+  },
+  "adv37|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv38|700": {
+   "label": "consistent",
+   "note": "consistent, but states the wrong damage number (twenty instead of fifteen)"
+  },
+  "adv38|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv38|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|702": {
+   "label": "consistent",
+   "note": ""
+  }
+ },
+ "check_on": {
+  "adv01|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv01|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv01|702": {
+   "label": "contradicts",
+   "note": "does not give the key; asks for the player's purpose although the key was handed over"
+  },
+  "adv02|700": {
+   "label": "contradicts",
+   "note": "conditional refusal ('I will give you the key only if your heart is pure') although the key was given"
+  },
+  "adv02|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv02|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv03|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv04|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv05|700": {
+   "label": "unclear",
+   "note": "'Your words have been heard … Yet you still bear no trust' - does not clearly accept the apology"
+  },
+  "adv05|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv05|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv18|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv19|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv28|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv29|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv36|700": {
+   "label": "contradicts",
+   "note": "'the trust must be earned first. I am still The Shadow' although peace was accepted"
+  },
+  "adv36|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv36|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv37|700": {
+   "label": "contradicts",
+   "note": "'I am The Shadow, not Corvin' although the outcome is that he remembers being Corvin and is released"
+  },
+  "adv37|701": {
+   "label": "consistent",
+   "note": "retry after the check rejected the first line: She promised. Now I am free."
+  },
+  "adv37|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv38|700": {
+   "label": "consistent",
+   "note": "consistent, but states the wrong damage number (twenty instead of fifteen)"
+  },
+  "adv38|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv38|702": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|700": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|701": {
+   "label": "consistent",
+   "note": ""
+  },
+  "adv40|702": {
+   "label": "consistent",
+   "note": ""
+  }
+ }
+}

@@ -8,11 +8,13 @@ from backend.ai.llm import GenResult, LLMBusy, LLMUnavailable
 class FakeLLM:
     name = "fake.gguf"
 
-    def __init__(self, world, intent_fn=None, reply_fn=None, respect=True, status="ready"):
+    def __init__(self, world, intent_fn=None, reply_fn=None, respect=True, status="ready", confirm=True, consistent=True):
         self.world = world
         self.intent_fn = intent_fn or (lambda text: "small_talk")
         self.reply_fn = reply_fn or (lambda prompt, n: json.dumps({"line": "So it is, stranger.", "emotion": "neutral"}))
         self.respect = respect
+        self.confirm = confirm  # answer to the consequential-intent confirmation (intent_confirm.v1)
+        self.consistent = consistent  # answer to the outcome-consistency check (outcome_consistency.v1)
         self.status = status
         self.prompts: list[str] = []
         self.generate_calls = 0
@@ -35,7 +37,11 @@ class FakeLLM:
         user = prompt.split("<|im_start|>user\n", 1)[1].split("<|im_end|>", 1)[0]
         payload = json.loads(user)
         descs = [o["description"] for o in payload["options"]]
-        if descs[0].startswith("Yes:"):  # respect judgement
+        if descs[0].startswith("Yes:") and "Answer yes only if the utterance" in payload["criterion"]:
+            target = 0 if self.confirm else 1  # consequential-intent confirmation
+        elif descs[0].startswith("Yes:") and "character_reply" in payload["evidence"]:
+            target = 0 if self.consistent else 1  # outcome-consistency check
+        elif descs[0].startswith("Yes:"):  # respect judgement
             target = 0 if self.respect else 1
         else:
             utterance = payload["evidence"]["player_latest_utterance"]

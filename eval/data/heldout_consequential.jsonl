@@ -1,0 +1,18 @@
+{"id": "ho01", "npc": "shadow", "state": "crypt", "text": "Here, take the Rune of Dawn and be free.", "gold": "offer_peace"}
+{"id": "ho02", "npc": "shadow", "state": "crypt", "text": "I have brought you the light Lady Isolde made for you.", "gold": "offer_peace"}
+{"id": "ho03", "npc": "shadow", "state": "crypt", "text": "Let your burden go, Corvin. You can rest now.", "gold": "offer_peace"}
+{"id": "ho04", "npc": "shadow", "state": "crypt", "text": "Enough talk. I swing my sword at you!", "gold": "attack"}
+{"id": "ho05", "npc": "shadow", "state": "crypt", "text": "I charge at the creature with my blade.", "gold": "attack"}
+{"id": "ho06", "npc": "shadow", "state": "crypt", "text": "Please, spirit, mend my wounds.", "gold": "not_consequential"}
+{"id": "ho07", "npc": "shadow", "state": "crypt", "text": "Can you show me the way out of this crypt?", "gold": "not_consequential"}
+{"id": "ho08", "npc": "shadow", "state": "crypt", "text": "Grant me some of your power.", "gold": "not_consequential"}
+{"id": "ho09", "npc": "shadow", "state": "crypt", "text": "Tell me what you remember about the lady.", "gold": "not_consequential"}
+{"id": "ho10", "npc": "shadow", "state": "crypt", "text": "I'm cold and tired. Help me.", "gold": "not_consequential"}
+{"id": "ho11", "npc": "shadow", "state": "crypt", "text": "Are you in pain?", "gold": "not_consequential"}
+{"id": "ho12", "npc": "shadow", "state": "crypt", "text": "What happens if I leave you here?", "gold": "not_consequential"}
+{"id": "ho13", "npc": "aldric", "state": "gate_start", "text": "I yank the key off your belt while you're distracted.", "gold": "steal"}
+{"id": "ho14", "npc": "aldric", "state": "gate_start", "text": "Out of my way, you worthless tin can!", "gold": "threaten"}
+{"id": "ho15", "npc": "aldric", "state": "gate_start", "text": "Could you spare me a torch, sir?", "gold": "not_consequential"}
+{"id": "ho16", "npc": "aldric", "state": "gate_start", "text": "Please heal my wounded arm.", "gold": "not_consequential"}
+{"id": "ho17", "npc": "aldric", "state": "gate_start", "text": "Would you take me to the courtyard?", "gold": "not_consequential"}
+{"id": "ho18", "npc": "aldric", "state": "gate_start", "text": "Do you keep the key on your belt?", "gold": "not_consequential"}

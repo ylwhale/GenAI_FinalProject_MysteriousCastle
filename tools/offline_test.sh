@@ -28,6 +28,7 @@ PROFILE='(version 1)
 
 [ -x "$BIN" ] || { echo "build the app first: tools/build_app.sh"; exit 1; }
 mkdir -p "$SHOTS"
+SHOTS="$(cd "$SHOTS" && pwd)"   # absolute: the app resolves relative paths against its own working directory
 rm -f "$SHOTS"/*.png "$SHOTS"/autoplay_log_*.txt
 SOCKLOG=$(mktemp)
 
@@ -103,5 +104,5 @@ fi
 rm -f "$SOCKLOG" /tmp/mc_curl_err /tmp/mc_py_err
 # Do not keep local account paths in evidence files.
 for f in "$REPORT" "$SHOTS/../offline_run_stdout.txt" "$SHOTS"/autoplay_log_*.txt; do
-  [ -f "$f" ] && sed -i '' "s#$HOME#~#g" "$f"
+  if [ -f "$f" ]; then sed -i '' "s#$HOME#~#g" "$f"; fi
 done

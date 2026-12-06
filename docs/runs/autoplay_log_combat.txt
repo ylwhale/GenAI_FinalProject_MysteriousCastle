@@ -1,0 +1,40 @@
+[    4.1s] autoplay start, route=combat, shots=true
+[    4.1s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    7.4s] screenshot 01_castle_gate
+[    8.0s] used npc_aldric
+[   18.7s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "You speak with a noble intent, stranger. By my oath, I give you the key to lift this curse." intent=offer_help route=decision_model action=give_iron_key model=true 10.7s
+[   19.1s] screenshot 02_dialogue_aldric
+[   19.4s] screenshot 03_ai_debug_overlay
+[   20.3s] used door_courtyard_gate
+[   22.9s] screenshot 04_portcullis_open
+[   23.1s] entered courtyard
+[   26.0s] screenshot 05_courtyard
+[   26.3s] screenshot 06_pause_menu
+[   27.2s] used npc_tomas
+[   39.0s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "Mind you, I dropped that very brass key into the broken fountain years ago while clearing leaves! You'd best look there myself, or perhaps you mean a different iron key you carry?" intent=request_item route=decision_model action=reveal_fountain_hint model=true 11.8s
+[   39.4s] screenshot 07_dialogue_tomas
+[   40.3s] used fountain
+[   41.0s] used chest
+[   41.4s] screenshot 08_inventory
+[   42.0s] used door_library_door
+[   43.9s] entered library
+[   46.9s] screenshot 09_library
+[   47.4s] used npc_elowen
+[   58.2s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Recall the Vigil Verse: First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night." intent=ask_hint route=decision_model action=reveal_brazier_order model=true 10.8s
+[   58.6s] screenshot 10_dialogue_elowen
+[   59.6s] used book_hollow_night
+[   60.0s] screenshot 11_book
+[   60.5s] used brazier_sun
+[   61.8s] used brazier_moon
+[   63.1s] used brazier_star
+[   66.4s] screenshot 12_braziers_reliquary
+[   66.9s] used reliquary
+[   67.3s] screenshot 13_journal
+[   67.5s] entered courtyard
+[   68.2s] used door_crypt_seal
+[   70.9s] entered crypt
+[   73.8s] screenshot 14_crypt_shadow
+[   74.9s] screenshot 15_combat
+[   92.9s] screenshot 17_ending
+[   92.9s] ending: combat_victory | epilogue: You stand victorious in the Crypt, having defeated the Shadow that lingered for centuries. The final blow dissolved the darkness into harmless smoke, clearing the path you had sought. You recall how Sir Aldric's trust granted you entry, and Old Tomas's desperate search yielded the brass key. Archivist Elowen's vigil lit the braziers, summoning Lady Isolde's Rune of Dawn from the stone reliquary. Its warmth broke Corvin's binding, allowing you to step into the sunlight of a new dawn. | Epilogue written by the local language model from your actual choices.
+[   92.9s] AUTOPLAY_RESULT ending=combat_victory failures=0

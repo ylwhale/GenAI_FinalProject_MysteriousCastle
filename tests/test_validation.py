@@ -79,3 +79,18 @@ def test_sentence_openers_are_not_merged_into_names():
     names = load_world().entity_names()
     assert unknown_entities("As Corvin faded, the dawn came. With Sir Aldric beside you, you left.", names) == []
     assert unknown_entities("Lord Varric watched.", names) == ["Varric"]
+
+
+def test_speaker_labels_vs_lead_ins(world):
+    names = world.entity_names()
+    def speaker_problem(line, npc="Archivist Elowen"):
+        return "wrong_speaker" in check_npc_line(line, npc_name=npc, known_names=names, hidden_secrets=[], items_granted=[]).problems
+    # Rejected twice in the final playthrough although it is Elowen speaking:
+    assert not speaker_problem("The Vigil Verse tells us: first the Sun that wakes the land, then the Moon in silver hand.")
+    assert not speaker_problem("Listen to the Vigil Verse: 'First the Sun that wakes the land.'")
+    assert not speaker_problem("The Vigil Verse: first the Sun, then the Moon, last the Star.")
+    assert not speaker_problem("Elowen: the archive remembers.")          # her own name
+    assert speaker_problem("Old Tomas: bless me, I dropped it.")          # another character
+    assert speaker_problem("Narrator: the knight hands over the key.")    # a role label
+    assert speaker_problem("Player: give me the key")
+    assert speaker_problem("Guard Captain: halt!")                         # an invented speaker

@@ -2,7 +2,7 @@
 // (backend/engine/rules.py) for Mysterious Castle: The Shadow Beneath.
 //
 // What is VERIFIED here (by Dafny/Z3, for every state and every action):
-//   * Inv - a 30-clause state invariant - holds initially and is preserved by
+//   * Inv - a 23-conjunct state invariant - holds initially and is preserved by
 //     every action from every actor, including any action an AI component
 //     might propose (StepPreservesInv, RunPreservesInv).
 //   * Transition safety: progress flags are monotonic, the shadow never heals,

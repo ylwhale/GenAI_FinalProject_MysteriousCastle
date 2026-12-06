@@ -6,8 +6,9 @@
 ┌──────────────────────── Godot 4.7 client (godot/) ────────────────────────┐
 │ Presentation: 3D castle (CC0 KayKit), animation, lighting, UI             │
 │ Controls: third-person controller, interaction raycast, menus             │
-│ BackendClient autoload: launches/supervises backend, async HTTP, token    │
-│ GameSession autoload: read-only mirror of authoritative state → visuals   │
+│ Backend autoload: launches/supervises backend, async HTTP, session token  │
+│ Session autoload: read-only mirror of authoritative state → visuals;      │
+│ Settings autoload: input map, preferences (user://settings.cfg)           │
 └───────────────▲──────────────────────────────────────┬─────────────────────┘
                 │ JSON state / dialogue / narration    │ JSON requests
                 │                                      ▼  127.0.0.1 + X-Session-Token
@@ -15,7 +16,8 @@
 │ server.py      ThreadingHTTPServer, routes, auth, parent-PID watchdog      │
 │ engine/        AUTHORITATIVE state, rules, invariants, saves (no AI here)  │
 │ ai/workflow    LangGraph dialogue graph + interaction (turn) graph         │
-│ ai/router      deterministic rules → decision model → keyword fallback     │
+│ ai/classify    router: deterministic rules → decision model → keywords     │
+│ ai/policy      deterministic NPC policies: intent → proposed engine action │
 │ ai/decision    SemIf direct option scoring on the local model's logits     │
 │ ai/retrieval   BM25 over content/knowledge with known_by / requires gates  │
 │ ai/validation  guard (injection), schema, entity, leak and claim checks    │
@@ -63,6 +65,8 @@ POST /dialogue {npc, text}
      2 classify       router: regex rules ─┬─ hit → intent (route=rules)
                                            └─ miss → decision model (SemIf option logits over
                                                      this NPC's allowed intents) ── unavailable → keyword classifier
+                                     consequential intent (steal/attack/offer_peace/threaten):
+                                       p < 0.5, or SemIf yes/no confirmation p(yes) < 0.5 → downgraded
      3 retrieve       BM25 top-k over chunks visible to this NPC at this progression state
      4 propose        NPC policy(intent, state, retrieved ids [, SemIf judgement]) → candidate action or none
      5 validate act   allowlist for this NPC + engine preconditions (engine.check)
@@ -70,7 +74,8 @@ POST /dialogue {npc, text}
      7 select model   template (greeting/farewell/refusal) | llm | fallback (model not ready)
      8 generate       prompt v2 = persona + knowledge + state + outcome + history + rules;
                       grammar-constrained JSON {"line", "emotion"}; deadline stop
-     9 validate out   schema, length, speaker, unknown entities, secret leaks, false claims
+     9 validate out   schema, length, speaker, unknown entities, secret leaks, false claims;
+                      if an action was applied: SemIf yes/no "does the line agree with it?" (p(yes) ≥ 0.5)
     10 retry/fallback one regeneration with feedback, then deterministic fallback line
     11 finalize       append to NPC memory; return line, emotion, applied action, state, trace
 ```
@@ -112,3 +117,36 @@ area intros and the epilogue so the interaction loop stays instant).
 5. BM25 retrieval first; embedding retrieval considered optional (see EVALUATION.md).
 6. Forward+ renderer (Metal) instead of the starter's Compatibility renderer
    for lighting quality; all target Macs (Apple Silicon) support Metal.
+7. Level assembled in code (`castle_builder.gd`) from modular CC0 pieces with explicit
+   box colliders, so the castle is reproducible, diffable and testable headless
+   (`godot/tests/test_client.gd` builds it and checks regions and blockers).
+
+## 7. Packaging
+
+```text
+build/MysteriousCastle.app/Contents/
+  MacOS/Mysterious Castle            Godot 4.7.2 universal release template + exported .pck
+  Resources/backend/castle_backend   PyInstaller onedir: Python 3.13, llama-cpp-python (Metal),
+                                     LangGraph, pydantic, content/ (world, knowledge, prompts)
+  Resources/models/*.gguf            Qwen3.5-4B Q4_K_M (embedded so play is fully offline)
+  Resources/ASSET_CREDITS.md
+```
+
+`tools/build_backend.sh` freezes and smoke-tests the backend (`/health`, `/new_game`,
+`/shutdown` with `--no-model`). `tools/build_app.sh` exports, embeds, ad-hoc signs the
+whole bundle and verifies the signature. Player data (saves, settings, logs, autoplay
+screenshots) lives in `~/Library/Application Support/MysteriousCastle/` (Godot custom
+user dir), never inside the bundle.
+
+## 8. Assurance layers
+
+| Layer | Artefact | Guarantees |
+|---|---|---|
+| Formal model | `verification/GameRules.dfy` | Proved for all states and actions of the model: invariant preservation, transition safety, NPC authority, absorbing endings, winnability |
+| Model ↔ code link | `tests/test_dafny_differential.py` | Engine and compiled Dafny model agree step by step on 400 random sequences + both routes (tested, not proved) |
+| Engine | `tests/test_engine.py` (incl. hypothesis), `tests/test_saves.py` | Preconditions, rollback, duplicate rewards, save validation |
+| AI pipeline | `tests/test_workflow.py`, `tests/test_validation.py`, `tests/test_retrieval_prompts.py` (scripted fake LLM) | Every node, retry/fallback path, injection, leak and claim handling |
+| Server | `tests/test_server.py` | Loopback bind, token auth, body limits, full playthrough over HTTP, save/load |
+| Client | `godot/tests/*.gd`, `godot/scripts/autoplay.gd` | Scripts load; world/regions/UI; full playthrough through real input paths with the real model |
+| Deployment | `tools/offline_test.sh` | Exported app completes the game with all non-loopback network denied |
+| Behaviour of the model | `eval/run_eval.py` | Measured accuracy, leak/hallucination rates, validation effect, latency (EVALUATION.md) |

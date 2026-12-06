@@ -163,6 +163,29 @@ class OutputCheck:
     leaked: list[str] = field(default_factory=list)
 
 
+ROLE_LABELS = {"player", "narrator", "system", "assistant", "user", "npc", "gm", "game master"}
+ARTICLES = {"the", "a", "an"}
+
+
+def _speaker_label(line: str, known_names: set[str]) -> str | None:
+    """Return a leading "Name:" speaker label, or None. A label is a role word, or a registered name or 1-3
+    capitalised words, not starting with an article. Lead-ins such as "The Vigil Verse tells us: ..." or
+    "Listen to the verse: ..." are not labels (a false positive found in the final playthrough)."""
+    m = re.match(r"^\s*([^:\n]{1,32}):", line)
+    if not m:
+        return None
+    who = m.group(1).strip().strip("*")
+    words = who.split()
+    if not words:
+        return None
+    if who.lower() in ROLE_LABELS:
+        return who
+    if words[0].lower() in ARTICLES:  # "The Vigil Verse: ..." is a lead-in (cost: "The Shadow: ..." is not caught)
+        return None
+    titled = len(words) <= 3 and all(w[:1].isupper() for w in words)
+    return who if titled or who in known_names else None
+
+
 def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],
                    items_granted: list[str]) -> OutputCheck:
     problems: list[str] = []
@@ -170,9 +193,8 @@ def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_se
         problems.append("too_long")
     if META_LEAK.search(line):
         problems.append("meta_leak")
-    # Speaker identity: the NPC must not speak as someone else ("Tomas: ...").
-    prefix = re.match(r"^\s*([A-Z][\w ]{1,30}):", line)
-    if prefix and prefix.group(1).strip() not in (npc_name, npc_name.split()[-1]):
+    # Speaker identity: the NPC must not speak as someone else ("Tomas: ...", "Narrator: ...").
+    if _speaker_label(line, known_names) not in (None, npc_name, npc_name.split()[-1]):
         problems.append("wrong_speaker")
     unknown = unknown_entities(line, known_names)
     if unknown:

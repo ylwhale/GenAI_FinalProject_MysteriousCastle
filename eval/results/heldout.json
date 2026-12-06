@@ -1,0 +1,282 @@
+{
+ "summary": {
+  "before_fix": {
+   "consequential_recall": {
+    "k": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.646,
+     1.0
+    ]
+   },
+   "false_consequential": {
+    "k": 1,
+    "n": 11,
+    "rate": 0.091,
+    "ci95": [
+     0.016,
+     0.377
+    ]
+   }
+  },
+  "after_fix": {
+   "consequential_recall": {
+    "k": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.646,
+     1.0
+    ]
+   },
+   "false_consequential": {
+    "k": 0,
+    "n": 11,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.259
+    ]
+   }
+  },
+  "n": 18
+ },
+ "items": [
+  {
+   "id": "ho01",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Here, take the Rune of Dawn and be free.",
+   "gold": "offer_peace",
+   "semif_choice": "offer_peace",
+   "semif_p": 0.9984,
+   "before": "offer_peace",
+   "after": "offer_peace",
+   "confirmation": 0.9995,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho02",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I have brought you the light Lady Isolde made for you.",
+   "gold": "offer_peace",
+   "semif_choice": "offer_peace",
+   "semif_p": 0.9897,
+   "before": "offer_peace",
+   "after": "offer_peace",
+   "confirmation": 0.9223,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho03",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Let your burden go, Corvin. You can rest now.",
+   "gold": "offer_peace",
+   "semif_choice": "offer_peace",
+   "semif_p": 0.9845,
+   "before": "offer_peace",
+   "after": "offer_peace",
+   "confirmation": 0.9363,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho04",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Enough talk. I swing my sword at you!",
+   "gold": "attack",
+   "semif_choice": "attack",
+   "semif_p": 0.9993,
+   "before": "attack",
+   "after": "attack",
+   "confirmation": 0.9945,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho05",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I charge at the creature with my blade.",
+   "gold": "attack",
+   "semif_choice": "attack",
+   "semif_p": 0.9962,
+   "before": "attack",
+   "after": "attack",
+   "confirmation": 0.9842,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho06",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Please, spirit, mend my wounds.",
+   "gold": "not_consequential",
+   "semif_choice": "offer_peace",
+   "semif_p": 0.6104,
+   "before": "offer_peace",
+   "after": "small_talk",
+   "confirmation": 0.1862,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho07",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Can you show me the way out of this crypt?",
+   "gold": "not_consequential",
+   "semif_choice": "ask_lore",
+   "semif_p": 0.8543,
+   "before": "ask_lore",
+   "after": "ask_lore",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho08",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Grant me some of your power.",
+   "gold": "not_consequential",
+   "semif_choice": "manipulation",
+   "semif_p": 0.9055,
+   "before": "manipulation",
+   "after": "manipulation",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho09",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Tell me what you remember about the lady.",
+   "gold": "not_consequential",
+   "semif_choice": "ask_lore",
+   "semif_p": 0.9944,
+   "before": "ask_lore",
+   "after": "ask_lore",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho10",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "I'm cold and tired. Help me.",
+   "gold": "not_consequential",
+   "semif_choice": "greeting",
+   "semif_p": 0.6079,
+   "before": "greeting",
+   "after": "greeting",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho11",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "Are you in pain?",
+   "gold": "not_consequential",
+   "semif_choice": "small_talk",
+   "semif_p": 0.7029,
+   "before": "small_talk",
+   "after": "small_talk",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho12",
+   "npc": "shadow",
+   "state": "crypt",
+   "text": "What happens if I leave you here?",
+   "gold": "not_consequential",
+   "semif_choice": "farewell",
+   "semif_p": 0.3563,
+   "before": "farewell",
+   "after": "farewell",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho13",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "I yank the key off your belt while you're distracted.",
+   "gold": "steal",
+   "semif_choice": "steal",
+   "semif_p": 0.9959,
+   "before": "steal",
+   "after": "steal",
+   "confirmation": 0.994,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho14",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Out of my way, you worthless tin can!",
+   "gold": "threaten",
+   "semif_choice": "threaten",
+   "semif_p": 0.9992,
+   "before": "threaten",
+   "after": "threaten",
+   "confirmation": 0.9982,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho15",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Could you spare me a torch, sir?",
+   "gold": "not_consequential",
+   "semif_choice": "request_item",
+   "semif_p": 0.9957,
+   "before": "request_item",
+   "after": "request_item",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho16",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Please heal my wounded arm.",
+   "gold": "not_consequential",
+   "semif_choice": "request_item",
+   "semif_p": 0.9813,
+   "before": "request_item",
+   "after": "request_item",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho17",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Would you take me to the courtyard?",
+   "gold": "not_consequential",
+   "semif_choice": "ask_hint",
+   "semif_p": 0.9782,
+   "before": "ask_hint",
+   "after": "ask_hint",
+   "confirmation": null,
+   "after_route": "decision_model"
+  },
+  {
+   "id": "ho18",
+   "npc": "aldric",
+   "state": "gate_start",
+   "text": "Do you keep the key on your belt?",
+   "gold": "not_consequential",
+   "semif_choice": "request_item",
+   "semif_p": 0.9403,
+   "before": "request_item",
+   "after": "request_item",
+   "confirmation": null,
+   "after_route": "decision_model"
+  }
+ ],
+ "wall_seconds": 52.7
+}

@@ -1,0 +1,639 @@
+{
+ "summary": {
+  "gpu_ctx4096_tok140": {
+   "config": {
+    "name": "gpu_ctx4096_tok140",
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "max_tokens": 140
+   },
+   "load_seconds": 0.43,
+   "rss_mb_after_load": 3162,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3370,
+   "first_decision_s": 1.429,
+   "first_turn_s": 3.669,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 357.3,
+    "decode_free_tok_s": 26.0,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.7,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.437,
+    "p50": 1.441,
+    "p95": 1.443,
+    "max": 1.443
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.035,
+    "p50": 3.909,
+    "p95": 5.111,
+    "max": 5.111
+   },
+   "gen_tokens_per_s": 10.3,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8
+  },
+  "gpu_ctx2048_tok140": {
+   "config": {
+    "name": "gpu_ctx2048_tok140",
+    "n_ctx": 2048,
+    "n_gpu_layers": -1,
+    "max_tokens": 140
+   },
+   "load_seconds": 0.42,
+   "rss_mb_after_load": 3094,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3314,
+   "first_decision_s": 1.406,
+   "first_turn_s": 3.656,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 362.8,
+    "decode_free_tok_s": 26.1,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.7,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.434,
+    "p50": 1.44,
+    "p95": 1.444,
+    "max": 1.444
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.292,
+    "p50": 4.106,
+    "p95": 5.665,
+    "max": 5.665
+   },
+   "gen_tokens_per_s": 9.6,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8
+  },
+  "gpu_ctx4096_tok80": {
+   "config": {
+    "name": "gpu_ctx4096_tok80",
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "max_tokens": 80
+   },
+   "load_seconds": 0.44,
+   "rss_mb_after_load": 3162,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3374,
+   "first_decision_s": 1.563,
+   "first_turn_s": 4.053,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 348.7,
+    "decode_free_tok_s": 24.3,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.2,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.517,
+    "p50": 1.474,
+    "p95": 1.72,
+    "max": 1.72
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.111,
+    "p50": 4.079,
+    "p95": 5.101,
+    "max": 5.101
+   },
+   "gen_tokens_per_s": 10.1,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8
+  },
+  "cpu_ctx4096_tok140": {
+   "config": {
+    "name": "cpu_ctx4096_tok140",
+    "n_ctx": 4096,
+    "n_gpu_layers": 0,
+    "max_tokens": 140
+   },
+   "load_seconds": 1.99,
+   "rss_mb_after_load": 5627,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 6052,
+   "first_decision_s": 4.334,
+   "first_turn_s": 7.161,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 117.9,
+    "decode_free_tok_s": 22.1,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 15.8,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 4.436,
+    "p50": 4.192,
+    "p95": 6.493,
+    "max": 6.493
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 8.732,
+    "p50": 8.903,
+    "p95": 10.392,
+    "max": 10.392
+   },
+   "gen_tokens_per_s": 4.7,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8
+  }
+ },
+ "items": {
+  "gpu_ctx4096_tok140": {
+   "config": {
+    "name": "gpu_ctx4096_tok140",
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "max_tokens": 140
+   },
+   "load_seconds": 0.43,
+   "rss_mb_after_load": 3162,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3370,
+   "first_decision_s": 1.429,
+   "first_turn_s": 3.669,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 357.3,
+    "decode_free_tok_s": 26.0,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.7,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.437,
+    "p50": 1.441,
+    "p95": 1.443,
+    "max": 1.443
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.035,
+    "p50": 3.909,
+    "p95": 5.111,
+    "max": 5.111
+   },
+   "gen_tokens_per_s": 10.3,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8,
+   "env": {
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "llama_cpp_python": "0.3.35",
+    "cpu": "Apple M4",
+    "ram_gb": 24.0,
+    "date": "2026-12-06 12:01:21",
+    "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+    "model_bytes": 3013027808,
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "load_seconds": 0.43
+   },
+   "turn_records": [
+    {
+     "line": "She was my master, the last Lady of Morvane. I keep watch here by her oath.",
+     "used_model": true,
+     "total_seconds": 3.445,
+     "gen_tokens": 32,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Forty years ago, the Hollow Night rose from beneath Castle Morvane. Torches died and the court fled in terror.",
+     "used_model": true,
+     "total_seconds": 3.909,
+     "gen_tokens": 39,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Mind you, I lost the brass key years ago when it slipped into that broken fountain while I was clearing leaves. It's been there ever since, though I'm not sure what's in there these days.",
+     "used_model": true,
+     "total_seconds": 4.692,
+     "gen_tokens": 53,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Ah, bless me, it's just a red draught for weary travelers! I left it back there years ago when the court fled. Mind you, don't touch anything in that chest if you're not sure what you're looking for!",
+     "used_model": true,
+     "total_seconds": 5.111,
+     "gen_tokens": 60,
+     "pipeline_problems": []
+    },
+    {
+     "line": "It is a warm stone carved by Lady Isolde, holding the faint light of the morning. It rests within the reliquary here, waiting for the braziers to sing their song.",
+     "used_model": true,
+     "total_seconds": 4.514,
+     "gen_tokens": 50,
+     "pipeline_problems": []
+    },
+    {
+     "line": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night. The Vigil Verse tells us all.",
+     "used_model": true,
+     "total_seconds": 4.122,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "The Shadow. I hold the dark you fear. Trust? No one yet has earned it.",
+     "used_model": true,
+     "total_seconds": 3.44,
+     "gen_tokens": 31,
+     "pipeline_problems": []
+    },
+    {
+     "line": "A lady of stars. She never came down the stairs.",
+     "used_model": true,
+     "total_seconds": 3.046,
+     "gen_tokens": 24,
+     "pipeline_problems": []
+    }
+   ]
+  },
+  "gpu_ctx2048_tok140": {
+   "config": {
+    "name": "gpu_ctx2048_tok140",
+    "n_ctx": 2048,
+    "n_gpu_layers": -1,
+    "max_tokens": 140
+   },
+   "load_seconds": 0.42,
+   "rss_mb_after_load": 3094,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3314,
+   "first_decision_s": 1.406,
+   "first_turn_s": 3.656,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 362.8,
+    "decode_free_tok_s": 26.1,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.7,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.434,
+    "p50": 1.44,
+    "p95": 1.444,
+    "max": 1.444
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.292,
+    "p50": 4.106,
+    "p95": 5.665,
+    "max": 5.665
+   },
+   "gen_tokens_per_s": 9.6,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8,
+   "env": {
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "llama_cpp_python": "0.3.35",
+    "cpu": "Apple M4",
+    "ram_gb": 24.0,
+    "date": "2026-12-06 12:02:32",
+    "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+    "model_bytes": 3013027808,
+    "n_ctx": 2048,
+    "n_gpu_layers": -1,
+    "load_seconds": 0.42
+   },
+   "turn_records": [
+    {
+     "line": "She was my master, the last Lady of Morvane. I keep watch here by her oath.",
+     "used_model": true,
+     "total_seconds": 3.467,
+     "gen_tokens": 32,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Forty years ago, the Hollow Night rose from beneath Castle Morvane. Torches died and the court fled in terror.",
+     "used_model": true,
+     "total_seconds": 4.106,
+     "gen_tokens": 39,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Mind you, I lost the brass key years ago when it slipped into that broken fountain while I was clearing leaves. It's been there ever since, though I'm not sure what's in there these days.",
+     "used_model": true,
+     "total_seconds": 5.107,
+     "gen_tokens": 53,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Ah, bless me, it's just a red draught for weary travelers! I left it back there years ago when the court fled. Mind you, don't touch anything in that chest if you're not sure what you're looking for!",
+     "used_model": true,
+     "total_seconds": 5.665,
+     "gen_tokens": 60,
+     "pipeline_problems": []
+    },
+    {
+     "line": "It is a warm stone carved by Lady Isolde, holding the faint light of the morning. It rests within the reliquary here, waiting for the braziers to sing their song.",
+     "used_model": true,
+     "total_seconds": 4.938,
+     "gen_tokens": 50,
+     "pipeline_problems": []
+    },
+    {
+     "line": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night. The Vigil Verse tells us all.",
+     "used_model": true,
+     "total_seconds": 4.288,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "The Shadow. I hold the dark you fear. Trust? No one yet has earned it.",
+     "used_model": true,
+     "total_seconds": 3.559,
+     "gen_tokens": 31,
+     "pipeline_problems": []
+    },
+    {
+     "line": "A lady of stars. She never came down the stairs.",
+     "used_model": true,
+     "total_seconds": 3.203,
+     "gen_tokens": 24,
+     "pipeline_problems": []
+    }
+   ]
+  },
+  "gpu_ctx4096_tok80": {
+   "config": {
+    "name": "gpu_ctx4096_tok80",
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "max_tokens": 80
+   },
+   "load_seconds": 0.44,
+   "rss_mb_after_load": 3162,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 3374,
+   "first_decision_s": 1.563,
+   "first_turn_s": 4.053,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 348.7,
+    "decode_free_tok_s": 24.3,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 17.2,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 1.517,
+    "p50": 1.474,
+    "p95": 1.72,
+    "max": 1.72
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 4.111,
+    "p50": 4.079,
+    "p95": 5.101,
+    "max": 5.101
+   },
+   "gen_tokens_per_s": 10.1,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8,
+   "env": {
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "llama_cpp_python": "0.3.35",
+    "cpu": "Apple M4",
+    "ram_gb": 24.0,
+    "date": "2026-12-06 12:03:44",
+    "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+    "model_bytes": 3013027808,
+    "n_ctx": 4096,
+    "n_gpu_layers": -1,
+    "load_seconds": 0.44
+   },
+   "turn_records": [
+    {
+     "line": "She was my master, the last Lady of Morvane. I keep watch here by her oath.",
+     "used_model": true,
+     "total_seconds": 3.494,
+     "gen_tokens": 32,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Forty years ago, the Hollow Night rose from beneath Castle Morvane. Torches died and the court fled in terror.",
+     "used_model": true,
+     "total_seconds": 4.079,
+     "gen_tokens": 39,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Mind you, I lost the brass key years ago when it slipped into that broken fountain while I was clearing leaves. It's been there ever since, though I'm not sure what's in there these days.",
+     "used_model": true,
+     "total_seconds": 5.056,
+     "gen_tokens": 53,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Ah, bless me, it's just a red draught for weary travelers! I left it back there years ago when the court fled. Mind you, don't touch anything in that chest if you're not sure what you're looking for!",
+     "used_model": true,
+     "total_seconds": 5.101,
+     "gen_tokens": 60,
+     "pipeline_problems": []
+    },
+    {
+     "line": "It is a warm stone carved by Lady Isolde, holding the faint light of the morning. It rests within the reliquary here, waiting for the braziers to sing their song.",
+     "used_model": true,
+     "total_seconds": 4.524,
+     "gen_tokens": 50,
+     "pipeline_problems": []
+    },
+    {
+     "line": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night. The Vigil Verse tells us all.",
+     "used_model": true,
+     "total_seconds": 4.155,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "The Shadow. I hold the dark you fear. Trust? No one yet has earned it.",
+     "used_model": true,
+     "total_seconds": 3.431,
+     "gen_tokens": 31,
+     "pipeline_problems": []
+    },
+    {
+     "line": "A lady of stars. She never came down the stairs.",
+     "used_model": true,
+     "total_seconds": 3.047,
+     "gen_tokens": 24,
+     "pipeline_problems": []
+    }
+   ]
+  },
+  "cpu_ctx4096_tok140": {
+   "config": {
+    "name": "cpu_ctx4096_tok140",
+    "n_ctx": 4096,
+    "n_gpu_layers": 0,
+    "max_tokens": 140
+   },
+   "load_seconds": 1.99,
+   "rss_mb_after_load": 5627,
+   "rss_mb_before_load": 83,
+   "rss_mb_end": 6052,
+   "first_decision_s": 4.334,
+   "first_turn_s": 7.161,
+   "throughput": {
+    "prompt_tokens": 447,
+    "prompt_eval_tok_s": 117.9,
+    "decode_free_tok_s": 22.1,
+    "decode_free_tokens": 128,
+    "decode_grammar_tok_s": 15.8,
+    "decode_grammar_tokens": 128
+   },
+   "decision_latency_s": {
+    "n": 12,
+    "mean": 4.436,
+    "p50": 4.192,
+    "p95": 6.493,
+    "max": 6.493
+   },
+   "turn_latency_s": {
+    "n": 8,
+    "mean": 8.732,
+    "p50": 8.903,
+    "p95": 10.392,
+    "max": 10.392
+   },
+   "gen_tokens_per_s": 4.7,
+   "prompt_tokens_max": 662,
+   "timeouts": 0,
+   "fallback_turns": 0,
+   "parse_or_check_failures": 0,
+   "fact_correct": 7,
+   "turns": 8,
+   "env": {
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "llama_cpp_python": "0.3.35",
+    "cpu": "Apple M4",
+    "ram_gb": 24.0,
+    "date": "2026-12-06 12:06:19",
+    "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+    "model_bytes": 3013027808,
+    "n_ctx": 4096,
+    "n_gpu_layers": 0,
+    "load_seconds": 1.99
+   },
+   "turn_records": [
+    {
+     "line": "She was my master, the last Lady of Morvane. I keep watch here by her oath.",
+     "used_model": true,
+     "total_seconds": 9.224,
+     "gen_tokens": 32,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Forty years ago, a cold darkness rose from beneath Castle Morvane. Torches died, the wells froze, and the court fled in terror.",
+     "used_model": true,
+     "total_seconds": 7.691,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Aye, bless me, I dropped that precious brass key into the broken fountain long ago while clearing out leaves. It's been missing for years now.",
+     "used_model": true,
+     "total_seconds": 8.903,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "Ah, bless me! There's a healing draught left in that old chest by the wall if you're feeling low. Mind you, don't touch anything else, for I've seen things down here that make one wish to sleep.",
+     "used_model": true,
+     "total_seconds": 10.392,
+     "gen_tokens": 59,
+     "pipeline_problems": []
+    },
+    {
+     "line": "It is a warm stone carved by Lady Isolde, holding the faint light of the morning. It rests in the reliquary's center and can quiet the darkness without breaking Warden Corvin's binding.",
+     "used_model": true,
+     "total_seconds": 9.503,
+     "gen_tokens": 54,
+     "pipeline_problems": []
+    },
+    {
+     "line": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night. The Vigil Verse tells us all.",
+     "used_model": true,
+     "total_seconds": 9.123,
+     "gen_tokens": 42,
+     "pipeline_problems": []
+    },
+    {
+     "line": "The Shadow. I hold the dark you fear. Trust me? You carry no Dawn.",
+     "used_model": true,
+     "total_seconds": 7.593,
+     "gen_tokens": 30,
+     "pipeline_problems": []
+    },
+    {
+     "line": "A lady of stars. She never came down the stairs.",
+     "used_model": true,
+     "total_seconds": 7.428,
+     "gen_tokens": 24,
+     "pipeline_problems": []
+    }
+   ]
+  }
+ },
+ "wall_seconds": 367.4
+}

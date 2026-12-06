@@ -1,0 +1,10 @@
+# Runtime dependencies of the Python backend (backend/). Pinned to the versions
+# the game, tests and experiments were run with (Python 3.13, macOS arm64).
+# llama-cpp-python must be built with Metal on Apple Silicon:
+#   CMAKE_ARGS="-DGGML_METAL=on" pip install -r requirements.txt
+llama-cpp-python==0.3.35
+langgraph==1.2.20
+langchain-core==1.9.1
+pydantic==2.14.4
+PyYAML==6.0.4
+numpy==2.5.5

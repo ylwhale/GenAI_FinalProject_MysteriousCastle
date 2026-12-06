@@ -2,7 +2,9 @@
 
 Route order (cheapest reliable handler first):
   1. deterministic rules  - guard flags, empty input, unambiguous patterns
-  2. decision model       - SemIf option scoring over this NPC's allowed intents
+  2. decision model       - SemIf option scoring over this NPC's allowed intents; a
+                             consequential choice (steal/attack/offer_peace/threaten) must be
+                             confident and pass a second SemIf yes/no confirmation
   3. keyword classifier   - when the model is loading/unavailable/busy
 `classify_llm_direct` (generative label) exists only as an experiment baseline.
 """
@@ -16,9 +18,11 @@ from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .prompts import load_prompt
 from .validation import parse_json_object
 
-# Consequential intents need a confident decision; otherwise they are downgraded.
+# Consequential intents need a confident decision AND an independent yes/no
+# confirmation; otherwise they are downgraded to a harmless intent.
 CONSEQUENTIAL = {"steal", "attack", "offer_peace", "threaten"}
 MIN_CONSEQUENTIAL_PROB = 0.5
+MIN_CONFIRM_PROB = 0.5
 
 _RULES: list[tuple[str, re.Pattern]] = [
     ("farewell", re.compile(r"^\s*(bye|goodbye|good bye|farewell|see you|later|i must go|i('| a)m leaving|i have to go)\b[\s.!]*$", re.I)),
@@ -78,6 +82,23 @@ def classify_semif(llm: LocalLLM, world, npc: str, text: str, location_name: str
     return decide(llm, evidence, criterion, intent_options(world, npc_info["allowed_intents"]))
 
 
+def confirm_intent(llm: LocalLLM, world, npc: str, intent: str, text: str, location_name: str) -> dict:
+    """Second SemIf decision (yes/no) that verifies a consequential intent before it is accepted.
+
+    The first decision chooses among many options and can pick a consequential one by
+    elimination; this check asks only whether the utterance itself does that one thing.
+    """
+    npc_info = world.npcs[npc]
+    criterion = load_prompt("intent_confirm.v1").render("criterion", npc_name=npc_info["name"],
+                                                         intent_description=world.intents[intent])
+    evidence = {"game": "Mysterious Castle, a fantasy role-playing game",
+                "character": f"{npc_info['name']} ({npc_info['title']})", "location": location_name,
+                "player_latest_utterance": text}
+    options = [{"id": "yes", "description": "Yes: the utterance itself clearly does this."},
+               {"id": "no", "description": "No: the utterance does something else."}]
+    return decide(llm, evidence, criterion, options)
+
+
 def classify_llm_direct(llm: LocalLLM, world, npc: str, text: str, location_name: str, constrained: bool = True) -> dict:
     """Experiment baseline: the LLM *generates* the label."""
     npc_info = world.npcs[npc]
@@ -101,7 +122,7 @@ def classify_llm_direct(llm: LocalLLM, world, npc: str, text: str, location_name
 
 def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: list[str], location_name: str,
                  recent: list[dict], use_model: bool = True) -> dict:
-    """Return {"intent", "route", "scores", "seconds", "downgraded"}."""
+    """Return {"intent", "route", "scores", "confirmation", "seconds", "downgraded"}."""
     started = time.perf_counter()
     allowed = world.npcs[npc]["allowed_intents"]
     rule = classify_rules(text, guard_flags)
@@ -110,13 +131,17 @@ def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: 
     if use_model and llm is not None and llm.ready:
         try:
             decision = classify_semif(llm, world, npc, text, location_name, recent)
-            intent, downgraded = decision["choice"], False
-            if intent in CONSEQUENTIAL and decision["scores"][intent] < MIN_CONSEQUENTIAL_PROB:
-                # Risk-aware routing: never trigger a consequential action on a weak decision.
-                fallback = classify_keywords(text, allowed)
-                intent, downgraded = (fallback if fallback not in CONSEQUENTIAL else "small_talk"), True
-            return {"intent": intent, "route": "decision_model", "scores": decision["scores"],
-                    "seconds": decision["seconds"], "downgraded": downgraded}
+            intent, downgraded, confirmation = decision["choice"], False, None
+            if intent in CONSEQUENTIAL:
+                # Risk-aware routing: never trigger a consequential action on a weak or unconfirmed decision.
+                weak = decision["scores"][intent] < MIN_CONSEQUENTIAL_PROB
+                if not weak:
+                    confirmation = confirm_intent(llm, world, npc, intent, text, location_name)["scores"]["yes"]
+                if weak or confirmation < MIN_CONFIRM_PROB:
+                    fallback = classify_keywords(text, allowed)
+                    intent, downgraded = (fallback if fallback not in CONSEQUENTIAL else "small_talk"), True
+            return {"intent": intent, "route": "decision_model", "scores": decision["scores"], "confirmation": confirmation,
+                    "seconds": round(time.perf_counter() - started, 3), "downgraded": downgraded}
         except (LLMUnavailable, LLMBusy, ValueError):
             pass
     return {"intent": classify_keywords(text, allowed), "route": "keyword_fallback", "scores": None,

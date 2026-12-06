@@ -1,0 +1,43 @@
+[    4.1s] autoplay start, route=peaceful, shots=true
+[    4.1s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    7.4s] screenshot 01_castle_gate
+[    8.0s] used npc_aldric
+[   17.6s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "Your words carry the weight of a true purpose. By my oath, I give this key to you." intent=offer_help route=decision_model action=give_iron_key model=true 9.7s
+[   18.0s] screenshot 02_dialogue_aldric
+[   18.3s] screenshot 03_ai_debug_overlay
+[   19.3s] used door_courtyard_gate
+[   21.9s] screenshot 04_portcullis_open
+[   22.0s] entered courtyard
+[   24.9s] screenshot 05_courtyard
+[   25.2s] screenshot 06_pause_menu
+[   26.1s] used npc_tomas
+[   34.7s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "'Twas not mine to guard, but I do recall slipping it into that broken fountain years ago. Mind you, search the debris there if ye seek the brass key." intent=request_item route=decision_model action=reveal_fountain_hint model=true 8.7s
+[   35.1s] screenshot 07_dialogue_tomas
+[   36.1s] used fountain
+[   36.8s] used chest
+[   37.2s] screenshot 08_inventory
+[   37.8s] used door_library_door
+[   39.7s] entered library
+[   42.6s] screenshot 09_library
+[   43.2s] used npc_elowen
+[   59.9s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' Light the braziers so, and the reliquary will open." intent=ask_hint route=decision_model action=reveal_brazier_order model=false 16.7s
+[   60.3s] screenshot 10_dialogue_elowen
+[   61.3s] used book_hollow_night
+[   61.7s] screenshot 11_book
+[   62.3s] used brazier_sun
+[   63.6s] used brazier_moon
+[   64.9s] used brazier_star
+[   68.1s] screenshot 12_braziers_reliquary
+[   68.7s] used reliquary
+[   69.1s] screenshot 13_journal
+[   69.2s] entered courtyard
+[   69.9s] used door_crypt_seal
+[   72.7s] entered crypt
+[   75.6s] screenshot 14_crypt_shadow
+[   76.7s] screenshot 15_combat
+[   78.2s] used npc_shadow
+[   86.1s] say(shadow): "Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace." -> "Corvin remembers the dawn. I rest now." intent=offer_peace route=decision_model action=negotiate_shadow model=true 7.8s
+[   86.5s] screenshot 16_dialogue_shadow
+[  104.0s] screenshot 17_ending
+[  104.0s] ending: peaceful_victory | epilogue: You stand in the silent crypt as Corvin remembers his name, laid down at last. The Rune of Dawn glows warm against your hand, holding the morning light Isolde carved so long ago. You recall trusting Sir Aldric with the iron key to rise the portcullis and finding that brass library key among the fountain's coins. Though you did not break the binding, the darkness retreats before Corvin's memory of his sacrifice. The castle breathes easier now, sealed by a guardian who finally rests. | Epilogue written by the local language model from your actual choices.
+[  104.0s] AUTOPLAY_RESULT ending=peaceful_victory failures=0

@@ -26,7 +26,7 @@ cannot bypass.
 
 | ID | Requirement |
 |---|---|
-| G1 | Main menu with New Game, Continue, Load, Settings, Credits, Quit. |
+| G1 | Main menu with New Game, Continue, Load, Settings, About & Credits, Quit. |
 | G2 | Third-person character controller: WASD, mouse-look orbit camera with collision (spring arm), sprint, jump, gravity, collision with walls/props. |
 | G3 | Animated player and NPC characters (idle / walk / run / jump / interact / attack / hit / death as applicable). |
 | G4 | Four connected areas: Castle Gate, Courtyard, Great Library, Crypt. Area transitions are physical (doors/gates/stairs), not loading screens. |
@@ -40,7 +40,7 @@ cannot bypass.
 | G12 | Endings: Peaceful Victory (knight's trust + rune offered), Combat Victory (Shadow HP 0), Defeat (player HP 0). Ending screen with a generated epilogue (fallback text when the model is unavailable). |
 | G13 | Pause menu (Resume, Save, Load, Settings, Main Menu, Quit). |
 | G14 | Save/Load: 3 manual slots + autosave; restores state, player position, opened doors, collected items, puzzle state; rejects corrupted or tampered saves. |
-| G15 | Settings: mouse sensitivity, invert Y, fullscreen, master volume, AI dialogue on/off, AI debug overlay; persisted. |
+| G15 | Settings: mouse sensitivity, invert Y, fullscreen, master volume, AI dialogue on/off, AI debug overlay; persisted. (The game ships no audio assets, so the volume setting is applied to the master bus but has no audible effect.) |
 | G16 | The game is completable without the language model (deterministic fallback dialogue), and the model never blocks the frame loop. |
 
 ## 3. AI requirements
@@ -74,8 +74,8 @@ cannot bypass.
 |---|---|
 | T1 | Engine: Godot 4.7.2 (Forward+, Metal on macOS). Python 3.13 backend. |
 | T2 | Godot ↔ backend over loopback HTTP/JSON; Godot launches and supervises the backend process and shuts it down on exit. |
-| T3 | Export: standalone macOS `.app` containing the Godot game and a PyInstaller-built backend; model either embedded or installed into Application Support by a documented script. |
-| T4 | Automated tests: pytest (engine, AI nodes, retrieval, validation, server API, end-to-end playthrough via API, optional live-model tests); Godot headless tests; automated in-engine playthrough that captures screenshots. |
+| T3 | Export: standalone macOS `.app` containing the Godot game, a PyInstaller-built backend and the embedded GGUF model (`Contents/Resources/models`); an Application Support model directory is also searched. |
+| T4 | Automated tests: pytest (engine, AI nodes with a scripted fake LLM, retrieval, validation, server API, end-to-end playthrough via API, differential tests against the Dafny model); Godot headless tests; automated in-engine playthrough with the real model that captures screenshots. Live-model behaviour is measured by `eval/` rather than by pass/fail unit tests. |
 | T5 | Experiments reproducible from `eval/` scripts with datasets and raw results committed. |
 | T6 | No secrets, caches, virtualenvs or model weights in git. |
 

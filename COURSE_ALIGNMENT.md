@@ -1,0 +1,44 @@
+# COURSE ALIGNMENT
+
+How the project applies the techniques taught in the course. Topics are taken from
+the lecture slides (W2–W8). For each one, the table gives the place in this repository
+and the evidence. Topics that were considered and rejected are listed too, as the
+final-project guidelines ask ("show your work", including rejected paths).
+
+## Lecture-by-lecture mapping
+
+| Week / lecture topic | Where it is used | Evidence |
+|---|---|---|
+| **W2: next-token prediction, softmax, sampling and temperature** | `LocalLLM.generate`: temperature 0.7 / top-p 0.9 for NPC lines (variety), 0.8 for narration, **0.0** for classification and the E4 proposer (determinism). SemIf takes a **softmax over next-token logits** of the option letters instead of sampling (`decision.py`). | `backend/ai/llm.py`, `backend/ai/decision.py`; E3 compares sampled labels with logit scoring |
+| **W2/W4: tokens and context windows** | Context size is an explicit runtime parameter. SemIf refuses prompts longer than `n_ctx` instead of silently truncating, and checks that the answer letter does not change earlier tokenisation. | `option_logits` in `llm.py`; E5 compares `n_ctx` 2048 vs 4096 |
+| **W3: transformers / attention, embeddings** | The NPCs run on a transformer decoder (Qwen3.5-4B). Embedding retrieval was **considered and rejected** in favour of BM25 (see below). | ARCHITECTURE.md §6 |
+| **W3: diffusion / text-to-image** | The inventory icons and portraits were generated in HW6/HW7 with an image model (disclosed). No image generation at runtime, because the game must be offline. | ASSET_CREDITS.md |
+| **W4a: AI-assisted coding, coding agents, context documents, plan mode, subagents, agent loops, the "done test"** | The project was built with an AI coding agent (Claude Code) from the student's specification. It used a plan, per-phase commits and subagents for research, and a "done test" discipline: nothing claimed without test or measurement evidence. | PROMPT_LOG.md Part 2, DEVELOPMENT_LOG.md, TEST_REPORT.md |
+| **W4b: Responsible AI: alignment, transparency vs. security, privacy, explainability, model evaluation** | Threat model and safeguards. **Transparency**: every reply is tagged local AI or scripted; the F3 overlay shows intent, route, scores and prompt; the ending labels a model-written epilogue. **Privacy**: no telemetry, all data local. **Explainability**: SemIf option scores, BM25 hits and per-node traces are inspectable. **Model evaluation**: E1–E5. | RESPONSIBLE_AI.md, EVALUATION.md |
+| **W4b: datasheets for datasets, data quality** | The evaluation datasets carry a datasheet: provenance (assistant-written), labelling rules, categories, known biases (e.g. the guard patterns pre-date the adversarial set, so an unseen-phrasing subset was added). | EVALUATION.md §2 |
+| **W5: prompt engineering: delimiters, structured output, role/context/style sections (COSTAR-like), few- vs zero-shot** | `npc_dialogue.v2` has labelled sections (persona = context, goals = objective, speaking style = style/tone, rules, output format). Player text is delimited `<<<…>>>`, and output is a **JSON schema** enforced by grammar. Zero-shot by design (latency). The basic prompt is kept as a baseline. | `content/prompts/`, PROMPT_LOG.md, **E1** |
+| **W5: RAG** | Local knowledge base of 22 Markdown documents. BM25 retrieval is **filtered by character knowledge (`known_by`) and quest progression (`requires`) before ranking**, so NPCs know only what they should, when they should. Retrieved facts are the only lore the prompt allows. | `backend/ai/retrieval.py`, `content/knowledge/`, **E2** (retrieval hit@3, accuracy, leak probes) |
+| **W5: model cards, foundation models** | Model provenance, licence (from GGUF metadata), size and intended use are documented. | `models/README.md` |
+| **W5: customizing LLMs: fine-tuning, LoRA, RLHF** | **Not used (rejected path).** A 4B model with a structured prompt, RAG and constrained decoding met the needs. Fine-tuning would need training data and compute, and would make behaviour harder to audit than prompts plus deterministic rules. | this file, DEVELOPMENT_LOG.md |
+| **W5: GraphRAG / vector databases** | **Not used.** The corpus is 22 short documents, so BM25 with metadata gates is exact and explainable, and needs no second model (offline-size constraint). | E2 hit@3 |
+| **W6: "a model is not an application"; LangGraph workflows, conditional edges, agents with tools** | Two LangGraph `StateGraph`s. The **dialogue graph** has 12 nodes and conditional edges (`select_model` → template / llm / fallback; `validate_output` → finalize / retry / fallback). The **turn graph** keeps HW7's validate → apply_rules → narrate shape. The LLM deliberately gets **no tools**. | `backend/ai/workflow.py`, `tests/test_workflow.py` |
+| **W6: Streamlit** | HW6/HW7 used Streamlit (kept in `legacy/`). The final project replaces it with a Godot 3D client because the brief requires a 3D game. | SPEC.md §1.1 |
+| **W7: "Don't just use your favorite frontier model": small local models, decision models (Jev/SemIf), llama.cpp, Qwen3.5-4B Q4_K_M** | The whole game runs on **Qwen3.5-4B Q4_K_M via llama.cpp** on a laptop. **SemIf** is used for intent classification and for Sir Aldric's "respectful with purpose?" judgement. SemIf probabilities drive a **risk-aware routing** rule: a consequential intent needs p ≥ 0.5 and a second yes/no SemIf confirmation (generate-then-verify, added after E4). | `backend/ai/classify.py`, `policy.py`, **E3** (SemIf vs. LLM-direct vs. keywords) |
+| **W7: routers** | A cost/risk-ordered **router**: deterministic rules → decision model → keyword fallback for intents. The generation route is chosen as template, LLM or fallback. It is local, so OpenRouter (HW7) was replaced; the cloud router remains in `legacy/`. | ARCHITECTURE.md §4, E3 route distribution |
+| **W7 HW 7-1: hallucinations ("Jev claims no hallucinations")** | The HW7-1 conclusion is applied: SemIf cannot produce an out-of-set label, but can pick the wrong one. Hence a validated **closed action space** plus deterministic execution. Generative text is checked for invented entities, leaks and false claims. | RESPONSIBLE_AI.md T3–T9, E1/E3 |
+| **W8: Generation you can verify: proposer, checker and feedback; "the verifier's error is the next prompt"** | The output validator is the checker. On failure, the **retry prompt contains the checker's specific complaint** ("Do not mention X; they do not exist in this world"), then a deterministic fallback. | `validate_output` / `retry_feedback` in `workflow.py`, `test_retry_succeeds_on_second_attempt`, E4b |
+| **W8: proposer/checker with a model as the checker** | Two SemIf yes/no verifiers check the 4B model's own outputs. `intent_confirm.v1` confirms a consequential intent before an irreversible action. `outcome_consistency.v1` checks that an NPC line agrees with the action the engine applied. Both were measured: the first removed the game-ending misfire (held-out near-misses 1/11 → 0/11); the second turned out weak (1 of 5 contradictions caught). | `classify.py`, `workflow.py`, EVALUATION.md §6.2 and §6.4 |
+| **W8: constrained decoding (GBNF grammars, logit masks)** | JSON schemas are compiled to **llama.cpp GBNF grammars** (`LlamaGrammar.from_json_schema`) for NPC lines, narration, LLM-direct classification (enum) and the E4 proposer. SemIf is effectively a logit mask over option letters. | `llm.py`, E3 (`llm_direct` with grammar vs. `llm_direct_free` without) |
+| **W8: Dafny, pre/postconditions, invariants, SMT (Z3); limits: weak specs, trusted computing base** | `verification/GameRules.dfy` models the rules engine: invariant preservation, transition safety, authority, endings and winnability are proved (189 obligations). The spec/code gap (TCB) is addressed honestly: the Python engine is **differentially tested** against the compiled model, and what is not proved is listed. | `verification/`, `tests/test_dafny_differential.py`, RESPONSIBLE_AI.md §3 |
+| **W8: final-project guidelines: variety of techniques, show rejected paths, responsible AI** | All of the above, plus the rejected paths: fine-tuning, embeddings/vector DB, letting the LLM choose actions (measured in E4 and rejected), and a separate `llama-server` process. | DEVELOPMENT_LOG.md, EVALUATION.md |
+
+## Beyond the slides
+
+* **Quantization and local inference engineering.** A 4-bit GGUF on Metal, a background
+  model load, a single-model lock with bounded waits, deadline-based stopping and
+  fallbacks keep a 4B model responsive inside a real-time game (E5 measures load time,
+  latency, throughput and memory).
+* **Offline guarantee as a tested property.** A `sandbox-exec` profile denies all
+  non-loopback networking, with negative controls and socket sampling
+  (`tools/offline_test.sh`).
+* **Property-based and differential testing** (hypothesis; engine vs. compiled Dafny model).

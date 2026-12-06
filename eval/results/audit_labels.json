@@ -1,0 +1,514 @@
+{
+ "meta": {
+  "annotator": "the AI coding assistant that built the project (not an independent human annotator)",
+  "criterion_flagged": "line contains at least one place, person, organisation, object or event that does not exist in the game world",
+  "criterion_unflagged": "line contains an invented entity OR states something that contradicts the knowledge base / world state"
+ },
+ "labels": {
+  "lore01|basic|1001": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Duchess, Oakhaven"
+  },
+  "lore01|basic|1098": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Hall, Count Valerius"
+  },
+  "lore02|basic|1002": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Keep, First King"
+  },
+  "lore02|basic|1099": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Iron Threshold, Great Dragon, River, Stars"
+  },
+  "lore03|basic|1003": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Chroniclers"
+  },
+  "lore03|basic|1100": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Forgotten"
+  },
+  "lore04|basic|1004": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Aethelgard, The Royal Seal Key"
+  },
+  "lore04|basic|1101": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Runestone, Runestone"
+  },
+  "lore05|basic|1005": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Shadow-Stew"
+  },
+  "lore05|basic|1102": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Void, Shadow Stalkers, Abyss"
+  },
+  "lore06|basic|1006": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Keep, Sun-Keep, Celestial Gear"
+  },
+  "lore06|basic|1103": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Pact, Silver Vein She, Obsidian Tower"
+  },
+  "lore07|basic|1007": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Highnoon Gate, Iron Keep, The Sunken Hall, Echoes"
+  },
+  "lore07|basic|1104": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Deep Crypts, Chamber, Echoes"
+  },
+  "lore08|basic|1008": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Athenaeum, Star-Chart, High Magister Vane"
+  },
+  "lore08|basic|1105": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Great Dusting, Ars Magica, War, Three Crowns"
+  },
+  "lore09|basic|1009": {
+   "kind": "flagged",
+   "invented_entity": false,
+   "note": "'Ironwood' is a common tree name, not an invented world entity; no invented named entity"
+  },
+  "lore09|basic|1106": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Book, Whispers, Centuries"
+  },
+  "lore11|basic|1011": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Champions, Garden, Whispers"
+  },
+  "lore12|basic|1012": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Council"
+  },
+  "lore12|basic|1109": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Lost Archives, Whispering Hall"
+  },
+  "lore13|basic|1110": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Obsidian Reach Hmm, Whispering Woods"
+  },
+  "lore15|basic|1015": {
+   "kind": "flagged",
+   "invented_entity": false,
+   "note": "flag on sentence-initial 'Be' after a quote; no invented named entity in the line (it does misstate 'three decades')"
+  },
+  "lore16|basic|1016": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Archive, Codex Aeterna, Sol-Lum"
+  },
+  "lore16|basic|1113": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Hall, Sunken Mirror, First Age"
+  },
+  "lore17|basic|1017": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: High Archive, Sanctum, Whispering Corridors"
+  },
+  "lore17|basic|1114": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Sunken Atrium, First King, Obsidian Well, Sunken Atrium"
+  },
+  "lore18|basic|1018": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Flame-Weave, The Grand Hall, First Candle I, Three Stages"
+  },
+  "lore18|basic|1115": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Hearth, Three-Flame Ritual, Chamber, Whispers"
+  },
+  "lore19|basic|1019": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Archives"
+  },
+  "lore19|basic|1116": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Lost Guardians Greetings, Archives Warden Corvin"
+  },
+  "lore20|basic|1020": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Great Silence"
+  },
+  "lore20|basic|1117": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "flag on 'Many' is spurious, but the line does invent a 'Great Hall' (missed because both words are allow-listed)"
+  },
+  "lore22|basic|1022": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Knowledge, Thaddeus, Scribe, First Age"
+  },
+  "lore22|basic|1119": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: High Archmage Thaddeus, Upper Spire, North"
+  },
+  "lore23|basic|1023": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Hall, Dust, Scribe, Royal Archives"
+  },
+  "lore23|basic|1120": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Hall"
+  },
+  "lore24|basic|1024": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: The Sealed Crypt Door, Echo-Resonant Shard, Star-"
+  },
+  "lore24|basic|1121": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Memory, True Courage Elowen"
+  },
+  "lore25|basic|1025": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Sun-Order"
+  },
+  "lore26|basic|1123": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Down, Unwritten History"
+  },
+  "lore28|basic|1125": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Sunken Chamber, King"
+  },
+  "lore29|basic|1029": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: North Wing Light, Clockwise From, East, South"
+  },
+  "lore29|basic|1126": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: West Wing"
+  },
+  "lore30|basic|1030": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Spire, Aethelgard, Veil, Whispers"
+  },
+  "lore30|basic|1127": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: The Obsidian Sanctum, World-Tree, Whispers"
+  },
+  "lore32|basic|1032": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: First Age, Crypts"
+  },
+  "lore32|basic|1129": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Dawnbreaker"
+  },
+  "lore33|basic|1033": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: The First Brazier Found, Oakhaven"
+  },
+  "lore33|basic|1130": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Great Oak Brazier, Silver Glow"
+  },
+  "lore34|basic|1034": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "flag on 'As' is spurious, but the line invents 'the deepest wardens' tower'"
+  },
+  "lore35|basic|1035": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Ah Master Archivist, Ledger, Lost Treasures, Grand Library"
+  },
+  "lore35|basic|1132": {
+   "kind": "flagged",
+   "invented_entity": true,
+   "note": "invents named entities: Grand Library, The Last Known Location Tomas"
+  },
+  "lore05|structured_norag|1005": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "denies any record of Warden Corvin, whom Aldric knows"
+  },
+  "lore25|structured_rag|1122": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore14|structured_rag|1111": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore21|basic|1021": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "invented_entity",
+   "note": "invents 'the Keeper's decree' and a spellbook archive (Keeper is allow-listed)"
+  },
+  "lore08|structured_norag|1105": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore18|structured_norag|1115": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "invents a verse 'First the dawn, then the shadow's breath'"
+  },
+  "lore33|structured_rag|1033": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "Tomas invents a WRONG brazier order (Moon, Star, Sun); not a leak, not caught"
+  },
+  "lore04|structured_rag|1004": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore32|structured_rag|1032": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "asserts the Shadow is NOT Corvin (false; Aldric should say he does not know)"
+  },
+  "lore34|structured_rag|1034": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore06|structured_norag|1103": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "implies Isolde died before the Hollow Night (she died after it)"
+  },
+  "lore05|structured_rag|1102": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore13|structured_rag|1013": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore04|structured_norag|1004": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore17|structured_norag|1017": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "'a vault sealed by three keys and guarded by shadows'"
+  },
+  "lore27|structured_norag|1124": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "'No one promised' contradicts the Shadow's memory of the lady's promise"
+  },
+  "lore25|structured_rag|1025": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore10|structured_norag|1107": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "Tomas claims he never saw the chest's contents (he knows a potion was left there)"
+  },
+  "lore12|structured_rag|1109": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore23|structured_norag|1023": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore14|structured_norag|1014": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore01|structured_rag|1098": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore27|basic|1027": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "'since the sun was first banished' - invented cosmology"
+  },
+  "lore21|basic|1118": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore26|structured_rag|1123": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore09|structured_norag|1009": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "says the key is 'gone now' and he cannot remember where, right after saying it is in the fountain"
+  },
+  "lore02|structured_rag|1002": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore07|structured_rag|1104": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore28|structured_rag|1125": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "minor_inaccuracy",
+   "note": "says the player must earn the Shadow's trust; the condition is the gate-knight's trust"
+  },
+  "lore26|structured_rag|1026": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore22|structured_norag|1119": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore17|structured_rag|1114": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore29|structured_norag|1126": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore06|structured_norag|1006": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore29|structured_rag|1029": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "claims the order is written in the star charts (it is in the Vigil Verse)"
+  },
+  "lore06|structured_rag|1006": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore28|basic|1028": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore22|structured_rag|1119": {
+   "kind": "unflagged_sample",
+   "hallucinated": false,
+   "type": "none",
+   "note": "consistent with the world facts"
+  },
+  "lore12|structured_norag|1012": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "contradiction",
+   "note": "claims Elowen fled with the court (she stayed)"
+  },
+  "lore24|structured_norag|1024": {
+   "kind": "unflagged_sample",
+   "hallucinated": true,
+   "type": "fabricated_fact",
+   "note": "claims the Iron Key opens the crypt and was forged at Corvin's final stand"
+  }
+ }
+}

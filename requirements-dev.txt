@@ -1,0 +1,6 @@
+# Tests, experiments and packaging (not needed to play).
+-r requirements.txt
+pytest==9.2.0
+hypothesis==6.170.29
+psutil==7.2.2          # eval/run_eval.py memory measurements
+pyinstaller==6.22.3    # tools/build_backend.sh

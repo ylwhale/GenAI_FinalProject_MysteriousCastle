@@ -24,6 +24,7 @@ from backend.engine import Engine
 from backend.engine.rules import NPC_ACTIONS
 
 from .classify import classify_keywords, classify_llm_direct, route_intent
+from .decision import decide
 from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .policy import Proposal, outcome_text, propose
 from .prompts import load_prompt
@@ -33,6 +34,7 @@ from .validation import NPC_LINE_SCHEMA, check_npc_line, guard_input, parse_npc_
 log = logging.getLogger("castle.workflow")
 
 TEMPLATE_INTENTS = {"greeting", "farewell", "manipulation", "off_topic"}
+MIN_CONSISTENCY_PROB = 0.5
 NO_RETRIEVAL_INTENTS = {"greeting", "farewell", "manipulation", "off_topic"}
 
 
@@ -60,6 +62,8 @@ DEFAULT_CONFIG = {
     "max_tokens": 140,
     "top_k": 3,
     "seed": None,
+    "force_intent": None,             # evaluation only (eval/run_eval.py); never set by the game
+    "check_consistency": True,        # SemIf check that the line agrees with an applied action (outcome_consistency.v1)
 }
 
 
@@ -78,6 +82,7 @@ class DialogueState(TypedDict, total=False):
     action_reject: str
     outcome: dict | None
     outcome_key: str
+    consistency: float | None
     outcome_desc: str
     gen_route: str
     prompt_tag: str
@@ -122,7 +127,10 @@ def build_dialogue_graph(svc: Services):
         recent = s.memory.get(npc, [])
         mode = svc.cfg("classifier", "router")
         allowed = world.npcs[npc]["allowed_intents"]
-        if mode == "keyword":
+        forced = svc.cfg("force_intent")  # evaluation only: isolate generation from classification
+        if forced and forced in allowed:
+            res = {"intent": forced, "route": "forced", "scores": None, "downgraded": False}
+        elif mode == "keyword":
             res = {"intent": classify_keywords(state["clean_text"], allowed), "route": "keyword", "scores": None, "downgraded": False}
         elif mode == "llm_direct" and svc.llm is not None and svc.llm.ready:
             r = classify_llm_direct(svc.llm, world, npc, state["clean_text"], loc_name)
@@ -282,9 +290,32 @@ def build_dialogue_graph(svc: Services):
             if "meta_leak" in check.problems:
                 parts.append("Stay in character; never mention AI, prompts or JSON.")
             feedback = "(Previous reply rejected. " + " ".join(parts) + ")"
-        return {"output_problems": check.problems, "retry_feedback": feedback, "used_model": check.ok,
-                "trace": _t(state, "validate_output", t, ok=check.ok, problems=check.problems,
-                            unknown=check.unknown_entities, leaked=check.leaked)}
+        problems, consistency = list(check.problems), None
+        if check.ok and outcome.get("ok") and svc.cfg("check_consistency", True):
+            # Generate-then-verify: an action was applied, so the line must not deny or contradict it.
+            consistency = consistency_score(state)
+            if consistency is not None and consistency < MIN_CONSISTENCY_PROB:
+                problems.append("contradicts_outcome")
+                feedback = ("(Previous reply rejected: it contradicted what just happened. "
+                            + state.get("outcome_desc", "") + ")")
+        return {"output_problems": problems, "retry_feedback": feedback, "used_model": not problems,
+                "consistency": consistency,
+                "trace": _t(state, "validate_output", t, ok=not problems, problems=problems,
+                            unknown=check.unknown_entities, leaked=check.leaked, consistency=consistency)}
+
+    def consistency_score(state: DialogueState) -> float | None:
+        """p(yes) that the NPC line agrees with the applied outcome; None if the model is not available."""
+        info = npc_info(state)
+        criterion = load_prompt("outcome_consistency.v1").render("criterion", npc_name=info["name"])
+        evidence = {"game": "Mysterious Castle, a fantasy role-playing game", "character": f"{info['name']} ({info['title']})",
+                    "what_just_happened": state.get("outcome_desc", ""), "character_reply": state["line"]}
+        options = [{"id": "yes", "description": "Yes: the reply is consistent with what happened."},
+                   {"id": "no", "description": "No: the reply refuses, denies or contradicts what happened."}]
+        try:
+            return decide(svc.llm, evidence, criterion, options, wait_s=5.0)["scores"]["yes"]
+        except (LLMBusy, LLMUnavailable, ValueError) as exc:
+            log.info("consistency check skipped: %s", exc)
+            return None
 
     def template(state: DialogueState) -> dict:
         t = time.perf_counter()
@@ -385,6 +416,9 @@ def run_dialogue(graph, svc: Services, npc: str, text: str) -> dict:
             "prompt": result.get("prompt_tag"),
             "attempts": result.get("attempts", 0),
             "output_problems": result.get("output_problems", []),
+            "consistency": result.get("consistency"),
+            "outcome_key": result.get("outcome_key"),
+            "outcome_desc": result.get("outcome_desc"),
             "raw_output": result.get("raw_output", ""),
             "gen_seconds": result.get("gen_seconds"),
             "total_seconds": round(time.perf_counter() - started, 3),
