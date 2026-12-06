@@ -11,7 +11,8 @@ const NOTE_TEXT := {
 
 
 func show_journal(state: Dictionary) -> void:
-	title.text = "Journal - The Shadow Beneath"
+	var who := str(state.get("player_name", ""))
+	title.text = ("Journal of " + who if who != "" else "Journal") + "  -  The Shadow Beneath"
 	clear_content()
 	label("Quest", 22, UITheme.GOLD)
 	for entry in state.get("journal", []):

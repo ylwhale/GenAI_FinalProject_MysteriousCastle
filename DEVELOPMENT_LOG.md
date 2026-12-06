@@ -140,6 +140,76 @@ still invented events. Both texts were changed so that the facts no longer come 
 * Earlier experiments now pin off the safeguards added after they ran, so a re-run measures the
   reported configuration (`PRE_CONSISTENCY`, `PRE_ACTION_SENTENCE` in `eval/run_eval.py`).
 
+## Phase 8: Final improvements: controls, player name, clickable NPCs, epilogue v3
+
+The last request asked for conventional 3D-RPG controls, a chosen player name, clickable
+NPCs with a fuller dialogue panel, and fixing the epilogue's remaining lore error, measured
+on new test histories. Existing experiments were not changed; new results are reported
+separately (EVALUATION.md §6.7–6.8).
+
+* **Epilogue v3 (commit `0e04653`).** The prompt now states how things stand at the end, and
+  retrieved facts with "still", "remains", "to this day" or "now" are dropped for peaceful and
+  combat endings. A check
+  rejects closings that keep the Shadow guarding after it was freed or destroyed. Six new
+  histories were committed before v3 ran on them (`0004c86`). Three blind AI annotators then
+  labelled v2 and v3 (§6.7): event errors 17/24 → 1/24.
+* **Player name (backend in `0e04653`, client in this commit).** The name is validated in
+  `engine/names.py` plus the injection guard, stored in `GameState` and saves (old saves still
+  load), and offered to the model only through new prompt versions. A default-name game still
+  renders the evaluated prompts byte for byte. The client has a naming screen and shows the
+  name in the HUD, inventory, journal, conversation log, save slots and ending.
+* **Movement and camera (`player.gd`).** The existing controller was kept: camera-relative
+  movement, run, jump, smooth turning, spring-arm camera. It was extended rather than
+  rewritten. The cursor is now visible during play: holding the right mouse button captures
+  it to turn the camera, and releasing puts it back where it was. The wheel zooms. Left click
+  no longer attacks (F only), because it now selects characters.
+* **Clickable NPCs (`game.gd`, `npc.gd`).** A camera ray selects a character, so walls and
+  closed doors occlude. Hovering gives a rim glow, a larger name tag and a hand cursor.
+  * A click on a character in reach (same radius and line-of-sight rule as [E]) opens the
+    conversation.
+  * Otherwise the player walks along a path on a `NavigationMesh` baked at runtime from the
+    static colliders, including the closed doors' blockers, and the conversation opens on
+    arrival. The mesh is rebaked whenever the mirrored state opens or closes a door.
+  * A click whose path would end out of reach (behind a locked door) is refused with a
+    message. Any movement key, jump, panel or death cancels the walk.
+  * [E] now also needs line of sight to a character.
+* **Dialogue panel (`dialogue_ui.gd`).** The panel shows a live portrait (a second camera in a
+  `SubViewport` sharing the world, framing the speaker's face; it renders only while the panel
+  is open), the speaker's name, a log with the player's name, Send and Close buttons, editable
+  suggestions and the thinking indicator. Esc is handled before the GUI, so it also closes
+  the panel when the text box has focus.
+* **Greetings are generated.** Greeting and farewell turns go to the model with their fixed
+  lines as fallback; manipulation and off-topic refusals stay scripted. The windowed input
+  test showed why: a named player who asked "do you remember my name?" was told "Halt,
+  stranger". `scripted_social=True` restores the old routing, and `run_eval.py` pins it for
+  E1–E6.
+* **Tests.**
+  * New pytest tests for names, saves and greetings.
+  * 52 new headless Godot checks: movement physics through the input map, wall and door
+    collision with jumps, picking and occlusion, the navigation path before and after a door
+    opens, cancel by key, the dialogue panel, and the name.
+  * A windowed input test (`godot/tests/input_test.gd`) drives the real window with
+    synthesized key, mouse and text events against the real backend and model.
+  * E7 runs real-model conversations with chosen, adversarial and default names.
+* **Code review of this phase.** Four reviewers (navigation, UI, security, backend) each had an
+  independent verifier that tried to reproduce every finding.
+  * Of 28 findings, 19 were confirmed: 17 distinct, because two were found twice. Sixteen were
+    fixed with regression tests; they are the review rows in the table below.
+  * One was documented instead of fixed: epilogue v3's present-tense filter is a keyword filter
+    and lets other present-tense facts through. Changing it would tune it on the held-out E6b
+    histories (EVALUATION.md §6.7).
+  * Rejected findings:
+    * homoglyph and fullwidth forms of reserved names, and blank-looking Hangul-filler names
+      (cosmetic, visible only to the player who typed them; listed under limitations);
+    * two claims about the E6b analysis (the reported 15/24 holds under its definition);
+    * over-rejection by `SHADOW_PERSISTS` (an accepted trade-off that falls back to correct
+      scripted text);
+    * a stale name after a failed load (a new game takes the last name typed);
+    * the focus-out case for the camera drag. It was not reproducible on macOS; a small
+      guard was added anyway.
+  * The regression tests were checked against the code with the fixes reverted: the pause and
+    table-top checks fail there and pass with the fixes.
+
 ## Problems encountered and how they were solved
 
 | Problem | Cause | Fix |
@@ -165,7 +235,29 @@ still invented events. Both texts were changed so that the facts no longer come 
 | A secret split across the fixed sentence and the follow-up passed | Only the follow-up was checked for secrets | The whole line is checked for secrets the fixed sentence does not state on its own (review 3) |
 | Follow-up prompt said "Say that you give it." and "do not repeat it" | The v2 outcome instruction was reused verbatim | `_outcome_fact` removes the generator instructions; also in the contradiction-retry feedback (reviews 2–3) |
 | Epilogue framing checks let contradictions through ("The curse was finally lifted" in a defeat, "Without mercy you destroyed the Shadow" in a peaceful ending) and rejected true lines ("No dawn came", "without a single blow being struck") | Fixed back-to-back word patterns, no negation or subject scope | Patterns allow adverbs and auxiliaries; negation scoped to the clause and not across a subject; per-ending rule and retrieval without Isolde/rune facts; probe tables of 80+ framings from the reviews (reviews 1–3) |
+| `test_client.gd` failed to compile after adding typed `Player`/`NPC` variables | In `-s` mode the test script is compiled before the autoloads exist, and `player.gd` refers to `Settings` | The test uses untyped references to game objects |
+| Esc did not close the conversation while typing | The focused `LineEdit` consumed Esc before `_unhandled_key_input` | The panel handles Esc in `_input`, before the GUI; tested headless and in the window |
+| Path queries right after a door opened still saw the closed door | The navigation map uses a rebaked mesh only after it syncs, about 12 physics frames later | `nav_synced()` waits 20 physics frames; a click in that window is queued and replayed; tested |
+| Hover highlight turned a character into a flat yellow silhouette | Additive unshaded overlay on the whole mesh | Rim-light overlay shader (Fresnel term), checked in a screenshot |
+| Dialogue portrait showed only the top of the helmet | Camera too close and too high for the chibi proportions | Camera lower (72 % of head height), 1.7 m away, FOV 36°; checked in a screenshot |
+| A named player asking "do you remember my name?" was called "stranger" | Greeting intents always used the scripted first-meeting line | Greetings and farewells are generated, with the fixed line as fallback; tests; earlier experiments pin the old routing |
+| Toast messages could swallow clicks on characters behind them | `PanelContainer` stops mouse events by default | Toasts and HUD bars ignore the mouse |
 | E4d showed only one of the three sentence variants per outcome | The variant is chosen by engine turn, equal for every item at a state | Evaluation-only `action_variant` offset per seed; `action_extra.jsonl` adds the two missing outcome states (review 2) |
+| NPCs wrote "I do not recall, <Мира>." in E7 (5/118 lines, all for the Cyrillic name) | The model copied the prompt's `<<<…>>>` delimiter around the name; the output validator does not look for it | `strip_delimiters` removes angle-bracket wrappers and loose markers from every generated line, area introduction and epilogue framing; regression tests; E7 reported as measured before the fix |
+| A name with ’ or a digit ("O’Brien", "Mira2", "R2D2") was flagged as an unknown entity whenever the NPC used it (review) | The entity check straightens quotes and splits at digits and combining marks; the known-name set held only the raw name | `names_with_player` also adds the name as the check sees it; tests for five such names |
+| "Zoë, listen: the gate is shut." rejected as `wrong_speaker` (review) | With the name registered, the comma branch of the speaker-label rule took the vocative for a label | A head that is the player's name is not a label; "Zoë: …" is still caught |
+| A player called "Rune" had every combat and defeat epilogue framing rejected (review) | `\brune\b` in the ending checks; also "Take this to heart, Rune." read as giving the Rune | The player's name is masked before the content checks, except after an article ("the Rune"), so the item is still caught |
+| A hand-edited save could carry a name the naming screen refuses (review) | Loading re-checked only the character rules, not the injection guard | `Backend.load` and the save list run the full name check again |
+| A reply from a closed conversation appeared in the next one, even under another character's name (review) | Replies were not tied to the conversation they belonged to | A conversation counter; stale replies only update the state |
+| Pausing during a click-walk left the path; after Resume the player walked on alone (review) | The paused tree never ran the player's own cancel | Any control lock stops the path and drops a queued click |
+| After a refused name, typing on the naming screen did nothing (review) | Enter ends LineEdit editing in Godot 4.7 | Focus and `edit()` again after the message; checked in the windowed input test |
+| Autoplay waited forever on the naming screen when the name check failed (review) | The scripted run had no failure path | A scripted run starts with the default name; the input test has a 20 s fallback |
+| Back on the naming screen needed two Esc presses; Tab reached the hidden menu buttons (review) | The LineEdit takes the first Esc; menu buttons stayed focusable | Esc handled in `_input`; menu buttons unfocusable while the screen is open |
+| A 24-character name pushed the HUD off screen (review) | Unclipped label in a growing column | Clip with an ellipsis, smaller font for long names; client check with a Latin and a CJK name |
+| From close up the portrait showed the player's back (review) | The portrait camera stands between the character and the player | The player's meshes are on render layer 2, which the portrait camera skips |
+| Clicking a character from a table top said "no open way" (review) | The path started on the table's navmesh island | Plan from the character back to the floor beside the player, only when the player stands clearly above it and right next to it |
+| A refused or failed area change during a click-walk looped (review); the cursor came back in the wrong place after a look on a scaled window (review); the hand cursor survived F9 (review) | Walk not cancelled; `Input.warp_mouse` with viewport coordinates; global cursor state | Cancel the walk; `Viewport.warp_mouse`; reset the cursor on scene change and start |
+| The hover glow turned the character beige instead of outlining it | Even a moderate rim term at normal viewing angles is large next to the dark base colours | The glow only starts near edge-on surfaces (`smoothstep`), found in a diagnostic render |
 
 ## Deviations from the original plan (documented, not hidden)
 

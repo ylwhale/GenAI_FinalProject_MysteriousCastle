@@ -9,6 +9,7 @@ import re
 import time
 from pathlib import Path
 
+from .names import DEFAULT_PLAYER_NAME, name_problem
 from .rules import check_invariants
 from .state import GameState
 
@@ -109,6 +110,9 @@ def list_saves(data_dir: Path) -> list[dict]:
             try:
                 record = json.loads(path.read_text(encoding="utf-8"))
                 entry.update({"saved_at": record.get("saved_at"), "location": record.get("location"), "turn": record.get("turn")})
+                name = (record.get("state") or {}).get("player_name", DEFAULT_PLAYER_NAME)
+                # Shown in the slot list only; the full validation happens when the save is loaded.
+                entry["player_name"] = name if isinstance(name, str) and not name_problem(name) else DEFAULT_PLAYER_NAME
             except Exception:
                 entry["corrupted"] = True
         result.append(entry)

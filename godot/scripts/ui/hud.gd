@@ -3,6 +3,7 @@ extends Control
 ## Objective, health, interaction prompt, toasts, narration, AI status, debug overlay.
 
 var location_label: Label
+var name_label: Label
 var objective_label: Label
 var health_bar: ProgressBar
 var health_text: Label
@@ -41,23 +42,33 @@ func _init() -> void:
 	tr.offset_right = -28
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tr)
+	name_label = UITheme.title_label("", 26)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	# A 24-character name must not widen the column past the screen edge (found in review): trim with "…".
+	name_label.clip_text = true
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.custom_minimum_size = Vector2(300, 0)
+	tr.add_child(name_label)
 	health_text = Label.new()
 	health_text.text = "Health"
 	health_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tr.add_child(health_text)
 	health_bar = ProgressBar.new()
+	health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	health_bar.custom_minimum_size = Vector2(300, 18)
 	health_bar.max_value = 100
 	health_bar.value = 100
 	health_bar.show_percentage = false
 	tr.add_child(health_bar)
 	shadow_box = VBoxContainer.new()
+	shadow_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sl := Label.new()
 	sl.text = "The Shadow"
 	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	sl.add_theme_color_override("font_color", UITheme.VIOLET)
 	shadow_box.add_child(sl)
 	shadow_bar = ProgressBar.new()
+	shadow_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow_bar.custom_minimum_size = Vector2(300, 14)
 	shadow_bar.max_value = 60
 	shadow_bar.show_percentage = false
@@ -124,6 +135,8 @@ func _init() -> void:
 
 func update_state(state: Dictionary) -> void:
 	location_label.text = str(state.get("location_name", ""))
+	name_label.text = str(state.get("player_name", ""))
+	name_label.add_theme_font_size_override("font_size", 26 if name_label.text.length() <= 14 else 20)
 	objective_label.text = "Objective: " + str(state.get("objective", ""))
 	var hp: int = int(state.get("health", 100))
 	health_bar.max_value = int(state.get("max_health", 100))
@@ -143,6 +156,7 @@ func toast(text: String, color: Color = UITheme.PARCHMENT, seconds: float = 4.5)
 	if text.strip_edges() == "":
 		return
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE  # clicks go through to the characters behind
 	panel.add_theme_stylebox_override("panel", UITheme.panel_box(0.82))
 	var l := Label.new()
 	l.text = text

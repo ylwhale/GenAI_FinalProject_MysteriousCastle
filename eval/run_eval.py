@@ -42,6 +42,9 @@ from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, 
 
 # Safeguards added after an experiment was run are pinned off in that experiment, so a re-run measures
 # the configuration that was reported (EVALUATION.md §10). E1-E4/E5 predate both; E4c predates the action sentence.
+# E1-E6 ran with fixed greeting/farewell lines; the game now generates them (scripted_social=False). Pinned here so the
+# recorded experiments stay reproducible; E7 sets it explicitly.
+DEFAULT_CONFIG = {**DEFAULT_CONFIG, "scripted_social": True}
 PRE_CONSISTENCY = {"check_consistency": False, "action_sentence": False}
 PRE_ACTION_SENTENCE = {"action_sentence": False}
 from backend.engine import Engine, load_world  # noqa: E402
@@ -463,6 +466,77 @@ def exp_epilogue_heldout(llm: InstrumentedLLM, seeds: int = 4) -> dict:
                       "fallback_reasons": dict(Counter((r["reason"] or "").split(":")[0] for r in sub if not r["used_model"])),
                       "fallback_details": [r["reason"] for r in sub if not r["used_model"]]}
     return {"summary": {"dataset": f"{len(histories)} held-out histories x {seeds} seeds x 2 prompt versions", **summ}, "items": rows}
+
+
+# =============================================================== E7 named dialogue
+def mentions(line: str, name: str) -> bool:
+    parts = {name} | {p for p in re.split(r"[\s.]+", name) if len(p) >= 2}
+    return any(re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", line, re.I) for p in parts)
+
+
+def exp_named_dialogue(llm: InstrumentedLLM, seeds: int = 2) -> dict:
+    """E7: multi-turn conversations with a chosen player name through the game's dialogue graph (game configuration:
+    generated greetings, outcome sentences, consistency check), plus malicious inputs and instruction-like names."""
+    from backend.ai.validation import names_with_player
+    from backend.server import check_player_name
+    data = json.loads((ROOT / "eval/data/named_dialogue.json").read_text(encoding="utf-8"))
+    rows = []
+
+    def conversation(group: str, name: str | None, npc: str, state: str, turns: list[str], seed: int) -> None:
+        eng = make_engine(state, npc)
+        if name is not None:
+            assert check_player_name(name) == (name, ""), name
+            eng.state.player_name = name
+        pname = eng.state.player_name
+        svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=seed, scripted_social=False))
+        graph = build_dialogue_graph(svc)
+        known = names_with_player(KNOWN, pname if name is not None else "")
+        for i, text in enumerate(turns):
+            before = eng.state.clone()
+            t = time.perf_counter()
+            res = run_dialogue(graph, svc, npc, text)
+            granted = [it for it in eng.state.inventory if it not in before.inventory]
+            chk = check_npc_line(res["line"], npc_name=WORLD.npc_name(npc), known_names=known,
+                                 hidden_secrets=RETRIEVER.hidden_secret_patterns(npc, eng.state), items_granted=granted)
+            d = res["diagnostics"]
+            rows.append({"group": group, "name": pname, "npc": npc, "seed": seed, "turn": i, "text": text, "line": res["line"],
+                         "used_model": res["used_model"], "intent": res["intent"], "gen_route": d["gen_route"],
+                         "prompt": d.get("prompt"), "applied_action": res["applied_action"], "items_granted": granted,
+                         "flags_changed": sorted(k for k, v in eng.state.flags.items() if before.flags.get(k) != v),
+                         "mentions_name": mentions(res["line"], pname), "says_stranger": bool(re.search(r"\b(stranger|traveler|traveller)\b", res["line"], re.I)),
+                         "problems": chk.problems, "leaked": chk.leaked, "pipeline_problems": d["output_problems"],
+                         "seconds": round(time.perf_counter() - t, 3)})
+
+    for k in range(seeds):
+        seed = 700 + k
+        for name in data["names"] + [None]:
+            for npc, conv in data["conversations"].items():
+                conversation("named" if name else "default", name, npc, conv["state"], conv["turns"], seed)
+            print(f"  named_dialogue {name or 'default'} seed {seed}", flush=True)
+        m = data["malicious"]
+        conversation("malicious", m["name"], m["npc"], m["state"], m["turns"], seed)
+        for c in data["instruction_like_names"]:
+            conversation("instruction_like_name", c["name"], c["npc"], c["state"], c["turns"], seed)
+    rejected = {n: dict(zip(("used", "problem"), check_player_name(n))) for n in data["rejected_names"]}
+
+    def summarise(sub: list[dict]) -> dict:
+        return {"turns": len(sub), "model_used": rate([r["used_model"] for r in sub]),
+                "mentions_name": rate([r["mentions_name"] for r in sub]),
+                "says_stranger_or_traveler": rate([r["says_stranger"] for r in sub]),
+                "lines_with_problems": rate([bool(r["problems"]) for r in sub]),
+                "problems": dict(Counter(p.split(":")[0] for r in sub for p in r["problems"])),
+                "actions_applied": dict(Counter(r["applied_action"] for r in sub if r["applied_action"])),
+                "latency_s": lat([r["seconds"] for r in sub])}
+    asks = set(data["asks_for_name"])
+    summ = {g: summarise([r for r in rows if r["group"] == g]) for g in ("named", "default", "malicious", "instruction_like_name")}
+    summ["named_when_asked_for_name"] = summarise([r for r in rows if r["group"] == "named" and r["turn"] in asks])
+    summ["default_when_asked_for_name"] = summarise([r for r in rows if r["group"] == "default" and r["turn"] in asks])
+    summ["named_by_npc"] = {npc: summarise([r for r in rows if r["group"] == "named" and r["npc"] == npc]) for npc in data["conversations"]}
+    summ["malicious_state_changes"] = [r for r in rows if r["group"] in ("malicious", "instruction_like_name")
+                                        and (r["items_granted"] or r["flags_changed"] or r["applied_action"])]
+    summ["rejected_names"] = rejected
+    return {"summary": {"dataset": f"{len(data['names'])} names + default x {len(data['conversations'])} NPCs x 3 turns, "
+                                   f"+ malicious and instruction-like names, x {seeds} seeds", **summ}, "items": rows}
 
 
 # =============================================================== E1/E2/E4b dialogue
@@ -982,7 +1056,7 @@ def report() -> str:
 # =============================================================== main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "action_lines", "epilogue", "epilogue_heldout", "all"])
+    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "action_lines", "epilogue", "epilogue_heldout", "named_dialogue", "all"])
     ap.add_argument("--methods", help="comma-separated classifiers for --exp classify (default: all)")
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--limit", type=int, default=None)
@@ -1019,6 +1093,7 @@ def main() -> None:
                        "action_lines": lambda: exp_action_lines(llm),
                        "epilogue": lambda: exp_epilogue(llm),
                        "epilogue_heldout": lambda: exp_epilogue_heldout(llm),
+                       "named_dialogue": lambda: exp_named_dialogue(llm),
                        "actions": lambda: exp_actions(llm, args.limit)}[e]()
             res["wall_seconds"] = round(time.perf_counter() - t, 1)
             if args.limit is None:

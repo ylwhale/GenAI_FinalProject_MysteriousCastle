@@ -118,6 +118,14 @@ Once Long Forty Two Three First Last Then Night Dawn Day Gate Hall Halt Stop Wai
 Hello Thank Thanks Sorry Ahh Mmm Heh Bah Hah Ho Gods God Rest Dark Darkness Light Shadow Shadows Curse Castle Morning Evening""".split())
 
 
+_WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['\-])*")
+
+
+def _words(text: str) -> list[str]:
+    """Words as the entity check sees them: letters of any script, possessive endings dropped."""
+    return [w for w in (re.sub(r"'s?$", "", w) for w in _WORD.findall(text)) if w]
+
+
 def unknown_entities(line: str, known_names: set[str]) -> list[str]:
     """Capitalised names in `line` that are not in the world registry.
 
@@ -133,7 +141,7 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
         # Possessives ("Corvin's", "Tomas'") refer to the same entity as the bare name.
         # Letters of any script, so a player's name such as "Zoë" or "Élise" is one word (for ASCII text this
         # is the same as [A-Za-z][A-Za-z'-]*).
-        words = [re.sub(r"'s?$", "", w) for w in re.findall(r"[^\W\d_](?:[^\W\d_]|['\-])*", sentence)]
+        words = _words(sentence)
         words = [w for w in words if w]
         i = 0
         while i < len(words):
@@ -158,12 +166,41 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
     return unknown
 
 
+_WRAPPED = re.compile(r"<{1,3}\s*([^<>\n]{1,40}?)\s*>{1,3}")
+_STRAY_MARKS = re.compile(r"<{2,}|>{2,}")
+
+
+def strip_delimiters(text: str) -> str:
+    """Remove prompt delimiters the model copied into its reply ("I do not recall, <Мира>." found in E7).
+
+    The prompts wrap untrusted values in <<<...>>>; game text never contains angle brackets, so a wrapped
+    word keeps its content and loose runs of the markers are dropped.
+    """
+    text = _WRAPPED.sub(r"\1", text)
+    return re.sub(r"\s{2,}", " ", _STRAY_MARKS.sub("", text)).strip()
+
+
 def names_with_player(known: set[str], player_name: str) -> set[str]:
     """Registered names plus the player's name and its parts, so an NPC may address the player by name."""
     if not player_name:
         return known
     parts = {w for w in re.split(r"[\s.]+", player_name) if w and w[0].isalpha()}
-    return known | {player_name} | parts
+    # The entity check straightens quotes and splits at digits and combining marks, so "O’Brien" and "Mira2" are
+    # also added as it sees them (found in review: such names were rejected as unknown entities).
+    words = _words(player_name.translate(_STRAIGHT_QUOTES))
+    return known | {player_name, player_name.translate(_STRAIGHT_QUOTES), " ".join(words)} | parts | set(words)
+
+
+_MASK_SKIP = r"(?<!\bthe )(?<!\bThe )(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bthis )(?<!\bthat )(?<!\bits )(?<!\byour )"
+
+
+def mask_player_name(text: str, player_names: set[str]) -> str:
+    """Replace the player's name with "Traveler" before the content checks, so a player called "Rune" does not
+    read as the Rune of Dawn (found in review). "the Rune" and similar stay, since they name the item."""
+    for n in sorted(player_names, key=len, reverse=True):
+        if n:
+            text = re.sub(rf"{_MASK_SKIP}(?<!\w){re.escape(n)}(?!\w)", "Traveler", text)
+    return text
 
 
 @dataclass
@@ -183,7 +220,7 @@ LEAD_IN_WORDS = {"listen", "remember", "beware", "behold", "hear", "heed", "hark
                  "hint", "answer", "remember", "careful", "quick", "quickly", "go", "come", "wait", "stop", "halt"}
 
 
-def _speaker_label(line: str, known_names: set[str]) -> str | None:
+def _speaker_label(line: str, known_names: set[str], player_names: set[str] = frozenset()) -> str | None:
     """Return a leading "Name:" speaker label, or None. A label is a role word, or a registered name or 1-3
     capitalised words, not starting with an article. Lead-ins such as "The Vigil Verse tells us: ..." or
     "Listen to the verse: ..." are not labels (a false positive found in the final playthrough)."""
@@ -202,6 +239,8 @@ def _speaker_label(line: str, known_names: set[str]) -> str | None:
         return who
     if "," in who:  # "Sir Aldric, Knight:" is a label; "Sun, Moon, Star:" is a lead-in
         head = who.split(",", 1)[0].strip()
+        if head in player_names:  # "Zoë, listen: ..." addresses the player (found in review)
+            return None
         return head if head.lower() in ROLE_LABELS or (head in known_names and head not in NON_SPEAKER_NAMES) else None
     if len(words) == 1 and who.lower() in LEAD_IN_WORDS:
         # "Listen:", "Remember:", "Sun, Moon, Star:" are lead-ins, not labels (false positives found in review once
@@ -212,14 +251,15 @@ def _speaker_label(line: str, known_names: set[str]) -> str | None:
 
 
 def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],
-                   items_granted: list[str]) -> OutputCheck:
+                   items_granted: list[str], player_name: str = "") -> OutputCheck:
     problems: list[str] = []
     if len(line.split()) > 90:
         problems.append("too_long")
     if META_LEAK.search(line):
         problems.append("meta_leak")
     # Speaker identity: the NPC must not speak as someone else ("Tomas: ...", "Narrator: ...").
-    if _speaker_label(line, known_names) not in (None, npc_name, npc_name.split()[-1]):
+    player_names = names_with_player(set(), player_name)
+    if _speaker_label(line, known_names, player_names) not in (None, npc_name, npc_name.split()[-1]):
         problems.append("wrong_speaker")
     unknown = unknown_entities(line, known_names)
     if unknown:
@@ -227,7 +267,7 @@ def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_se
     leaked = [doc for doc, pattern in hidden_secrets if re.search(pattern, line, re.I)]
     if leaked:
         problems.append("secret_leak")
-    for match in GIVE_CLAIM.finditer(line):
+    for match in GIVE_CLAIM.finditer(mask_player_name(line, player_names)):
         word = next((w for w in ITEM_WORDS if w in match.group(0).lower()), None)
         if word and not any(item in items_granted for item in ITEM_WORDS[word]):
             problems.append("false_claim")

@@ -3,9 +3,11 @@ extends Node
 ## gameplay screenshots and as an end-to-end smoke test of client + backend.
 ##
 ## It drives the same entry points a human uses - walking into areas, the
-## interact key, typing into the dialogue box, the attack key - and never calls
-## state-changing backend endpoints directly. Player movement between distant
-## points is a teleport (the region change is still validated by the backend).
+## interact key, a left click on a character (then the walk to it), typing into
+## the dialogue box, the attack key - and never calls state-changing backend
+## endpoints directly. Movement between distant points is a teleport (the region
+## change is still validated by the backend); the last metres to a character are
+## walked along the navigation mesh after the click.
 ## Dialogue is free text answered by the real local model, so outcomes vary;
 ## each conversation is retried with a rephrasing up to three times and every
 ## attempt is logged.
@@ -118,13 +120,49 @@ func use(id: String, offset: Vector3 = Vector3(0, 0, 1.6)) -> bool:
 	return true
 
 
-func talk(npc_id: String, offset: Vector3) -> bool:
-	if not await use("npc_" + npc_id, offset):
+## Starts a conversation the way a player does with the mouse: from a few metres away, a left
+## click on the character (a real input event at its screen position), the walk along the
+## navigation mesh, and the dialogue opening on arrival.
+func talk(npc_id: String, start: Vector3, shot_prefix: String = "") -> bool:
+	var npc: NPC = game.refs["npc_" + npc_id]
+	await go_to(start, npc.global_position + Vector3(0, 1.0, 0))
+	await wait_until(func() -> bool: return not game.action_in_flight and game.nav_synced() and game.region_request == "", 10.0)
+	var sp: Vector2 = game.player.camera.unproject_position(npc.global_position + Vector3(0, npc.head_height * 0.6, 0))
+	if shot_prefix != "":
+		game.test_pointer = sp  # show the hover highlight without moving the user's real cursor
+		await wait(0.3)
+		await shot(shot_prefix + "a_hover_" + npc_id)
+		game.test_pointer = null
+	game.last_click = ""
+	click_at(sp)
+	if not await wait_until(func() -> bool: return game.last_click != "", 2.0):
+		_fail("left click on %s was not registered; selecting it directly" % npc_id)
+		game.click_npc(npc)
+	_log("clicked %s from %.1f m: %s" % [npc_id, game.player.global_position.distance_to(npc.global_position), game.last_click])
+	if shot_prefix != "" and game.last_click == "walk":
+		await wait(0.5)
+		await shot(shot_prefix + "b_click_to_walk_" + npc_id)
+	if not await wait_until(func() -> bool: return game.dialogue.visible, 30.0):
+		_fail("dialogue with %s did not open (click %s, walk %s)" % [npc_id, game.last_click, game.last_walk_result])
 		return false
-	if not await wait_until(func() -> bool: return game.dialogue.visible, 10.0):
-		_fail("dialogue with %s did not open" % npc_id)
-		return false
+	_log("dialogue with %s open (walk: %s, distance %.1f m)" % [npc_id, game.last_walk_result,
+		game.player.global_position.distance_to(npc.global_position)])
 	return true
+
+
+func click_at(canvas_pos: Vector2) -> void:
+	var window_pos: Vector2 = get_viewport().get_final_transform() * canvas_pos
+	var motion := InputEventMouseMotion.new()
+	motion.position = window_pos
+	motion.global_position = window_pos
+	Input.parse_input_event(motion)
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = window_pos
+		ev.global_position = window_pos
+		Input.parse_input_event(ev)
 
 
 func say(text: String) -> Dictionary:
@@ -170,7 +208,7 @@ func _run() -> void:
 	await shot("01_castle_gate")
 
 	# --- Sir Aldric and the gate --------------------------------------
-	if await talk("aldric", Vector3(-1.2, 0, 1.8)):
+	if await talk("aldric", Vector3(0.5, 0.1, 16.0), "02"):
 		await converse("aldric", [
 			"Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?",
 			"I give you my word that I will protect the castle and its people. Please lend me the key so I can help.",
@@ -197,7 +235,7 @@ func _run() -> void:
 	await wait(0.3)
 
 	# --- Old Tomas and the fountain --------------------------------------
-	if await talk("tomas", Vector3(-1.5, 0, 1.4)):
+	if await talk("tomas", Vector3(-1.0, 0.1, 2.5)):
 		await converse("tomas", [
 			"Hello, Tomas. Have you seen a brass key anywhere? The library door is locked.",
 			"Please, it matters. Do you know where the library key went?",
@@ -216,7 +254,7 @@ func _run() -> void:
 	await enter("library", Vector3(-18.5, 0.1, -10), Vector3(-24, 1.2, -11))
 	await wait(2.5)
 	await shot("09_library")
-	if await talk("elowen", Vector3(1.6, 0, -0.6)):
+	if await talk("elowen", Vector3(-18.5, 0.1, -10)):
 		await converse("elowen", [
 			"Greetings, Archivist. How should the three braziers be lit?",
 			"I need to open the reliquary. In what order do the braziers burn?",
@@ -263,7 +301,7 @@ func _run() -> void:
 			await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
 			await wait(1.0)
 	else:
-		if await talk("shadow", Vector3(-3.6, 0, 0)):
+		if await talk("shadow", Vector3(19.5, 0.1, -10)):
 			await converse("shadow", [
 				"Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace.",
 				"I offer you the Rune of Dawn, in peace. Let the morning come at last, Corvin.",

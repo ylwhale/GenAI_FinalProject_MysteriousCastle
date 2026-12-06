@@ -15,9 +15,13 @@ const SPAWNS := {
 	"library": Vector3(-19.5, 0.1, -10), "crypt": Vector3(19.5, 0.1, -10),
 }
 const DOOR_FLAGS := {"courtyard_gate": "gate_open", "library_door": "library_open", "crypt_seal": "crypt_open"}
+const PICK_DISTANCE := 60.0
+const NAV_SYNC_FRAMES := 20   # physics frames until a rebaked navigation mesh is used by path queries
 
 ## Set before adding to the tree to build the world without contacting the backend (client tests).
 var test_mode: bool = false
+var last_talk_request: String = ""   # test mode records talk requests instead of sending them
+var test_pointer: Variant = null     # tests: a Vector2 used instead of the mouse position for hovering
 
 var builder: CastleBuilder
 var refs: Dictionary = {}
@@ -40,16 +44,28 @@ var region_request: String = ""
 var last_safe_position: Vector3 = Vector3.ZERO
 var nearest: Interactable = null
 var talking_npc: NPC = null
+var dialogue_seq: int = 0           # counts conversations; a reply from an earlier one is not shown in this one
 var action_in_flight: bool = false
 var attack_cooldown: float = 0.0
 var ending_shown: bool = false
 var last_dialogue: Dictionary = {}
 var _return_to_pause: bool = false
-var autoplay: bool = false  # automated playthrough: never capture the user's mouse
+var autoplay: bool = false  # automated playthrough
 var _time: float = 0.0
+# Mouse selection and click-to-walk
+var nav_region: NavigationRegion3D
+var _nav_dirty: bool = false
+var _nav_baked_frame: int = -1000
+var hovered_npc: NPC = null
+var walk_target: NPC = null         # the character the player is walking to after a click
+var _queued_click: NPC = null       # a click that arrived while the navigation mesh was being rebuilt
+var last_click: String = ""         # talk | walk | unreachable | unavailable | busy | queued
+var last_walk_result: String = ""   # arrived | cancelled | stuck | end
 
 
 func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	builder = CastleBuilder.new()
 	refs = builder.build(self)
 	for it in refs["interactables"]:
@@ -62,6 +78,11 @@ func _ready() -> void:
 	last_safe_position = player.global_position
 	player.interact_pressed.connect(_on_interact)
 	player.attack_pressed.connect(_on_attack)
+	player.path_finished.connect(_on_path_finished)
+	nav_region = NavigationRegion3D.new()
+	nav_region.name = "Navigation"
+	add_child(nav_region)
+	bake_navigation()
 	_build_ui()
 	Backend.status_changed.connect(func(_info: Dictionary) -> void: hud.set_ai_status(Backend.status_text()))
 	Backend.backend_failed.connect(_on_backend_failed)
@@ -73,6 +94,11 @@ func _ready() -> void:
 		auto.set_script(load("res://scripts/autoplay.gd"))
 		auto.set("game", self)
 		add_child(auto)
+	elif "--input-test" in OS.get_cmdline_user_args() and ResourceLoader.exists("res://tests/input_test.gd"):
+		var tester := Node.new()  # windowed input test (development builds only; tests/ is not exported)
+		tester.set_script(load("res://tests/input_test.gd"))
+		tester.set("game", self)
+		add_child(tester)
 	if test_mode:
 		return
 	if Backend.failed:
@@ -125,7 +151,11 @@ func _begin() -> void:
 	if Session.start_mode == "load" and Session.load_slot != "":
 		Backend.post("/load", {"slot": Session.load_slot}, _on_loaded)
 	else:
-		Backend.post("/new_game", {}, _on_new_game)
+		_post_new_game()
+
+
+func _post_new_game() -> void:
+	Backend.post("/new_game", {"player_name": Session.player_name}, _on_new_game)
 
 
 func _on_new_game(ok: bool, data: Dictionary) -> void:
@@ -133,15 +163,23 @@ func _on_new_game(ok: bool, data: Dictionary) -> void:
 		_on_backend_failed(str(data.get("message", "Could not start a new game.")))
 		return
 	_start_with(data.get("state", {}), refs["spawn"], 0.0)
+	if str(data.get("name_problem", "")) != "":
+		hud.toast(str(data.get("name_message", "That name cannot be used.")) + " You will be called %s." % player_name(), UITheme.DANGER, 7.0)
+	else:
+		hud.toast("Welcome to Castle Morvane, %s." % player_name(), UITheme.GOLD, 4.0)
 	hud.toast("Objective: " + str(Session.state.get("objective", "")), UITheme.GOLD, 6.0)
 	_narrate_area(current_region)
+
+
+func player_name() -> String:
+	return str(Session.state.get("player_name", "Traveler"))
 
 
 func _on_loaded(ok: bool, data: Dictionary) -> void:
 	Session.start_mode = "new"
 	if not ok:
 		hud.toast("Could not load that save: " + str(data.get("message", "")), UITheme.DANGER, 7.0)
-		Backend.post("/new_game", {}, _on_new_game)
+		_post_new_game()
 		return
 	var state: Dictionary = data.get("state", {})
 	var location := str(state.get("location", "castle_gate"))
@@ -227,6 +265,7 @@ func _set_door(door_id: String, open: bool, animate: bool) -> void:
 	d["open"] = open
 	var blocker: StaticBody3D = d["blocker"]
 	blocker.collision_layer = 0 if open else 1
+	_nav_dirty = true  # walking paths must follow the doors the backend has opened, and only those
 	var vis: Node3D = d.get("visual")
 	if vis == null:
 		return
@@ -282,6 +321,13 @@ func _refresh_interactables(state: Dictionary) -> void:
 
 # ------------------------------------------------------------- frame logic
 func _physics_process(_delta: float) -> void:
+	if _nav_dirty:
+		bake_navigation()
+	if _queued_click != null and nav_synced():
+		var queued := _queued_click
+		_queued_click = null
+		click_npc(queued)
+	_update_targets()
 	if not started or ending_shown:
 		return
 	if player.global_position.y < -6.0:
@@ -292,6 +338,195 @@ func _physics_process(_delta: float) -> void:
 		last_safe_position = player.global_position
 	elif r != "" and region_request == "":
 		_request_enter(r)
+
+
+## Keyboard target ([E]: the nearest usable thing in reach, never a character behind a wall),
+## mouse hover (the character under the cursor) and the prompt line. Runs in the physics step
+## because it casts rays.
+func _update_targets() -> void:
+	nearest = null
+	var can_act := started and not ending_shown and not _ui_open()
+	if can_act:
+		var best := INF
+		for it: Interactable in refs["interactables"]:
+			if not it.enabled:
+				continue
+			var d := it.global_position.distance_to(player.global_position + Vector3(0, 1.0, 0))
+			if d < it.radius and d < best:
+				if it.kind == "npc" and not has_line_of_sight(refs["npc_" + str(it.data["npc"])]):
+					continue
+				best = d
+				nearest = it
+	var hover: NPC = null
+	if can_act and not player.camera_dragging and (test_pointer != null or Input.mouse_mode == Input.MOUSE_MODE_VISIBLE):
+		hover = pick_npc_at(test_pointer if test_pointer != null else get_viewport().get_mouse_position())
+	set_hovered(hover)
+	if started:
+		hud.set_prompt(_prompt_text() if can_act else "")
+
+
+func _prompt_text() -> String:
+	if walk_target != null:
+		return "Walking to %s  -  move to take control" % walk_target.display_name
+	if nearest != null:
+		if hovered_npc != null and nearest.id == "npc_" + hovered_npc.npc_id:
+			return "[E] or click  " + nearest.prompt
+		return "[E]  " + nearest.prompt
+	if hovered_npc != null:
+		return "[Click]  Walk to %s and talk" % hovered_npc.display_name
+	return ""
+
+
+# ------------------------------------------------- navigation and selection
+## Builds the walkable area from the static colliders, including closed doors, so a click-to-walk
+## path never leads through a door the backend has not opened. Rebuilt whenever a door changes.
+func bake_navigation() -> void:
+	var nm := NavigationMesh.new()
+	nm.agent_radius = 0.5
+	nm.agent_height = 1.75
+	nm.agent_max_climb = 0.25
+	nm.cell_size = 0.25
+	nm.cell_height = 0.25
+	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	nm.geometry_collision_mask = 1
+	var source := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(nm, source, self)
+	NavigationServer3D.bake_from_source_geometry_data(nm, source)
+	nav_region.navigation_mesh = nm
+	_nav_baked_frame = Engine.get_physics_frames()
+	_nav_dirty = false
+
+
+func nav_synced() -> bool:
+	return not _nav_dirty and Engine.get_physics_frames() - _nav_baked_frame > NAV_SYNC_FRAMES
+
+
+func npc_interactable(npc_id: String) -> Interactable:
+	for it: Interactable in refs["interactables"]:
+		if it.kind == "npc" and it.data.get("npc") == npc_id:
+			return it
+	return null
+
+
+func npc_available(npc: NPC) -> bool:
+	var it := npc_interactable(npc.npc_id)
+	return npc.visible and it != null and it.enabled
+
+
+## The character under a screen position, or null. Walls and closed doors stop the ray first.
+func pick_npc_at(screen_pos: Vector2) -> NPC:
+	var cam := player.camera
+	var from := cam.project_ray_origin(screen_pos)
+	var to := from + cam.project_ray_normal(screen_pos) * PICK_DISTANCE
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, [player.get_rid()]))
+	if hit.is_empty() or hit["collider"] == null or not (hit["collider"] as Object).has_meta("npc_id"):
+		return null
+	var npc: NPC = refs.get("npc_" + str((hit["collider"] as Object).get_meta("npc_id")))
+	return npc if npc != null and npc_available(npc) else null
+
+
+func has_line_of_sight(npc: NPC) -> bool:
+	var from := player.global_position + Vector3(0, 1.5, 0)
+	var to := npc.global_position + Vector3(0, npc.head_height * 0.85, 0)
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1, [player.get_rid(), npc.body.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+
+func npc_in_talk_range(npc: NPC) -> bool:
+	var it := npc_interactable(npc.npc_id)
+	if it == null or it.global_position.distance_to(player.global_position + Vector3(0, 1.0, 0)) >= it.radius:
+		return false
+	return has_line_of_sight(npc)
+
+
+## A walking path that ends within talking range of the character, or an empty array when the
+## character cannot be reached through the doors that are open now.
+func path_to_npc(npc: NPC) -> PackedVector3Array:
+	var map := get_world_3d().navigation_map
+	var target := npc.global_position
+	var reach := npc_interactable(npc.npc_id).radius - 0.4
+	var me := player.global_position
+	var path := NavigationServer3D.map_get_path(map, me, target, true)
+	if _flat_distance(path, -1, target) <= reach:
+		return path
+	# On a prop the player can jump onto (a table, a tomb), the nearest navmesh island is its top and the path
+	# cannot leave it (found in review). Plan from the character back towards the player instead: that path ends on
+	# the floor beside the prop, and the player steps down to it. Only when the player stands clearly above that
+	# end and right next to it, so a path can never start on the far side of a wall or a closed door.
+	var back := NavigationServer3D.map_get_path(map, target, me, true)
+	if back.is_empty() or _flat_distance(back, 0, target) > reach:
+		return PackedVector3Array()
+	var foot := back[back.size() - 1]
+	if me.y - foot.y < 0.4 or Vector2(me.x, me.z).distance_to(Vector2(foot.x, foot.z)) > 2.0:
+		return PackedVector3Array()
+	back.reverse()
+	return back
+
+
+## Horizontal distance from `point` to path[index] (index -1 = the last point); INF for an empty path.
+static func _flat_distance(path: PackedVector3Array, index: int, point: Vector3) -> float:
+	if path.is_empty():
+		return INF
+	var q := path[index if index >= 0 else path.size() - 1]
+	return Vector2(q.x, q.z).distance_to(Vector2(point.x, point.z))
+
+
+func set_hovered(npc: NPC) -> void:
+	if npc == hovered_npc:
+		return
+	if hovered_npc != null and is_instance_valid(hovered_npc):
+		hovered_npc.set_highlight(false)
+	hovered_npc = npc
+	if npc != null:
+		npc.set_highlight(true)
+	if DisplayServer.get_name() != "headless":
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if npc != null else Input.CURSOR_ARROW)
+
+
+## Left click on a character: talk if in reach, otherwise walk there along the navigation mesh and
+## talk on arrival. Moving by hand cancels the walk (player.gd).
+func click_npc(npc: NPC) -> String:
+	last_click = _click_npc(npc)
+	return last_click
+
+
+func _click_npc(npc: NPC) -> String:
+	if not started or ending_shown or _ui_open() or action_in_flight or player.dead:
+		return "busy"
+	if not npc_available(npc):
+		hud.toast("%s will not speak now." % npc.display_name, UITheme.DIM, 2.5)
+		return "unavailable"
+	walk_target = null
+	player.stop_path("cancelled")
+	if npc_in_talk_range(npc):
+		player.look_at_point(npc.global_position)
+		_start_talk(npc.npc_id)
+		return "talk"
+	if not nav_synced():
+		_queued_click = npc
+		return "queued"
+	var path := path_to_npc(npc)
+	if path.is_empty():
+		hud.toast("There is no open way to %s from here." % npc.display_name, UITheme.DANGER, 3.0)
+		return "unreachable"
+	walk_target = npc
+	player.follow_path(path, func() -> bool: return npc_in_talk_range(npc))
+	return "walk"
+
+
+func _on_path_finished(reason: String) -> void:
+	last_walk_result = reason
+	var npc := walk_target
+	walk_target = null
+	if npc == null:
+		return
+	match reason:
+		"arrived":
+			if npc_in_talk_range(npc) and started and not ending_shown and not _ui_open() and not action_in_flight:
+				player.look_at_point(npc.global_position)
+				_start_talk(npc.npc_id)
+		"stuck", "end":
+			hud.toast("You could not reach %s." % npc.display_name, UITheme.DANGER, 2.5)
 
 
 func region_at(p: Vector3) -> String:
@@ -309,19 +544,6 @@ func _process(delta: float) -> void:
 	if rune and rune.visible:
 		rune.rotation.y += delta * 1.2
 		rune.position.y = 1.75 + sin(_time * 2.0) * 0.08
-	if not started:
-		return
-	nearest = null
-	if not _ui_open() and not ending_shown:
-		var best := INF
-		for it: Interactable in refs["interactables"]:
-			if not it.enabled:
-				continue
-			var d := it.global_position.distance_to(player.global_position + Vector3(0, 1.0, 0))
-			if d < it.radius and d < best:
-				best = d
-				nearest = it
-	hud.set_prompt("[E]  " + nearest.prompt if nearest else "")
 
 
 func _ui_open() -> bool:
@@ -331,14 +553,21 @@ func _ui_open() -> bool:
 	return false
 
 
+## The cursor stays visible during play (to point at characters); holding the right mouse button
+## captures it while the camera turns (player.gd). Any open panel locks movement.
 func _update_controls() -> void:
 	var locked := _ui_open() or not started or ending_shown
+	if locked:
+		# The paused tree does not run the player's physics step, which is where a path is normally cancelled,
+		# so stop it here (found in review: after Resume the player kept walking without starting the talk).
+		if walk_target != null or player.is_following_path():
+			player.stop_path("cancelled")
+		walk_target = null
+		_queued_click = null
+		set_hovered(null)
 	player.controls_locked = locked
-	var want := Input.MOUSE_MODE_VISIBLE if locked else Input.MOUSE_MODE_CAPTURED
-	if autoplay:
-		want = Input.MOUSE_MODE_VISIBLE
-	if DisplayServer.get_name() != "headless" and Input.mouse_mode != want:
-		Input.mouse_mode = want
+	if DisplayServer.get_name() != "headless" and not player.camera_dragging and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -372,8 +601,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_save("slot1", false)
 	elif event.is_action_pressed("quick_load"):
 		_load("slot1")
-	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		_update_controls()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var npc := pick_npc_at(event.position)
+		if npc != null:
+			get_viewport().set_input_as_handled()
+			click_npc(npc)
 
 
 func _on_panel_closed() -> void:
@@ -397,9 +629,13 @@ func _request_enter(area: String) -> void:
 				_narrate_area(area)
 			_save("autosave", true)
 		else:
-			# The backend refused the move (e.g. a locked door): put the player back.
+			# The backend refused the move (e.g. a locked door): put the player back, and end any walk to a
+			# character, which would otherwise lead straight back across the border (found in review).
 			player.global_position = last_safe_position
 			player.velocity = Vector3.ZERO
+			if player.is_following_path():
+				player.stop_path("refused")
+			walk_target = null
 			hud.toast(str(data.get("message", "You cannot go that way.")), UITheme.DANGER)
 			apply_state(data.get("state", {})))
 
@@ -420,6 +656,8 @@ func _on_interact() -> void:
 	if not started or ending_shown or _ui_open() or nearest == null or action_in_flight:
 		return
 	var it := nearest
+	walk_target = null
+	player.stop_path("cancelled")
 	player.look_at_point(it.global_position)
 	match it.kind:
 		"npc":
@@ -528,35 +766,56 @@ func _shake() -> void:
 
 # ---------------------------------------------------------------- dialogue
 func _start_talk(npc_id: String) -> void:
+	last_talk_request = npc_id
+	if test_mode:
+		return
 	action_in_flight = true
 	Backend.post("/talk", {"npc": npc_id}, func(ok: bool, data: Dictionary) -> void:
 		action_in_flight = false
 		if not ok:
 			hud.toast(str(data.get("message", "They do not answer.")), UITheme.DANGER)
 			return
-		talking_npc = refs.get("npc_" + npc_id)
-		talking_npc.talking = true
-		talking_npc.face_point(player.global_position)
-		face_camera_to(talking_npc.global_position)
-		player.look_at_point(talking_npc.global_position)
-		hud.narration_label.visible = false  # never show narration through the dialogue panel
-		dialogue.open(str(data.get("npc_name", "")), str(data.get("npc_title", "")), data.get("history", []), NPC_QUICK.get(npc_id, []))
-		dialogue.add_npc_line(str(data.get("line", "")))
-		dialogue.set_source(Backend.status_text() + "   |   type anything, Enter to speak, Esc to leave")
+		open_dialogue(npc_id, data)
 		apply_state(data.get("state", {}))
 		_update_controls())
 
 
+## Shows the conversation panel for a /talk reply (also used directly by the client tests).
+func open_dialogue(npc_id: String, data: Dictionary) -> void:
+	dialogue_seq += 1
+	talking_npc = refs.get("npc_" + npc_id)
+	talking_npc.talking = true
+	talking_npc.face_point(player.global_position)
+	face_camera_to(talking_npc.global_position)
+	player.look_at_point(talking_npc.global_position)
+	hud.narration_label.visible = false  # never show narration through the dialogue panel
+	dialogue.open(str(data.get("npc_name", talking_npc.display_name)), str(data.get("npc_title", "")), data.get("history", []),
+		NPC_QUICK.get(npc_id, []), talking_npc, player_name())
+	dialogue.add_npc_line(str(data.get("line", "")))
+	dialogue.set_source(Backend.status_text() + "   |   Enter or Send to speak, Esc or Close to leave")
+	_update_controls()
+
+
 func _on_dialogue_send(text: String) -> void:
-	if talking_npc == null:
+	if talking_npc == null or test_mode:
 		dialogue.reply_received()
 		return
 	var npc_id := talking_npc.npc_id
+	var conversation := dialogue_seq
 	Backend.post("/dialogue", {"npc": npc_id, "text": text}, func(ok: bool, data: Dictionary) -> void:
-		_on_dialogue_reply(ok, data), 90.0)
+		_on_dialogue_reply(ok, data, conversation), 90.0)
 
 
-func _on_dialogue_reply(ok: bool, data: Dictionary) -> void:
+## `conversation` is the dialogue_seq the line was sent in. A reply that arrives after that panel was closed
+## (or another character's panel opened) only updates the game state; it is not shown under the wrong name
+## and does not unlock the input of the new conversation (found in review).
+func _on_dialogue_reply(ok: bool, data: Dictionary, conversation: int = -1) -> void:
+	if conversation != -1 and conversation != dialogue_seq:
+		if ok:
+			apply_state(data.get("state", {}))
+			if data.get("event") != null:
+				hud.toast(str(data["event"]), UITheme.GOLD, 6.0)
+		return
 	dialogue.reply_received()
 	if not ok:
 		dialogue.add_event(str(data.get("message", "No answer came.")))
@@ -565,7 +824,7 @@ func _on_dialogue_reply(ok: bool, data: Dictionary) -> void:
 	hud.show_debug(data)
 	var d: Dictionary = data.get("diagnostics", {})
 	var tag := "local AI" if bool(data.get("used_model", false)) else "scripted"
-	if bool(data.get("used_model", false)) and str(d.get("prompt", "")) == "npc_action_followup.v1":
+	if bool(data.get("used_model", false)) and str(d.get("prompt", "")).begins_with("npc_action_followup"):
 		tag = "scripted outcome + local AI"  # the first sentence states the outcome from content/action_lines.json
 	if dialogue.visible:
 		dialogue.add_npc_line(str(data.get("line", "")), tag)
@@ -581,6 +840,7 @@ func _on_dialogue_reply(ok: bool, data: Dictionary) -> void:
 
 
 func _end_talk() -> void:
+	dialogue_seq += 1
 	dialogue.visible = false
 	hud.narration_label.visible = true
 	if talking_npc:
@@ -614,7 +874,7 @@ func _on_ending(ending: String) -> void:
 	if dialogue.visible:
 		_end_talk()
 	var s: Dictionary = Session.state
-	ending_ui.show_ending(ending, "Turns taken: %d    Health: %d / %d" % [int(s.get("turn", 0)), int(s.get("health", 0)), int(s.get("max_health", 100))])
+	ending_ui.show_ending(ending, "Turns taken: %d    Health: %d / %d" % [int(s.get("turn", 0)), int(s.get("health", 0)), int(s.get("max_health", 100))], player_name())
 	_update_controls()
 	Backend.post("/narrate", {"kind": "epilogue"}, func(ok: bool, data: Dictionary) -> void:
 		if ok:
@@ -682,6 +942,7 @@ func _save(slot: String, silent: bool) -> void:
 
 
 func _load(slot: String) -> void:
+	set_hovered(null)  # the cursor shape is global and would survive the scene reload (found in review)
 	get_tree().paused = false
 	Session.start_mode = "load"
 	Session.load_slot = slot
@@ -689,5 +950,6 @@ func _load(slot: String) -> void:
 
 
 func _go_to_menu() -> void:
+	set_hovered(null)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

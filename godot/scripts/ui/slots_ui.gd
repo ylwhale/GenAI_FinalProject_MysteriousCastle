@@ -28,7 +28,8 @@ func _on_saves(ok: bool, data: Dictionary) -> void:
 		var b := Button.new()
 		var info := "empty"
 		if entry.get("exists", false):
-			info = "%s - %s (turn %s)" % [entry.get("saved_at", "?"), str(entry.get("location", "?")).replace("_", " ").capitalize(), entry.get("turn", "?")]
+			info = "%s - %s - %s (turn %s)" % [entry.get("player_name", "Traveler"), entry.get("saved_at", "?"),
+				str(entry.get("location", "?")).replace("_", " ").capitalize(), entry.get("turn", "?")]
 			if entry.get("corrupted", false):
 				info = "corrupted"
 		b.text = "%s:  %s" % [slot.capitalize(), info]

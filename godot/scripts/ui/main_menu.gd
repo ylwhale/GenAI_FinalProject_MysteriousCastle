@@ -8,8 +8,14 @@ var buttons: Dictionary = {}
 var slots_ui: SlotsUI
 var settings_ui: SettingsUI
 var about_ui: OverlayPanel
+var name_ui: OverlayPanel
+var name_edit: LineEdit
+var name_error: Label
+var name_count: Label
+var begin_button: Button
 var _t: float = 0.0
 var _autosave_exists: bool = false
+var _scripted_run: bool = false  # autoplay drives the menu: a refused name starts with the default instead
 
 
 func _ready() -> void:
@@ -33,6 +39,8 @@ func _ready() -> void:
 	_refresh()
 	if Array(OS.get_cmdline_user_args()).any(func(a: String) -> bool: return a.begins_with("--autoplay")):
 		_autoplay_start()
+	elif "--input-test" in OS.get_cmdline_user_args():
+		_input_test_start()
 
 
 func _build_ui() -> void:
@@ -84,6 +92,104 @@ func _build_ui() -> void:
 	root.add_child(settings_ui)
 	about_ui = OverlayPanel.new()
 	root.add_child(about_ui)
+	_build_name_ui(root)
+
+
+## Naming screen shown before a new game. The name is checked by the backend (POST /check_name),
+## which is the only place that decides whether a name is acceptable.
+func _build_name_ui(root: Control) -> void:
+	name_ui = OverlayPanel.new()
+	name_ui.title.text = "Who enters the castle?"
+	name_ui.panel.custom_minimum_size = Vector2(720, 360)
+	name_ui.label("The people of Castle Morvane will call you by this name. Letters from any language, spaces, apostrophes, hyphens and dots; up to 24 characters.", 17, UITheme.DIM)
+	name_edit = LineEdit.new()
+	name_edit.max_length = 24
+	name_edit.placeholder_text = "Traveler"
+	name_edit.custom_minimum_size = Vector2(660, 56)
+	name_edit.add_theme_font_size_override("font_size", 28)
+	name_edit.add_theme_font_override("font", UITheme.serif())
+	name_edit.text_submitted.connect(func(_t: String) -> void: confirm_name())
+	name_edit.text_changed.connect(func(t: String) -> void:
+		name_error.text = ""
+		name_count.text = "%d / 24" % t.length())
+	name_ui.content.add_child(name_edit)
+	name_count = name_ui.label("0 / 24", 14, UITheme.DIM)
+	name_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	name_error = name_ui.label("", 17, UITheme.DANGER)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	begin_button = Button.new()
+	begin_button.text = "Begin"
+	begin_button.custom_minimum_size = Vector2(200, 50)
+	begin_button.pressed.connect(confirm_name)
+	row.add_child(begin_button)
+	var default_b := Button.new()
+	default_b.text = "Use \"Traveler\""
+	default_b.custom_minimum_size = Vector2(200, 50)
+	default_b.pressed.connect(func() -> void:
+		name_edit.text = ""
+		confirm_name())
+	row.add_child(default_b)
+	name_ui.content.add_child(row)
+	name_ui.close_button.text = "Back"
+	name_ui.closed.connect(func() -> void: _set_menu_focusable(true))
+	root.add_child(name_ui)
+
+
+## While the naming screen is open, Tab and the arrow keys must stay inside it (found in review: focus could
+## move to the hidden menu buttons, and Space on "Continue" skipped the naming screen).
+func _set_menu_focusable(on: bool) -> void:
+	for b: Button in buttons.values():
+		b.focus_mode = Control.FOCUS_ALL if on else Control.FOCUS_NONE
+
+
+## The focused LineEdit takes the first Esc to stop editing, so the naming screen closes on Esc here
+## (found in review: Back needed two presses).
+func _input(event: InputEvent) -> void:
+	if name_ui != null and name_ui.visible and event is InputEventKey and event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		name_ui.close()
+
+
+func show_name_screen() -> void:
+	name_edit.text = Session.player_name
+	name_count.text = "%d / 24" % name_edit.text.length()
+	name_error.text = ""
+	begin_button.disabled = false
+	_set_menu_focusable(false)
+	name_ui.open()
+	name_edit.grab_focus()
+	name_edit.select_all()
+
+
+func confirm_name() -> void:
+	if begin_button.disabled:
+		return
+	var raw := name_edit.text.strip_edges()
+	if raw == "":
+		Session.player_name = ""
+		_start("new", "")
+		return
+	begin_button.disabled = true
+	name_error.text = ""
+	Backend.post("/check_name", {"player_name": raw}, func(ok: bool, data: Dictionary) -> void:
+		begin_button.disabled = false
+		if ok and bool(data.get("ok", false)):
+			Session.player_name = str(data.get("player_name", ""))
+			_start("new", "")
+		elif _scripted_run:
+			# Autoplay and the input test must not wait on the naming screen forever (found in review): start
+			# with the default name, so the game scene's own timeouts and --quit-after still apply.
+			print("AUTOPLAY menu: name not accepted (%s); starting with the default name" % str(data.get("problem", data.get("message", "no answer"))))
+			Session.player_name = ""
+			_start("new", "")
+		else:
+			name_error.text = str(data.get("message", "That name cannot be used.")) if ok else "The castle could not hear you; try again."
+			# Enter ended editing; without this, typing does nothing until the box is clicked (found in review).
+			name_edit.grab_focus()
+			name_edit.edit()
+			name_edit.select_all())
 
 
 func _on_ready() -> void:
@@ -109,7 +215,7 @@ func _refresh() -> void:
 func _on_button(key: String) -> void:
 	match key:
 		"new":
-			_start("new", "")
+			show_name_screen()
 		"continue":
 			_start("load", "autosave")
 		"load":
@@ -142,6 +248,7 @@ func _process(delta: float) -> void:
 
 
 func _autoplay_start() -> void:
+	_scripted_run = true
 	# macOS stops drawing fully covered windows; keep the capture window in front.
 	if DisplayServer.get_name() != "headless":
 		get_window().always_on_top = true
@@ -159,7 +266,94 @@ func _autoplay_start() -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shots.path_join("00_main_menu.png"))
 		print("AUTOPLAY menu: screenshot 00_main_menu")
-	_start("new", "")
+	show_name_screen()
+	name_edit.text = _autoplay_name()
+	name_count.text = "%d / 24" % name_edit.text.length()
+	await get_tree().create_timer(0.6).timeout
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shots.path_join("00b_naming_screen.png"))
+		print("AUTOPLAY menu: screenshot 00b_naming_screen")
+	confirm_name()
+
+
+## Windowed input test (tests/input_test.gd): types the name on the naming screen with key events.
+func _input_test_start() -> void:
+	if DisplayServer.get_name() != "headless":
+		get_window().always_on_top = true
+		DisplayServer.window_move_to_foreground()
+	while not Backend.is_ready and not Backend.failed:
+		await get_tree().process_frame
+	await get_tree().create_timer(1.0).timeout
+	var notes: Array = []  # [passed, what]; tests/input_test.gd reports them once the game scene runs
+	var b: Button = buttons["new"]
+	b.pressed.emit()
+	await get_tree().create_timer(0.4).timeout
+	_tap_key(KEY_ESCAPE)
+	await get_tree().create_timer(0.3).timeout
+	notes.append([not name_ui.visible, "one Esc closes the naming screen"])
+	b.pressed.emit()
+	await get_tree().create_timer(0.4).timeout
+	var inside := true
+	for i in 6:
+		_tap_key(KEY_TAB)
+		await get_tree().process_frame
+		var f := get_viewport().gui_get_focus_owner()
+		inside = inside and f != null and name_ui.is_ancestor_of(f)
+	notes.append([inside, "Tab keeps the focus inside the naming screen"])
+	name_edit.grab_focus()
+	name_edit.edit()
+	name_edit.select_all()
+	await _type_text("Narrator")
+	_tap_key(KEY_ENTER)
+	var t0 := Time.get_ticks_msec()
+	while name_error.text == "" and Time.get_ticks_msec() - t0 < 8000:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.3).timeout
+	notes.append([name_ui.visible and name_error.text != "", "a reserved name is refused with a message (%s)" % name_error.text])
+	notes.append([name_edit.is_editing(), "the name box still takes keys after the refusal"])
+	await _type_text(_autoplay_name())
+	notes.append([name_edit.text == _autoplay_name(), "typing replaces the refused name (%s)" % name_edit.text])
+	print("INPUT_TEST menu: typed name \"%s\"" % name_edit.text)
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(_shots_dir().path_join("input_00_naming_screen.png"))
+	Session.set_meta("input_test_menu", notes)
+	_tap_key(KEY_ENTER)
+	# Never wait here forever (found in review): if the name was not accepted, start with the default name so
+	# that the game scene's timeouts end the test.
+	await get_tree().create_timer(20.0).timeout
+	if is_inside_tree():
+		print("INPUT_TEST menu: the name was not accepted; starting with the default name")
+		Session.player_name = ""
+		_start("new", "")
+
+
+func _type_text(text: String) -> void:
+	for ch in text:
+		for pressed in [true, false]:
+			var ev := InputEventKey.new()
+			ev.unicode = ch.unicode_at(0)
+			ev.pressed = pressed
+			Input.parse_input_event(ev)
+		await get_tree().process_frame
+	await get_tree().create_timer(0.3).timeout
+
+
+func _tap_key(code: int) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventKey.new()
+		ev.keycode = code
+		ev.physical_keycode = code
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+
+
+static func _autoplay_name() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--name="):
+			return a.trim_prefix("--name=")
+	return "Élise"
 
 
 static func _shots_dir() -> String:

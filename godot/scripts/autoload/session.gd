@@ -6,6 +6,7 @@ signal state_changed(state: Dictionary)
 var state: Dictionary = {}
 var start_mode: String = "new"   # "new" | "load"
 var load_slot: String = ""
+var player_name: String = ""     # chosen on the naming screen; "" = the default; the backend validates it
 
 
 func set_state(new_state: Dictionary) -> void:

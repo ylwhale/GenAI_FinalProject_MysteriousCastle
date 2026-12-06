@@ -560,7 +560,7 @@ func _make_shadowy(shadow: NPC) -> void:
 	smoke.mesh = qm
 	smoke.position = Vector3(0, 1.0, 0)
 	shadow.add_child(smoke)
-	shadow.tag.modulate = UITheme.VIOLET
+	shadow.set_tag_color(UITheme.VIOLET)
 	shadow.visual.play("Idle_Combat")
 	var glow := OmniLight3D.new()
 	glow.light_color = Color(0.6, 0.3, 1.0)

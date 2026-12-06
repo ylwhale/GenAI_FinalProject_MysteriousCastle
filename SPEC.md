@@ -27,7 +27,7 @@ cannot bypass.
 | ID | Requirement |
 |---|---|
 | G1 | Main menu with New Game, Continue, Load, Settings, About & Credits, Quit. |
-| G2 | Third-person character controller: WASD, mouse-look orbit camera with collision (spring arm), sprint, jump, gravity, collision with walls/props. |
+| G2 | Third-person character controller: WASD and arrow keys relative to the camera, orbit camera with collision (spring arm) turned by holding the right mouse button, wheel zoom, run (Shift), jump, gravity, smooth turning, collision with walls, props and closed doors. The cursor stays visible during play. |
 | G3 | Animated player and NPC characters (idle / walk / run / jump / interact / attack / hit / death as applicable). |
 | G4 | Four connected areas: Castle Gate, Courtyard, Great Library, Crypt. Area transitions are physical (doors/gates/stairs), not loading screens. |
 | G5 | Interactive objects: Courtyard gate (Iron Key), Library door (Brass Key), Crypt seal (Rune of Dawn), treasure chest, fountain, three braziers, reliquary, readable books. |
@@ -35,13 +35,15 @@ cannot bypass.
 | G7 | Quest journal with the current objective, completed steps, and discovered notes. |
 | G8 | Puzzles: (a) exploration puzzle — find the lost Brass Key in the fountain; (b) lore puzzle — light the Sun, Moon and Star braziers in the order given by a verse (learned from Elowen or a library book). Wrong order resets the puzzle. |
 | G9 | Four NPCs with distinct personality, background and knowledge: Sir Aldric (knight), Old Tomas (groundskeeper), Archivist Elowen (scholar), the Shadow (cursed Warden Corvin). |
-| G10 | Natural-language dialogue UI: free text input, conversation log, "thinking" indicator, AI/fallback status, close at any time. |
+| G10 | Natural-language dialogue UI: the character's name and a live portrait, free text input sent with Enter or Send, conversation log with the player's name, editable suggested questions, "thinking" indicator, AI/fallback status, multiple turns, Close or Esc at any time (controls are restored). |
 | G11 | Final encounter: talk (negotiate) or fight the Shadow; simple deterministic combat; potion use. |
 | G12 | Endings: Peaceful Victory (knight's trust + rune offered), Combat Victory (Shadow HP 0), Defeat (player HP 0). Ending screen with an epilogue: the player's choices retold from the game record, framed by a model-written opening and closing (scripted framing when the model is unavailable or its text fails the checks). |
 | G13 | Pause menu (Resume, Save, Load, Settings, Main Menu, Quit). |
 | G14 | Save/Load: 3 manual slots + autosave; restores state, player position, opened doors, collected items, puzzle state; rejects corrupted or tampered saves. |
 | G15 | Settings: mouse sensitivity, invert Y, fullscreen, master volume, AI dialogue on/off, AI debug overlay; persisted. (The game ships no audio assets, so the volume setting is applied to the master bus but has no audible effect.) |
 | G16 | The game is completable without the language model (deterministic fallback dialogue), and the model never blocks the frame loop. |
+| G17 | Naming screen before a new game: a name of up to 24 characters in any script, default "Traveler". It is shown in the HUD, inventory, journal, conversation log, save slots and ending, and is stored in saves; saves made before names existed still load. |
+| G18 | Mouse selection of characters: hovering highlights a character and shows its name. A left click talks to a character in reach, or walks there along a navigation mesh built from the level's colliders and then talks. Any movement key cancels the walk. Characters cannot be selected through walls, and no path leads through a door the backend has not opened. The keyboard [E] interaction stays. |
 
 ## 3. AI requirements
 
@@ -49,12 +51,13 @@ cannot bypass.
 |---|---|
 | A1 | Prompt files are version-controlled under `content/prompts/`, each with an ID and version; prompts include persona, retrieved knowledge, authoritative state, outcome of the validated action, conversation history and explicit constraints. A deliberately basic prompt is kept for comparison. |
 | A2 | LangGraph dialogue workflow with nodes: guard → classify (router) → retrieve → propose action → validate action → apply (engine) → select model → generate → validate output → (retry / fallback) → finalize. Each node is a pure function of the graph state and unit-testable with a fake LLM. |
-| A3 | Model routing: deterministic code for movement, interactions, inventory, greetings, farewells, refusals; SemIf-style decision model for intent and judgement questions; generative LLM only for free-form NPC lines and narration. Routing decisions are recorded in a trace. |
+| A3 | Model routing: deterministic code for movement, interactions, inventory and refusals (manipulation, off-topic); SemIf-style decision model for intent and judgement questions; generative LLM for NPC lines (including greetings and farewells, with their fixed lines as fallback) and narration. Routing decisions are recorded in a trace. |
 | A4 | Decision model: SemIf direct option scoring (single forward pass, softmax over option-letter logits) with context-dependent option sets; keyword classifier fallback; LLM generative classification implemented as a comparison baseline. |
 | A5 | RAG: local knowledge base (`content/knowledge/*.md`) covering lore, NPC backgrounds, locations, quests, items, rules. BM25 retrieval filtered by NPC knowledge scope (`known_by`) and progression gates (`requires`). |
 | A6 | Local inference: quantized GGUF via llama-cpp-python (Metal). Model loads in the background; requests are asynchronous, time-limited, and fall back to deterministic text. No network access, no API keys. |
-| A7 | Narration: area-introduction lines generated by the local LLM from retrieved location facts; the ending epilogue retells the authoritative history deterministically, with an opening and closing by the local LLM that are checked against the history and the ending (fallback text otherwise). |
+| A7 | Narration: area-introduction lines generated by the local LLM from retrieved location facts. The ending epilogue retells the authoritative history deterministically. The local LLM writes an opening and a closing from a fixed statement of how things stand at the end (`narrator_epilogue.v3`); both are checked against the history and the ending, with fallback text otherwise. |
 | A8 | Cloud integrations from HW7 (OpenRouter/OpenAI) are not used at runtime; they remain in `legacy/` for reference only. |
+| A9 | NPCs and the narrator may address the player by their chosen name. The name reaches the model only as delimited data in new prompt versions (`npc_dialogue.v3`, `npc_action_followup.v2`, `narrator_area_intro.v2`, `narrator_epilogue.v3`). With the default name, the earlier evaluated prompts are used unchanged. |
 
 ## 4. Responsible AI / safety requirements
 
@@ -67,6 +70,7 @@ cannot bypass.
 | S5 | Save files validated (schema, invariants, SHA-256 checksum) before loading. |
 | S6 | Backend binds to 127.0.0.1 only and requires a per-session random token; no shell/command execution paths exist. |
 | S7 | Formal verification: Dafny model of the core state machine proving the S4 invariants for every action; formally verified vs. tested properties are documented separately. |
+| S8 | The player's name is untrusted input. It is NFC-normalised and limited to letters, marks and digits of any script plus space, apostrophes, hyphen and dot; at most 24 characters; at least one letter; no character or role names. The injection guard also runs on it. A rejected name falls back to the default with a reason. The name is validated again when a save is loaded, and can never change game state. |
 
 ## 5. Technical requirements
 

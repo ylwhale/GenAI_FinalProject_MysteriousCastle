@@ -20,7 +20,7 @@ from backend.engine.state import SHADOW_MAX_HP
 
 from .llm import LLMBusy, LLMUnavailable, chatml
 from .prompts import load_prompt
-from .validation import META_LEAK, names_with_player, parse_json_object, unknown_entities
+from .validation import META_LEAK, mask_player_name, names_with_player, parse_json_object, strip_delimiters, unknown_entities
 
 log = logging.getLogger("castle.narrator")
 
@@ -123,7 +123,10 @@ ENDING_RULES_V3 = {
     + " Do not say that the Shadow or Corvin still guards, watches, waits or remains; it is gone.",
     "defeat": ENDING_RULES["defeat"],
 }
-# Retrieved facts that describe a present condition are true only before the ending; v3 does not offer them.
+# Retrieved facts that describe a present condition are true only before the ending; v3 does not offer the ones
+# with these words. It is a keyword filter (found in review): other present-tense facts still pass ("a shadow with
+# violet eyes haunts the crypt"), and a past one is dropped ("the night now called the Hollow Night"). It was not
+# changed after the held-out check, so the measured v3 is the shipped one (EVALUATION.md §6.7).
 PRESENT_STATE = re.compile(r"\b(?:still|remains?|to this day|now)\b", re.I)
 # "Corvin now guards it", "the Shadow of Corvin watches you", "his shadow remains bound": the Shadow persisting after
 # a peaceful or combat ending. Subject ... verb within one clause, not across a negation or another subject.
@@ -334,6 +337,7 @@ def _framing_problems(text: str, ending: str, strikes: int, world, opening: str 
     unknown = unknown_entities(text, world.entity_names() | set(extra_names))
     if unknown:
         problems.append("unknown_entity:" + ",".join(sorted(unknown)))
+    text = mask_player_name(text, set(extra_names))  # a player called "Rune" is not the Rune (found in review)
     if FRAMING_FORBIDDEN.search(text):
         problems.append("retells_record:" + FRAMING_FORBIDDEN.search(text).group(0))
     if strikes and NEGATED_VIOLENCE.search(text):
@@ -398,7 +402,7 @@ def area_intro(svc, location: str, wait_s: float = 0.5, timeout_s: float = 12.0)
     try:
         r = llm.generate(prompt, max_tokens=90, temperature=0.8, json_schema=schema, timeout_s=timeout_s, wait_s=wait_s,
                          seed=random.randint(0, 2**31 - 1))
-        text = parse_json_object(r.text)["narration"].strip()
+        text = strip_delimiters(parse_json_object(r.text)["narration"])
         problems = _problems(r, text, world, frozenset(names_with_player(set(), pname)))
         if problems:
             raise ValueError(";".join(problems))
@@ -458,7 +462,7 @@ def epilogue(svc, wait_s: float = 15.0, timeout_s: float = 25.0) -> dict:
         r = llm.generate(prompt, max_tokens=150, temperature=0.8, json_schema=schema, timeout_s=timeout_s, wait_s=wait_s,
                          seed=seed if seed is not None else random.randint(0, 2**31 - 1))
         data = parse_json_object(r.text)
-        o, c = data["opening"].strip(), data["closing"].strip()
+        o, c = strip_delimiters(data["opening"]), strip_delimiters(data["closing"])
         extra = frozenset(names_with_player(set(), pname))
         problems = (["timeout"] if r.timed_out else []) + _framing_problems(o + " " + c, ending, strikes, world, o, c,
                                                                             version=version, extra_names=extra)
@@ -501,7 +505,7 @@ def _epilogue_free(svc, wait_s: float = 15.0, timeout_s: float = 25.0) -> dict:
         seed = svc.cfg("seed")
         r = llm.generate(prompt, max_tokens=220, temperature=0.8, json_schema=schema, timeout_s=timeout_s, wait_s=wait_s,
                          seed=seed if seed is not None else random.randint(0, 2**31 - 1))
-        text = parse_json_object(r.text)["epilogue"].strip()
+        text = strip_delimiters(parse_json_object(r.text)["epilogue"])
         problems = _problems(r, text, world)
         if problems:
             raise ValueError(";".join(problems))

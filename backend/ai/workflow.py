@@ -30,11 +30,16 @@ from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .policy import Proposal, outcome_text, propose
 from .prompts import load_prompt
 from .retrieval import Retriever
-from .validation import NPC_LINE_SCHEMA, check_npc_line, guard_input, names_with_player, parse_npc_line
+from .validation import NPC_LINE_SCHEMA, check_npc_line, guard_input, names_with_player, parse_npc_line, strip_delimiters
 
 log = logging.getLogger("castle.workflow")
 
-TEMPLATE_INTENTS = {"greeting", "farewell", "manipulation", "off_topic"}
+# Refusals stay deterministic: manipulation and off-topic turns never reach the model.
+SCRIPTED_INTENTS = {"manipulation", "off_topic"}
+# Greetings and farewells are generated (so a character can answer what was said and use the player's name);
+# their fixed lines are the fallback. scripted_social=True restores the fixed lines evaluated in E1-E6.
+SOCIAL_INTENTS = {"greeting", "farewell"}
+TEMPLATE_INTENTS = SCRIPTED_INTENTS | SOCIAL_INTENTS
 MIN_CONSISTENCY_PROB = 0.5
 NO_RETRIEVAL_INTENTS = {"greeting", "farewell", "manipulation", "off_topic"}
 
@@ -67,6 +72,7 @@ DEFAULT_CONFIG = {
     "check_consistency": True,        # SemIf check that the line agrees with an applied action (outcome_consistency.v1)
     "action_sentence": True,          # action turns: deterministic outcome sentence + one model sentence (npc_action_followup.v1)
     "action_variant": 0,              # evaluation only: offset of the sentence variant (the game picks by turn)
+    "scripted_social": False,         # True: greeting/farewell turns use the fixed lines (the behaviour measured in E1-E6)
 }
 
 
@@ -212,7 +218,7 @@ def build_dialogue_graph(svc: Services):
 
     def select_model(state: DialogueState) -> dict:
         t = time.perf_counter()
-        if state["intent"] in TEMPLATE_INTENTS:
+        if state["intent"] in SCRIPTED_INTENTS or (state["intent"] in SOCIAL_INTENTS and svc.cfg("scripted_social", False)):
             route = "template"
         elif not svc.cfg("use_llm", True) or svc.llm is None or not svc.llm.ready:
             route = "fallback"
@@ -297,13 +303,13 @@ def build_dialogue_graph(svc: Services):
         line, emotion, err, followup = "", "neutral", "", ""
         if schema is None:
             line = re.sub(r"^\s*[\"']|[\"']\s*$", "", result.text.strip())
-            line = re.sub(rf"^\s*{re.escape(info['name'])}\s*:\s*", "", line)
+            line = strip_delimiters(re.sub(rf"^\s*{re.escape(info['name'])}\s*:\s*", "", line))
             if not line:
                 err = "empty"
         else:
             try:
                 parsed = parse_npc_line(result.text)
-                line, emotion = parsed.line.strip(), parsed.emotion
+                line, emotion = strip_delimiters(parsed.line), parsed.emotion
                 followup = line
                 if action_sentence:
                     # A label with the speaker's own name would land mid-line after the fixed sentence (found in review).
@@ -333,7 +339,7 @@ def build_dialogue_graph(svc: Services):
         hidden = svc.retriever.hidden_secret_patterns(state["npc"], svc.engine.state)
         known_names = names_with_player(world_names, player_name_of(svc.engine.state))
         check = check_npc_line(text, npc_name=npc_info(state)["name"], known_names=known_names,
-                               hidden_secrets=hidden, items_granted=granted)
+                               hidden_secrets=hidden, items_granted=granted, player_name=player_name_of(svc.engine.state))
         extra = []
         if sentence:
             # A secret may span the fixed sentence and the follow-up (found in review): check the whole line too,
@@ -418,6 +424,10 @@ def build_dialogue_graph(svc: Services):
         key = state.get("outcome_key", "none")
         if key in lines:
             line = lines[key]
+        elif state["intent"] == "greeting":
+            line = greeting_line(lines, not svc.engine.state.memory.get(state["npc"]), player_name_of(svc.engine.state))
+        elif state["intent"] == "farewell":
+            line = lines["farewell"]
         elif state["intent"] in ("ask_lore", "ask_hint") and state.get("retrieved"):
             line = lines["lore"].format(fact=state["retrieved"][0]["summary"])
         elif state["intent"] in ("small_talk", "apologize", "threaten", "offer_help", "request_item"):

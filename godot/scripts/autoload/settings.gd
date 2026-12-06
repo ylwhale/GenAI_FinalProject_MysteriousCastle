@@ -46,9 +46,7 @@ func _register_inputs() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = key
 			InputMap.action_add_event(action, ev)
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	InputMap.action_add_event("attack", click)
+	# The left mouse button selects characters (game.gd), so attacking is on F only.
 
 
 func load_settings() -> void:

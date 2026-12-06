@@ -1,18 +1,28 @@
 class_name Player
 extends CharacterBody3D
-## Third-person controller: camera-relative movement, spring-arm camera with
-## collision, sprint, jump, and animation state from the KayKit rig.
+## Third-person controller: camera-relative WASD/arrow movement, Shift to run, Space to jump,
+## spring-arm camera with collision (hold the right mouse button to look around, wheel to zoom),
+## animation state from the KayKit rig, and path following for click-to-walk.
+## Path following is driven by the game (game.gd) from a navigation-mesh path; any manual movement
+## key cancels it, so the player is never locked into an automatic walk.
 
 signal interact_pressed
 signal attack_pressed
+signal path_finished(reason: String)   # arrived | cancelled | stuck | end
 
 const WALK_SPEED := 4.6
 const SPRINT_SPEED := 7.6
 const JUMP_VELOCITY := 5.6
 const GRAVITY := 15.0
 const TURN_SPEED := 12.0
+const ZOOM_MIN := 2.4
+const ZOOM_MAX := 7.5
 
-var controls_locked: bool = false
+var controls_locked: bool = false:
+	set(v):
+		controls_locked = v
+		if v:
+			end_camera_drag()
 var dead: bool = false
 var visual: CharacterModel
 var camera_yaw: Node3D
@@ -21,6 +31,16 @@ var spring: SpringArm3D
 var camera: Camera3D
 var _was_on_floor: bool = true
 var autoplay_input: Vector2 = Vector2.ZERO  # used by the automated playthrough
+var camera_dragging: bool = false
+var _drag_cursor: Vector2 = Vector2.ZERO
+var _drag_moved: float = 0.0
+# Path following (click-to-walk)
+var nav_path: PackedVector3Array = PackedVector3Array()
+var nav_index: int = 0
+var nav_arrive: Callable          # returns true when the goal is reached (e.g. the NPC is in talking range)
+var _nav_check_t: float = 0.0
+var _nav_check_pos: Vector3 = Vector3.ZERO
+var last_move_speed: float = 0.0  # horizontal speed of the last physics frame (tests)
 
 
 func _init() -> void:
@@ -60,9 +80,29 @@ func _init() -> void:
 	spring.add_child(camera)
 
 
+const PORTRAIT_HIDDEN_LAYER := 2  # render layer of the player's meshes, which the dialogue portrait camera skips
+
+
 func _ready() -> void:
 	spring.add_excluded_object(get_rid())
 	camera.current = true
+	# The dialogue portrait camera stands between the character and the player; from close up the player's own
+	# body blocked the face (found in review). The player's meshes go on their own layer, which that camera skips.
+	_set_render_layer(visual)
+
+
+func _set_render_layer(node: Node) -> void:
+	if node is VisualInstance3D:
+		(node as VisualInstance3D).layers = 1 << (PORTRAIT_HIDDEN_LAYER - 1)
+	for c in node.get_children():
+		_set_render_layer(c)
+
+
+## A right-button release outside the window never arrives; end the look-around when the window loses focus
+## (found in review: the mouse could stay captured).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		end_camera_drag()
 
 
 func face_direction(yaw: float) -> void:
@@ -70,42 +110,150 @@ func face_direction(yaw: float) -> void:
 	visual.rotation.y = yaw + PI
 
 
+# ------------------------------------------------------------------ camera
+func rotate_camera(relative: Vector2) -> void:
+	var sens: float = Settings.mouse_sensitivity
+	camera_yaw.rotate_y(-relative.x * sens)
+	var dy: float = relative.y * sens * (-1.0 if Settings.invert_y else 1.0)
+	camera_pitch.rotation.x = clampf(camera_pitch.rotation.x - dy, deg_to_rad(-60), deg_to_rad(30))
+
+
+func begin_camera_drag(cursor: Vector2) -> void:
+	camera_dragging = true
+	_drag_cursor = cursor
+	_drag_moved = 0.0
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func end_camera_drag() -> void:
+	if not camera_dragging:
+		return
+	camera_dragging = false
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_viewport().warp_mouse(_drag_cursor)  # back where the drag started (viewport coordinates; found in review)
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+		end_camera_drag()
+		return
 	if controls_locked or dead:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var sens: float = Settings.mouse_sensitivity
-		camera_yaw.rotate_y(-event.relative.x * sens)
-		var dy: float = event.relative.y * sens * (-1.0 if Settings.invert_y else 1.0)
-		camera_pitch.rotation.x = clampf(camera_pitch.rotation.x - dy, deg_to_rad(-60), deg_to_rad(30))
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_RIGHT:
+				begin_camera_drag(event.position)
+				get_viewport().set_input_as_handled()
+			MOUSE_BUTTON_WHEEL_UP:
+				spring.spring_length = clampf(spring.spring_length - 0.4, ZOOM_MIN, ZOOM_MAX)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				spring.spring_length = clampf(spring.spring_length + 0.4, ZOOM_MIN, ZOOM_MAX)
+	elif event is InputEventMouseMotion and (camera_dragging or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
+		rotate_camera(event.relative)
+		_drag_moved += event.relative.length()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
 		interact_pressed.emit()
-	elif event.is_action_pressed("attack") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	elif event.is_action_pressed("attack"):
 		attack_pressed.emit()
 
 
+# ---------------------------------------------------------- path following
+func follow_path(points: PackedVector3Array, arrive: Callable = Callable()) -> void:
+	nav_path = points
+	nav_index = 0
+	nav_arrive = arrive
+	_nav_check_t = 0.0
+	_nav_check_pos = global_position
+
+
+func is_following_path() -> bool:
+	return nav_index < nav_path.size()
+
+
+func stop_path(reason: String) -> void:
+	if not is_following_path():
+		return
+	nav_path = PackedVector3Array()
+	nav_index = 0
+	path_finished.emit(reason)
+
+
+func manual_input() -> Vector2:
+	return Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+
+func _path_direction(delta: float) -> Vector3:
+	if nav_arrive.is_valid() and nav_arrive.call():
+		stop_path("arrived")
+		return Vector3.ZERO
+	while nav_index < nav_path.size():
+		var p := nav_path[nav_index]
+		var flat := Vector3(p.x - global_position.x, 0, p.z - global_position.z)
+		if flat.length() > 0.35:
+			break
+		nav_index += 1
+	if nav_index >= nav_path.size():
+		nav_path = PackedVector3Array()
+		nav_index = 0
+		path_finished.emit("arrived" if nav_arrive.is_valid() and nav_arrive.call() else "end")
+		return Vector3.ZERO
+	_nav_check_t += delta
+	if _nav_check_t >= 1.2:  # no progress for a while: blocked by something the path did not know about
+		if global_position.distance_to(_nav_check_pos) < 0.3:
+			stop_path("stuck")
+			return Vector3.ZERO
+		_nav_check_t = 0.0
+		_nav_check_pos = global_position
+	var target := nav_path[nav_index]
+	return Vector3(target.x - global_position.x, 0, target.z - global_position.z).normalized()
+
+
+func _remaining_path() -> float:
+	var total := 0.0
+	var prev := global_position
+	for i in range(nav_index, nav_path.size()):
+		total += Vector2(prev.x, prev.z).distance_to(Vector2(nav_path[i].x, nav_path[i].z))
+		prev = nav_path[i]
+	return total
+
+
+# ------------------------------------------------------------------ physics
 func _physics_process(delta: float) -> void:
 	camera_yaw.global_position = global_position + Vector3(0, 1.75, 0)
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	var input := Vector2.ZERO
+	var dir := Vector3.ZERO
+	var speed := WALK_SPEED
 	if not controls_locked and not dead:
-		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		input = manual_input()
 		if autoplay_input != Vector2.ZERO:
 			input = autoplay_input
-		if Input.is_action_just_pressed("jump") and is_on_floor():
+		var jump := Input.is_action_just_pressed("jump")
+		if (input != Vector2.ZERO or jump) and is_following_path():
+			stop_path("cancelled")  # manual control always wins over click-to-walk
+		if jump and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 			visual.play_once("Jump_Start", "Jump_Idle")
-	var basis_yaw := Basis(Vector3.UP, camera_yaw.rotation.y)
-	var dir := (basis_yaw * Vector3(input.x, 0, input.y))
-	dir.y = 0
-	dir = dir.normalized() if dir.length() > 0.01 else Vector3.ZERO
-	var sprinting := Input.is_action_pressed("sprint") and not controls_locked
-	var speed := SPRINT_SPEED if sprinting else WALK_SPEED
+		if input != Vector2.ZERO:
+			var basis_yaw := Basis(Vector3.UP, camera_yaw.rotation.y)
+			dir = basis_yaw * Vector3(input.x, 0, input.y)
+			dir.y = 0
+			dir = dir.normalized() if dir.length() > 0.01 else Vector3.ZERO
+			speed = SPRINT_SPEED if Input.is_action_pressed("sprint") else WALK_SPEED
+		elif is_following_path():
+			dir = _path_direction(delta)
+			speed = SPRINT_SPEED if _remaining_path() > 6.0 else WALK_SPEED
+	elif is_following_path():
+		stop_path("cancelled")
 	var target := dir * speed
 	velocity.x = lerpf(velocity.x, target.x, clampf(delta * 12.0, 0, 1))
 	velocity.z = lerpf(velocity.z, target.z, clampf(delta * 12.0, 0, 1))
 	move_and_slide()
+	last_move_speed = Vector2(velocity.x, velocity.z).length()
 	if dir != Vector3.ZERO:
 		var want := atan2(dir.x, dir.z)
 		visual.rotation.y = lerp_angle(visual.rotation.y, want, clampf(delta * TURN_SPEED, 0, 1))
@@ -137,4 +285,5 @@ func look_at_point(point: Vector3) -> void:
 
 func die() -> void:
 	dead = true
+	stop_path("cancelled")
 	visual.hold("Death_A")

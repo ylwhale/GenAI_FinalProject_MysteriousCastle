@@ -5,6 +5,7 @@ signal to_menu
 signal load_requested
 
 var title: Label
+var hero: Label
 var subtitle: Label
 var body: Label
 var source: Label
@@ -29,6 +30,9 @@ func _init() -> void:
 	title = UITheme.title_label("", 64)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	hero = UITheme.title_label("", 30, UITheme.GOLD)
+	hero.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(hero)
 	subtitle = UITheme.title_label("", 24, UITheme.PARCHMENT)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(subtitle)
@@ -64,13 +68,15 @@ func _init() -> void:
 	visible = false
 
 
-func show_ending(ending: String, stats: String) -> void:
+func show_ending(ending: String, stats: String, who: String = "") -> void:
 	var names := {"peaceful_victory": ["Peaceful Victory", Color(1.0, 0.85, 0.45)],
 		"combat_victory": ["Combat Victory", Color(0.9, 0.55, 0.35)],
 		"defeat": ["Defeat", Color(0.8, 0.2, 0.2)]}
 	var entry: Array = names.get(ending, ["The End", UITheme.GOLD])
 	title.text = entry[0]
 	title.add_theme_color_override("font_color", entry[1])
+	hero.text = "The Tale of " + who if who != "" else ""
+	hero.visible = who != ""
 	subtitle.text = stats
 	body.text = "The chronicler is writing your tale..."
 	source.text = ""

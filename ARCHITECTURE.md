@@ -5,7 +5,8 @@
 ```text
 ┌──────────────────────── Godot 4.7 client (godot/) ────────────────────────┐
 │ Presentation: 3D castle (CC0 KayKit), animation, lighting, UI             │
-│ Controls: third-person controller, interaction raycast, menus             │
+│ Controls: third-person controller, mouse picking, click-to-walk (navmesh) │
+│ UI: naming screen, HUD, dialogue panel with live portrait, menus          │
 │ Backend autoload: launches/supervises backend, async HTTP, session token  │
 │ Session autoload: read-only mirror of authoritative state → visuals;      │
 │ Settings autoload: input map, preferences (user://settings.cfg)           │
@@ -34,7 +35,7 @@ Separation of concerns:
 | Concern | Location | Notes |
 |---|---|---|
 | 3D presentation & rendering | `godot/scripts/world/`, `godot/scenes/` | Level is assembled in code from modular 4 m KayKit pieces; colliders are explicit boxes. |
-| Player controls & interaction | `godot/scripts/player/`, `godot/scripts/world/interactable.gd` | Interaction sends an *action request*; visuals change only after the backend confirms. |
+| Player controls & interaction | `godot/scripts/player/`, `godot/scripts/game.gd`, `godot/scripts/world/interactable.gd` | Interaction sends an *action request*; visuals change only after the backend confirms. Mouse selection casts a ray from the camera (walls block it). Click-to-walk follows a path on a `NavigationMesh` baked at runtime from the static colliders, including closed-door blockers. It is rebaked when the mirrored state opens or closes a door, so a path never leads through a door the backend has not opened. Any movement key cancels the walk. |
 | Game mechanics & authoritative state | `backend/engine/` | Pure Python, no I/O except saves. Same code is used by the game, tests, experiments. |
 | AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. |
 | Local inference | `backend/ai/llm.py` | One `Llama` instance, a lock, deadline-based stopping. |
@@ -71,10 +72,12 @@ POST /dialogue {npc, text}
      4 propose        NPC policy(intent, state, retrieved ids [, SemIf judgement]) → candidate action or none
      5 validate act   allowlist for this NPC + engine preconditions (engine.check)
      6 apply          engine.apply under the state lock → authoritative outcome event
-     7 select model   template (greeting/farewell/refusal) | llm | fallback (model not ready)
-     8 generate       no action applied: prompt v2 = persona + knowledge + state + outcome + history + rules;
+     7 select model   template (manipulation / off-topic refusal) | llm | fallback (model not ready;
+                      greetings and farewells fall back to their fixed lines)
+     8 generate       no action applied: prompt v2 = persona + knowledge + state + outcome + history + rules
+                      (v3 = v2 + the player's chosen name as delimited data, used only for a custom name);
                       action applied: fixed action sentence (action_lines.json) + ONE model sentence
-                      (npc_action_followup.v1, no persona/goals);
+                      (npc_action_followup.v1, no persona/goals; v2 adds the chosen name);
                       grammar-constrained JSON {"line", "emotion"}; deadline stop
      9 validate out   schema, length, speaker, unknown entities, secret leaks, false claims;
                       on action turns these run on the model's follow-up alone (+ empty / repeats the
@@ -89,20 +92,29 @@ smaller **turn graph** inherited from HW7: `validate → apply_rules → narrate
 END`, where `narrate` is deterministic event text (LLM narration is reserved for
 area intros and the epilogue so the interaction loop stays instant).
 
-The **epilogue** (`narrator.epilogue`, prompt `narrator_epilogue.v2`) is a deterministic
+The **epilogue** (`narrator.epilogue`, prompt `narrator_epilogue.v3`) is a deterministic
 recap of the player's choices (`narrator.recap`: facts from state flags, notes,
 inventory and Shadow HP; order and counts from the history only where it is complete)
-between a model-written opening and closing sentence. The framing is rejected, and a
-scripted one used, if it retells the record, names another character, or contradicts
-the record or the ending.
+between a model-written opening and closing sentence. The prompt states how things stand
+at the end (from the ending) and, for peaceful and combat endings, leaves out lore facts with
+"still", "remains", "to this day" or "now" (a keyword filter). The framing is rejected, and a scripted one used, if it retells the
+record, names another character, or contradicts the record or the ending (including
+claims that the Shadow still guards after it was freed or destroyed).
+
+The **player's name** is chosen on the naming screen, checked by `POST /check_name`, and
+sent with `POST /new_game`. The backend normalises and validates it (`engine/names.py`,
+plus the injection guard) and keeps it in `GameState.player_name`, which is saved with the
+game. Prompts receive it only through the name-aware versions above; a default-name game
+uses the earlier prompts unchanged.
 
 ## 4. Model routing policy
 
 | Operation | Handler | Why |
 |---|---|---|
-| Movement, collisions, animation | Godot | Real-time, deterministic |
+| Movement, collisions, animation, mouse picking, path finding | Godot | Real-time, deterministic |
 | Door/chest/puzzle/combat/potion | Engine rules | Must be exact and verifiable |
-| Greeting, farewell, injection refusal, off-topic refusal | Templates | Conventional code is reliable and instant |
+| Injection / manipulation refusal, off-topic refusal | Templates | Reliable and instant; such turns never reach the model |
+| Greeting, farewell | Generative LLM, with the fixed line as fallback | The reply can answer what was said and use the player's name; until the change the template was used (still selectable with `scripted_social`) |
 | Intent classification, "is this request respectful?" | SemIf decision model (1 forward pass, no sampling) | Bounded output space; cheaper and more controllable than generation |
 | Free-form NPC line, area intro | Generative LLM | Needs language generation |
 | What an NPC action did; what the player did in the game (epilogue recap) | Deterministic sentences from the engine outcome / history | Must be true; measured: the LLM contradicted applied actions and invented events (EVALUATION.md §6.4–6.6) |

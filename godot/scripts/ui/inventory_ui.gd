@@ -8,7 +8,8 @@ const ICONS := {"iron_key": "res://assets/icons/iron_key.png", "brass_key": "res
 
 
 func show_items(items: Array) -> void:
-	title.text = "Inventory"
+	var who := str(Session.state.get("player_name", ""))
+	title.text = "Inventory" + ("  -  " + who if who != "" else "")
 	clear_content()
 	if items.is_empty():
 		label("Your pack is empty.", 20, UITheme.DIM)

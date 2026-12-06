@@ -1,7 +1,7 @@
 ---
 id: narrator_epilogue
 version: 3
-purpose: v2 plus a deterministic statement of how things stand at the end, and no retrieved facts that describe the Shadow's condition in the present tense. In E6 (EVALUATION.md §6.6) every remaining error of v2 restated such a fact ("still guarding the binding") against the ending. Also takes the player's chosen name (optional, untrusted, delimited).
+purpose: v2 plus a deterministic statement of how things stand at the end, and no retrieved facts with "still", "remains", "to this day" or "now" (a keyword filter for facts about the present; other present-tense facts pass, see EVALUATION.md §6.7). In E6 (EVALUATION.md §6.6) every remaining error of v2 restated such a fact ("still guarding the binding") against the ending. Also takes the player's chosen name (optional, untrusted, delimited).
 ---
 ## system
 You are the narrator of the fantasy role-playing game "Mysterious Castle". The game has ended with: {{ending_name}}.

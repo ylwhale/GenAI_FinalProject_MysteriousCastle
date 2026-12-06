@@ -153,11 +153,20 @@ class Backend:
             state, player = load_game(self.data_dir, body.get("slot"), self.world)
         except SaveError as exc:
             return {"ok": False, "reason": "load_failed", "message": str(exc)}
+        # A save edited by hand can carry a name the naming screen would refuse (found in review): check it again.
+        name, problem = check_player_name(state.player_name)
+        if problem:
+            log.info("loaded save had an unacceptable player name (%s); using the default", problem)
+            state.player_name = DEFAULT_PLAYER_NAME
         self.engine.replace_state(state)
         return {"ok": True, "player": player, "state": self.engine.view()}
 
     def saves(self, _body) -> dict:
-        return {"ok": True, "saves": list_saves(self.data_dir)}
+        saves = list_saves(self.data_dir)
+        for entry in saves:
+            if "player_name" in entry and check_player_name(entry["player_name"])[1]:
+                entry["player_name"] = DEFAULT_PLAYER_NAME
+        return {"ok": True, "saves": saves}
 
     def settings(self, body) -> dict:
         if "use_llm" in body:

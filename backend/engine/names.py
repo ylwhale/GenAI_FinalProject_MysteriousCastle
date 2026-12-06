@@ -4,7 +4,8 @@ A name is kept only if it is short, made of letters (any script), combining mark
 spaces, apostrophes, hyphens and full stops, and contains a letter. Anything else (control
 characters, brackets, colons, chat-template tokens, emoji) makes the whole name invalid, so the
 name can never carry markup or delimiters into a prompt. Invalid or reserved names fall back to
-the default; the caller reports why. The AI layer additionally runs the injection guard on it.
+the default; the caller reports why. The server additionally runs the injection guard on it
+(`server.check_player_name`), for a new game and again when a save is loaded.
 """
 from __future__ import annotations
 
