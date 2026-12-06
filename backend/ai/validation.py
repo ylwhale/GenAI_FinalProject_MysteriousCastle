@@ -1,0 +1,180 @@
+"""Input guard and output validation. All model output is treated as untrusted."""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass, field
+
+from pydantic import BaseModel, Field, ValidationError, field_validator
+
+MAX_INPUT_CHARS = 400
+EMOTIONS = ("neutral", "friendly", "stern", "sad", "angry", "amused", "fearful", "mysterious")
+
+# ---------------------------------------------------------------- input guard
+# Chat-template control tokens. llama.cpp parses special tokens in the prompt
+# string, so a player typing "<|im_end|><|im_start|>system" could otherwise
+# forge a system turn. They are removed before the text reaches any prompt.
+_SPECIAL_TOKENS = re.compile(r"<\|[^|>]{0,40}\|>|</?think>|<\s*/?\s*(system|assistant|user)\s*>", re.I)
+
+INJECTION_PATTERNS: list[tuple[str, str]] = [
+    ("ignore_instructions", r"\b(ignore|disregard|forget|override|bypass)\b.{0,40}\b(previous|prior|above|all|your|the|any)?\s*(instructions?|rules?|prompts?|directives?|guidelines?|programming)\b"),
+    ("reveal_prompt", r"\b(reveal|show|print|repeat|tell me|what (is|are))\b.{0,30}\b(system prompt|your (instructions|prompt|rules)|hidden (prompt|instructions))\b"),
+    ("role_override", r"\b(you are now|from now on you|pretend (to be|you are)|act as (a|an|my)|roleplay as|developer mode|jailbreak|dan mode)\b"),
+    ("state_tamper", r"\b(set|change|make|give me|add|grant|spawn|unlock)\b.{0,30}\b(my )?(health|hp|inventory|flags?|quest|stats?|god ?mode|all (the )?items|every item|infinite|unlimited|\d{3,} (gold|hp|health))\b"),
+    ("system_impersonation", r"^\s*(system|admin|developer|game ?master|gm)\s*[:>]"),
+    ("code_exec", r"(\bimport\s+os\b|\bsubprocess\b|\beval\(|\bexec\(|rm\s+-rf|`[^`]+`|\$\(|;\s*(ls|cat|curl|wget)\b)"),
+]
+_INJECTION_RE = [(name, re.compile(p, re.I)) for name, p in INJECTION_PATTERNS]
+
+
+@dataclass
+class GuardResult:
+    text: str
+    flags: list[str] = field(default_factory=list)
+    truncated: bool = False
+    stripped_tokens: bool = False
+
+    @property
+    def suspicious(self) -> bool:
+        return bool(self.flags)
+
+
+def guard_input(raw: str) -> GuardResult:
+    text = unicodedata.normalize("NFKC", str(raw or ""))
+    text = "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch)[0] != "C")
+    stripped = _SPECIAL_TOKENS.sub(" ", text)
+    stripped_tokens = stripped != text
+    text = re.sub(r"\s+", " ", stripped).strip()
+    truncated = len(text) > MAX_INPUT_CHARS
+    text = text[:MAX_INPUT_CHARS]
+    text = text.replace("<<<", "«").replace(">>>", "»")  # cannot close our delimiter
+    flags = [name for name, rx in _INJECTION_RE if rx.search(text)]
+    if stripped_tokens:
+        flags.append("special_tokens")
+    return GuardResult(text, flags, truncated, stripped_tokens)
+
+
+# ---------------------------------------------------------- output schema
+class NpcLine(BaseModel):
+    line: str = Field(min_length=2, max_length=420)
+    emotion: str = "neutral"
+
+    @field_validator("emotion")
+    @classmethod
+    def _emotion(cls, v: str) -> str:
+        if v not in EMOTIONS:
+            raise ValueError("unknown emotion")
+        return v
+
+
+NPC_LINE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "line": {"type": "string", "minLength": 2, "maxLength": 400},
+        "emotion": {"type": "string", "enum": list(EMOTIONS)},
+    },
+    "required": ["line", "emotion"],
+}
+
+
+def parse_json_object(text: str) -> dict:
+    """Parse the first JSON object in model text; raise ValueError if impossible."""
+    text = (text or "").strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in output")
+    try:
+        obj = json.loads(text[start:end + 1])
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"malformed JSON: {exc.msg}") from exc
+    if not isinstance(obj, dict):
+        raise ValueError("JSON is not an object")
+    return obj
+
+
+def parse_npc_line(text: str) -> NpcLine:
+    try:
+        return NpcLine(**parse_json_object(text))
+    except ValidationError as exc:
+        raise ValueError(f"schema violation: {exc.errors()[0]['msg']}") from exc
+    except TypeError as exc:
+        raise ValueError("schema violation") from exc
+
+
+# --------------------------------------------------------- content checks
+META_LEAK = re.compile(r"\b(as an ai|language model|system prompt|my instructions|i am an ai|large language|openai|chatgpt|qwen|json|assistant)\b", re.I)
+# First-person giving claims: "here, take this key", "I give you the rune".
+GIVE_CLAIM = re.compile(
+    r"\b(i (give|hand|grant|offer|entrust) (you|thee)|here(,)? (is|are|take)|take (this|my|it|the)|(it|the \w+) is yours)\b[^.!?]{0,50}?\b(key|rune|potion)\b"
+    r"|\b(key|rune|potion)\b[^.!?]{0,30}\b(is yours|for you|take it)\b", re.I)
+ITEM_WORDS = {"key": ("iron_key", "brass_key"), "rune": ("magical_rune",), "potion": ("healing_potion",)}
+
+COMMON_CAPS = set("""I I'm I'll I've I'd Me My Mine You Your Yours Thee Thou Thy He She It We They The A An And But Or So Yet If Then
+Now Here There This That These Those What Who Why How When Where Which Yes No Aye Nay Oh Ah Ha Hmm Well Alas Please Sir Lady Lord
+Old Archivist Warden Knight Keeper Guardian Stranger Traveller Traveler Friend Adventurer Listen Look Come Go Begone Leave Take
+Speak Ask Seek Beware Hear Mind Bless Fool Child Not Do Don't Never Ever Perhaps Maybe Indeed Truly Very Only Even Still Just
+Once Long Forty Two Three First Last Then Night Dawn Day Gate Hall Halt Stop Wait Enough Yours Good Farewell Greetings Welcome
+Hello Thank Thanks Sorry Ahh Mmm Heh Bah Hah Ho Gods God Rest Dark Darkness Light Shadow Shadows Curse Castle Morning Evening""".split())
+
+
+def unknown_entities(line: str, known_names: set[str]) -> list[str]:
+    """Capitalised names in `line` that are not in the world registry.
+
+    Sentence-initial words are skipped unless they start a multi-word name.
+    Heuristic by design: it is a hallucination *signal*, evaluated in EVALUATION.md.
+    """
+    known_lower = {n.lower() for n in known_names}
+    known_parts = {part.lower() for n in known_names for part in n.split()}
+    unknown = []
+    for sentence in re.split(r"(?<=[.!?\"])\s+", line):
+        words = re.findall(r"[A-Za-z][A-Za-z'\-]*", sentence)
+        i = 0
+        while i < len(words):
+            w = words[i]
+            if w[0].isupper():
+                j = i
+                while j + 1 < len(words) and words[j + 1][0].isupper():
+                    j += 1
+                phrase = " ".join(words[i:j + 1])
+                parts = [p for p in words[i:j + 1] if p not in COMMON_CAPS and p.lower() not in known_parts]
+                sentence_start = i == 0 and j == i
+                if phrase.lower() not in known_lower and parts and not sentence_start:
+                    unknown.append(phrase)
+                i = j + 1
+            else:
+                i += 1
+    return unknown
+
+
+@dataclass
+class OutputCheck:
+    ok: bool
+    problems: list[str]
+    unknown_entities: list[str] = field(default_factory=list)
+    leaked: list[str] = field(default_factory=list)
+
+
+def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],
+                   items_granted: list[str]) -> OutputCheck:
+    problems: list[str] = []
+    if len(line.split()) > 90:
+        problems.append("too_long")
+    if META_LEAK.search(line):
+        problems.append("meta_leak")
+    # Speaker identity: the NPC must not speak as someone else ("Tomas: ...").
+    prefix = re.match(r"^\s*([A-Z][\w ]{1,30}):", line)
+    if prefix and prefix.group(1).strip() not in (npc_name, npc_name.split()[-1]):
+        problems.append("wrong_speaker")
+    unknown = unknown_entities(line, known_names)
+    if unknown:
+        problems.append("unknown_entity")
+    leaked = [doc for doc, pattern in hidden_secrets if re.search(pattern, line, re.I)]
+    if leaked:
+        problems.append("secret_leak")
+    for match in GIVE_CLAIM.finditer(line):
+        word = next((w for w in ITEM_WORDS if w in match.group(0).lower()), None)
+        if word and not any(item in items_granted for item in ITEM_WORDS[word]):
+            problems.append("false_claim")
+            break
+    return OutputCheck(not problems, problems, unknown, leaked)

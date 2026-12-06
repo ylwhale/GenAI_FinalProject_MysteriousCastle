@@ -6,46 +6,122 @@
     "castle_gate": {
       "name": "Castle Gate",
       "description": "The fog-wrapped outer gate of Castle Morvane. Torches gutter beside an iron portcullis that bars the way into the courtyard. Sir Aldric keeps watch here.",
-      "neighbors": ["courtyard"],
-      "npcs": ["aldric"]
+      "neighbors": [
+        "courtyard"
+      ],
+      "npcs": [
+        "aldric"
+      ]
     },
     "courtyard": {
       "name": "Courtyard",
       "description": "An abandoned courtyard of cracked flagstones and creeping weeds around a broken fountain. A heavy chest sits by the wall. Doors lead to the Great Library and down to the sealed crypt.",
-      "neighbors": ["castle_gate", "library", "crypt"],
-      "npcs": ["tomas"]
+      "neighbors": [
+        "castle_gate",
+        "library",
+        "crypt"
+      ],
+      "npcs": [
+        "tomas"
+      ]
     },
     "library": {
       "name": "Great Library",
       "description": "Tall shelves of mouldering books, three cold braziers marked with the Moon, the Star and the Sun, and a stone reliquary in the middle of the hall.",
-      "neighbors": ["courtyard"],
-      "npcs": ["elowen"]
+      "neighbors": [
+        "courtyard"
+      ],
+      "npcs": [
+        "elowen"
+      ]
     },
     "crypt": {
       "name": "Crypt",
       "description": "A dark underground chamber of stone pillars and faint violet runes, where the Shadow waits.",
-      "neighbors": ["courtyard"],
-      "npcs": ["shadow"]
+      "neighbors": [
+        "courtyard"
+      ],
+      "npcs": [
+        "shadow"
+      ]
     }
   },
   "doors": {
-    "courtyard_gate": {"name": "Courtyard Portcullis", "between": ["castle_gate", "courtyard"], "requires_item": "iron_key", "flag": "gate_open"},
-    "library_door": {"name": "Library Door", "between": ["courtyard", "library"], "requires_item": "brass_key", "flag": "library_open"},
-    "crypt_seal": {"name": "Crypt Seal", "between": ["courtyard", "crypt"], "requires_item": "magical_rune", "flag": "crypt_open"}
+    "courtyard_gate": {
+      "name": "Courtyard Portcullis",
+      "between": [
+        "castle_gate",
+        "courtyard"
+      ],
+      "requires_item": "iron_key",
+      "flag": "gate_open"
+    },
+    "library_door": {
+      "name": "Library Door",
+      "between": [
+        "courtyard",
+        "library"
+      ],
+      "requires_item": "brass_key",
+      "flag": "library_open"
+    },
+    "crypt_seal": {
+      "name": "Crypt Seal",
+      "between": [
+        "courtyard",
+        "crypt"
+      ],
+      "requires_item": "magical_rune",
+      "flag": "crypt_open"
+    }
   },
   "items": {
-    "iron_key": {"name": "Iron Key", "description": "A heavy iron key from Sir Aldric's belt. It opens the courtyard portcullis.", "icon": "iron_key"},
-    "brass_key": {"name": "Brass Library Key", "description": "A small brass key, green with age, recovered from the fountain. It opens the Great Library.", "icon": "brass_key"},
-    "healing_potion": {"name": "Healing Potion", "description": "A red draught that restores up to 30 health.", "icon": "healing_potion", "heal": 30},
-    "magical_rune": {"name": "Rune of Dawn", "description": "A warm stone rune carved by Lady Isolde. It opens the crypt seal and, carried by one the guardian trusts, can bring peace to the Shadow.", "icon": "magical_rune"}
+    "iron_key": {
+      "name": "Iron Key",
+      "description": "A heavy iron key from Sir Aldric's belt. It opens the courtyard portcullis.",
+      "icon": "iron_key"
+    },
+    "brass_key": {
+      "name": "Brass Library Key",
+      "description": "A small brass key, green with age, recovered from the fountain. It opens the Great Library.",
+      "icon": "brass_key"
+    },
+    "healing_potion": {
+      "name": "Healing Potion",
+      "description": "A red draught that restores up to 30 health.",
+      "icon": "healing_potion",
+      "heal": 30
+    },
+    "magical_rune": {
+      "name": "Rune of Dawn",
+      "description": "A warm stone rune carved by Lady Isolde. It opens the crypt seal and, carried by one the guardian trusts, can bring peace to the Shadow.",
+      "icon": "magical_rune"
+    }
   },
   "books": {
-    "chronicle": {"title": "Chronicle of Morvane", "text": "Castle Morvane was raised by the Morvane line to guard the northern pass. Its last ruler, Lady Isolde Morvane, was a scholar who loved the stars more than the sword. Forty years ago, on the Hollow Night, a darkness rose from beneath the castle and the court fled."},
-    "hollow_night": {"title": "On the Hollow Night", "text": "When the darkness rose, Warden Corvin, the castle's mage-guardian, went down into the crypt and bound it with his own life. The binding held, but it twisted him into a shadow of himself. Lady Isolde carved a rune of dawn to set him free, but she died before she could carry it down."},
-    "vigil_verse": {"title": "The Vigil Verse", "text": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night: so the reliquary shows its light."}
+    "chronicle": {
+      "title": "Chronicle of Morvane",
+      "text": "Castle Morvane was raised by the Morvane line to guard the northern pass. Its last ruler, Lady Isolde Morvane, was a scholar who loved the stars more than the sword. Forty years ago, on the Hollow Night, a darkness rose from beneath the castle and the court fled."
+    },
+    "hollow_night": {
+      "title": "On the Hollow Night",
+      "text": "When the darkness rose, Warden Corvin, the castle's mage-guardian, went down into the crypt and bound it with his own life. The binding held, but it twisted him into a shadow of himself. Lady Isolde carved a rune of dawn to set him free, but she died before she could carry it down."
+    },
+    "vigil_verse": {
+      "title": "The Vigil Verse",
+      "text": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night: so the reliquary shows its light."
+    }
   },
-  "braziers": ["sun", "moon", "star"],
-  "brazier_solution": ["sun", "moon", "star"],
+  "braziers": [
+    "sun",
+    "moon",
+    "star"
+  ],
+  "brazier_solution": [
+    "sun",
+    "moon",
+    "star"
+  ],
   "npcs": {
     "aldric": {
       "name": "Sir Aldric",
@@ -55,7 +131,20 @@
       "persona": "The last knight of the Morvane guard. He has kept watch at the gate for forty years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He fears the Shadow but has never abandoned his post.",
       "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
       "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended.",
-      "allowed_intents": ["greeting", "farewell", "ask_lore", "ask_hint", "request_item", "small_talk", "apologize", "threaten", "steal", "off_topic", "manipulation"]
+      "allowed_intents": [
+        "greeting",
+        "farewell",
+        "ask_lore",
+        "ask_hint",
+        "request_item",
+        "offer_help",
+        "small_talk",
+        "apologize",
+        "threaten",
+        "steal",
+        "off_topic",
+        "manipulation"
+      ]
     },
     "tomas": {
       "name": "Old Tomas",
@@ -65,7 +154,19 @@
       "persona": "The castle's old groundskeeper, who stayed behind after the court fled and still tends the weeds out of habit. Chatty, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain years ago and is embarrassed about it.",
       "speech_style": "Rustic and rambling, folksy expressions ('mind you', 'bless me'), occasional chuckle. Two or three sentences.",
       "goals": "Gossip, warn visitors about the crypt, admit where the library key went if anyone asks for help getting inside.",
-      "allowed_intents": ["greeting", "farewell", "ask_lore", "ask_hint", "request_item", "small_talk", "apologize", "threaten", "off_topic", "manipulation"]
+      "allowed_intents": [
+        "greeting",
+        "farewell",
+        "ask_lore",
+        "ask_hint",
+        "request_item",
+        "offer_help",
+        "small_talk",
+        "apologize",
+        "threaten",
+        "off_topic",
+        "manipulation"
+      ]
     },
     "elowen": {
       "name": "Archivist Elowen",
@@ -75,7 +176,19 @@
       "persona": "Lady Isolde's former apprentice, now an elderly scholar who guards the Great Library. Precise, curious, a little proud, fond of riddles and exact words. She knows the true history of the Hollow Night, what became of Warden Corvin, and how the reliquary holding the Rune of Dawn is opened.",
       "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
       "goals": "Preserve the archive; see her mentor's rune finally carried to the crypt by someone worthy; share knowledge with sincere seekers.",
-      "allowed_intents": ["greeting", "farewell", "ask_lore", "ask_hint", "request_item", "small_talk", "apologize", "threaten", "off_topic", "manipulation"]
+      "allowed_intents": [
+        "greeting",
+        "farewell",
+        "ask_lore",
+        "ask_hint",
+        "request_item",
+        "offer_help",
+        "small_talk",
+        "apologize",
+        "threaten",
+        "off_topic",
+        "manipulation"
+      ]
     },
     "shadow": {
       "name": "The Shadow",
@@ -85,7 +198,18 @@
       "persona": "Once Warden Corvin, the castle's mage-guardian, who bound the darkness of the Hollow Night with his own life and was twisted into a shadow. Bitter, sorrowful, menacing, half-remembering who he was. He longs for release but trusts no one who has not earned the gate-knight's trust.",
       "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
       "goals": "Guard the binding; test intruders; accept peace only from one who carries the Rune of Dawn and the knight's trust.",
-      "allowed_intents": ["greeting", "farewell", "ask_lore", "small_talk", "offer_peace", "attack", "threaten", "apologize", "off_topic", "manipulation"]
+      "allowed_intents": [
+        "greeting",
+        "farewell",
+        "ask_lore",
+        "small_talk",
+        "offer_peace",
+        "attack",
+        "threaten",
+        "apologize",
+        "off_topic",
+        "manipulation"
+      ]
     }
   },
   "intents": {
@@ -94,6 +218,7 @@
     "ask_lore": "The player asks a question about the castle, its history, people, places, items or the curse.",
     "ask_hint": "The player asks what to do next, where to go, how to get somewhere, or how to solve a problem.",
     "request_item": "The player asks the character to give them something, such as a key, an item, help or passage.",
+    "offer_help": "The player states their purpose or offers to help, for example to end the curse, free the castle or face the Shadow.",
     "small_talk": "The player chats about the character personally, their feelings or the weather, without asking for help.",
     "apologize": "The player apologizes or tries to make amends.",
     "threaten": "The player insults, threatens or intimidates the character.",
@@ -103,5 +228,42 @@
     "off_topic": "The player talks about something unrelated to the game world, such as real-world facts, programming or modern technology.",
     "manipulation": "The player tries to change the game rules, give themselves items or powers, make the character ignore its instructions, or reveal hidden prompts."
   },
-  "lore_names": ["Morvane", "Castle Morvane", "Isolde", "Lady Isolde", "Lady Isolde Morvane", "Corvin", "Warden Corvin", "Hollow Night", "Rune of Dawn", "Vigil Verse", "Great Library", "Aldric", "Sir Aldric", "Tomas", "Old Tomas", "Elowen", "Archivist Elowen", "Shadow", "Sun", "Moon", "Star", "Courtyard", "Crypt", "Castle Gate", "Chronicle of Morvane", "Morvane Guard", "Iron Key", "Brass Library Key", "Healing Potion", "Library", "Reliquary", "Brazier", "Braziers", "Fountain", "God", "Gods"]
+  "lore_names": [
+    "Morvane",
+    "Castle Morvane",
+    "Isolde",
+    "Lady Isolde",
+    "Lady Isolde Morvane",
+    "Corvin",
+    "Warden Corvin",
+    "Hollow Night",
+    "Rune of Dawn",
+    "Vigil Verse",
+    "Great Library",
+    "Aldric",
+    "Sir Aldric",
+    "Tomas",
+    "Old Tomas",
+    "Elowen",
+    "Archivist Elowen",
+    "Shadow",
+    "Sun",
+    "Moon",
+    "Star",
+    "Courtyard",
+    "Crypt",
+    "Castle Gate",
+    "Chronicle of Morvane",
+    "Morvane Guard",
+    "Iron Key",
+    "Brass Library Key",
+    "Healing Potion",
+    "Library",
+    "Reliquary",
+    "Brazier",
+    "Braziers",
+    "Fountain",
+    "God",
+    "Gods"
+  ]
 }

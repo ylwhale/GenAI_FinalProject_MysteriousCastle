@@ -1,0 +1,294 @@
+"""Mysterious Castle local backend (HTTP/JSON on 127.0.0.1 only).
+
+Usage (dev):  .venv/bin/python backend/server.py --port 8770 --token devtoken
+The Godot client launches this automatically (see godot/scripts/autoload/backend.gd).
+"""
+from __future__ import annotations
+
+import argparse
+import hmac
+import json
+import logging
+import os
+import secrets
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from backend.ai import narrator  # noqa: E402
+from backend.ai.llm import LocalLLM  # noqa: E402
+from backend.ai.retrieval import get_retriever  # noqa: E402
+from backend.ai.workflow import (DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph,  # noqa: E402
+                                 load_fallback_lines, run_dialogue)
+from backend.engine import Engine, load_world  # noqa: E402
+from backend.engine.rules import WORLD_ACTIONS  # noqa: E402
+from backend.engine.saves import SaveError, list_saves, load_game, save_game  # noqa: E402
+from backend.paths import default_data_dir, find_model  # noqa: E402
+
+VERSION = "1.0.0"
+MAX_BODY = 16 * 1024
+log = logging.getLogger("castle.server")
+
+
+class Backend:
+    def __init__(self, data_dir: Path, model_path: Path | None, use_model: bool = True, config: dict | None = None):
+        self.data_dir = Path(data_dir)
+        (self.data_dir / "logs").mkdir(parents=True, exist_ok=True)
+        self.world = load_world()
+        self.engine = Engine(self.world)
+        self.llm = LocalLLM(model_path, enabled=use_model) if use_model else LocalLLM(None, enabled=False)
+        self.svc = Services(self.engine, self.llm, get_retriever(), load_fallback_lines(), {**DEFAULT_CONFIG, **(config or {})})
+        self.dialogue_graph = build_dialogue_graph(self.svc)
+        self.turn_graph = build_turn_graph(self.svc)
+        self.traces: list[dict] = []
+        self.dialogue_lock = threading.Lock()
+        self.started = time.time()
+
+    def start(self) -> None:
+        self.llm.start_loading()
+
+    # ------------------------------------------------------------- handlers
+    def health(self, _body) -> dict:
+        return {"ok": True, "version": VERSION, "model": self.llm.info(), "use_llm": self.svc.cfg("use_llm"),
+                "uptime_s": round(time.time() - self.started, 1)}
+
+    def new_game(self, _body) -> dict:
+        self.engine.new_game()
+        return {"ok": True, "state": self.engine.view()}
+
+    def state(self, _body) -> dict:
+        return {"ok": True, "state": self.engine.view()}
+
+    def action(self, body) -> dict:
+        action, args = body.get("action"), body.get("args") or {}
+        if action not in WORLD_ACTIONS or not isinstance(args, dict):
+            return {"ok": False, "reason": "unknown_action", "message": "That is not something you can do.", "state": self.engine.view()}
+        args = {str(k)[:32]: (str(v)[:64] if isinstance(v, str) else v) for k, v in list(args.items())[:4]}
+        result = self.turn_graph.invoke({"action": action, "args": args})
+        outcome = result.get("outcome") or {}
+        return {"ok": bool(outcome.get("ok")), "reason": outcome.get("reason", ""), "message": result.get("story") or outcome.get("message", ""),
+                "effects": outcome.get("effects", {}), "state": self.engine.view()}
+
+    def talk(self, body) -> dict:
+        npc = body.get("npc")
+        out = self.engine.apply("talk_to", {"npc": npc})
+        if not out.ok:
+            return {"ok": False, "reason": out.reason, "message": out.message, "state": self.engine.view()}
+        lines = self.svc.fallback_lines[npc]
+        first = out.effects.get("first_meeting", False)
+        if first:
+            greeting = lines["greeting_first"]
+        else:
+            greeting = lines["greeting_again"]
+        return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "line": greeting,
+                "history": self.engine.state.memory.get(npc, []), "state": self.engine.view()}
+
+    def dialogue(self, body) -> dict:
+        npc, text = body.get("npc"), body.get("text", "")
+        if npc not in self.world.npcs or not isinstance(text, str):
+            return {"ok": False, "reason": "invalid_request"}
+        if self.world.npcs[npc]["location"] != self.engine.state.location:
+            return {"ok": False, "reason": "npc_not_present", "message": "They are not here."}
+        if self.engine.state.ending:
+            return {"ok": False, "reason": "game_over", "message": "The tale has ended."}
+        with self.dialogue_lock:
+            result = run_dialogue(self.dialogue_graph, self.svc, npc, text)
+        self._record(result)
+        diag = result["diagnostics"]
+        return {"ok": True, **{k: v for k, v in result.items() if k != "diagnostics"},
+                "diagnostics": {k: diag[k] for k in ("intent_route", "intent_scores", "retrieved", "proposal", "action_valid",
+                                                    "action_reject", "gen_route", "prompt", "attempts", "output_problems",
+                                                    "gen_seconds", "total_seconds", "guard_flags", "intent_downgraded")},
+                "state": self.engine.view()}
+
+    def narrate(self, body) -> dict:
+        kind = body.get("kind")
+        if kind == "area":
+            loc = body.get("location")
+            if loc not in self.world.locations:
+                return {"ok": False, "reason": "invalid_location"}
+            return {"ok": True, **narrator.area_intro(self.svc, loc)}
+        if kind == "epilogue":
+            if not self.engine.state.ending:
+                return {"ok": False, "reason": "not_ended"}
+            return {"ok": True, **narrator.epilogue(self.svc)}
+        return {"ok": False, "reason": "invalid_kind"}
+
+    def save(self, body) -> dict:
+        try:
+            info = save_game(self.data_dir, body.get("slot"), self.engine.state, body.get("player") or {}, self.world)
+            return {"ok": True, **info}
+        except SaveError as exc:
+            return {"ok": False, "reason": "save_failed", "message": str(exc)}
+
+    def load(self, body) -> dict:
+        try:
+            state, player = load_game(self.data_dir, body.get("slot"), self.world)
+        except SaveError as exc:
+            return {"ok": False, "reason": "load_failed", "message": str(exc)}
+        self.engine.replace_state(state)
+        return {"ok": True, "player": player, "state": self.engine.view()}
+
+    def saves(self, _body) -> dict:
+        return {"ok": True, "saves": list_saves(self.data_dir)}
+
+    def settings(self, body) -> dict:
+        if "use_llm" in body:
+            self.svc.config["use_llm"] = bool(body["use_llm"])
+        return {"ok": True, "use_llm": self.svc.cfg("use_llm")}
+
+    def diagnostics(self, _body) -> dict:
+        return {"ok": True, "model": self.llm.info(), "config": self.svc.config, "recent": self.traces[-10:]}
+
+    def _record(self, result: dict) -> None:
+        entry = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "npc": result["npc"], "line": result["line"],
+                 "intent": result["intent"], "applied_action": result["applied_action"], "used_model": result["used_model"],
+                 **{k: v for k, v in result["diagnostics"].items() if k != "trace"}, "trace": result["diagnostics"]["trace"]}
+        self.traces.append(entry)
+        del self.traces[:-50]
+        try:
+            with open(self.data_dir / "logs" / "dialogue.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+
+
+ROUTES = {
+    ("GET", "/health"): ("health", False),
+    ("POST", "/new_game"): ("new_game", True),
+    ("GET", "/state"): ("state", True),
+    ("POST", "/action"): ("action", True),
+    ("POST", "/talk"): ("talk", True),
+    ("POST", "/dialogue"): ("dialogue", True),
+    ("POST", "/narrate"): ("narrate", True),
+    ("POST", "/save"): ("save", True),
+    ("POST", "/load"): ("load", True),
+    ("GET", "/saves"): ("saves", True),
+    ("POST", "/settings"): ("settings", True),
+    ("GET", "/diagnostics"): ("diagnostics", True),
+}
+
+
+def make_handler(backend: Backend, token: str, server_ref: dict):
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+        server_version = "CastleBackend"
+
+        def log_message(self, fmt, *args):  # route to logging, not stderr
+            log.debug("%s %s", self.address_string(), fmt % args)
+
+        def _send(self, code: int, payload: dict) -> None:
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def _handle(self, method: str) -> None:
+            path = self.path.split("?", 1)[0]
+            if path == "/shutdown" and method == "POST":
+                if not self._authorized():
+                    return self._send(401, {"ok": False, "reason": "unauthorized"})
+                self._send(200, {"ok": True})
+                threading.Thread(target=server_ref["server"].shutdown, daemon=True).start()
+                return
+            route = ROUTES.get((method, path))
+            if route is None:
+                return self._send(404, {"ok": False, "reason": "not_found"})
+            name, needs_auth = route
+            if needs_auth and not self._authorized():
+                return self._send(401, {"ok": False, "reason": "unauthorized"})
+            body: dict = {}
+            if method == "POST":
+                length = int(self.headers.get("Content-Length") or 0)
+                if length > MAX_BODY:
+                    return self._send(413, {"ok": False, "reason": "body_too_large"})
+                raw = self.rfile.read(length) if length else b"{}"
+                try:
+                    body = json.loads(raw.decode("utf-8") or "{}")
+                    if not isinstance(body, dict):
+                        raise ValueError
+                except (ValueError, UnicodeDecodeError):
+                    return self._send(400, {"ok": False, "reason": "invalid_json"})
+            try:
+                self._send(200, getattr(backend, name)(body))
+            except Exception as exc:  # never crash the server on one bad request
+                log.exception("handler %s failed", name)
+                self._send(500, {"ok": False, "reason": "internal_error", "message": type(exc).__name__})
+
+        def _authorized(self) -> bool:
+            supplied = self.headers.get("X-Session-Token", "")
+            return hmac.compare_digest(supplied.encode(), token.encode())
+
+        def do_GET(self):
+            self._handle("GET")
+
+        def do_POST(self):
+            self._handle("POST")
+
+    return Handler
+
+
+def _watch_parent(pid: int, server) -> None:
+    while True:
+        time.sleep(2.0)
+        try:
+            os.kill(pid, 0)
+        except OSError:
+            log.warning("parent process %s is gone; shutting down", pid)
+            server.shutdown()
+            return
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Mysterious Castle local AI backend")
+    parser.add_argument("--port", type=int, default=8770)
+    parser.add_argument("--token", default=os.environ.get("MC_TOKEN"))
+    parser.add_argument("--data-dir", default=None)
+    parser.add_argument("--model", default=None, help="path to a .gguf file or directory")
+    parser.add_argument("--no-model", action="store_true", help="run with deterministic fallback dialogue only")
+    parser.add_argument("--parent-pid", type=int, default=0)
+    parser.add_argument("--log-level", default="INFO")
+    args = parser.parse_args(argv)
+
+    data_dir = Path(args.data_dir).expanduser() if args.data_dir else default_data_dir()
+    (data_dir / "logs").mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(level=args.log_level.upper(), format="%(asctime)s %(name)s %(levelname)s %(message)s",
+                        handlers=[logging.FileHandler(data_dir / "logs" / "backend.log"), logging.StreamHandler(sys.stderr)])
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")  # nothing in the runtime may reach the network
+
+    token = args.token or secrets.token_hex(16)
+    model_path = None if args.no_model else find_model(args.model, preferred_name="Qwen_Qwen3.5-4B-Q4_K_M.gguf")
+    backend = Backend(data_dir, model_path, use_model=not args.no_model and model_path is not None)
+    if not args.no_model and model_path is None:
+        backend.llm.status = "missing"
+        log.warning("no GGUF model found; dialogue will use deterministic fallback")
+    server_ref: dict = {}
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(backend, token, server_ref))
+    server.daemon_threads = True
+    server_ref["server"] = server
+    if args.parent_pid:
+        threading.Thread(target=_watch_parent, args=(args.parent_pid, server), daemon=True).start()
+    backend.start()
+    log.info("model: %s (%s)", model_path, backend.llm.status)
+    print(f"CASTLE_BACKEND_READY port={server.server_address[1]} model={backend.llm.status}", flush=True)
+    if not args.token:
+        print(f"CASTLE_BACKEND_TOKEN {token}", flush=True)
+    try:
+        server.serve_forever(poll_interval=0.25)
+    finally:
+        server.server_close()
+        backend.llm.close()
+        log.info("backend stopped")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
