@@ -190,10 +190,10 @@ func show_debug(info: Dictionary) -> void:
 		score_text = ", ".join(parts)
 	var prop: Dictionary = d.get("proposal", {}) if d.get("proposal") is Dictionary else {}
 	debug_label.text = ("[b][color=#d8b26a]AI debug (F3)[/color][/b]\n"
-		+ "intent: [b]%s[/b] via %s\nscores: %s\n" % [info.get("intent", "?"), d.get("intent_route", "?"), score_text]
+		+ "intent: %s via %s\nscores: %s\n" % [info.get("intent", "?"), d.get("intent_route", "?"), score_text]
 		+ "retrieved: %s\n" % [", ".join(PackedStringArray(d.get("retrieved", [])))]
 		+ "proposal: %s (%s) -> valid=%s %s\n" % [prop.get("action", "none"), prop.get("reason", ""), d.get("action_valid", false), d.get("action_reject", "")]
-		+ "applied: %s\ngeneration: %s, prompt %s, attempts %s\n" % [info.get("applied_action", null), d.get("gen_route", "?"), d.get("prompt", "-"), d.get("attempts", 0)]
+		+ "applied: %s\ngeneration: %s, prompt %s, attempts %s\n" % [info.get("applied_action", null), d.get("gen_route", "?"), d.get("prompt", "-"), int(d.get("attempts", 0))]
 		+ "output checks: %s\nused model: %s | gen %.2fs | total %.2fs" % [str(d.get("output_problems", [])), info.get("used_model", false), float(d.get("gen_seconds", 0.0) if d.get("gen_seconds") != null else 0.0), float(d.get("total_seconds", 0.0))])
 
 

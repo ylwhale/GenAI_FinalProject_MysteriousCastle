@@ -1,0 +1,53 @@
+Mysterious Castle - offline test report
+date: 2026-12-06 11:01:36 CST
+macOS: 26.6.2 (arm64)
+app: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app
+sandbox profile:
+    (version 1)
+    (allow default)
+    (deny network*)
+    (allow network-outbound (remote ip "localhost:*"))
+    (allow network-inbound (local ip "localhost:*"))
+    (allow network-bind (local ip "localhost:*"))
+
+== Negative control (inside the same sandbox) ==
+ok: curl https://example.com blocked (curl: (6) Could not resolve host: example.com )
+ok: curl-free TCP connect to 1.1.1.1:443 blocked (PermissionError: [Errno 1] Operation not permitted)
+ok: UDP datagram to 1.1.1.1:53 blocked (PermissionError: [Errno 1] Operation not permitted)
+limitation: this profile does NOT stop a process from listening on all interfaces and
+            accepting inbound LAN connections (verified manually); the backend's own code binds
+            127.0.0.1 only, and the socket check below asserts every listener is loopback.
+ok: DNS resolution of example.com blocked (socket.gaierror: [Errno 8] nodename nor servname provided, or not known)
+ok: loopback TCP (127.0.0.1) works inside the sandbox (needed for game <-> backend)
+note: outside the sandbox the internet IS reachable, so the block above is caused by the sandbox
+
+== Automated playthrough inside the sandbox ==
+exit code: 0  (0 = expected ending reached with no autoplay failures)
+duration: 116 s
+    [    5.0s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+    [   98.1s] AUTOPLAY_RESULT ending=peaceful_victory failures=0
+
+== Sockets observed (lsof every 2 s, game + backend processes) ==
+samples with sockets: 115
+       3 Mysteriou TCP 127.0.0.1:51588->127.0.0.1:48332 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:51593->127.0.0.1:48332 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:51614->127.0.0.1:48332 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:51618->127.0.0.1:48332 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:51630->127.0.0.1:48332 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:51634->127.0.0.1:48332 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:51651->127.0.0.1:48332 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:51656->127.0.0.1:48332 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:51661->127.0.0.1:48332 (ESTABLISHED)
+      47 castle_ba TCP 127.0.0.1:48332 (LISTEN)
+       3 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51588 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51593 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51614 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51618 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51630 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51634 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51651 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51656 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48332->127.0.0.1:51661 (ESTABLISHED)
+non-loopback endpoints: 0
+listeners not bound to loopback: 0
+RESULT: PASS - played to the ending with outbound network denied; only loopback sockets were used

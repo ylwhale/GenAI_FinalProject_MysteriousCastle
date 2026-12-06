@@ -539,6 +539,7 @@ func _start_talk(npc_id: String) -> void:
 		talking_npc.face_point(player.global_position)
 		face_camera_to(talking_npc.global_position)
 		player.look_at_point(talking_npc.global_position)
+		hud.narration_label.visible = false  # never show narration through the dialogue panel
 		dialogue.open(str(data.get("npc_name", "")), str(data.get("npc_title", "")), data.get("history", []), NPC_QUICK.get(npc_id, []))
 		dialogue.add_npc_line(str(data.get("line", "")))
 		dialogue.set_source(Backend.status_text() + "   |   type anything, Enter to speak, Esc to leave")
@@ -579,6 +580,7 @@ func _on_dialogue_reply(ok: bool, data: Dictionary) -> void:
 
 func _end_talk() -> void:
 	dialogue.visible = false
+	hud.narration_label.visible = true
 	if talking_npc:
 		talking_npc.end_talk()
 		talking_npc = null
