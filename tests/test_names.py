@@ -237,6 +237,8 @@ def test_epilogue_closing_with_a_wrapped_name_is_cleaned(world):
     ("Mira2", "Speak plainly, Mira2. The gate is shut."),
     ("R2D2", "Speak plainly, R2D2. The gate is shut."),
     ("Ọ̀ṣun", "Speak plainly, Ọ̀ṣun. The gate is shut."),
+    ("Élise", "Hush now, Elise, it slipped into that broken fountain."),  # the final combat run
+    ("Zoë Durand", "Mind the gate, Zoe."),
 ])
 def test_accepted_names_are_not_unknown_entities(world, name, line):
     assert sanitize_player_name(name)[1] == ""

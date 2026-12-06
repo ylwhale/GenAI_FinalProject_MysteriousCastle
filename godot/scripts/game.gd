@@ -861,6 +861,7 @@ func _on_ending(ending: String) -> void:
 			if shadow:
 				shadow.visual.hold("Death_A")
 				(shadow.get_meta("smoke") as CPUParticles3D).emitting = false
+				shadow.tag.visible = false  # its name floated over the ending title (final combat run)
 		"peaceful_victory":
 			player.visual.play_once("Cheer")
 			if shadow:
@@ -873,6 +874,7 @@ func _on_ending(ending: String) -> void:
 	await get_tree().create_timer(4.0 if dialogue.visible else 2.5).timeout
 	if dialogue.visible:
 		_end_talk()
+	hud.narration_label.visible = false  # an area narration showed under the ending panel (final combat run)
 	var s: Dictionary = Session.state
 	ending_ui.show_ending(ending, "Turns taken: %d    Health: %d / %d" % [int(s.get("turn", 0)), int(s.get("health", 0)), int(s.get("max_health", 100))], player_name())
 	_update_controls()

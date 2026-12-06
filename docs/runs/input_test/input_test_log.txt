@@ -1,0 +1,46 @@
+[    5.3s] input test start
+[    5.3s] model: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    7.2s] ok   naming screen: one Esc closes the naming screen
+[    7.2s] ok   naming screen: Tab keeps the focus inside the naming screen
+[    7.2s] ok   naming screen: a reserved name is refused with a message (That name belongs to someone else in this tale. Please choose another.)
+[    7.2s] ok   naming screen: the name box still takes keys after the refusal
+[    7.2s] ok   naming screen: typing replaces the refused name (Élise)
+[    7.2s] ok   name typed on the naming screen reached the game state (Élise)
+[    7.2s] ok   HUD shows the name
+[    7.2s] ok   playing with a visible cursor
+[    7.2s] viewport final transform: [X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)], window size (1600, 900)
+[    8.9s] ok   W walks forward (4.64 m)
+[   10.0s] ok   Shift+S runs backwards (7.60 m/s)
+[   10.7s] ok   Left arrow strafes left (2.73 m)
+[   12.8s] ok   Space jumps and lands (1.09 m)
+[   12.9s] ok   right button captures the mouse for looking around
+[   13.2s] ok   dragging turns the camera (-0.70 rad)
+[   13.2s] ok   releasing the button frees the cursor
+[   13.2s] ok   wheel zooms in (4.6 -> 3.4)
+[   15.9s] ok   the closed portcullis blocks the way (z=8.60)
+[   16.3s] screenshot input_01_blocked_by_portcullis
+[   17.0s] cursor at (798.0, 386.0) (wanted (799.9999, 387.1829))
+[   17.0s] ok   the cursor over Sir Aldric highlights him
+[   17.4s] screenshot input_02_hover_aldric
+[   17.6s] ok   a left click starts the walk to him (walk)
+[   18.0s] screenshot input_03_click_to_walk
+[   18.0s] ok   on arrival the dialogue opens (arrived)
+[   19.3s] screenshot input_04_dialogue_open
+[   19.7s] ok   typed into the dialogue box
+[   20.0s] ok   Enter sends; the thinking indicator shows
+[   25.7s] dialogue: "Hello, Sir Aldric. Do you remember my name?" -> "I have heard many names, stranger. But not yours, unless you have earned my attention." (model=true, prompt=npc_dialogue.v3, 5.7s)
+[   25.7s] ok   the character answers
+[   25.7s] ok   the history shows the player's name and words
+[   26.0s] screenshot input_05_dialogue_reply_1
+[   26.4s] ok   typed into the dialogue box
+[   26.7s] ok   Enter sends; the thinking indicator shows
+[   33.3s] dialogue: "Then tell me, what lies beyond the gate?" -> "Beyond lies the courtyard, guarded by an iron portcullis. Only one with a true purpose may pass." (model=true, prompt=npc_dialogue.v3, 6.6s)
+[   33.3s] ok   the character answers
+[   33.3s] ok   the history shows the player's name and words
+[   33.6s] screenshot input_06_dialogue_reply_2
+[   33.9s] ok   Esc closes the dialogue and gives the controls back
+[   34.7s] ok   the player walks again after the dialogue
+[   36.0s] ok   pressing A cancels the walk
+[   36.5s] ok   Old Tomas behind the closed portcullis cannot be walked to
+[   36.9s] screenshot input_07_unreachable_behind_gate
+[   36.9s] INPUT_TEST_RESULT passed=32 failed=0

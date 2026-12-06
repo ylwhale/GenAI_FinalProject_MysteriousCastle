@@ -184,11 +184,16 @@ def names_with_player(known: set[str], player_name: str) -> set[str]:
     """Registered names plus the player's name and its parts, so an NPC may address the player by name."""
     if not player_name:
         return known
-    parts = {w for w in re.split(r"[\s.]+", player_name) if w and w[0].isalpha()}
-    # The entity check straightens quotes and splits at digits and combining marks, so "O’Brien" and "Mira2" are
-    # also added as it sees them (found in review: such names were rejected as unknown entities).
-    words = _words(player_name.translate(_STRAIGHT_QUOTES))
-    return known | {player_name, player_name.translate(_STRAIGHT_QUOTES), " ".join(words)} | parts | set(words)
+    names = set(known)
+    # The name without accents too: the model wrote "Elise" for "Élise" (found in the final combat run).
+    plain = "".join(c for c in unicodedata.normalize("NFKD", player_name) if not unicodedata.combining(c))
+    for variant in {player_name, unicodedata.normalize("NFC", plain)}:
+        names |= {variant} | {w for w in re.split(r"[\s.]+", variant) if w and w[0].isalpha()}
+        # The entity check straightens quotes and splits at digits and combining marks, so "O’Brien" and "Mira2"
+        # are also added as it sees them (found in review: such names were rejected as unknown entities).
+        words = _words(variant.translate(_STRAIGHT_QUOTES))
+        names |= {variant.translate(_STRAIGHT_QUOTES), " ".join(words)} | set(words)
+    return names
 
 
 _MASK_SKIP = r"(?<!\bthe )(?<!\bThe )(?<!\ba )(?<!\bA )(?<!\ban )(?<!\bthis )(?<!\bthat )(?<!\bits )(?<!\byour )"

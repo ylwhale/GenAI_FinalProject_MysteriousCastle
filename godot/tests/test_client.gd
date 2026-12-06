@@ -421,3 +421,10 @@ func movement_selection_dialogue_tests(game) -> void:
 		check(col.get_global_rect().end.x <= screen_w + 0.5, "a long name stays on screen (right edge %.0f of %.0f)" % [col.get_global_rect().end.x, screen_w])
 	s["player_name"] = "Élise"
 	game.apply_state(s, false)
+
+	# The ending screen hides the area narration and the fallen Shadow's name tag (final combat run).
+	game.hud.narrate("You step past the sealed door into the Crypt.", 30.0)
+	game._on_ending("combat_victory")
+	var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 400)
+	check(shown and not game.hud.narration_label.visible and not refs["npc_shadow"].tag.visible,
+		"the ending screen hides the narration and the Shadow's name tag")

@@ -20,9 +20,12 @@ Final project for Generative AI (University of Chicago). It extends the HW6/HW7
 | ![Naming screen](docs/screenshots/00b_naming_screen.png) | ![Hovering over Sir Aldric](docs/screenshots/02a_hover_aldric.png) |
 | ![Dialogue with Sir Aldric](docs/screenshots/02_dialogue_aldric.png) | ![AI debug overlay](docs/screenshots/03_ai_debug_overlay.png) |
 | ![Library and braziers](docs/screenshots/12_braziers_reliquary.png) | ![The Shadow](docs/screenshots/16_dialogue_shadow.png) |
+| ![Click-to-walk to Sir Aldric](docs/screenshots/02b_click_to_walk_aldric.png) | ![Ending with the chosen name](docs/screenshots/17_ending.png) |
 
 All screenshots were captured from the exported `.app` running inside a
-network-denied sandbox (see [TEST_REPORT.md](TEST_REPORT.md)).
+network-denied sandbox (see [TEST_REPORT.md](TEST_REPORT.md)). Screenshots of the windowed
+input test (real cursor hover, click-to-walk, a typed two-turn conversation) are in
+`docs/runs/input_test/`.
 
 ## Documentation
 
@@ -54,7 +57,7 @@ failures in [EVALUATION.md](EVALUATION.md); test results in [TEST_REPORT.md](TES
 | Epilogues with an error about the game on 6 new held-out histories (24 each, blind labels): v2 / v3 (states the ending, drops "still/remains" lore) | 17 / 1 |
 | Real-model conversations with a chosen name: NPC used the name when asked about it, chosen vs. default name / state changes from 10 injection turns | 14/24 vs. 1/8 / 0 |
 | Dialogue turn latency (Metal) | 3.9 s p50, 5.1 s p95, plus 1.4 s intent decision |
-| Tests | 541 pytest, 59 Godot client checks, 189 Dafny obligations verified, offline sandbox playthrough PASS |
+| Tests | 617 pytest, 125 Godot client checks, 32/32 windowed input checks (real window, real model), 189 Dafny obligations verified, offline sandbox playthrough PASS, combat route PASS |
 
 ## Requirements
 
@@ -221,7 +224,7 @@ tests/            pytest suites (fake-LLM workflow tests, property-based, differ
 verification/     Dafny model GameRules.dfy and its Python translation
 eval/             datasets, harness, raw results
 tools/            build, export, verification and offline-test scripts
-docs/             screenshots, offline test report, playthrough logs (docs/runs), starter documentation
+docs/             screenshots, offline test report, playthrough logs and the windowed input test (docs/runs), starter documentation
 legacy/           unchanged HW7 project and Godot v0.1 starter (reference only)
 models/           model location (weights not in git)
 ```

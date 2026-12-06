@@ -258,6 +258,8 @@ separately (EVALUATION.md §6.7–6.8).
 | Clicking a character from a table top said "no open way" (review) | The path started on the table's navmesh island | Plan from the character back to the floor beside the player, only when the player stands clearly above it and right next to it |
 | A refused or failed area change during a click-walk looped (review); the cursor came back in the wrong place after a look on a scaled window (review); the hand cursor survived F9 (review) | Walk not cancelled; `Input.warp_mouse` with viewport coordinates; global cursor state | Cancel the walk; `Viewport.warp_mouse`; reset the cursor on scene change and start |
 | The hover glow turned the character beige instead of outlining it | Even a moderate rim term at normal viewing angles is large next to the dark base colours | The glow only starts near edge-on surfaces (`smoothstep`), found in a diagnostic render |
+| In the final combat run Tomas's reply fell back to the scripted line | The model wrote "Elise" for "Élise", which the entity check did not know | The name check also accepts the player's name without accents; regression test; app rebuilt and both routes re-run |
+| The combat ending screen showed the crypt narration under the panel and the fallen Shadow's name tag over the title | Neither was hidden when the ending appeared | Both hidden on the ending screen; client check |
 
 ## Deviations from the original plan (documented, not hidden)
 
