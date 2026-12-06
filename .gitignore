@@ -1,0 +1,12 @@
+.godot/
+.DS_Store
+*.log
+.env
+.env.*
+!*.env.example
+models/*.gguf
+bin/
+build/
+dist/
+*.dmg
+*.app/
