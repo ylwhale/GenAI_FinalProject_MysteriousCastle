@@ -1,0 +1,8 @@
+
+streamlit==1.67.0
+langgraph==1.2.20
+langchain-openai==1.7.4
+openai==3.46.0
+python-dotenv==1.2.4
+pillow==13.0.0
+pytest==9.2.0

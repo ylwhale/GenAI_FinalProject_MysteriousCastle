@@ -1,0 +1,28 @@
+# Local secrets / credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments and caches
+.venv/
+.venv-test/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local model downloads / test outputs
+models/
+*.gguf
+results*.jsonl
+
+# OS and local development artifacts
+.DS_Store
+__MACOSX/
+._*
+.agents/
+.claude/
+*.bak
+*.before_role_fix
+assets/ui/preview.png

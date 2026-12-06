@@ -1,0 +1,149 @@
+"""Authoritative game state and its strict (de)serialisation.
+
+Inherited from HW7 `game/state.py` (health 100, location, inventory,
+knight_trust, shadow_hp 60, turn, history, ending) and extended with the new
+areas, puzzle state and NPC conversation memory.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+# Progress flags may only change False -> True (verified in Dafny, tested in pytest).
+PROGRESS_FLAGS: tuple[str, ...] = (
+    "met_aldric", "met_tomas", "met_elowen", "met_shadow",
+    "knight_trust", "key_stolen",
+    "gate_open", "visited_courtyard",
+    "tomas_hint", "fountain_searched", "chest_opened",
+    "library_open", "visited_library", "knows_brazier_order",
+    "reliquary_open", "rune_taken",
+    "crypt_open", "visited_crypt",
+)
+# Mood flags may toggle.
+MUTABLE_FLAGS: tuple[str, ...] = ("aldric_offended",)
+ALL_FLAGS: tuple[str, ...] = PROGRESS_FLAGS + MUTABLE_FLAGS
+
+ENDINGS: tuple[str, ...] = ("peaceful_victory", "combat_victory", "defeat")
+MAX_HEALTH = 100
+SHADOW_MAX_HP = 60
+MEMORY_LIMIT = 12        # conversation turns kept per NPC
+HISTORY_LIMIT = 200
+TEXT_LIMIT = 600
+
+
+def _default_flags() -> dict[str, bool]:
+    return {name: False for name in ALL_FLAGS}
+
+
+@dataclass
+class GameState:
+    location: str = "castle_gate"
+    health: int = MAX_HEALTH
+    max_health: int = MAX_HEALTH
+    inventory: list[str] = field(default_factory=list)
+    flags: dict[str, bool] = field(default_factory=_default_flags)
+    shadow_hp: int = SHADOW_MAX_HP
+    braziers_lit: list[str] = field(default_factory=list)
+    ending: str | None = None
+    turn: int = 0
+    history: list[dict] = field(default_factory=list)
+    memory: dict[str, list[dict]] = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
+
+    # ---------------------------------------------------------------- helpers
+    def has(self, item: str) -> bool:
+        return item in self.inventory
+
+    def flag(self, name: str) -> bool:
+        return bool(self.flags.get(name, False))
+
+    def clone(self) -> "GameState":
+        return copy.deepcopy(self)
+
+    # ---------------------------------------------------------- serialisation
+    def to_dict(self) -> dict:
+        return {
+            "location": self.location,
+            "health": self.health,
+            "max_health": self.max_health,
+            "inventory": list(self.inventory),
+            "flags": dict(self.flags),
+            "shadow_hp": self.shadow_hp,
+            "braziers_lit": list(self.braziers_lit),
+            "ending": self.ending,
+            "turn": self.turn,
+            "history": copy.deepcopy(self.history),
+            "memory": copy.deepcopy(self.memory),
+            "notes": list(self.notes),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict, world) -> "GameState":
+        """Strictly validate untrusted data (e.g. a save file) and build a state.
+
+        Raises ValueError on any unexpected key, type or value. Semantic
+        invariants are checked separately by `rules.check_invariants`.
+        """
+        if not isinstance(data, dict):
+            raise ValueError("state must be an object")
+        expected = set(cls().to_dict().keys())
+        unknown = set(data) - expected
+        missing = expected - set(data)
+        if unknown or missing:
+            raise ValueError(f"state keys mismatch (unknown={sorted(unknown)}, missing={sorted(missing)})")
+
+        def _int(name: str, lo: int, hi: int) -> int:
+            value = data[name]
+            if not isinstance(value, int) or isinstance(value, bool) or not lo <= value <= hi:
+                raise ValueError(f"{name} must be an integer in [{lo}, {hi}]")
+            return value
+
+        location = data["location"]
+        if location not in world.locations:
+            raise ValueError("unknown location")
+        inventory = data["inventory"]
+        if not isinstance(inventory, list) or not all(isinstance(i, str) for i in inventory):
+            raise ValueError("inventory must be a list of strings")
+        flags = data["flags"]
+        if not isinstance(flags, dict) or set(flags) != set(ALL_FLAGS) or not all(isinstance(v, bool) for v in flags.values()):
+            raise ValueError("flags must contain exactly the known boolean flags")
+        braziers = data["braziers_lit"]
+        if not isinstance(braziers, list) or not all(b in world.braziers for b in braziers):
+            raise ValueError("invalid brazier state")
+        ending = data["ending"]
+        if ending is not None and ending not in ENDINGS:
+            raise ValueError("unknown ending")
+        history = data["history"]
+        if not isinstance(history, list) or len(history) > HISTORY_LIMIT:
+            raise ValueError("invalid history")
+        for entry in history:
+            if not isinstance(entry, dict) or not isinstance(entry.get("event", ""), str):
+                raise ValueError("invalid history entry")
+        memory = data["memory"]
+        if not isinstance(memory, dict) or not set(memory) <= set(world.npcs):
+            raise ValueError("invalid memory")
+        for turns in memory.values():
+            if not isinstance(turns, list) or len(turns) > MEMORY_LIMIT:
+                raise ValueError("invalid memory turns")
+            for t in turns:
+                if not (isinstance(t, dict) and t.get("role") in ("player", "npc")
+                        and isinstance(t.get("text"), str) and len(t["text"]) <= TEXT_LIMIT):
+                    raise ValueError("invalid memory entry")
+        notes = data["notes"]
+        if not isinstance(notes, list) or not all(isinstance(n, str) and len(n) < 80 for n in notes):
+            raise ValueError("invalid notes")
+
+        return cls(
+            location=location,
+            health=_int("health", 0, MAX_HEALTH),
+            max_health=_int("max_health", MAX_HEALTH, MAX_HEALTH),
+            inventory=list(inventory),
+            flags=dict(flags),
+            shadow_hp=_int("shadow_hp", 0, SHADOW_MAX_HP),
+            braziers_lit=list(braziers),
+            ending=ending,
+            turn=_int("turn", 0, 10**7),
+            history=copy.deepcopy(history),
+            memory=copy.deepcopy(memory),
+            notes=list(notes),
+        )

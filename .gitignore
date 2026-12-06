@@ -1,12 +1,24 @@
-.godot/
-.DS_Store
-*.log
+# Godot
+godot/.godot/
+godot/export_presets.cfg.bak
+*.import.tmp
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+# Build outputs and models (models are multi-GB; see README)
+build/
+dist/
+models/*.gguf
+*.dmg
+*.app/
+# Secrets / local
 .env
 .env.*
 !*.env.example
-models/*.gguf
-bin/
-build/
-dist/
-*.dmg
-*.app/
+.DS_Store
+*.log
+# Runtime data written by local runs
+runtime_data/
