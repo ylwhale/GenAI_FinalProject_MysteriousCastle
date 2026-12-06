@@ -1,0 +1,823 @@
+{
+ "_comment": "Held-out game histories for E6b (EVALUATION.md \u00a76.7), written before narrator_epilogue.v3 was run on any of them and different from the six E6 histories. Each step is [action, args, actor].",
+ "histories": {
+  "peaceful_two_strikes": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ]
+  ],
+  "combat_after_rejection": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "steal_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ]
+  ],
+  "combat_with_potion": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "drink_potion",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ]
+  ],
+  "rejection_apology_peace": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "steal_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "forgive_player",
+    {},
+    "aldric"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ]
+  ],
+  "defeat_after_strikes": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "steal_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ]
+  ],
+  "peaceful_mistakes_offence_book": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "offend_aldric",
+    {},
+    "aldric"
+   ],
+   [
+    "forgive_player",
+    {},
+    "aldric"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "chronicle"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "crypt_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ]
+  ]
+ }
+}
