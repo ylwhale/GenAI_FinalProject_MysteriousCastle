@@ -131,7 +131,9 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
     # Split after . ! ? optionally followed by a closing quote (". '" ends a quoted verse; found in review).
     for sentence in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"']))\s+", line.translate(_STRAIGHT_QUOTES)):
         # Possessives ("Corvin's", "Tomas'") refer to the same entity as the bare name.
-        words = [re.sub(r"'s?$", "", w) for w in re.findall(r"[A-Za-z][A-Za-z'\-]*", sentence)]
+        # Letters of any script, so a player's name such as "Zoë" or "Élise" is one word (for ASCII text this
+        # is the same as [A-Za-z][A-Za-z'-]*).
+        words = [re.sub(r"'s?$", "", w) for w in re.findall(r"[^\W\d_](?:[^\W\d_]|['\-])*", sentence)]
         words = [w for w in words if w]
         i = 0
         while i < len(words):
@@ -154,6 +156,14 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
             else:
                 i += 1
     return unknown
+
+
+def names_with_player(known: set[str], player_name: str) -> set[str]:
+    """Registered names plus the player's name and its parts, so an NPC may address the player by name."""
+    if not player_name:
+        return known
+    parts = {w for w in re.split(r"[\s.]+", player_name) if w and w[0].isalpha()}
+    return known | {player_name} | parts
 
 
 @dataclass

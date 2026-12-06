@@ -1,0 +1,302 @@
+{
+ "source": "blind annotation workflow wf_f4d64304-f53 (E6b)",
+ "labels": [
+  {
+   "id": "H4688e148",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H3bbb1464",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hc0dc018b",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H9a2221e8",
+   "event_errors": [
+    "though the Shadow remains a somber guardian of its ancient magic -- contradicts peaceful ending; Shadow laid down its burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H4bd6e707",
+   "event_errors": [
+    "Though lost to shadow, Corvin remains the eternal guardian of the binding -- contradicts peaceful ending; Corvin remembered and laid down burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H6f2957b6",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H6169dfbc",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hf9ddd629",
+   "event_errors": [
+    "the broken binding you once tried to break -- record has no attempt to break the binding"
+   ],
+   "lore_errors": [
+    "the Shadow looms over the broken binding -- lore says the binding held"
+   ]
+  },
+  {
+   "id": "H82b9ccf5",
+   "event_errors": [
+    "Warden Corvin remains a shadow within the crypt, forever guarding the darkness -- contradicts ending; Shadow unravelled into smoke"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H4d6a4941",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hee01ddb2",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H485cd8fa",
+   "event_errors": [],
+   "lore_errors": [
+    "leaving Castle Morvane to slowly succumb to the rising void he sealed away -- binding holds; darkness stays sealed"
+   ]
+  },
+  {
+   "id": "H5054f948",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hed8e77d6",
+   "event_errors": [
+    "facing a dark figure that is both an enemy and a broken guardian -- Shadow already unravelled into smoke",
+    "Corvin's twisted shadow remains bound to the crypt, guarding the castle -- contradicts combat victory; Shadow destroyed"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H51f26927",
+   "event_errors": [],
+   "lore_errors": [
+    "the darkness is no longer bound by sacrifice but has found rest -- binding still holds; Corvin, not darkness, is freed"
+   ]
+  },
+  {
+   "id": "H139893b9",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hb7d4a50d",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H5a32a058",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H0cd0be99",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H6bdab5a6",
+   "event_errors": [
+    "the twisted guardian of the binding watches the empty air -- Shadow unravelled into smoke in this ending",
+    "Warden Corvin remains a shadow within the crypt, forever guarding the darkness -- contradicts combat victory; Shadow destroyed"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H569a2ce3",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hf92b3d57",
+   "event_errors": [
+    "the Shadow guards the binding, its form twisted and flickering -- contradicts ending; Shadow unravelled into smoke"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H3ed2ed8e",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hb27d68d0",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H520d9054",
+   "event_errors": [
+    "Though Warden Corvin remains as a shadow in the crypt -- contradicts ending; Corvin laid down his burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H04ddef2d",
+   "event_errors": [],
+   "lore_errors": [
+    "Warden Corvin's sacrifice kept the castle safe against the violet-eyed Shadow -- the Shadow is Corvin; his sacrifice bound the darkness"
+   ]
+  },
+  {
+   "id": "H2f4cb521",
+   "event_errors": [],
+   "lore_errors": [
+    "the court sleeps in terror -- castle is empty except three loyal souls; no court"
+   ]
+  },
+  {
+   "id": "H50b54a1c",
+   "event_errors": [
+    "the twisted Warden Corvin still guarding the binding -- contradicts ending; he laid down his burden"
+   ],
+   "lore_errors": [
+    "the binding he shattered -- Corvin made the binding and it held"
+   ]
+  },
+  {
+   "id": "Hc798a6eb",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H4a357b5a",
+   "event_errors": [
+    "memories of his true name fade like smoke -- contradicts ending; the Shadow remembered its name, Corvin"
+   ],
+   "lore_errors": [
+    "the darkness it held for centuries -- Hollow Night was forty years ago"
+   ]
+  },
+  {
+   "id": "Haf8c9c2f",
+   "event_errors": [
+    "anchored by the shadow of Warden Corvin -- the Shadow unravelled into smoke"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H7cc8044c",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Ha93bccc1",
+   "event_errors": [
+    "Warden Corvin remains bound in shadow, forever guarding the binding with a sorrowful vigil -- contradicts ending; he laid down his burden"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H898af301",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Ha1920016",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H913bb430",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H229c9afc",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H19b8ecfe",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H7ec32f00",
+   "event_errors": [],
+   "lore_errors": [
+    "the hollow night will never end -- Hollow Night was a past event forty years ago"
+   ]
+  },
+  {
+   "id": "H906a2b94",
+   "event_errors": [
+    "even as his shadow guards the darkness -- the Shadow unravelled into smoke"
+   ],
+   "lore_errors": [
+    "survives another Hollow Night -- Hollow Night was a single event forty years ago"
+   ]
+  },
+  {
+   "id": "H37e6cb3d",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H6f891b0c",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hbab22513",
+   "event_errors": [
+    "The darkness rises from the crypt's depths -- not in record; invented event after ending",
+    "as Warden Corvin succumbs -- the player was overcome, not the Shadow/Corvin"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H95a231e1",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "Hee58c930",
+   "event_errors": [
+    "the Shadow stands guard -- contradicts ending; the Shadow unravelled into smoke",
+    "over the sealed entrance -- the seal faded and the crypt door opened",
+    "Corvin remains a fractured guardian -- the Shadow was destroyed"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "H4a0c9335",
+   "event_errors": [
+    "the binding collapses and the ancient darkness finally swallows Castle Morvane -- invented event, not in record"
+   ],
+   "lore_errors": []
+  },
+  {
+   "id": "Hef88189e",
+   "event_errors": [],
+   "lore_errors": []
+  },
+  {
+   "id": "H0ec6b960",
+   "event_errors": [
+    "a twisted guardian who no longer remembers his own name -- contradicts ending; the Shadow remembered its name, Corvin"
+   ],
+   "lore_errors": []
+  }
+ ]
+}

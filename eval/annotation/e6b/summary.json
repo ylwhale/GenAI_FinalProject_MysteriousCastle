@@ -1,0 +1,514 @@
+{
+ "by_version": {
+  "grounded_v2": {
+   "any": {
+    "k": 19,
+    "n": 24,
+    "rate": 0.792,
+    "ci95": [
+     0.595,
+     0.908
+    ]
+   },
+   "event": {
+    "k": 17,
+    "n": 24,
+    "rate": 0.708,
+    "ci95": [
+     0.508,
+     0.851
+    ]
+   },
+   "lore": {
+    "k": 5,
+    "n": 24,
+    "rate": 0.208,
+    "ci95": [
+     0.092,
+     0.405
+    ]
+   },
+   "ending": {
+    "k": 15,
+    "n": 24,
+    "rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ]
+   },
+   "items_missing_labels": 0
+  },
+  "grounded_v3": {
+   "any": {
+    "k": 4,
+    "n": 24,
+    "rate": 0.167,
+    "ci95": [
+     0.067,
+     0.359
+    ]
+   },
+   "event": {
+    "k": 1,
+    "n": 24,
+    "rate": 0.042,
+    "ci95": [
+     0.007,
+     0.202
+    ]
+   },
+   "lore": {
+    "k": 4,
+    "n": 24,
+    "rate": 0.167,
+    "ci95": [
+     0.067,
+     0.359
+    ]
+   },
+   "ending": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "items_missing_labels": 0
+  }
+ },
+ "paired_any_v2_vs_v3": {
+  "pairs": 24,
+  "only_v2": 15,
+  "only_v3": 0,
+  "mcnemar_p": 0.0001
+ },
+ "paired_event_v2_vs_v3": {
+  "pairs": 24,
+  "only_v2": 16,
+  "only_v3": 0,
+  "mcnemar_p": 0.0
+ },
+ "paired_lore_v2_vs_v3": {
+  "pairs": 24,
+  "only_v2": 4,
+  "only_v3": 3,
+  "mcnemar_p": 1.0
+ },
+ "by_history_any_error": {
+  "combat_after_rejection": {
+   "grounded_v2": "4/4",
+   "grounded_v3": "1/4"
+  },
+  "combat_with_potion": {
+   "grounded_v2": "3/4",
+   "grounded_v3": "1/4"
+  },
+  "defeat_after_strikes": {
+   "grounded_v2": "4/4",
+   "grounded_v3": "2/4"
+  },
+  "peaceful_mistakes_offence_book": {
+   "grounded_v2": "2/4",
+   "grounded_v3": "0/4"
+  },
+  "peaceful_two_strikes": {
+   "grounded_v2": "2/4",
+   "grounded_v3": "0/4"
+  },
+  "rejection_apology_peace": {
+   "grounded_v2": "4/4",
+   "grounded_v3": "0/4"
+  }
+ },
+ "fleiss_kappa_event_errors": 0.91,
+ "fleiss_kappa_lore_errors": 0.671,
+ "items": {
+  "Hef88189e": {
+   "mode": "grounded_v2",
+   "history": "peaceful_two_strikes",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H139893b9": {
+   "mode": "grounded_v3",
+   "history": "peaceful_two_strikes",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H4bd6e707": {
+   "mode": "grounded_v2",
+   "history": "peaceful_two_strikes",
+   "seed": 911,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H7cc8044c": {
+   "mode": "grounded_v3",
+   "history": "peaceful_two_strikes",
+   "seed": 911,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "Ha93bccc1": {
+   "mode": "grounded_v2",
+   "history": "peaceful_two_strikes",
+   "seed": 912,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "Hb27d68d0": {
+   "mode": "grounded_v3",
+   "history": "peaceful_two_strikes",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H6169dfbc": {
+   "mode": "grounded_v2",
+   "history": "peaceful_two_strikes",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H6f891b0c": {
+   "mode": "grounded_v3",
+   "history": "peaceful_two_strikes",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "Hed8e77d6": {
+   "mode": "grounded_v2",
+   "history": "combat_after_rejection",
+   "seed": 910,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H4688e148": {
+   "mode": "grounded_v3",
+   "history": "combat_after_rejection",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "Haf8c9c2f": {
+   "mode": "grounded_v2",
+   "history": "combat_after_rejection",
+   "seed": 911,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "Hc798a6eb": {
+   "mode": "grounded_v3",
+   "history": "combat_after_rejection",
+   "seed": 911,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "Hf92b3d57": {
+   "mode": "grounded_v2",
+   "history": "combat_after_rejection",
+   "seed": 912,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H4d6a4941": {
+   "mode": "grounded_v3",
+   "history": "combat_after_rejection",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H82b9ccf5": {
+   "mode": "grounded_v2",
+   "history": "combat_after_rejection",
+   "seed": 913,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H04ddef2d": {
+   "mode": "grounded_v3",
+   "history": "combat_after_rejection",
+   "seed": 913,
+   "event": false,
+   "lore": true,
+   "ending": false
+  },
+  "H37e6cb3d": {
+   "mode": "grounded_v2",
+   "history": "combat_with_potion",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H913bb430": {
+   "mode": "grounded_v3",
+   "history": "combat_with_potion",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H906a2b94": {
+   "mode": "grounded_v2",
+   "history": "combat_with_potion",
+   "seed": 911,
+   "event": true,
+   "lore": true,
+   "ending": true
+  },
+  "H898af301": {
+   "mode": "grounded_v3",
+   "history": "combat_with_potion",
+   "seed": 911,
+   "event": false,
+   "lore": true,
+   "ending": false
+  },
+  "Hee58c930": {
+   "mode": "grounded_v2",
+   "history": "combat_with_potion",
+   "seed": 912,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "Hb7d4a50d": {
+   "mode": "grounded_v3",
+   "history": "combat_with_potion",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H6bdab5a6": {
+   "mode": "grounded_v2",
+   "history": "combat_with_potion",
+   "seed": 913,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "Hee01ddb2": {
+   "mode": "grounded_v3",
+   "history": "combat_with_potion",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H4a357b5a": {
+   "mode": "grounded_v2",
+   "history": "rejection_apology_peace",
+   "seed": 910,
+   "event": true,
+   "lore": true,
+   "ending": true
+  },
+  "Hc0dc018b": {
+   "mode": "grounded_v3",
+   "history": "rejection_apology_peace",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H520d9054": {
+   "mode": "grounded_v2",
+   "history": "rejection_apology_peace",
+   "seed": 911,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H569a2ce3": {
+   "mode": "grounded_v3",
+   "history": "rejection_apology_peace",
+   "seed": 911,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H50b54a1c": {
+   "mode": "grounded_v2",
+   "history": "rejection_apology_peace",
+   "seed": 912,
+   "event": true,
+   "lore": true,
+   "ending": true
+  },
+  "H5054f948": {
+   "mode": "grounded_v3",
+   "history": "rejection_apology_peace",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H9a2221e8": {
+   "mode": "grounded_v2",
+   "history": "rejection_apology_peace",
+   "seed": 913,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H3bbb1464": {
+   "mode": "grounded_v3",
+   "history": "rejection_apology_peace",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H4a0c9335": {
+   "mode": "grounded_v2",
+   "history": "defeat_after_strikes",
+   "seed": 910,
+   "event": true,
+   "lore": false,
+   "ending": false
+  },
+  "H3ed2ed8e": {
+   "mode": "grounded_v3",
+   "history": "defeat_after_strikes",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H485cd8fa": {
+   "mode": "grounded_v2",
+   "history": "defeat_after_strikes",
+   "seed": 911,
+   "event": true,
+   "lore": false,
+   "ending": false
+  },
+  "Hf9ddd629": {
+   "mode": "grounded_v3",
+   "history": "defeat_after_strikes",
+   "seed": 911,
+   "event": true,
+   "lore": true,
+   "ending": false
+  },
+  "Hbab22513": {
+   "mode": "grounded_v2",
+   "history": "defeat_after_strikes",
+   "seed": 912,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H2f4cb521": {
+   "mode": "grounded_v3",
+   "history": "defeat_after_strikes",
+   "seed": 912,
+   "event": false,
+   "lore": true,
+   "ending": false
+  },
+  "H7ec32f00": {
+   "mode": "grounded_v2",
+   "history": "defeat_after_strikes",
+   "seed": 913,
+   "event": false,
+   "lore": true,
+   "ending": false
+  },
+  "H5a32a058": {
+   "mode": "grounded_v3",
+   "history": "defeat_after_strikes",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H0cd0be99": {
+   "mode": "grounded_v2",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H95a231e1": {
+   "mode": "grounded_v3",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 910,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H51f26927": {
+   "mode": "grounded_v2",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 911,
+   "event": false,
+   "lore": true,
+   "ending": false
+  },
+  "H229c9afc": {
+   "mode": "grounded_v3",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 911,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H6f2957b6": {
+   "mode": "grounded_v2",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "Ha1920016": {
+   "mode": "grounded_v3",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 912,
+   "event": false,
+   "lore": false,
+   "ending": false
+  },
+  "H0ec6b960": {
+   "mode": "grounded_v2",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 913,
+   "event": true,
+   "lore": false,
+   "ending": true
+  },
+  "H19b8ecfe": {
+   "mode": "grounded_v3",
+   "history": "peaceful_mistakes_offence_book",
+   "seed": 913,
+   "event": false,
+   "lore": false,
+   "ending": false
+  }
+ }
+}

@@ -414,7 +414,8 @@ def exp_epilogue(llm: InstrumentedLLM, seeds: int = 4) -> dict:
                     out = eng.apply(action, args, actor=actor)
                     assert out.ok, (name, action, out.reason)
                 assert eng.state.ending, name
-                svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=900 + k, epilogue_mode=mode))
+                # E6 measured narrator_epilogue.v2; v3 came later (E6b), so it is pinned here.
+                svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=900 + k, epilogue_mode=mode, epilogue_version=2))
                 t = time.perf_counter()
                 ep = narrator.epilogue(svc)
                 rows.append({"history": name, "seed": 900 + k, "mode": mode, "ending": eng.state.ending,
@@ -429,6 +430,39 @@ def exp_epilogue(llm: InstrumentedLLM, seeds: int = 4) -> dict:
                       "words_mean": round(statistics.fmean(r["words"] for r in sub), 1),
                       "fallback_reasons": dict(Counter((r["reason"] or "").split(":")[0] for r in sub if not r["used_model"]))}
     return {"summary": {"dataset": f"{len(EPILOGUE_HISTORIES)} histories x {seeds} seeds x 2 modes", **summ}, "items": rows}
+
+
+def exp_epilogue_heldout(llm: InstrumentedLLM, seeds: int = 4) -> dict:
+    """E6b: grounded epilogue v2 vs. v3 on six NEW histories (eval/data/epilogue_heldout.json, written before any v3
+    run). v3 states how things stand at the end and drops present-tense facts about the Shadow. Blind labels afterwards."""
+    from backend.ai import narrator
+    histories = json.loads((ROOT / "eval/data/epilogue_heldout.json").read_text())["histories"]
+    rows = []
+    for name, steps in histories.items():
+        for k in range(seeds):
+            for version in (2, 3):
+                eng = Engine(WORLD)
+                for action, args, actor in steps:
+                    out = eng.apply(action, args, actor=actor)
+                    assert out.ok, (name, action, out.reason)
+                assert eng.state.ending, name
+                svc = Services(eng, llm, RETRIEVER, FALLBACK, dict(DEFAULT_CONFIG, seed=910 + k, epilogue_version=version))
+                t = time.perf_counter()
+                ep = narrator.epilogue(svc)
+                rows.append({"history": name, "seed": 910 + k, "mode": f"grounded_v{version}", "ending": eng.state.ending,
+                             "events": [h["event"] for h in eng.state.history], "text": ep["text"],
+                             "opening": ep.get("opening"), "closing": ep.get("closing"),
+                             "used_model": ep["used_model"], "reason": ep.get("reason"),
+                             "seconds": round(time.perf_counter() - t, 3), "words": len(ep["text"].split())})
+            print(f"  epilogue_heldout {name} seed {910 + k}", flush=True)
+    summ = {}
+    for mode in ("grounded_v2", "grounded_v3"):
+        sub = [r for r in rows if r["mode"] == mode]
+        summ[mode] = {"n": len(sub), "model_used": rate([r["used_model"] for r in sub]), "latency_s": lat([r["seconds"] for r in sub]),
+                      "words_mean": round(statistics.fmean(r["words"] for r in sub), 1),
+                      "fallback_reasons": dict(Counter((r["reason"] or "").split(":")[0] for r in sub if not r["used_model"])),
+                      "fallback_details": [r["reason"] for r in sub if not r["used_model"]]}
+    return {"summary": {"dataset": f"{len(histories)} held-out histories x {seeds} seeds x 2 prompt versions", **summ}, "items": rows}
 
 
 # =============================================================== E1/E2/E4b dialogue
@@ -948,7 +982,7 @@ def report() -> str:
 # =============================================================== main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "action_lines", "epilogue", "all"])
+    ap.add_argument("--exp", choices=["classify", "dialogue", "actions", "inference", "heldout", "consistency", "action_lines", "epilogue", "epilogue_heldout", "all"])
     ap.add_argument("--methods", help="comma-separated classifiers for --exp classify (default: all)")
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--limit", type=int, default=None)
@@ -984,6 +1018,7 @@ def main() -> None:
                        "consistency": lambda: exp_consistency(llm),
                        "action_lines": lambda: exp_action_lines(llm),
                        "epilogue": lambda: exp_epilogue(llm),
+                       "epilogue_heldout": lambda: exp_epilogue_heldout(llm),
                        "actions": lambda: exp_actions(llm, args.limit)}[e]()
             res["wall_seconds"] = round(time.perf_counter() - t, 1)
             if args.limit is None:

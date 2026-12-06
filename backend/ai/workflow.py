@@ -21,6 +21,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from backend.engine import Engine
+from backend.engine.names import is_custom_name
 from backend.engine.rules import NPC_ACTIONS
 
 from .classify import classify_keywords, classify_llm_direct, route_intent
@@ -29,7 +30,7 @@ from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .policy import Proposal, outcome_text, propose
 from .prompts import load_prompt
 from .retrieval import Retriever
-from .validation import NPC_LINE_SCHEMA, check_npc_line, guard_input, parse_npc_line
+from .validation import NPC_LINE_SCHEMA, check_npc_line, guard_input, names_with_player, parse_npc_line
 
 log = logging.getLogger("castle.workflow")
 
@@ -109,9 +110,24 @@ def _t(state: DialogueState, node: str, started: float, **info) -> list:
     return list(state.get("trace", [])) + [entry]
 
 
+def player_name_of(state) -> str:
+    """The name the player chose, or '' for the default name (then the evaluated prompts are rendered unchanged)."""
+    name = getattr(state, "player_name", "")
+    return name if is_custom_name(name) else ""
+
+
+def greeting_line(lines: dict, first_meeting: bool, player_name: str) -> str:
+    """Scripted greeting. A returning player who chose a name is greeted by it ("greeting_again_named")."""
+    if first_meeting:
+        return lines["greeting_first"]
+    if player_name and "greeting_again_named" in lines:
+        return lines["greeting_again_named"].replace("{player}", player_name)
+    return lines["greeting_again"]
+
+
 def build_dialogue_graph(svc: Services):
     world = svc.engine.world
-    known_names = world.entity_names()
+    world_names = world.entity_names()
 
     def npc_info(state):
         return world.npcs[state["npc"]]
@@ -243,15 +259,17 @@ def build_dialogue_graph(svc: Services):
             schema = None
         elif action_sentence:
             # The outcome is stated by a fixed sentence; the model only adds one follow-up sentence.
-            tpl = load_prompt("npc_action_followup.v1")
-            values = dict(npc_name=info["name"], npc_title=info["title"], speech_style=info["speech_style"],
+            pname = player_name_of(s)
+            tpl = load_prompt("npc_action_followup.v2" if pname else "npc_action_followup.v1")
+            values = dict(npc_name=info["name"], npc_title=info["title"], speech_style=info["speech_style"], player_name=pname,
                           outcome=_outcome_fact(state.get("outcome_desc", "")), action_sentence=action_sentence,
                           knowledge=_knowledge_text(state), player_text=state["clean_text"],
                           retry_feedback=state.get("retry_feedback", ""))
             prompt = chatml(tpl.render("system", **values), tpl.render("user", **values))
             schema = NPC_LINE_SCHEMA
         else:
-            tpl = load_prompt("npc_dialogue.v2")
+            pname = player_name_of(s)
+            tpl = load_prompt("npc_dialogue.v3" if pname else "npc_dialogue.v2")
             inv = ", ".join(world.item_name(i) for i in s.inventory) or "nothing"
             from backend.engine.rules import objective
             values = dict(
@@ -260,7 +278,7 @@ def build_dialogue_graph(svc: Services):
                 knowledge=_knowledge_text(state), location_name=world.location_name(s.location), inventory=inv,
                 health=f"{s.health}/{s.max_health}", objective=objective(s), outcome=state.get("outcome_desc", ""),
                 history=_history_text(state), player_text=state["clean_text"],
-                retry_feedback=state.get("retry_feedback", ""),
+                retry_feedback=state.get("retry_feedback", ""), player_name=pname,
             )
             prompt = chatml(tpl.render("system", **values), tpl.render("user", **values))
             schema = NPC_LINE_SCHEMA
@@ -313,6 +331,7 @@ def build_dialogue_graph(svc: Services):
         # so speaker labels and sentence-initial words are seen where they occur (found in review).
         text = state.get("followup", "") if sentence else state["line"]
         hidden = svc.retriever.hidden_secret_patterns(state["npc"], svc.engine.state)
+        known_names = names_with_player(world_names, player_name_of(svc.engine.state))
         check = check_npc_line(text, npc_name=npc_info(state)["name"], known_names=known_names,
                                hidden_secrets=hidden, items_granted=granted)
         extra = []
@@ -383,7 +402,7 @@ def build_dialogue_graph(svc: Services):
         intent = state["intent"]
         if intent == "greeting":
             first = not svc.engine.state.memory.get(state["npc"])
-            line = lines["greeting_first" if first else "greeting_again"]
+            line = greeting_line(lines, first, player_name_of(svc.engine.state))
         elif intent == "farewell":
             line = lines["farewell"]
         elif intent == "manipulation":

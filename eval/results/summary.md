@@ -205,11 +205,11 @@ Raw throughput (no dialogue pipeline): gpu_ctx4096_tok140: prompt eval 357.3 tok
  "llama_cpp_python": "0.3.35",
  "cpu": "Apple M4",
  "ram_gb": 24.0,
- "date": "2026-12-06 14:36:55",
+ "date": "2026-12-06 15:18:31",
  "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
  "model_bytes": 3013027808,
  "n_ctx": 4096,
  "n_gpu_layers": -1,
- "load_seconds": 0.44
+ "load_seconds": 2.12
 }
 ```

@@ -1,5 +1,6 @@
-"""Grounded epilogue: deterministic recap from the engine history + model framing (narrator_epilogue.v2)."""
+"""Grounded epilogue: deterministic recap from the engine history + model framing (narrator_epilogue.v2/v3)."""
 import json
+import re
 
 from hypothesis import HealthCheck, given, settings, strategies as st
 
@@ -297,7 +298,8 @@ def test_recap_never_claims_an_event_missing_from_the_history(prefix, seq, trim)
             assert "wrong attempt" not in text
         if eng.state.ending:
             assert _counted(text, "struck the Shadow") in (0, names.count("fight_shadow"))
-            assert any(p in text for p in ("laid down its burden", "struck the Shadow down", "overcame you"))
+            # "unravelled into smoke" when the trimmed history still holds the whole crypt (Hypothesis found this case).
+            assert any(p in text for p in ("laid down its burden", "struck the Shadow down", "unravelled into smoke", "overcame you"))
 
 
 def test_grounded_epilogue_without_model_uses_scripted_framing_around_the_record():
@@ -513,12 +515,17 @@ def test_as_sentence_edge_cases():
         assert narrator._as_sentence("the crypt fell silent" + end) == "The crypt fell silent."
 
 
+def facts_of(prompt: str) -> str:
+    """The retrieved-facts block of an epilogue prompt (v2: "Facts about the world:", v3: "... from before the ending:")."""
+    return re.split(r"Facts about the world[^:\n]*:", prompt, maxsplit=1)[1].split("Write in past tense", 1)[0]
+
+
 def test_epilogue_prompt_offers_only_facts_the_framing_may_use(world):
     for steps in (PEACE0, PEACE1, COMBAT, DEFEAT):
         llm = FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", "The castle slept."))
         narrator.epilogue(svc_for(ended(steps), llm))
         prompt = llm.prompts[-1]
-        facts = prompt.split("Facts about the world:", 1)[1].split("Write in past tense", 1)[0]
+        facts = facts_of(prompt)
         assert "Isolde" not in facts and facts.count("\n- ") >= 1, facts
         assert "in the crypt at the moment" in prompt
 
@@ -527,7 +534,7 @@ def test_epilogue_prompt_for_combat_and_defeat_has_no_isolde_and_forbids_the_run
     for steps in (COMBAT, DEFEAT):
         llm = FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", "The castle slept."))
         narrator.epilogue(svc_for(ended(steps), llm))
-        facts = llm.prompts[-1].split("Facts about the world:", 1)[1].split("Write in past tense", 1)[0]
+        facts = facts_of(llm.prompts[-1])
         assert "Isolde" not in facts and "Do not mention the Rune of Dawn" in llm.prompts[-1], facts
 
 
@@ -552,3 +559,55 @@ def test_recap_crypt_sequences_keep_places_order_and_counts(start, moves):
     if "drank it" in text:
         where = _places(hist)
         assert any(h["action"] == "drink_potion" and where[i] != "crypt" for i, h in enumerate(hist))
+
+
+# ---------------------------------------------------------------- v3 (E6b, EVALUATION.md §6.7)
+# The E6 v2 errors (dev set): the framing restated present-tense lore about the Shadow against the ending.
+PERSISTING = [
+    "Warden Corvin now guards it as a shadow.", "The Shadow of Corvin watches you from the dark.",
+    "His twisted shadow remains a silent guardian of the binding.", "Corvin's twisted shadow guards the seal in silence.",
+    "A shadow that still guards the seal lingered in the dark.", "Warden Corvin's shadow remains bound to the crypt.",
+    "The Shadow of Warden Corvin sits burdened before the unbroken seal.", "Warden Corvin bears the weight of his sacrifice.",
+]
+STILL_TRUE = [
+    "Warden Corvin no longer guards the seal.", "The Shadow, once Warden Corvin, was gone.",
+    "Castle Morvane stands safe, its darkness bound by a guardian who finally remembered his name.",
+    "The binding holds, and the castle breathes again.", "The crypt remains silent and cold.",
+]
+
+
+def test_v3_framing_that_keeps_the_shadow_guarding_after_the_ending_is_rejected(world):
+    for steps in (PEACE0, COMBAT):
+        for sentence in PERSISTING:
+            out = narrator.epilogue(svc_for(ended(steps), FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", sentence))))
+            assert out["used_model"] is False and "contradicts_ending" in out["reason"], (steps[-1], sentence, out.get("reason"))
+
+
+def test_v3_framing_that_agrees_with_the_ending_is_accepted(world):
+    for steps in (PEACE0, COMBAT):
+        for sentence in STILL_TRUE:
+            out = narrator.epilogue(svc_for(ended(steps), FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", sentence))))
+            assert out["used_model"] is True, (steps[-1], sentence, out.get("reason"))
+
+
+def test_v3_defeat_may_say_the_shadow_still_guards(world):
+    out = narrator.epilogue(svc_for(ended(DEFEAT), FakeLLM(world, reply_fn=framing(
+        "The dark closed over the crypt.", "The Shadow still guarded the binding, and the castle waited."))))
+    assert out["used_model"] is True, out.get("reason")
+
+
+def test_v3_prompt_states_the_end_and_drops_present_tense_facts(world):
+    for steps, now in ((PEACE0, "laid down its burden"), (COMBAT, "unravelled into smoke"), (DEFEAT, "still guarded the binding")):
+        llm = FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", "The castle slept."))
+        out = narrator.epilogue(svc_for(ended(steps), llm))
+        prompt = llm.prompts[-1]
+        assert out["prompt"] == "narrator_epilogue.v3" and now in prompt.split("How things stand at the end", 1)[1][:300]
+        if steps is not DEFEAT:
+            assert not narrator.PRESENT_STATE.search(facts_of(prompt)), facts_of(prompt)
+
+
+def test_v2_is_still_available_for_the_e6_comparison(world):
+    llm = FakeLLM(world, reply_fn=framing("Cold air filled the crypt.", PERSISTING[0]))
+    out = narrator.epilogue(svc_for(ended(COMBAT), llm, epilogue_version=2))
+    assert out["prompt"] == "narrator_epilogue.v2" and "How things stand" not in llm.prompts[-1]
+    assert out["used_model"] is True  # v2 had no persistence check: this is the error class E6 measured

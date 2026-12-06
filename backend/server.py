@@ -23,9 +23,11 @@ if __package__ in (None, ""):
 from backend.ai import narrator  # noqa: E402
 from backend.ai.llm import LocalLLM  # noqa: E402
 from backend.ai.retrieval import get_retriever  # noqa: E402
+from backend.ai.validation import guard_input  # noqa: E402
 from backend.ai.workflow import (DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph,  # noqa: E402
-                                 load_fallback_lines, run_dialogue)
+                                 greeting_line, load_fallback_lines, player_name_of, run_dialogue)
 from backend.engine import Engine, load_world  # noqa: E402
+from backend.engine.names import DEFAULT_PLAYER_NAME, MAX_NAME_CHARS, is_custom_name, sanitize_player_name  # noqa: E402
 from backend.engine.rules import WORLD_ACTIONS  # noqa: E402
 from backend.engine.saves import SaveError, list_saves, load_game, save_game  # noqa: E402
 from backend.paths import default_data_dir, find_model  # noqa: E402
@@ -33,6 +35,23 @@ from backend.paths import default_data_dir, find_model  # noqa: E402
 VERSION = "1.0.0"
 MAX_BODY = 16 * 1024
 log = logging.getLogger("castle.server")
+
+NAME_MESSAGES = {
+    "not_text": "Please type a name.",
+    "too_long": f"Please use at most {MAX_NAME_CHARS} characters.",
+    "invalid_characters": "Please use letters, numbers, spaces, apostrophes, hyphens or full stops.",
+    "no_letters": "A name needs at least one letter.",
+    "reserved": "That name belongs to someone else in this tale. Please choose another.",
+    "looks_like_instructions": "That reads like an instruction rather than a name. Please choose another.",
+}
+
+
+def check_player_name(raw) -> tuple[str, str]:
+    """(name, problem): the engine's character rules, then the injection guard (names are untrusted text)."""
+    name, problem = sanitize_player_name(raw)
+    if not problem and is_custom_name(name) and guard_input(name).flags:
+        return DEFAULT_PLAYER_NAME, "looks_like_instructions"
+    return name, problem
 
 
 class Backend:
@@ -57,9 +76,15 @@ class Backend:
         return {"ok": True, "version": VERSION, "model": self.llm.info(), "use_llm": self.svc.cfg("use_llm"),
                 "uptime_s": round(time.time() - self.started, 1)}
 
-    def new_game(self, _body) -> dict:
-        self.engine.new_game()
-        return {"ok": True, "state": self.engine.view()}
+    def new_game(self, body) -> dict:
+        name, problem = check_player_name((body or {}).get("player_name"))
+        self.engine.new_game(name)
+        return {"ok": True, "player_name": name, "name_problem": problem, "name_message": NAME_MESSAGES.get(problem, ""),
+                "state": self.engine.view()}
+
+    def check_name(self, body) -> dict:
+        name, problem = check_player_name((body or {}).get("player_name"))
+        return {"ok": not problem, "player_name": name, "problem": problem, "message": NAME_MESSAGES.get(problem, "")}
 
     def state(self, _body) -> dict:
         return {"ok": True, "state": self.engine.view()}
@@ -80,11 +105,7 @@ class Backend:
         if not out.ok:
             return {"ok": False, "reason": out.reason, "message": out.message, "state": self.engine.view()}
         lines = self.svc.fallback_lines[npc]
-        first = out.effects.get("first_meeting", False)
-        if first:
-            greeting = lines["greeting_first"]
-        else:
-            greeting = lines["greeting_again"]
+        greeting = greeting_line(lines, bool(out.effects.get("first_meeting", False)), player_name_of(self.engine.state))
         return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "npc_title": self.world.npcs[npc].get("title", ""),
                 "line": greeting,
                 "history": self.engine.state.memory.get(npc, []), "state": self.engine.view()}
@@ -162,6 +183,7 @@ class Backend:
 ROUTES = {
     ("GET", "/health"): ("health", False),
     ("POST", "/new_game"): ("new_game", True),
+    ("POST", "/check_name"): ("check_name", True),
     ("GET", "/state"): ("state", True),
     ("POST", "/action"): ("action", True),
     ("POST", "/talk"): ("talk", True),

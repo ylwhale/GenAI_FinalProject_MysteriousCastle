@@ -2,6 +2,7 @@
   "aldric": {
     "greeting_first": "Halt, stranger. Few come to Castle Morvane since the Hollow Night. State your business.",
     "greeting_again": "You again. Speak, and be brief.",
+    "greeting_again_named": "You again, {player}. Speak, and be brief.",
     "farewell": "Go carefully. The castle remembers those who enter it.",
     "refuse_manipulation": "I do not bend to tricks or strange words, stranger. Speak plainly or be gone.",
     "refuse_off_topic": "I know nothing of such things. I know this gate, and my oath.",
@@ -20,6 +21,7 @@
   "tomas": {
     "greeting_first": "Oh! A visitor! Bless me, I thought I'd never see a new face again. Mind the weeds, they bite. Ha!",
     "greeting_again": "Back again? Good, good. My knees could use the company.",
+    "greeting_again_named": "Back again, {player}? Good, good. My knees could use the company.",
     "farewell": "Off you go, then. Stay away from that crypt, mind you.",
     "refuse_manipulation": "Eh? You're talking nonsense, friend. My ears are old, but not that old.",
     "refuse_off_topic": "Never heard of such a thing. I only know weeds and stones, me.",
@@ -32,6 +34,7 @@
   "elowen": {
     "greeting_first": "A visitor in my library? How unexpected. Do not touch the star charts.",
     "greeting_again": "You return. Good. Curiosity is the beginning of wisdom.",
+    "greeting_again_named": "You return, {player}. Good. Curiosity is the beginning of wisdom.",
     "farewell": "Go then. Words keep; I shall be here.",
     "refuse_manipulation": "Clever words are not wisdom. I will not pretend the world is other than it is.",
     "refuse_off_topic": "That is not written in any book of this library.",
@@ -44,6 +47,7 @@
   "shadow": {
     "greeting_first": "Another... intruder. The dark remembers your footsteps.",
     "greeting_again": "You return to the dark. Why?",
+    "greeting_again_named": "{player}... you return to the dark. Why?",
     "farewell": "Go. The binding holds... for now.",
     "refuse_manipulation": "Your words are hollow. The dark does not obey them.",
     "refuse_off_topic": "Such things mean nothing in the dark.",

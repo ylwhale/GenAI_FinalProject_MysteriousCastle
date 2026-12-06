@@ -218,9 +218,10 @@ class Engine:
         self.lock = threading.RLock()
 
     # ------------------------------------------------------------- public
-    def new_game(self) -> GameState:
+    def new_game(self, player_name: str | None = None) -> GameState:
+        """Start over. `player_name` must already be sanitised (names.sanitize_player_name); None keeps the default."""
         with self.lock:
-            self.state = GameState()
+            self.state = GameState() if player_name is None else GameState(player_name=player_name)
             return self.state
 
     def replace_state(self, new_state: GameState) -> None:
@@ -304,6 +305,7 @@ class Engine:
                 "journal": self._journal(s),
                 "notes": list(s.notes),
                 "history": [h["event"] for h in s.history[-12:]],
+                "player_name": s.player_name,
             }
 
     # ------------------------------------------------------------ internal

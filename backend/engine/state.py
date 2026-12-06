@@ -9,6 +9,8 @@ from __future__ import annotations
 import copy
 from dataclasses import dataclass, field
 
+from .names import DEFAULT_PLAYER_NAME, name_problem, normalise_player_name
+
 # Progress flags may only change False -> True (verified in Dafny, tested in pytest).
 PROGRESS_FLAGS: tuple[str, ...] = (
     "met_aldric", "met_tomas", "met_elowen", "met_shadow",
@@ -49,6 +51,7 @@ class GameState:
     history: list[dict] = field(default_factory=list)
     memory: dict[str, list[dict]] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    player_name: str = DEFAULT_PLAYER_NAME   # chosen on the naming screen; untrusted text, validated (names.py)
 
     # ---------------------------------------------------------------- helpers
     def has(self, item: str) -> bool:
@@ -75,6 +78,7 @@ class GameState:
             "history": copy.deepcopy(self.history),
             "memory": copy.deepcopy(self.memory),
             "notes": list(self.notes),
+            "player_name": self.player_name,
         }
 
     @classmethod
@@ -88,7 +92,7 @@ class GameState:
             raise ValueError("state must be an object")
         expected = set(cls().to_dict().keys())
         unknown = set(data) - expected
-        missing = expected - set(data)
+        missing = expected - set(data) - {"player_name"}  # saves from before the naming screen have no name
         if unknown or missing:
             raise ValueError(f"state keys mismatch (unknown={sorted(unknown)}, missing={sorted(missing)})")
 
@@ -132,6 +136,10 @@ class GameState:
         notes = data["notes"]
         if not isinstance(notes, list) or not all(isinstance(n, str) and len(n) < 80 for n in notes):
             raise ValueError("invalid notes")
+        player_name = data.get("player_name", DEFAULT_PLAYER_NAME)
+        if (not isinstance(player_name, str) or normalise_player_name(player_name) != player_name
+                or (player_name != DEFAULT_PLAYER_NAME and name_problem(player_name))):
+            raise ValueError("invalid player name")
 
         return cls(
             location=location,
@@ -146,4 +154,5 @@ class GameState:
             history=copy.deepcopy(history),
             memory=copy.deepcopy(memory),
             notes=list(notes),
+            player_name=player_name,
         )
