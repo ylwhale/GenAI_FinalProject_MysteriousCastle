@@ -28,6 +28,8 @@ var toast_box: VBoxContainer
 var narration_label: Label
 var ai_status: Label
 var debug_label: RichTextLabel
+var header_left: VBoxContainer     # the storey, the location and the objective
+var header_right: VBoxContainer    # the player's name and health, the boss bar, the AI status
 var _narration_t: float = 0.0
 
 
@@ -39,6 +41,7 @@ func _init() -> void:
 	tl.position = Vector2(28, 22)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tl)
+	header_left = tl
 	level_label = Label.new()
 	level_label.add_theme_font_override("font", UITheme.serif())
 	level_label.add_theme_font_size_override("font_size", 17)
@@ -68,6 +71,7 @@ func _init() -> void:
 	tr.offset_right = -28
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tr)
+	header_right = tr
 	name_label = UITheme.title_label("", 26)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	# A 24-character name must not widen the column past the screen edge (found in review): trim with "…".
@@ -196,6 +200,14 @@ func _update_boss(state: Dictionary) -> void:
 	boss_fill.bg_color = boss["color"]
 	shadow_bar.max_value = max_hp
 	create_tween().tween_property(shadow_bar, "value", hp, 0.35)
+
+
+## An ending's scene (game.gd _on_ending) is shown without the two headers: its shots leave the player's location
+## (the vigil ends at the castle gate under "Heart of Dawn Chamber", final vigil run). The toasts that tell the
+## ending stay. A new game or a load builds a new HUD.
+func set_scene_mode(on: bool) -> void:
+	header_left.visible = not on
+	header_right.visible = not on
 
 
 func set_prompt(text: String) -> void:

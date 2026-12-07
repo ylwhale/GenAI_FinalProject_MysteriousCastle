@@ -85,9 +85,27 @@ func _init() -> void:
 	camera.near = 0.08
 	camera.far = 300
 	spring.add_child(camera)
+	# A soft fill light above the player on the camera's side, for the player's meshes only (its cull mask is their
+	# layer): on Level III, lit by little but the violet ambient, the player was a dark shape seen from behind (final
+	# runs). Nothing else is lit by it, so each storey keeps its own light; game.gd sets its energy for the storey
+	# (FILL_ENERGY). No shadow: it would only darken the player's own body.
+	fill_light = OmniLight3D.new()
+	fill_light.name = "PlayerFill"
+	fill_light.light_cull_mask = 1 << (PORTRAIT_HIDDEN_LAYER - 1)
+	fill_light.light_color = Color(0.86, 0.86, 1.0)
+	fill_light.light_specular = 0.15
+	fill_light.shadow_enabled = false
+	fill_light.omni_range = 6.0
+	fill_light.position = Vector3(0, 0.8, 2.2)
+	fill_light.light_energy = FILL_ENERGY[1]
+	camera_yaw.add_child(fill_light)
 
 
 const PORTRAIT_HIDDEN_LAYER := 2  # render layer of the player's meshes, which the dialogue portrait camera skips
+## The fill light's energy on each storey: a touch under the moon and the torches of Levels I and II, more in the dark
+## of Level III.
+const FILL_ENERGY := {1: 0.3, 2: 0.3, 3: 0.6}
+var fill_light: OmniLight3D
 
 
 func _ready() -> void:

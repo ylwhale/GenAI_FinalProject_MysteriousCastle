@@ -134,6 +134,20 @@ func open(p_npc_name: String, title: String, history: Array, quick: Array, npc: 
 			_append_player(str(turn.get("text", "")))
 		else:
 			_append_npc(str(turn.get("text", "")), "")
+	set_suggestions(quick)
+	visible = true
+	portrait_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if npc != null else SubViewport.UPDATE_DISABLED
+	waiting = false
+	choosing = false
+	_set_waiting(false)
+	input.grab_focus()
+
+
+## The suggested lines (buttons over the text box). The game sets them again whenever the state changes, so they follow
+## the conversation (game.gd quick_lines); the same lines leave the buttons as they are.
+func set_suggestions(quick: Array) -> void:
+	if suggestion_texts() == quick:
+		return
 	for c in suggestions.get_children():
 		suggestions.remove_child(c)
 		c.queue_free()
@@ -143,13 +157,12 @@ func open(p_npc_name: String, title: String, history: Array, quick: Array, npc: 
 		b.tooltip_text = "Puts this into the text box; edit it or press Enter to send."
 		b.add_theme_font_size_override("font_size", 15)
 		b.pressed.connect(func() -> void: use_suggestion(q))
+		b.disabled = waiting or choosing
 		suggestions.add_child(b)
-	visible = true
-	portrait_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if npc != null else SubViewport.UPDATE_DISABLED
-	waiting = false
-	choosing = false
-	_set_waiting(false)
-	input.grab_focus()
+
+
+func suggestion_texts() -> Array:
+	return suggestions.get_children().map(func(b: Node) -> String: return (b as Button).text)
 
 
 ## A suggested question fills the text box instead of sending it, so it can be edited first.

@@ -733,6 +733,9 @@ func inventory_read(item_id: String, inv_file: String, book_file: String) -> boo
 
 # ------------------------------------------------------------------ ending
 ## Waits for the ending's scene, photographs it at the given seconds into it, then the ending screen with the epilogue.
+## A shot may also wait for a moment of the scene ([seconds, file, condition]): the scene begins while the last menu or
+## reply is still being handled here, so a time alone can miss a short effect (the combat run's "heart shatters" shot
+## at 0.9 s showed the crypt, after the burst).
 func ending(scene_shots: Array, screen_file: String) -> void:
 	if not await wait_until(func() -> bool: return game.ending_scene != "", 40.0):
 		_fail("no ending scene (ending %s)" % Session.state.get("ending"))
@@ -743,6 +746,8 @@ func ending(scene_shots: Array, screen_file: String) -> void:
 		var due := float(s[0]) - (Time.get_ticks_msec() - t0) / 1000.0
 		if due > 0.0:
 			await wait(due)
+		if s.size() > 2:
+			await wait_until(s[2], 5.0)
 		await shot(str(s[1]))
 	if not await wait_until(func() -> bool: return game.ending_ui.visible, 20.0):
 		_fail("the ending screen did not show")
@@ -1138,7 +1143,10 @@ func _combat() -> void:
 	if not await click_object("heart", Vector3(0.0, -8.9, 13.6), "19a_hover_heart"):
 		return
 	await choose("destroy", "19b_heart_menu")
-	await ending([[0.9, "20a_ending_scene_heart_shatters"], [3.4, "20b_ending_scene_grey_crypt"]], "21_ending_screen")
+	# The shot follows the Heart's burst (it is hidden as it bursts, 0.56 s in; the crypt follows 0.8 s later).
+	var heart: Node3D = game.refs.get("heart")
+	await ending([[0.0, "20a_ending_scene_heart_shatters", func() -> bool: return heart == null or not heart.visible],
+		[3.4, "20b_ending_scene_grey_crypt"]], "21_ending_screen")
 
 
 func _vigil() -> void:

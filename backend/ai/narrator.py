@@ -512,7 +512,7 @@ def _framing_problems(text: str, ending: str, strikes: int, world, opening: str 
     problems = []
     if META_LEAK.search(text):
         problems.append("meta_leak")
-    unknown = unknown_entities(text, world.entity_names() | set(extra_names))
+    unknown = unknown_entities(text, world.entity_names() | set(extra_names), extra_names)
     if unknown:
         problems.append("unknown_entity:" + ",".join(sorted(unknown)))
     text = mask_player_name(text, set(extra_names))  # a player called "Rune" is not the Rune (found in review)
@@ -559,7 +559,7 @@ def _problems(r, text: str, world, extra_names: frozenset = frozenset()) -> list
         problems.append("timeout")
     if META_LEAK.search(text):
         problems.append("meta_leak")
-    unknown = unknown_entities(text, world.entity_names() | set(extra_names))
+    unknown = unknown_entities(text, world.entity_names() | set(extra_names), extra_names)
     if unknown:
         problems.append("unknown_entity:" + ",".join(sorted(unknown)))
     return problems

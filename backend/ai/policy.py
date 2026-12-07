@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from backend.engine.rules import SEALS
+
 from .decision import decide
 from .llm import LLMBusy, LLMUnavailable
 from .prompts import load_prompt
@@ -149,8 +151,11 @@ def phase_of(npc: str, state) -> str | None:
     return None
 
 
+VERDICT_PHASES = ("forgiven", "condemned", "enlisted")
 _CONFESSED = "You have confessed your part in the council's lie to the player"
-_JUDGED = " Your judgement has been given; do not ask for it again."
+# The final runs' polish: "Your judgement has been given" could be read as Sir Aldric's own judgement, so it now says whose.
+_JUDGED = (" The player's verdict on you is given and final: never ask them for their judgement, their verdict or their "
+           "forgiveness again.")
 PHASE_TEXT = {
     ("aldric", "confessed"): _CONFESSED + "; it is hidden no longer. You await their judgement.",
     ("aldric", "forgiven"): _CONFESSED + ", and the player has forgiven you. You are grateful, and the weight on you is "
@@ -159,17 +164,77 @@ PHASE_TEXT = {
                              "and will not help them further." + _JUDGED,
     ("aldric", "enlisted"): _CONFESSED + ", and the player asked you to help end it: you taught them the Oath of the Morvane "
                             "Guard, and you stand with them now." + _JUDGED,
-    ("hollow_knight", "redeemed"): ("You remember who you are: Sir Gareth Vane, captain of the Morvane Guard. You have lowered "
-                                    "your sword; you no longer guard the throne or the decree, and you speak of the captain "
-                                    "as yourself."),
+    # The final runs: the redeemed knight said "The captain went below and did not return." of himself.
+    ("hollow_knight", "redeemed"): ("You remember who you are: you ARE Sir Gareth Vane, the captain of the Morvane Guard who "
+                                    "went down with Warden Corvin on the Hollow Night. The captain is you: speak of him as "
+                                    "'I', never as someone who went below and did not come back. You have lowered your "
+                                    "sword; you no longer guard the throne or the decree."),
     ("hollow_knight", "fallen"): ("The player has defeated you; your armour lies broken, and you guard the throne and the "
                                   "decree no longer."),
 }
 
+# Persona texts of content/world.json that a phase makes false, replaced in the prompts of that phase. The redeemed knight's
+# speaking style said "Speaks of 'the captain' as of someone else" (in the follow-up prompt too, which has no persona), and
+# he said "The captain went below and did not return." of himself (final runs).
+PHASE_PERSONA = {
+    ("hollow_knight", "redeemed"): {
+        "persona": ("Sir Gareth Vane, captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to "
+                    "break the council's ritual and was emptied by the Heart of Dawn. For three hundred years he guarded the "
+                    "Throne Room and the royal decree without knowing why. The player gave him back his name: he remembers "
+                    "that he himself is the captain, and he has lowered his sword."),
+        "speech_style": ("Slow and hollow, but steadier now. Speaks of himself as 'I': he is the captain, never someone else. "
+                         "The old orders are ended, and he no longer repeats them. One or two short sentences."),
+        "goals": "Keep his sword lowered; guard the throne and the decree no longer; remember the warden and the guard.",
+    },
+}
+
+
+def persona_of(npc: str, info: dict, state) -> dict:
+    """The persona, speech_style and goals of `npc` (content/world.json) as they are true in its phase (PHASE_PERSONA)."""
+    fields = {key: info[key] for key in ("persona", "speech_style", "goals")}
+    fields.update(PHASE_PERSONA.get((npc, phase_of(npc, state)), {}))
+    return fields
+
+
+SEAL_NAMES = {"truth": "the Seal of Truth", "courage": "the Seal of Courage", "mercy": "the Seal of Mercy"}
+
+
+def _names(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def seals_text(state) -> str:
+    """Which of the three seals burn, for the Shadow, who set them as the condition of his peace (shadow_peace.md). After
+    the seals were lit he still said "Peace comes only when the seals burn." (final runs). '' while all three are dark,
+    so the seals stay out of his prompt until his own knowledge of them is visible."""
+    lit = [SEAL_NAMES[s] for s in SEALS if state.flag(f"seal_{s}")]
+    dark = [SEAL_NAMES[s] for s in SEALS if not state.flag(f"seal_{s}")]
+    if not lit:
+        return ""
+    if not dark:
+        return ("All three seals burn now: the Seal of Truth, the Seal of Courage and the Seal of Mercy. Speak of them as lit, "
+                "never as a condition still to be met.")
+    text = _names(lit)
+    return (f"{text[0].upper()}{text[1:]} {'burns' if len(lit) == 1 else 'burn'} now; {_names(dark)} "
+            f"{'is' if len(dark) == 1 else 'are'} still dark.")
+
 
 def phase_text(npc: str, state) -> str:
-    """The prompt sentence for phase_of(npc, state) ('' before any phase)."""
-    return PHASE_TEXT.get((npc, phase_of(npc, state)), "")
+    """The prompt sentence for phase_of(npc, state), and for the Shadow which seals burn (seals_text); '' before any."""
+    text = PHASE_TEXT.get((npc, phase_of(npc, state)), "")
+    if npc == "shadow":
+        text = " ".join(t for t in (text, seals_text(state)) if t)
+    return text
+
+
+# Outcomes in which the character has just chosen to trust or help the player. The follow-up prompt (npc_action_followup.v3)
+# gets an extra rule for them: after the iron key or an accepted apology Sir Aldric still doubted the player in 21 of 50
+# logged follow-ups ("You speak of the curse, yet I have heard none but your own words.", final runs).
+TRUSTING_OUTCOMES = frozenset({
+    "outcome:give_iron_key", "outcome:forgive_player", "outcome:enlist_aldric",
+    "outcome:reveal_fountain_hint", "outcome:reveal_passage", "outcome:reveal_brazier_order",
+    "outcome:acknowledge_sacrifice", "outcome:negotiate_shadow:peace",
+})
 
 
 # NPC-perspective description of the authoritative outcome, inserted into the prompt.

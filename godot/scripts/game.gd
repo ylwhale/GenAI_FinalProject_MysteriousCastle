@@ -10,7 +10,7 @@ const NPC_QUICK := {
 	"aldric": ["Greetings, Sir Aldric.", "What happened to this castle?", "Can you open the gate for me?"],
 	"tomas": ["Hello there, old man.", "Have you seen a key anywhere?", "Tell me about the courtyard."],
 	"elowen": ["Greetings, Archivist.", "What are the braziers for?", "What was the Hollow Night?"],
-	"shadow": ["Who are you?", "I come in peace.", "What do you want from me?"],
+	"shadow": ["Who are you?", "Why do you haunt this castle?", "What do you want from me?"],
 	"hollow_knight": ["Who are you, knight?", "What are you guarding?", "Stand aside. The night is over."],
 }
 ## The three foes (SPEC G21): the engine action a blow asks for, where each is fought, whether it can also be
@@ -191,7 +191,7 @@ func _ready() -> void:
 	add_child(nav_region)
 	bake_navigation()
 	for l: Light3D in find_children("*", "Light3D", true, false):
-		if not (l is DirectionalLight3D) and l.light_cull_mask & CastleBuilder.PLAYER_LAYER:
+		if not (l is DirectionalLight3D) and l != player.fill_light and l.light_cull_mask & CastleBuilder.PLAYER_LAYER:
 			_storey_lights.append([l, l.light_cull_mask & ~CastleBuilder.PLAYER_LAYER])
 	_light_player_storey()
 	_build_ui()
@@ -358,6 +358,7 @@ func apply_state(state: Dictionary, animate: bool = true) -> void:
 	hud.update_state(state)
 	_sync_world(state, animate)
 	_refresh_interactables(state)
+	_refresh_quick_lines()
 	if state.get("ending") != null and not ending_shown:
 		_on_ending(str(state["ending"]))
 
@@ -800,12 +801,14 @@ func door_in_sight(it: Interactable) -> bool:
 
 ## The player is lit only by the lights of its storey: no shadows are cast between the storeys, so a light below or
 ## above shone on it through the floor slab (found in review, GEO-3: the Heart chamber's violet at the castle gate).
-## The lights' cull masks change when the player's storey does.
+## The lights' cull masks change when the player's storey does, and so does the energy of the player's own fill light
+## (Player.FILL_ENERGY; it lights the player alone, so it is not one of these lights).
 func _light_player_storey() -> void:
 	var s := LevelAtmosphere.storey_of(player.global_position.y + 1.0)
 	if s == lit_storey:
 		return
 	lit_storey = s
+	player.fill_light.light_energy = Player.FILL_ENERGY[s]
 	var bit: int = CastleBuilder.LEVEL_LAYERS[s]
 	for e: Array in _storey_lights:
 		var l: Light3D = e[0]
@@ -1875,37 +1878,71 @@ func _on_talk_reply(npc_id: String, ok: bool, data: Dictionary) -> void:
 	_update_controls()
 
 
-## The suggested lines for a character now: the opening ones (NPC_QUICK), or ones that fit what the player has
-## found - the evidence for Sir Aldric, the knight's name for the Hollow Knight, the memory for the Shadow.
+## The suggested lines for a character now: the opening ones (NPC_QUICK), or ones that fit the phase of the story -
+## what the player has found, Sir Aldric's key, confession and verdict, how the Hollow Knight stands, and for the
+## Shadow the memory, Corvin understood and the seals. A line the phase has left behind is not offered ("Can you open
+## the gate for me?" with the key in hand), nor one that would only hurt: an offer of peace while a seal is dark costs
+## health (engine negotiate_shadow), so it is suggested only once the peace would be made (the Shadow's opening "I come
+## in peace." was read as one by the local model, confirmed at 0.71). Once the tale has ended there are none. The open
+## panel follows the state (apply_state).
 func quick_lines(npc_id: String) -> Array:
 	var s: Dictionary = Session.state
+	if s.get("ending") != null:
+		return []
 	var flags: Dictionary = s.get("flags", {}) if s.get("flags") is Dictionary else {}
+	var f := func(name: String) -> bool: return bool(flags.get(name, false))
 	var evidence: Array = s.get("evidence", []) if s.get("evidence") is Array else []
 	match npc_id:
 		"aldric":
-			if s.get("verdict") != null or flags.get("aldric_forgiven", false) or flags.get("aldric_condemned", false) or flags.get("aldric_enlisted", false):
+			var verdict := str(s["verdict"]) if s.get("verdict") != null else ""
+			for v in ["forgiven", "condemned", "enlisted"]:
+				if verdict == "" and f.call("aldric_" + v):
+					verdict = v
+			if verdict == "condemned":
+				return ["What lies beneath the throne?", "Tell me about Warden Corvin.", "What happened to this castle?"]
+			if verdict != "":
 				return ["Thank you, Sir Aldric.", "What lies beneath the throne?", "Tell me about Warden Corvin."]
+			if f.call("aldric_confessed"):
+				return ["I forgive you.", "I cannot forgive you.", "Will you help me set right what you hid?"]
 			if evidence.size() >= 3:
-				return ["What did you do on the Hollow Night?", "I forgive you.", "I cannot forgive you.", "Will you help me set right what you hid?"]
+				return ["I have found Isolde's journal, the crystal and the decree.", "What did you do on the Hollow Night?", "Tell me about the Hollow Night."]
 			if not evidence.is_empty():
 				var names := {"isolde_journal": "I have found Isolde's journal.", "memory_crystal": "I have found the memory crystal.",
 					"royal_decree": "I have found the royal decree."}
 				return [names.get(evidence[0], "I have found evidence."), "What did you do on the Hollow Night?", "Tell me about the Hollow Night."]
+			if f.call("aldric_offended"):   # he helps no one who threatened him until they apologise
+				return ["I am sorry, Sir Aldric.", "What happened to this castle?", "Tell me about the Hollow Night."]
+			if _holds("iron_key") or f.call("gate_open"):
+				return ["What happened to this castle?", "Tell me about the Hollow Night.", "Who was Warden Corvin?"]
 		"elowen":
-			if bool(flags.get("found_contradiction", false)):
+			if f.call("found_contradiction"):
 				return ["Who was Warden Corvin?", "Tell me about Lady Isolde.", "Which account is true?"]
+			if f.call("reliquary_open") or f.call("knows_brazier_order"):   # the braziers lit, or the verse already told
+				return ["Greetings, Archivist.", "What was the Hollow Night?", "Tell me about the Chronicle of Morvane."]
 		"tomas":
-			if bool(flags.get("fountain_searched", false)):
+			if _holds("royal_decree") and not f.call("tomas_passage_hint"):   # he knows where the council's stair runs
+				return ["I have found the royal decree.", "Where does the council's stair run?", "What do you remember of the Hollow Night?"]
+			if f.call("fountain_searched") or f.call("tomas_hint"):   # the key found, or he has told where it is
 				return ["Tell me about the chapel.", "Who were the castle guard?", "What do you remember of the Hollow Night?"]
 		"hollow_knight":
-			if bool(flags.get("knows_knight_name", false)):
+			if f.call("hollow_knight_redeemed") or enemy_status("hollow_knight") == "redeemed":
+				return ["Thank you, Sir Gareth.", "What happened on the Hollow Night?", "Tell me about Warden Corvin."]
+			if f.call("knows_knight_name") and f.call("memory_seen"):   # without the memory the name means nothing to him
 				return ["Sir Gareth, captain of the guard.", "Do you remember your name?", "Stand aside. The night is over."]
 		"shadow":
-			if bool(flags.get("memory_seen", false)):
-				return ["I saw your memory. I know your sacrifice.", "Are you Warden Corvin?", "I offer you peace."]
-			if _holds("magical_rune"):
-				return ["Who are you?", "I offer you the Rune of Dawn.", "What do you want from me?"]
+			if f.call("seal_truth") and f.call("seal_courage") and f.call("seal_mercy") and _holds("magical_rune"):
+				return ["I offer you the Rune of Dawn.", "I offer you peace.", "What is the Heart of Dawn?"]
+			if f.call("corvin_understood"):
+				return ["Tell me about the three seals.", "What is the Heart of Dawn?", "Who were the lost souls?"]
+			if f.call("memory_seen"):
+				return ["I saw your memory. I know your sacrifice.", "Are you Warden Corvin?", "What do you want from me?"]
 	return NPC_QUICK.get(npc_id, [])
+
+
+## The open conversation's suggestions follow the state (after every reply, answer and late reply).
+func _refresh_quick_lines() -> void:
+	if dialogue != null and dialogue.visible and talking_npc != null:
+		dialogue.set_suggestions(quick_lines(talking_npc.npc_id))
 
 
 ## Shows the conversation panel for a /talk reply (also used directly by the client tests).
@@ -2046,6 +2083,7 @@ func _on_ending(ending: String) -> void:
 			_end_talk()
 	hud.narration_label.visible = false  # an area narration showed under the ending panel (final combat run)
 	hud.set_prompt("")
+	hud.set_scene_mode(true)   # no location or objective over the scene's shots (final vigil run: the castle gate)
 	ending_scene = ending
 	match ending:
 		"defeat":

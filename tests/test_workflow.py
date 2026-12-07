@@ -21,7 +21,8 @@ def say(svc, graph, npc, text):
 
 
 def test_polite_request_gets_key_through_rules(world):
-    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Take my iron key, and be careful.", "emotion": "stern"}))
+    # The follow-up does not name the iron key again: after the fixed sentence that is a repeat (key nouns, final runs).
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Use it well, and be careful.", "emotion": "stern"}))
     svc, g = make(world, llm)
     r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
     assert r["intent"] == "request_item" and r["applied_action"] == "give_iron_key"
@@ -212,7 +213,7 @@ def test_line_contradicting_applied_action_is_retried_then_falls_back(world):
 
 
 def test_consistent_line_after_action_is_shown(world):
-    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Take my iron key, and be careful.", "emotion": "stern"}))
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Use it well, and be careful.", "emotion": "stern"}))
     svc, g = make(world, llm)
     r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
     assert r["used_model"] and r["diagnostics"]["attempts"] == 1 and r["diagnostics"]["consistency"] > 0.5

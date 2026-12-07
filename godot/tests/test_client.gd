@@ -999,11 +999,158 @@ func v3_tests() -> void:
 	se["flags"]["knows_knight_name"] = true
 	se["flags"]["memory_seen"] = true
 	game.apply_state(se, false)
-	check("I forgive you." in game.quick_lines("aldric") and "Will you help me set right what you hid?" in game.quick_lines("aldric"), "with the three fragments: the verdicts for Sir Aldric")
+	var verdicts := ["I forgive you.", "I cannot forgive you.", "Will you help me set right what you hid?"]
+	check("I have found Isolde's journal, the crystal and the decree." in game.quick_lines("aldric") and verdicts.all(func(l: String) -> bool: return not l in game.quick_lines("aldric")),
+		"with the three fragments: confront Sir Aldric (no verdict before his confession) %s" % str(game.quick_lines("aldric")))
+	se["flags"]["aldric_confessed"] = true
+	game.apply_state(se, false)
+	check(game.quick_lines("aldric") == verdicts, "after the confession: the three verdicts %s" % str(game.quick_lines("aldric")))
 	check(game.quick_lines("hollow_knight")[0].contains("Gareth") and game.quick_lines("shadow")[0].contains("memory"), "the knight's name; the Shadow's memory")
+	se["flags"]["aldric_confessed"] = false
 	se["evidence"] = ["royal_decree"]
 	game.apply_state(se, false)
 	check(game.quick_lines("aldric")[0] == "I have found the royal decree.", "one fragment: show it to Sir Aldric")
+	await quick_line_phase_tests(game)
+	game.queue_free()
+	await process_frame
+	await quick_line_panel_tests()
+
+
+## A state of v3_state() changed by `edit` (flags, inventory ids, the verdict, ...), applied to the game.
+func apply_phase(game, edit: Dictionary, location: String = "castle_gate") -> void:
+	var s := v3_state(location)
+	for k in edit:
+		if k == "flags":
+			for f in edit["flags"]:
+				s["flags"][f] = edit["flags"][f]
+		elif k == "items":
+			s["inventory"] = (edit["items"] as Array).map(func(id: String) -> Dictionary: return {"id": id, "name": id.capitalize()})
+		else:
+			s[k] = edit[k]
+	game.apply_state(s, false)
+
+
+## Every phase offers suggestions that fit it (polish of the final runs: "Can you open the gate for me?" was still
+## offered with the key in hand, and the Shadow's lines stayed after the peace). Nothing that would only hurt: an offer
+## of peace while a seal is dark costs 15 health (engine negotiate_shadow).
+func quick_line_phase_tests(game) -> void:
+	var q := func(npc: String) -> Array: return game.quick_lines(npc)
+	var gate := "Can you open the gate for me?"
+	var offers := func() -> bool: return (q.call("shadow") as Array).any(func(l: String) -> bool: return l.contains("offer") or l.contains("peace"))
+	apply_phase(game, {"items": ["iron_key"], "flags": {"knight_trust": true, "met_aldric": true}})
+	check(not gate in q.call("aldric") and q.call("aldric") != game.NPC_QUICK["aldric"], "the key given: no request for it %s" % str(q.call("aldric")))
+	apply_phase(game, {"items": ["iron_key"], "flags": {"knight_trust": true, "gate_open": true}})
+	check(not gate in q.call("aldric"), "the gate open: no request for the key")
+	apply_phase(game, {"items": ["iron_key"], "flags": {"key_stolen": true, "aldric_offended": true}})
+	check(q.call("aldric")[0] == "I am sorry, Sir Aldric." and not gate in q.call("aldric"), "the key stolen: an apology first, no request")
+	apply_phase(game, {"flags": {"aldric_offended": true}})
+	check(q.call("aldric")[0] == "I am sorry, Sir Aldric." and not gate in q.call("aldric"), "offended: he helps no one before an apology")
+	apply_phase(game, {"verdict": "forgiven", "flags": {"aldric_confessed": true, "aldric_forgiven": true}})
+	var after_forgiven: Array = q.call("aldric")
+	apply_phase(game, {"verdict": "condemned", "flags": {"aldric_confessed": true, "aldric_condemned": true}})
+	var after_condemned: Array = q.call("aldric")
+	apply_phase(game, {"verdict": "enlisted", "flags": {"aldric_confessed": true, "aldric_enlisted": true}})
+	check("Thank you, Sir Aldric." in after_forgiven and "Thank you, Sir Aldric." in q.call("aldric") and not "Thank you, Sir Aldric." in after_condemned
+		and not "I forgive you." in after_forgiven + after_condemned + q.call("aldric"), "after the verdict: no verdict again; no thanks to the condemned")
+	apply_phase(game, {"items": ["royal_decree"], "evidence": ["royal_decree"], "flags": {"decree_taken": true, "fountain_searched": true}})
+	check("Where does the council's stair run?" in q.call("tomas"), "the decree in hand: ask Tomas about the council's stair")
+	apply_phase(game, {"items": ["royal_decree"], "evidence": ["royal_decree"], "flags": {"fountain_searched": true, "tomas_passage_hint": true}})
+	check(not "Where does the council's stair run?" in q.call("tomas"), "told about the stair: not again")
+	apply_phase(game, {"flags": {"reliquary_open": true}})
+	check(not "What are the braziers for?" in q.call("elowen"), "the braziers lit: not asked about again")
+	# What a character has already told is not asked for again (the engine refuses it: already_done).
+	apply_phase(game, {"flags": {"tomas_hint": false, "fountain_searched": false, "knows_brazier_order": false}})
+	check("Have you seen a key anywhere?" in q.call("tomas") and "What are the braziers for?" in q.call("elowen"), "before the hints: the openers ask for them")
+	apply_phase(game, {"flags": {"tomas_hint": true, "fountain_searched": false}})
+	check(not "Have you seen a key anywhere?" in q.call("tomas") and not q.call("tomas").is_empty(), "Tomas has told where the key is: not asked again %s" % str(q.call("tomas")))
+	apply_phase(game, {"flags": {"knows_brazier_order": true, "reliquary_open": false}})
+	check(not "What are the braziers for?" in q.call("elowen") and not q.call("elowen").is_empty(), "Elowen has recited the verse: not asked again %s" % str(q.call("elowen")))
+	apply_phase(game, {"flags": {"knows_knight_name": true}})
+	check(not (q.call("hollow_knight") as Array).any(func(l: String) -> bool: return l.contains("Gareth")), "the name without the memory means nothing to him: not offered yet")
+	var redeemed := v3_state("throne_room")
+	redeemed["flags"]["knows_knight_name"] = true
+	redeemed["flags"]["memory_seen"] = true
+	redeemed["flags"]["hollow_knight_redeemed"] = true
+	redeemed["enemies"]["hollow_knight"]["status"] = "redeemed"
+	game.apply_state(redeemed, false)
+	check(q.call("hollow_knight")[0] == "Thank you, Sir Gareth." and not "Do you remember your name?" in q.call("hollow_knight"), "the knight redeemed: no reminder again")
+	apply_phase(game, {}, "crypt")
+	check(not offers.call(), "the Shadow met, the seals dark: no offer of peace %s" % str(q.call("shadow")))
+	apply_phase(game, {"items": ["magical_rune"], "flags": {"rune_taken": true}}, "crypt")
+	check(not offers.call(), "the rune held, the seals dark: no offer of peace %s" % str(q.call("shadow")))
+	apply_phase(game, {"items": ["magical_rune"], "flags": {"rune_taken": true, "memory_seen": true, "seal_truth": true, "seal_courage": true}}, "crypt")
+	check(q.call("shadow")[0] == "I saw your memory. I know your sacrifice." and not offers.call(), "the memory seen: the acknowledgement, no offer yet")
+	apply_phase(game, {"items": ["magical_rune"], "flags": {"rune_taken": true, "memory_seen": true, "corvin_understood": true,
+		"seal_truth": true, "seal_courage": true}}, "crypt")
+	check(not offers.call() and not (q.call("shadow") as Array).any(func(l: String) -> bool: return l.contains("sacrifice")), "Corvin understood, a seal dark: neither again")
+	apply_phase(game, {"items": ["magical_rune"], "flags": {"rune_taken": true, "memory_seen": true, "corvin_understood": true,
+		"seal_truth": true, "seal_courage": true, "seal_mercy": true}}, "crypt")
+	check(q.call("shadow").slice(0, 2) == ["I offer you the Rune of Dawn.", "I offer you peace."], "the three seals lit and the rune held: the offer of peace")
+	var ended := v3_state("crypt")
+	ended["ending"] = "peaceful_victory"
+	root.get_node("Session").set_state(ended)   # (apply_state would play the ending)
+	check(["aldric", "tomas", "elowen", "hollow_knight", "shadow"].all(func(n: String) -> bool: return q.call(n).is_empty()), "the tale over: no suggestions")
+	game.apply_state(v3_state(), false)
+
+
+## The texts of the conversation panel's suggestion buttons.
+func buttons_of(dl) -> Array:
+	return dl.suggestions.get_children().map(func(b: Node) -> String: return (b as Button).text)
+
+
+## The open panel's buttons follow the state: the key given in the conversation takes the request for it away, the
+## confession brings the verdicts, and the peace leaves the Shadow's panel (open a moment longer) without any.
+func quick_line_panel_tests() -> void:
+	var game = await fresh_game()
+	game.apply_state(v3_state(), false)
+	var dl = game.dialogue
+	game.open_dialogue("aldric", {"npc_name": "Sir Aldric", "line": "Halt, stranger.", "history": []})
+	check(buttons_of(dl) == game.NPC_QUICK["aldric"], "the opening suggestions on the buttons")
+	var sk := v3_state()
+	sk["inventory"] = [{"id": "iron_key", "name": "Iron Key"}]
+	sk["flags"]["knight_trust"] = true
+	dl.waiting = true
+	game._on_dialogue_reply(true, {"ok": true, "line": "Take my key.", "event": "Sir Aldric trusts you and hands you the iron key.", "state": sk}, game.dialogue_seq)
+	await frames(1)
+	check(not "Can you open the gate for me?" in buttons_of(dl) and buttons_of(dl) == game.quick_lines("aldric")
+		and dl.suggestions.get_children().all(func(b: Button) -> bool: return not b.disabled), "the key given: the buttons change, and can be used %s" % str(buttons_of(dl)))
+	var sc := v3_state()
+	sc["evidence"] = ["isolde_journal", "memory_crystal", "royal_decree"]
+	sc["flags"]["aldric_confessed"] = true
+	game._on_dialogue_reply(true, {"ok": true, "line": "I barred the stair.", "state": sc}, game.dialogue_seq)
+	await frames(1)
+	check(buttons_of(dl) == ["I forgive you.", "I cannot forgive you.", "Will you help me set right what you hid?"], "the confession: the verdicts on the buttons")
+	var confirm := {"id": "c-1", "npc": "aldric", "action": "forgive_aldric", "args": {}, "question": "Forgive Sir Aldric?", "accept": "Forgive him", "decline": "Not yet"}
+	game._on_dialogue_reply(true, {"ok": true, "line": "You would forgive me?", "state": sc, "confirm": confirm}, game.dialogue_seq)
+	await frames(1)
+	var sv: Dictionary = sc.duplicate(true)
+	sv["verdict"] = "forgiven"
+	sv["flags"]["aldric_forgiven"] = true
+	game._on_dialogue_reply(true, {"ok": true, "line": "Your grace humbles me.", "state": sv}, game.dialogue_seq)
+	check(buttons_of(dl) == game.quick_lines("aldric") and dl.suggestions.get_children().all(func(b: Button) -> bool: return b.disabled),
+		"new buttons that arrive while a question is open are locked with the text box")
+	game._end_talk()
+	game.choice_menu.visible = false
+	await frames(1)
+	var sp := v3_state("crypt")
+	sp["inventory"] = [{"id": "magical_rune", "name": "Rune of Dawn"}]
+	for f in ["rune_taken", "memory_seen", "corvin_understood", "seal_truth", "seal_courage", "seal_mercy"]:
+		sp["flags"][f] = true
+	game.apply_state(sp, false)
+	game.open_dialogue("shadow", {"npc_name": "The Shadow", "line": "You return.", "history": []})
+	check("I offer you peace." in buttons_of(dl), "the Shadow, ready for the peace: the offer on the buttons")
+	var peace: Dictionary = sp.duplicate(true)
+	peace["ending"] = "peaceful_victory"
+	peace["inventory"] = []
+	peace["enemies"]["shadow"]["status"] = "redeemed"
+	dl.waiting = true
+	game._on_dialogue_reply(true, {"ok": true, "line": "Corvin... that was my name.", "state": peace}, game.dialogue_seq)
+	await frames(1)
+	check(dl.visible and buttons_of(dl).is_empty(), "the peace made: the panel stays a moment, without suggestions")
+	check(game.hud.location_label.is_visible_in_tree(), "the HUD stays while that last line can be read")
+	check(await wait_for(func() -> bool: return game.ending_scene != "", 400) and not game.hud.location_label.is_visible_in_tree() and not dl.visible,
+		"then the scene, without the panel or the HUD's location")
+	check(await wait_for(func() -> bool: return game.ending_ui.visible, 900), "then the ending screen")
 	game.queue_free()
 	await process_frame
 
@@ -1022,6 +1169,9 @@ func ending_scene_tests() -> void:
 		game._update_controls()
 		await frames(2)
 		game._on_ending(ending)
+		await frames(2)
+		check(not game.hud.location_label.is_visible_in_tree() and not game.hud.objective_label.is_visible_in_tree() and not game.hud.health_bar.is_visible_in_tree()
+			and game.hud.toast_box.is_visible_in_tree(), "%s: the scene is shown without the HUD's location, objective and health (its toasts stay)" % ending)
 		var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 600)
 		check(shown and game.ending_scene == ending and game.ending_ui.title.text == titles[ending], "%s: its scene, then '%s' (%s)" % [ending, titles[ending], game.ending_ui.title.text])
 		colours[ending] = game.ending_ui.title.get_theme_color("font_color")
@@ -1037,6 +1187,7 @@ func ending_scene_tests() -> void:
 				var t: Node3D = game.find_child("NewTraveller", false, false)
 				check(t != null and t.position.z < 22.0 and game.ending_camera.global_position.z > 10.0 and game.find_child("VigilChains", false, false) != null,
 					"C: chains of light bind the player to the Heart; at the gate a new traveller walks in")
+				check(not game.hud.location_label.is_visible_in_tree(), "C: the gate's shot is not labelled '%s' (final vigil run)" % game.hud.location_label.text)
 			"defeat":
 				check(game.player.dead, "defeat: the player has fallen")
 		# Integration run: the retelling of a whole peaceful run (about 2,000 characters) pushed the title and the

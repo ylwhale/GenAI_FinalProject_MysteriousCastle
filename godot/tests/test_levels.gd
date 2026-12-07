@@ -522,13 +522,21 @@ func fall_guard_tests() -> void:
 ## of the Heart chamber, 7.7 m below through the floor; in the alchemy lab, in six lights of Level I.
 func storey_light_tests() -> void:
 	var p = game.player
-	var lights: Array = game.find_children("*", "Light3D", true, false).filter(func(l: Node) -> bool: return not (l is DirectionalLight3D))
+	# The player's own fill light (player.gd) lights the player alone, on every storey: it is not a storey's light.
+	var fill: OmniLight3D = p.get("fill_light")
+	var fill_energy: Dictionary = (p.get_script() as Script).get_script_constant_map().get("FILL_ENERGY", {})
+	var lights: Array = game.find_children("*", "Light3D", true, false).filter(func(l: Node) -> bool: return not (l is DirectionalLight3D) and l != fill)
 	var wrong: Array = []
 	var lit := 0
+	var fill_wrong: Array = []
 	for loc in game.SPAWNS:
 		await teleport(game.SPAWNS[loc], loc)
 		var chest: Vector3 = p.global_position + Vector3(0, 1.0, 0)
-		var bit: int = CastleBuilder.LEVEL_LAYERS[LevelAtmosphere.storey_of(chest.y)]
+		var storey := LevelAtmosphere.storey_of(chest.y)
+		var bit: int = CastleBuilder.LEVEL_LAYERS[storey]
+		if fill == null or not fill.is_visible_in_tree() or fill.global_position.distance_to(chest) >= fill.omni_range \
+				or not is_equal_approx(fill.light_energy, float(fill_energy.get(storey, -1.0))):
+			fill_wrong.append("%s: %s" % [loc, "none" if fill == null else "energy %.2f, %.1f m" % [fill.light_energy, fill.global_position.distance_to(chest)]])
 		var own := 0
 		for l: Light3D in lights:
 			var reach: float = (l as OmniLight3D).omni_range if l is OmniLight3D else (l as SpotLight3D).spot_range if l is SpotLight3D else 0.0
@@ -544,6 +552,13 @@ func storey_light_tests() -> void:
 			lit += 1
 	check(wrong.is_empty(), "no light of another storey reaches the player at the %d spawn points (%d) %s" % [game.SPAWNS.size(), wrong.size(), str(wrong.slice(0, 4))])
 	check(lit >= 14, "the player is still lit by its own storey's lights (%d of %d spawn points)" % [lit, game.SPAWNS.size()])
+	# Polish (final runs): on Level III the player was a dark shape seen from behind. A soft fill light on the camera's
+	# side lights the player's meshes only (so each storey keeps its own light and Level III its dark), stronger there.
+	check(fill != null and fill.light_cull_mask == CastleBuilder.PLAYER_LAYER and not fill.shadow_enabled and fill.light_specular < 0.5,
+		"the player's fill light lights the player alone, without a shadow")
+	check(fill_wrong.is_empty(), "it reaches the player at every spawn point with its storey's energy %s" % str(fill_wrong.slice(0, 4)))
+	check(fill_energy.size() == 3 and fill_energy[3] > fill_energy[1] and fill_energy[3] > fill_energy[2] and fill_energy[3] <= 1.0,
+		"a touch of it on Levels I and II, more in the dark of Level III %s" % str(fill_energy))
 
 
 # ------------------------------------------------- navigation rebake stall

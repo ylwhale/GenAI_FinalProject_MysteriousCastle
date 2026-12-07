@@ -55,6 +55,16 @@ def guard_input(raw: str) -> GuardResult:
     return GuardResult(text, flags, truncated, stripped_tokens)
 
 
+def escape_untrusted(text: str) -> str:
+    """Remembered dialogue as it may stand in a prompt (review AI-10): a crafted save can hold the <<<...>>> delimiters, chat-
+    template tokens or line breaks in a remembered turn, which guard_input removed from the player's words when they were
+    said. The same steps as guard_input, without its length cap; idempotent on text that guard_input already cleaned."""
+    text = unicodedata.normalize("NFKC", str(text or ""))
+    text = "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch)[0] != "C")
+    text = re.sub(r"\s+", " ", _SPECIAL_TOKENS.sub(" ", text)).strip()
+    return text.replace("<<<", "«").replace(">>>", "»")
+
+
 # ---------------------------------------------------------- output schema
 class NpcLine(BaseModel):
     line: str = Field(min_length=2, max_length=420)
@@ -233,6 +243,29 @@ def contradicts_outcome(followup: str, outcome_key: str) -> str:
     return rule[1] if rule and rule[0].search(followup) else ""
 
 
+# Sir Aldric asking for the player's judgement once the verdict is given (review AI-6 had only the prompt against it). A
+# question for forgiveness or a verdict, or the lines he says while he waits for it ("Judge me as you will.", "I await your
+# judgement", "Give me your answer plainly."); statements about the verdict ("You have judged me", "I bear your judgement")
+# and refusals to ask ("I will not ask for your judgement again") are not asking.
+_ASKS_JUDGEMENT = re.compile(
+    r"\b(?:do|will|would|can|could|shall|did) you (?:still |now |yet |ever |truly |then )?(?:forgive|pardon|condemn|judge|spare) "
+    r"me\b"
+    r"|\b(?:forgive|pardon|condemn|judge) me\b[^.!?]{0,12}\?"
+    r"|\bjudge me as you\b|\b(?:decide|seal|name) my fate\b|\bmy fate (?:is|lies|rests) (?:now )?in your hands\b"
+    r"|\b(?:i (?:still |now )?(?:await|wait for|ask for|ask you for|beg for|beg you for)|what is|what's|give me|tell me|speak|say|"
+    r"pass|give|deliver|render|pronounce) (?:me )?(?:your|thy) (?:judgement|judgment|verdict|sentence)\b"
+    r"|\b(?:your|thy) (?:judgement|judgment|verdict)\b[^.!?]{0,30}\?"
+    r"|\bgive me your answer plainly\b|\bwhat (?:will|would|do) you (?:do|make) (?:with|of) me\b", re.I)
+_NOT_ASKING_BEFORE = re.compile(r"\b(?:not|never|no need|no longer|nor|none)\b[^.!?]{0,25}$", re.I)
+_NOT_ASKING_AFTER = re.compile(r"^[^.!?]{0,20}?\b(?:no longer|no more|any ?more|any longer)\b", re.I)
+
+
+def asks_for_judgement(line: str) -> bool:
+    """True if Sir Aldric's line asks the player for their judgement or verdict (to be rejected once it is given)."""
+    return any(not _NOT_ASKING_BEFORE.search(line[:m.start()]) and not _NOT_ASKING_AFTER.search(line[m.end():])
+               for m in _ASKS_JUDGEMENT.finditer(line))
+
+
 COMMON_CAPS = set("""I I'm I'll I've I'd Me My Mine You Your Yours Thee Thou Thy He She It We They The A An And But Or So Yet If Then
 Now Here There This That These Those What Who Why How When Where Which Yes No Aye Nay Oh Ah Ha Hmm Well Alas Please Sir Lady Lord
 Old Archivist Warden Knight Keeper Guardian Stranger Traveller Traveler Friend Adventurer Listen Look Come Go Begone Leave Take
@@ -256,13 +289,49 @@ def _words(text: str) -> list[str]:
     return [w for w in (re.sub(r"'s?$", "", w) for w in _WORD.findall(text)) if w]
 
 
-def unknown_entities(line: str, known_names: set[str]) -> list[str]:
+# Forms of address before the player's name. The final runs rejected "Madame Élise" as an unknown entity (with "Sir",
+# "Lady" and "Lord" it already passed, as common capitals).
+HONORIFICS = ("sir", "lady", "lord", "dame", "madame", "madam", "master", "mistress", "mister", "miss", "mr", "mrs", "ms",
+              "mx", "monsieur", "mademoiselle", "señor", "señora", "señorita", "signor", "signora", "herr", "frau")
+
+
+def _fold(word: str) -> str:
+    """A word without accents, case-folded ("Élisé" and "ELISE" fold to "elise")."""
+    return "".join(c for c in unicodedata.normalize("NFKD", word) if not unicodedata.combining(c)).casefold()
+
+
+def as_player_named(line: str, player_names) -> str:
+    """`line` with the player's name as the entity check knows it: a capitalised word that matches a word of the player's
+    name without accents ("Élisé", "Elise", "ELISE" for "Élise") becomes that word, and a form of address right before it
+    ("Madame Élise", "Mr. Durand") is dropped. Other names are left as they are, so "Madame Varian" is still unknown."""
+    canon = {}
+    for name in player_names or ():
+        for w in _words(name.translate(_STRAIGHT_QUOTES)):
+            canon.setdefault(_fold(w), w)
+    if not canon:
+        return line
+
+    def same_name(m: re.Match) -> str:
+        word = m.group(0)
+        base = re.sub(r"'s?$", "", word)
+        hit = canon.get(_fold(base)) if base[:1].isupper() else None
+        return hit + word[len(base):] if hit else word
+    line = _WORD.sub(same_name, line.translate(_STRAIGHT_QUOTES))
+    honorifics = [h for h in HONORIFICS if h not in canon]
+    names = "|".join(re.escape(w) for w in sorted(set(canon.values()), key=len, reverse=True))
+    return re.sub(rf"(?<![^\W\d_])(?:{'|'.join(honorifics)})\.?\s+(?=(?:{names})(?![^\W\d_]))", "", line, flags=re.I)
+
+
+def unknown_entities(line: str, known_names: set[str], player_names=frozenset()) -> list[str]:
     """Capitalised names in `line` that are not in the world registry.
 
     A single sentence-initial word is skipped; an unknown sentence opener before a
     capitalised run ("With Sir Aldric") is not treated as part of the name.
+    `player_names` (names_with_player(set(), name)) are the player's names: their accent-insensitive spellings and a form of
+    address before them are accepted (as_player_named).
     Heuristic by design: it is a hallucination *signal*, evaluated in EVALUATION.md.
     """
+    line = as_player_named(line, player_names)
     known_lower = {n.lower() for n in known_names}
     known_parts = {part.lower() for n in known_names for part in n.split()}
     unknown = []
@@ -428,7 +497,7 @@ def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_se
     label = _speaker_label(line, known_names, player_names)
     if label is not None and label not in own_labels(npc_name):
         problems.append("wrong_speaker")
-    unknown = unknown_entities(line, known_names)
+    unknown = unknown_entities(line, known_names, player_names)
     if unknown:
         problems.append("unknown_entity")
     leaked = [doc for doc, pattern in hidden_secrets if re.search(pattern, line, re.I)]
