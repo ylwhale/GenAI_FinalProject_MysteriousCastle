@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .names import DEFAULT_PLAYER_NAME, name_problem
 from .rules import check_invariants
-from .state import ALL_FLAGS, GUARDIANS_MAX_HP, HOLLOW_KNIGHT_MAX_HP, GameState
+from .state import ALL_FLAGS, GUARDIANS_MAX_HP, HOLLOW_KNIGHT_MAX_HP, SHADOW_MAX_HP, GameState
 
 SAVE_FORMAT = "mysterious-castle-save"
 SAVE_VERSION = 3
@@ -44,8 +44,9 @@ class SaveError(ValueError):
 def migrate_v2_state(data) -> dict:
     """A version 2 state dict as a version 3 one: every new flag False, the Hollow Knight and the guardians at
     full strength, crypt_open -> stair_open (the sun seal replaced the crypt seal), a player in the old crypt
-    moved to the Eastern Staircase (its visit flag with them, so Corvin's Prison is still unvisited), the
-    ending ids unchanged. The result is validated by GameState.from_dict and the invariants as usual."""
+    moved to the Eastern Staircase (its visit flag with them, so Corvin's Prison is still unvisited), a Shadow
+    wounded in the old crypt whole again (it waits in Corvin's Prison now, and a foe is only wounded where it
+    stands), the ending ids unchanged. The result is validated by GameState.from_dict and the invariants as usual."""
     if not isinstance(data, dict) or not set(data) <= V2_STATE_KEYS:
         raise SaveError("invalid state: not a version 2 state")
     old_flags = data.get("flags")
@@ -65,6 +66,9 @@ def migrate_v2_state(data) -> dict:
     state["guardians_hp"] = GUARDIANS_MAX_HP
     if state.get("location") == "crypt":
         state["location"] = "east_stair"
+    hp = state.get("shadow_hp")   # a fallen one (0) stays: such a save is refused by the invariants
+    if isinstance(hp, int) and not isinstance(hp, bool) and 0 < hp < SHADOW_MAX_HP:
+        state["shadow_hp"] = SHADOW_MAX_HP
     return state
 
 

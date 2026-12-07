@@ -94,9 +94,16 @@ def test_each_character_sees_its_secrets_only_in_their_phase():
     def vis(npc, state):
         return {d.id for d in r.visible_docs(npc, state)}
     start = GameState()
-    assert "aldric_guilt" not in vis("aldric", start) and "guard_captain" in vis("aldric", start)
+    # The captain's name is learned only from the Roll of the Guard (review AI-9): before it, the captain without his name.
+    assert "aldric_guilt" not in vis("aldric", start) and "guard_captain" not in vis("aldric", start)
+    assert "guard_captain_public" in vis("aldric", start)
+    roll = Engine()
+    play(roll, PEACEFUL_ROUTE[:PEACEFUL_ROUTE.index(("read_book", {"book": "guard_roll"}, "player")) + 1])
+    assert "guard_captain" in vis("aldric", roll.state) and "guard_captain_public" not in vis("aldric", roll.state)
     before_confession = at(PEACEFUL_ROUTE, "aldric_confesses")
-    assert "aldric_guilt" in vis("aldric", before_confession)          # all three fragments are held
+    # All three fragments are held, but he confesses only when the engine records it (review AI-3, STORY.md §4).
+    assert "aldric_guilt" not in vis("aldric", before_confession) and "aldric_confession" not in vis("aldric", before_confession)
+    assert "aldric_guilt" in vis("aldric", at(PEACEFUL_ROUTE, "forgive_aldric"))
     assert "aldric_guilt" not in vis("tomas", before_confession) and "aldric_confession" not in vis("tomas", before_confession)
     after = at(PEACEFUL_ROUTE, "forgive_aldric")
     assert "aldric_confession" in vis("tomas", after) and "aldric_confession" in vis("elowen", after)

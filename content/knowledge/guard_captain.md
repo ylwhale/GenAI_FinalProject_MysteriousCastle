@@ -3,7 +3,7 @@ id: guard_captain
 title: Sir Gareth Vane, captain of the guard
 type: npc
 known_by: [aldric, tomas, elowen, shadow]
-requires: []
+requires: [knows_knight_name]
 secret_patterns: ["\\bgareth\\b", "\\bvane\\b"]
 summary: Sir Gareth Vane was captain of the Morvane Guard; on the Hollow Night he went below with Warden Corvin and never came back up.
 ---

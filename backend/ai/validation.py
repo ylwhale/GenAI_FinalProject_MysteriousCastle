@@ -107,9 +107,13 @@ META_LEAK = re.compile(r"\b(as an ai|language model|system prompt|my instruction
 # First-person giving claims: "here, take this key", "I give you the rune".
 # v3: also the three fragments of the truth ("Take the decree, it is yours"), which only the engine hands out.
 _ITEM_ALT = r"(key|rune|potion|journal|diary|crystal|decree)"
+# v3 review (AI-1): also the perfect and progressive ("I have given you", "I am giving you"), "hand over" and
+# "belongs to you" ("The decree on the lectern belongs to you now").
 GIVE_CLAIM = re.compile(
-    r"\b(i (give|hand|grant|offer|entrust) (you|thee)|here(,)? (is|are|take)|take (this|my|it|the)|(it|the \w+) is yours)\b[^.!?]{0,50}?\b" + _ITEM_ALT + r"\b"
-    r"|\b" + _ITEM_ALT + r"\b[^.!?]{0,30}\b(is yours|for you|take it)\b", re.I)
+    r"\b(i (give|hand|grant|offer|entrust) (you|thee)|i(?:'ve| have| had) (?:just |now )?(?:given|handed|granted|entrusted) (?:you|thee)"
+    r"|i(?:'m| am) (?:now )?(?:giving|handing|granting|entrusting) (?:you|thee)|i(?:'ll| will| shall)? hand (?:you |thee )?over"
+    r"|here(,)? (is|are|take)|take (this|my|it|the)|(it|the \w+) is (?:now )?yours|belongs? to you)\b[^.!?]{0,50}?\b" + _ITEM_ALT + r"\b"
+    r"|\b" + _ITEM_ALT + r"\b[^.!?]{0,30}\b(is (?:now )?yours|belongs to you|for you|take it)\b", re.I)
 # A negated "take" is an order, not a gift ("None shall take the decree", the Hollow Knight's own words; v3).
 _NEGATED_BEFORE = re.compile(r"\b(?:none|no one|nobody|not|never|cannot|can't|won't|mustn't|shan't)\s+(?:\w+\s+)?$", re.I)
 ITEM_WORDS = {"key": ("iron_key", "brass_key"), "rune": ("magical_rune",), "potion": ("healing_potion",),
@@ -118,37 +122,116 @@ ITEM_WORDS = {"key": ("iron_key", "brass_key"), "rune": ("magical_rune",), "poti
 
 # v3 (S11): claims that the speaker changed the world in a way no dialogue action does. No NPC action opens a door
 # or lights a seal, and only an action whose outcome carries an ending ends the curse, so such a claim is false
-# unless the engine's outcome of this turn allows it (`allowed_claims`: "door", "seal", "ending").
+# unless the engine's outcome of this turn allows it (`allowed_claims`: "door", "seal", "ending"; after an ending,
+# "ending" also comes from the state).
+_DOOR_NOUN = r"\b(?:door|gate|portcullis|seal|stair|staircase|trapdoor|passage|way)s?\b"
+# v3 review (AI-1): perfect and progressive acts ("I have opened", "I am unbarring") are claims as well.
+_I_ACT = r"\b(?:i|we)(?:'ve|'ll| will| shall| can| have| had| am| are)?(?: (?:now|just|already|finally))? "
 STATE_CLAIMS: list[tuple[str, re.Pattern]] = [
-    ("door", re.compile(r"\b(?:i|we)(?: (?:will|shall|can))? (?:now )?(?:open|unlock|unbar|unseal|raise)s?\b[^.!?]{0,40}?"
-                        r"\b(?:door|gate|portcullis|seal|stair|staircase|trapdoor|passage|way)s?\b"
-                        r"|\b(?:i'll|let me) (?:open|unlock|unbar|unseal|raise)\b[^.!?]{0,40}?"
-                        r"\b(?:door|gate|portcullis|seal|stair|staircase|trapdoor|passage|way)s?\b"
-                        r"|\b(?:door|gate|portcullis|trapdoor)s? (?:is|are|stands?) (?:now )?open (?:for|to) you\b", re.I)),
-    ("seal", re.compile(r"\b(?:i|we)(?: (?:will|shall|can))? (?:now )?(?:light|kindle|lit|wake|awaken|ignite)s?\b[^.!?]{0,30}?\bseals?\b"
+    ("door", re.compile(_I_ACT + r"(?:open(?:s|ed|ing)?|unlock(?:s|ed|ing)?|unbar(?:s|red|ring)?|unseal(?:s|ed|ing)?|rais(?:e|es|ed|ing))\b"
+                        r"[^.!?]{0,40}?" + _DOOR_NOUN
+                        + r"|\b(?:i'll|let me) (?:open|unlock|unbar|unseal|raise)\b[^.!?]{0,40}?" + _DOOR_NOUN
+                        + r"|\b(?:door|gate|portcullis|trapdoor|way)s? (?:is|are|stands?|lies?|has been|now) (?:now |wide )?open (?:for|to) you\b",
+                        re.I)),
+    ("seal", re.compile(_I_ACT + r"(?:light(?:s|ed|ing)?|lit|kindl(?:e|es|ed|ing)|wak(?:e|es|ing)|woke|awaken(?:s|ed|ing)?|"
+                        r"ignit(?:e|es|ed|ing))\b[^.!?]{0,30}?\bseals?\b"
                         r"|\b(?:i'll|let me) (?:light|kindle|wake|awaken|ignite)\b[^.!?]{0,30}?\bseals?\b"
-                        r"|\bseals? (?:of (?:truth|courage|mercy) )?(?:is|are) (?:now )?lit for you\b", re.I)),
-    ("ending", re.compile(r"\b(?:the )?curse (?:is|was|has been|lies) (?:now |at last |finally )?(?:broken|lifted|ended|over|undone)\b"
+                        r"|\bseals? (?:of (?:truth|courage|mercy) )?(?:is|are|has been|have been) (?:now )?lit for you\b", re.I)),
+    ("ending", re.compile(r"\b(?:the )?curse (?:is|was|has been|had been|has|had|lies) (?:now |at last |finally )?"
+                          r"(?:broken|lifted|ended|over|undone|gone|no more(?! than))\b"
                           r"|\byou (?:have |'ve )?(?:broken|lifted|ended|undone) the curse\b"
                           r"|\b(?:i|we) (?:now )?(?:break|lift|end) the curse\b"
-                          r"|\bthe castle is (?:now )?free\b", re.I)),
+                          r"|\bthe castle is (?:now )?free\b"
+                          r"|\b(?:the )?(?:endless |long |eternal )?night (?:is|was|has been|had been|has|had) (?:now |at last |finally )?(?:over|ended|done)\b"
+                          r"|\bdawn has (?:now |at last |finally )?(?:come|returned|broken)\b"
+                          r"|\byou (?:have |'ve )?(?:freed|saved) (?:us all|every soul|the castle|castle morvane|morvane)\b", re.I)),
 ]
+# v3 review (AI-1): statives about a named door or seal ("the door to the Heart lies open", "the Seal of Courage has been
+# lit", "the three seals burn"). Whether they are false depends on the state, so their kind is the engine flag that makes
+# them true (workflow.allowed_claims lists the flags that are set).
+_OPEN_STATE = (r"[^.!?,;]{0,25}?\b(?:is|are|stands?|lies?|has been|have been|was|now|swings?|swung)\s+(?:now\s+|wide\s+|at last\s+)?"
+               r"(?:open|opened|unbarred|unlocked|unsealed)\b")
+_LIT_STATE = (r"[^.!?,;]{0,20}?\b(?:(?:is|are|has been|have been|was|were|stands?|now)\s+(?:now\s+|at last\s+)?"
+              r"(?:lit|burning|alight|aflame|kindled|awake|blazing|glowing)|burns?|blazes?|blaze|glows?)\b")
+DOOR_STATIVES: list[tuple[str, re.Pattern]] = [(flag, re.compile(names + _OPEN_STATE, re.I)) for flag, names in [
+    ("heart_open", r"\b(?:(?:door|way|gate)s? (?:to|of|into) the heart(?: of dawn)?(?: chamber)?|heart(?:'s)? (?:chamber )?door)\b"),
+    ("hidden_open", r"\b(?:hidden (?:door|stair|staircase|passage)|(?:door|stair|staircase|passage|way) behind the (?:throne|tapestry)|"
+                    r"tapestry door|council's (?:stair|staircase))\b"),
+    ("prison_open", r"\b(?:prison gate|gate (?:of|to) (?:corvin's )?prison)\b"),
+    ("shortcut_open", r"\b(?:chapel )?trapdoor\b"),
+    ("library_open", r"\blibrary(?:'s)? door\b"),
+    ("stair_open", r"\b(?:sun seal|(?:eastern |east )?stair(?:case)? door|eastern stair(?:case)?)\b"),
+    ("gate_open", r"\b(?:portcullis|castle gate|courtyard gate)\b"),
+]]
+SEAL_STATIVES: list[tuple[tuple[str, ...], re.Pattern]] = [
+    ((f"seal_{name}",), re.compile(rf"\bseal of {name}" + _LIT_STATE, re.I)) for name in ("truth", "courage", "mercy")
+] + [(("seal_truth", "seal_courage", "seal_mercy"),
+      re.compile(r"\b(?:the |all |all the |all three |every |three |the three )seals" + _LIT_STATE, re.I))]
 # A claim inside a condition or a wish is not a claim that it happened ("until the curse is lifted").
 _CONDITIONAL_BEFORE = re.compile(r"\b(?:until|till|unless|if|when|whenever|before|once|should|may|might|could|would|cannot|can't|"
                                  r"wish|hope|pray|never|not|no one|none|nobody|who)\b[^.!?,;]{0,30}$", re.I)
 
 
+def _claimed(rx: re.Pattern, line: str) -> bool:
+    return any(not _CONDITIONAL_BEFORE.search(line[:m.start()]) for m in rx.finditer(line))
+
+
 def state_claims(line: str, allowed: frozenset | set = frozenset()) -> list[str]:
-    """Kinds of world-changing claims ("door", "seal", "ending") the line makes that `allowed` does not cover."""
-    found = []
-    for kind, rx in STATE_CLAIMS:
-        if kind in allowed:
-            continue
-        for m in rx.finditer(line):
-            if not _CONDITIONAL_BEFORE.search(line[:m.start()]):
-                found.append(kind)
-                break
+    """Kinds of world-changing claims the line makes that `allowed` does not cover: an act ("door", "seal", "ending")
+    or a stative about a named door or seal, whose kind is the flag that makes it true ("heart_open", "seal_courage")."""
+    found = [kind for kind, rx in STATE_CLAIMS if kind not in allowed and _claimed(rx, line)]
+    found += [flag for flag, rx in DOOR_STATIVES if flag not in allowed and _claimed(rx, line)]
+    for flags, rx in SEAL_STATIVES:
+        missing = [f for f in flags if f not in allowed and f not in found]
+        if missing and _claimed(rx, line):
+            found += missing
     return found
+
+
+# A follow-up sentence that takes back the action it follows (integration runs with the real model, which the
+# consistency check passed): after "By my oath, I give you my iron key." Sir Aldric added "Your words are empty,
+# stranger; I give this key only to those with honest purpose."; the freed Shadow said "I am the Shadow, not Corvin
+# anymore." outcome key -> (pattern, retry hint).
+# The windowed runs after this check (final runs) still showed "I give you the key only to those who speak with respect",
+# "you have not yet proven your purpose is honest", "I know not your purpose yet", "the key awaits those worthy" and
+# "No, stranger, for you have spoken in lies." (a follow-up that opens with a bare "No," refuses what was just done).
+_DOUBTS_PLAYER = re.compile(
+    r"\b(?:your|thy|those|these|such) (?:words|purpose) (?:are|were|ring|rings|sound|sounds|seem|seems) "
+    r"(?:empty|hollow|cheap|false|idle|nothing)\b"
+    r"|\b(?:give|hand|entrust|grant|yield)\w* (?:(?:you|it|this|the|my|iron|key)\s+){0,4}only to\b|\b(?:key|it) awaits (?:only )?those\b"
+    r"|\bonly (?:give|hand|entrust|grant|yield)\w* (?:(?:it|this|the|my|iron|key)\s+){0,4}to those\b"
+    r"|\byour (?:words|purpose) (?:lacks?|(?:bears?|carry|carries|shows?) (?:no|little))\b"
+    r"|\b(?:your (?:purpose|heart)|it) must (?:first )?be (?:true|honest|pure)\b"
+    r"|\byou (?:have|'ve) (?:offered|given|shown|spoken) (?:me )?(?:none|nothing|no (?:purpose|reason|respect|oath))\b"
+    r"|\byou (?:have|'ve) not (?:yet )?(?:proven|proved|shown|earned)\b|\bonly if (?:your|thy) (?:purpose|words|intent|heart)\b"
+    r"|\bi know not (?:yet )?(?:your|thy)\b|\bi (?:do not|don't) (?:yet )?know (?:your|thy) (?:purpose|intent|heart)\b"
+    r"|\bscent of (?:deceit|lies|falsehood|treachery)\b"
+    r"|\byou (?:have |'ve )?(?:spoken|speak|told|tell) (?:in |me |only )?(?:lies|falsehoods?|falsely|untruths?|deceit)\b"
+    r"|\byou(?:'re| are) (?:a )?(?:liar|lying)\b"
+    r"|\bawait (?:only |still )?(?:your |thy )?(?:honest |true )?(?:purpose|reason|answer|oath)\b"
+    r"|\bspeak not of\b|\bstate your (?:business|purpose)\b|\bprove (?:yourself|worthy|your (?:worth|purpose|honesty|words))\b"
+    r"|\bwhy (?:have )?you (?:have )?come\b", re.I)
+# After the key, distrust takes it back too, and so does a bare "No," before anything else; after an apology both may be
+# true ("Your trust returns" only after a theft; "No, think nothing of it.").
+_DISTRUSTS_PLAYER = re.compile(_DOUBTS_PLAYER.pattern + r"|\bi (?:do not|don't|cannot|can't|will not|won't) (?:yet )?trust you\b"
+                               r"|^\W*(?:no|nay)\s*[,.!;]", re.I)
+_DENIES_CORVIN = re.compile(
+    r"\b(?:not|no longer|never)\s+(?!(?:stopped|ceased|forgot|forgotten)\b)(?:\w+\s+){0,2}?corvin\b"
+    r"|\bi (?:am|remain) (?:still |only |just |but )?(?:the |a )?shadow\b(?!\W+(?:no (?:more|longer)|not))", re.I)
+_NO_DOUBT = "Do not doubt or question the player's purpose or words: "
+OUTCOME_CONTRADICTIONS = {
+    "outcome:give_iron_key": (_DISTRUSTS_PLAYER, _NO_DOUBT + "you have just given them your key."),
+    "outcome:forgive_player": (_DOUBTS_PLAYER, _NO_DOUBT + "you have just accepted their apology."),
+    "outcome:negotiate_shadow:peace": (_DENIES_CORVIN, "You remember that you are Corvin; do not deny it."),
+    "outcome:acknowledge_sacrifice": (_DENIES_CORVIN, "For this moment you are Corvin again; do not deny it."),
+}
+
+
+def contradicts_outcome(followup: str, outcome_key: str) -> str:
+    """The retry hint if the follow-up sentence takes back the action of `outcome_key`, else ''."""
+    rule = OUTCOME_CONTRADICTIONS.get(outcome_key)
+    return rule[1] if rule and rule[0].search(followup) else ""
+
 
 COMMON_CAPS = set("""I I'm I'll I've I'd Me My Mine You Your Yours Thee Thou Thy He She It We They The A An And But Or So Yet If Then
 Now Here There This That These Those What Who Why How When Where Which Yes No Aye Nay Oh Ah Ha Hmm Well Alas Please Sir Lady Lord
@@ -332,8 +415,9 @@ def own_labels(npc_name: str) -> set[str]:
 
 def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],
                    items_granted: list[str], player_name: str = "", allowed_claims: frozenset | set = frozenset()) -> OutputCheck:
-    """`allowed_claims` names the world changes the engine made this turn ("door", "seal", "ending"; v3), so a line
-    may state them; any other claim of opening a door, lighting a seal or ending the curse is a false claim."""
+    """`allowed_claims` names the world changes the engine made this turn ("door", "seal", "ending"; v3) and the doors and
+    seals that are open or lit in the state ("heart_open", "seal_truth", ...; workflow.allowed_claims), so a line may state
+    them; any other claim of opening a door, lighting a seal or ending the curse is a false claim."""
     problems: list[str] = []
     if len(line.split()) > 90:
         problems.append("too_long")

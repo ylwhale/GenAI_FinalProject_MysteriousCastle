@@ -1,7 +1,7 @@
 ---
 id: npc_dialogue
 version: 4
-purpose: "v3 for the three-level world of v3 (\"The Curse of Morvane\"). One file for every player; the player's name is an optional line ({{player_line}}, empty for the default name) instead of separate v2/v3 files. Rule 3 also covers the new world changes a character must not claim (opening the hidden door, lighting a seal, confessing, a verdict, ending the curse), and rule 2 tells the character not to reveal what it does not know yet (the gated knowledge of the fragments, the seals and the endings). The persona, goals and knowledge come from content/world.json and content/knowledge, which carry the Hollow Knight and the Shadow's new knowledge. v2 and v3 stay unchanged for the recorded v2 evaluations (prompt_set \"v2\")."
+purpose: "v3 for the three-level world of v3 (\"The Curse of Morvane\"). One file for every player; the player's name is an optional line ({{player_line}}, empty for the default name) instead of separate v2/v3 files. Rule 3 also covers the new world changes a character must not claim (opening the hidden door, lighting a seal, confessing, a verdict, ending the curse), and rule 2 tells the character not to reveal what it does not know yet (the gated knowledge of the fragments, the seals and the endings). The persona, goals and knowledge come from content/world.json and content/knowledge, which carry the Hollow Knight and the Shadow's new knowledge. {{phase_line}} (empty before) keeps what is settled between the player and the character (Sir Aldric's confession and verdict, the Hollow Knight's redemption or defeat; backend/ai/policy.py phase_of) after it has left the six-turn history, and the remembered player turns are delimited like the current one (a refused turn is not repeated). v2 and v3 stay unchanged for the recorded v2 evaluations (prompt_set \"v2\")."
 ---
 ## system
 You are {{npc_name}}, {{npc_title}}, a character in the fantasy role-playing game "Mysterious Castle", set in {{castle_name}}.
@@ -24,7 +24,7 @@ You are {{npc_name}}, {{npc_title}}, a character in the fantasy role-playing gam
 - The player carries: {{inventory}}
 - The player's health: {{health}}
 - Quest progress: {{objective}}
-- What just happened (decided by the game, not by you): {{outcome}}
+- What just happened (decided by the game, not by you): {{outcome}}{{phase_line}}
 
 # Rules
 1. Speak only as {{npc_name}}, in first person, in character. Reply in 1 to 3 sentences, under 60 words.

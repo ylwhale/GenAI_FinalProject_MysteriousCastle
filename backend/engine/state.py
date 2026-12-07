@@ -48,6 +48,8 @@ HOLLOW_KNIGHT_MAX_HP = 60   # the Hollow Knight (once Sir Gareth Vane)
 GUARDIANS_MAX_HP = 40       # the two stone guardians share one pool
 MEMORY_LIMIT = 12        # conversation turns kept per NPC
 HISTORY_LIMIT = 200
+HISTORY_EVENT_LIMIT = 1000   # characters of one history event (the engine's longest message is far shorter)
+HISTORY_KEYS = frozenset({"turn", "action", "args", "event"})   # one entry, exactly as Engine.apply writes it
 TEXT_LIMIT = 600
 
 
@@ -125,7 +127,7 @@ class GameState:
             return value
 
         location = data["location"]
-        if location not in world.locations:
+        if not isinstance(location, str) or location not in world.locations:
             raise ValueError("unknown location")
         inventory = data["inventory"]
         if not isinstance(inventory, list) or not all(isinstance(i, str) for i in inventory):
@@ -142,8 +144,14 @@ class GameState:
         history = data["history"]
         if not isinstance(history, list) or len(history) > HISTORY_LIMIT:
             raise ValueError("invalid history")
+        from .rules import ALL_ACTIONS  # rules imports this module
         for entry in history:
-            if not isinstance(entry, dict) or not isinstance(entry.get("event", ""), str):
+            # The view, the recap and the epilogue read every key (found in review: a missing one broke them).
+            if not (isinstance(entry, dict) and set(entry) == HISTORY_KEYS
+                    and isinstance(entry["turn"], int) and not isinstance(entry["turn"], bool) and 1 <= entry["turn"] <= 10**7
+                    and isinstance(entry["action"], str) and entry["action"] in ALL_ACTIONS
+                    and isinstance(entry["args"], dict)
+                    and isinstance(entry["event"], str) and len(entry["event"]) <= HISTORY_EVENT_LIMIT):
                 raise ValueError("invalid history entry")
         memory = data["memory"]
         if not isinstance(memory, dict) or not set(memory) <= set(world.npcs):

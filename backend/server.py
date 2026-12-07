@@ -6,6 +6,8 @@ The Godot client launches this automatically (see godot/scripts/autoload/backend
 from __future__ import annotations
 
 import argparse
+import contextlib
+import contextvars
 import hmac
 import json
 import logging
@@ -23,13 +25,14 @@ if __package__ in (None, ""):
 
 from backend.ai import narrator  # noqa: E402
 from backend.ai.llm import LocalLLM  # noqa: E402
+from backend.ai.policy import phase_of  # noqa: E402
 from backend.ai.retrieval import get_retriever  # noqa: E402
 from backend.ai.validation import guard_input  # noqa: E402
 from backend.ai.workflow import (DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph,  # noqa: E402
                                  greeting_line, load_fallback_lines, player_name_of, resolve_confirmation, run_dialogue)
 from backend.engine import Engine, load_world  # noqa: E402
 from backend.engine.names import DEFAULT_PLAYER_NAME, MAX_NAME_CHARS, is_custom_name, sanitize_player_name  # noqa: E402
-from backend.engine.rules import COMBAT_ACTIONS, WORLD_ACTIONS  # noqa: E402
+from backend.engine.rules import COMBAT_ACTIONS, WORLD_ACTIONS, Outcome  # noqa: E402
 from backend.engine.saves import SaveError, list_saves, load_game, save_game  # noqa: E402
 from backend.paths import default_data_dir, find_model  # noqa: E402
 
@@ -56,12 +59,63 @@ def check_player_name(raw) -> tuple[str, str]:
     return name, problem
 
 
+class GameEngine(Engine):
+    """The backend's engine: a request is bound to the game it started in (found in review).
+
+    A dialogue turn runs for seconds with the model, and the player may start a new game or load a save meanwhile
+    (the client lets the chat close while a reply is on its way). Inside `this_game()` the request's actions and
+    conversation memory are refused, under the engine lock, once the game was replaced, so a turn started in one
+    game can never change another. Requests that are not bound are not affected."""
+
+    _bound: contextvars.ContextVar = contextvars.ContextVar("castle_bound_game", default=None)
+
+    def __init__(self, world=None, state=None):
+        super().__init__(world, state)
+        self.game = 0   # counts the games: each new game and each load is a new one
+
+    def new_game(self, player_name: str | None = None):
+        with self.lock:
+            self.game += 1
+            return super().new_game(player_name)
+
+    def replace_state(self, new_state) -> None:
+        with self.lock:
+            super().replace_state(new_state)   # raises (and nothing changes) on an invalid state
+            self.game += 1
+
+    @contextlib.contextmanager
+    def this_game(self):
+        with self.lock:
+            game = self.game
+        token = self._bound.set((self, game))
+        try:
+            yield
+        finally:
+            self._bound.reset(token)
+
+    def same_game(self) -> bool:
+        """False once the game this request is bound to was replaced (always True outside `this_game`)."""
+        bound = self._bound.get()
+        return bound is None or bound[0] is not self or bound[1] == self.game
+
+    def apply(self, action, args=None, *, actor="player"):
+        with self.lock:
+            if not self.same_game():
+                return Outcome(False, action, dict(args or {}), "game_changed", "")
+            return super().apply(action, args, actor=actor)
+
+    def remember(self, npc: str, role: str, text: str) -> None:
+        with self.lock:
+            if self.same_game():
+                super().remember(npc, role, text)
+
+
 class Backend:
     def __init__(self, data_dir: Path, model_path: Path | None, use_model: bool = True, config: dict | None = None):
         self.data_dir = Path(data_dir)
         (self.data_dir / "logs").mkdir(parents=True, exist_ok=True)
         self.world = load_world()
-        self.engine = Engine(self.world)
+        self.engine = GameEngine(self.world)
         self.llm = LocalLLM(model_path, enabled=use_model) if use_model else LocalLLM(None, enabled=False)
         self.svc = Services(self.engine, self.llm, get_retriever(), load_fallback_lines(), {**DEFAULT_CONFIG, **(config or {})})
         self.dialogue_graph = build_dialogue_graph(self.svc)
@@ -76,8 +130,8 @@ class Backend:
         self.last_swing = 0
         self.swing_lock = threading.Lock()
         # The verdict on Sir Aldric waiting for the player's confirmation (SPEC U2), at most one per game: set by the
-        # /dialogue turn that proposed it, applied or dropped by POST /confirm, cleared by any other action, talk,
-        # dialogue turn, new game or load.
+        # /dialogue turn that proposed it (only if its game is still the current one), applied or dropped by
+        # POST /confirm, cleared by any other action, talk, dialogue turn, new game or load.
         self.pending_confirm: dict | None = None
 
     def start(self) -> None:
@@ -90,9 +144,10 @@ class Backend:
 
     def new_game(self, body) -> dict:
         name, problem = check_player_name((body or {}).get("player_name"))
-        self.engine.new_game(name)
-        self.last_swing = 0
-        self.pending_confirm = None
+        with self.engine.lock:   # one step for a request that checks its game (GameEngine.same_game)
+            self.engine.new_game(name)
+            self.last_swing = 0
+            self.pending_confirm = None
         return {"ok": True, "player_name": name, "name_problem": problem, "name_message": NAME_MESSAGES.get(problem, ""),
                 "state": self.engine.view()}
 
@@ -104,9 +159,13 @@ class Backend:
         return {"ok": True, "state": self.engine.view()}
 
     def action(self, body) -> dict:
+        with self.engine.this_game():   # a blow sent just before a load is not applied to the loaded game
+            return self._action(body)
+
+    def _action(self, body) -> dict:
         self.pending_confirm = None
         action, args = body.get("action"), body.get("args") or {}
-        if action not in WORLD_ACTIONS or not isinstance(args, dict):
+        if not isinstance(action, str) or action not in WORLD_ACTIONS or not isinstance(args, dict):
             return {"ok": False, "reason": "unknown_action", "message": "That is not something you can do.", "state": self.engine.view()}
         args = {str(k)[:32]: (str(v)[:64] if isinstance(v, str) else v) for k, v in list(args.items())[:4]}
         if action in COMBAT_ACTIONS and "swing" in args:
@@ -114,7 +173,11 @@ class Backend:
             if (not isinstance(swing, (int, float)) or isinstance(swing, bool) or not math.isfinite(swing)
                     or swing != int(swing) or not 1 <= swing <= MAX_SWING):
                 return {"ok": False, "reason": "bad_swing", "message": "That is not something you can do.", "state": self.engine.view()}
-            with self.swing_lock:
+            # Under the engine lock: a blow of a game that a load replaced must not count against the loaded game's
+            # swings, which start from 1 again (found in review).
+            with self.engine.lock, self.swing_lock:
+                if not self.engine.same_game():
+                    return self._game_changed()
                 if int(swing) <= self.last_swing:
                     return {"ok": False, "reason": "duplicate_swing", "message": "", "state": self.engine.view()}
                 self.last_swing = int(swing)
@@ -131,7 +194,8 @@ class Backend:
             return {"ok": False, "reason": out.reason, "message": out.message, "state": self.engine.view()}
         lines = self.svc.fallback_lines.get(npc) or {}
         if "greeting_first" in lines and "greeting_again" in lines:
-            greeting = greeting_line(lines, bool(out.effects.get("first_meeting", False)), player_name_of(self.engine.state))
+            greeting = greeting_line(lines, bool(out.effects.get("first_meeting", False)), player_name_of(self.engine.state),
+                                     phase_of(npc, self.engine.state))   # the greeting of the phase (review AI-6)
         else:  # a character without scripted lines yet must not turn a talk into an HTTP 500
             greeting = f"{self.world.npc_name(npc)} watches you in silence."
         return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "npc_title": self.world.npcs[npc].get("title", ""),
@@ -140,31 +204,45 @@ class Backend:
 
     def dialogue(self, body) -> dict:
         npc, text = body.get("npc"), body.get("text", "")
-        if npc not in self.world.npcs or not isinstance(text, str):
+        if not isinstance(npc, str) or npc not in self.world.npcs or not isinstance(text, str):
             return {"ok": False, "reason": "invalid_request"}
-        if self.world.npcs[npc]["location"] != self.engine.state.location:
-            return {"ok": False, "reason": "npc_not_present", "message": "They are not here."}
-        if self.engine.state.ending:
-            return {"ok": False, "reason": "game_over", "message": "The tale has ended."}
-        with self.dialogue_lock:
-            self.pending_confirm = None
-            result = run_dialogue(self.dialogue_graph, self.svc, npc, text)
-            self.pending_confirm = result.get("confirm")
-        return self._dialogue_reply(result)
+        with self.engine.this_game():   # the turn changes only the game it was sent in (found in review)
+            if self.world.npcs[npc]["location"] != self.engine.state.location:
+                return {"ok": False, "reason": "npc_not_present", "message": "They are not here."}
+            if self.engine.state.ending:
+                return {"ok": False, "reason": "game_over", "message": "The tale has ended."}
+            with self.dialogue_lock:
+                with self.engine.lock:   # a turn that waited for another one may find its game already replaced
+                    if not self.engine.same_game():
+                        return self._game_changed()
+                    self.pending_confirm = None
+                result = run_dialogue(self.dialogue_graph, self.svc, npc, text)
+                with self.engine.lock:
+                    same_game = self.engine.same_game()
+                    if same_game:
+                        self.pending_confirm = result.get("confirm")
+        return self._dialogue_reply(result) if same_game else self._game_changed()
 
     def confirm(self, body) -> dict:
         """POST /confirm {"id", "accept"}: the player's answer to a pending verdict (SPEC U2)."""
         cid, accept = body.get("id"), body.get("accept")
         if not isinstance(accept, bool):
             return {"ok": False, "reason": "invalid_request"}
-        with self.dialogue_lock:
+        with self.engine.this_game(), self.dialogue_lock:
             pending = self.pending_confirm
             if (pending is None or not isinstance(cid, str)
                     or not hmac.compare_digest(cid.encode("utf-8"), str(pending["id"]).encode("utf-8"))):
                 return {"ok": False, "reason": "no_pending", "message": "", "state": self.engine.view()}
             self.pending_confirm = None
             result = resolve_confirmation(self.svc, pending, accept)
-        return self._dialogue_reply(result)
+            same_game = self.engine.same_game()
+        return self._dialogue_reply(result) if same_game else self._game_changed()
+
+    def _game_changed(self) -> dict:
+        """The reply to a request (a dialogue turn, a confirmation or a blow) whose game was replaced by a new game or
+        a load while it ran: nothing of it was kept."""
+        log.info("a request outlived its game (new game or load); its action, memory and verdict were dropped")
+        return {"ok": False, "reason": "game_changed", "message": "", "state": self.engine.view()}
 
     def _dialogue_reply(self, result: dict) -> dict:
         self._record(result)
@@ -179,7 +257,7 @@ class Backend:
         kind = body.get("kind")
         if kind == "area":
             loc = body.get("location")
-            if loc not in self.world.locations:
+            if not isinstance(loc, str) or loc not in self.world.locations:
                 return {"ok": False, "reason": "invalid_location"}
             return {"ok": True, **narrator.area_intro(self.svc, loc)}
         if kind == "epilogue":
@@ -205,9 +283,10 @@ class Backend:
         if problem:
             log.info("loaded save had an unacceptable player name (%s); using the default", problem)
             state.player_name = DEFAULT_PLAYER_NAME
-        self.engine.replace_state(state)
-        self.last_swing = 0  # the client numbers its swings from 1 again after loading
-        self.pending_confirm = None
+        with self.engine.lock:   # one step for a request that checks its game (GameEngine.same_game)
+            self.engine.replace_state(state)
+            self.last_swing = 0  # the client numbers its swings from 1 again after loading
+            self.pending_confirm = None
         return {"ok": True, "player": player, "state": self.engine.view()}
 
     def saves(self, _body) -> dict:

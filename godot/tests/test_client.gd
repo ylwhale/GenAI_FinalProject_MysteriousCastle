@@ -8,7 +8,8 @@ extends SceneTree
 ## v3 (the three storeys): every interactable's backend action, the menus (vials, the Seal of Truth, the Heart and
 ## the vigil's second confirmation), the dialogue confirmation (U2, POST /confirm), refused requests (HTTP 200 with
 ## ok false change nothing), the foes' dispositions, the state's visuals, the journal's quest sections, the HUD's
-## level and boss bar, the inventory's icons and Read, and the four ending scenes.
+## level and boss bar, the inventory's icons and Read, and the four ending scenes; the epilogue's late or refused answer
+## (review RC-5).
 
 var passed := 0
 var failed := 0
@@ -160,6 +161,7 @@ func _run() -> void:
 	await process_frame
 	await v3_tests()
 	await ending_scene_tests()
+	await epilogue_reply_tests()
 
 	print("client tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -1057,3 +1059,157 @@ func ending_scene_tests() -> void:
 	for c in colours.values():
 		distinct[(c as Color).to_html()] = true
 	check(colours.size() == 4 and distinct.size() == 4, "each ending has its own colour %s" % str(distinct.keys()))
+
+
+## Stands in for the backend's HTTP server on 127.0.0.1 (no backend, no model): it reads each request and answers it
+## with `body` (HTTP 200) once `hold` is false.
+class StandIn:
+	var server := TCPServer.new()
+	var peers: Array = []   # {peer, data, answered}
+	var requests := 0       # requests read in full (their headers)
+	var hold := true
+	var body := ""
+
+	func start() -> int:
+		for i in 40:
+			var port := 49000 + randi() % 6000
+			if server.listen(port, "127.0.0.1") == OK:
+				return port
+		return -1
+
+	func poll() -> void:
+		while server.is_connection_available():
+			peers.append({"peer": server.take_connection(), "data": PackedByteArray(), "answered": false, "counted": false})
+		for p in peers:
+			var peer: StreamPeerTCP = p["peer"]
+			peer.poll()
+			if peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+				continue
+			var n := peer.get_available_bytes()
+			if n > 0:   # (a packed array taken out of a dictionary is a copy: put it back)
+				var data: PackedByteArray = p["data"]
+				data.append_array(peer.get_data(n)[1])
+				p["data"] = data
+			if not p["counted"] and (p["data"] as PackedByteArray).get_string_from_utf8().contains("\r\n\r\n"):
+				p["counted"] = true
+				requests += 1
+			if p["counted"] and not p["answered"] and not hold:
+				p["answered"] = true
+				var payload := body.to_utf8_buffer()
+				var head := "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % payload.size()
+				peer.put_data(head.to_utf8_buffer() + payload)
+
+	func stop() -> void:
+		for p in peers:
+			(p["peer"] as StreamPeerTCP).disconnect_from_host()
+		server.stop()
+
+
+## Records the errors the engine and the scripts report (a script error does not stop the tests by itself).
+class ErrorLog extends Logger:
+	var errors: Array = []
+	var _lock := Mutex.new()
+
+	func _log_error(function: String, _file: String, _line: int, code: String, rationale: String, _editor_notify: bool,
+			_error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		_lock.lock()
+		errors.append("%s: %s %s" % [function, code, rationale])
+		_lock.unlock()
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
+	func about_freed_callbacks() -> Array:
+		_lock.lock()
+		var out := errors.filter(func(e: String) -> bool: return e.contains("null instance") or e.contains("invalid instance"))
+		_lock.unlock()
+		return out
+
+
+## Polls the stand-in for up to `seconds` of real time (the HTTP requests run on threads) until `cond` holds.
+func serve_until(stand_in: StandIn, cond: Callable, seconds: float) -> bool:
+	var until := Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < until:
+		stand_in.poll()
+		if cond.call():
+			return true
+		await process_frame
+	return cond.call()
+
+
+## The epilogue is asked for when the ending screen opens and may take seconds with the model (review RC-5):
+##  - the player can leave for the main menu first; the answer then reaches a freed game, and its callback must not
+##    be called (it was: "Attempt to call function '<anonymous lambda>' on a null instance");
+##  - an answer the backend refused (HTTP 200, ok false) is not shown as an empty epilogue;
+##  - the ending screen's Main Menu (change_scene_to_file): a lambda of the game it frees can still report
+##    Callable.is_valid() true, and the answer was still called on the freed game (final runs).
+func epilogue_reply_tests() -> void:
+	var backend: Node = root.get_node("Backend")
+	var stand_in := StandIn.new()
+	var port := stand_in.start()
+	check(port > 0, "a stand-in for the backend listens on 127.0.0.1")
+	if port <= 0:
+		return
+	var saved_url: String = backend.base_url
+	backend.base_url = "http://127.0.0.1:%d" % port
+	var log := ErrorLog.new()
+	OS.add_logger(log)
+	var cases := [["left", '{"ok": true, "text": "The castle sleeps.", "used_model": false}'],
+		["refused", '{"ok": false, "reason": "not_ended"}'], ["told", '{"ok": true, "text": "The castle sleeps.", "used_model": false}'],
+		["menu", '{"ok": true, "text": "The castle sleeps.", "used_model": false}']]
+	for c in cases:
+		stand_in.hold = true
+		stand_in.body = c[1]
+		var game = await fresh_game()
+		game.apply_state(v3_state("heart_chamber"), false)
+		game.current_region = "heart_chamber"
+		game.started = true
+		game._update_controls()
+		var before: int = stand_in.requests
+		game._on_ending("defeat")
+		var asked: bool = await serve_until(stand_in, func() -> bool: return game.ending_ui.visible and stand_in.requests > before, 20.0)
+		check(asked and game.ending_ui.body.text.begins_with("The chronicler"), "%s: the ending screen asks for the epilogue and waits for it" % c[0])
+		match c[0]:
+			"left":   # Main Menu while the chronicler writes: change_scene_to_file frees the game
+				game.queue_free()
+				await process_frame
+				stand_in.hold = false
+				await serve_until(stand_in, func() -> bool: return false, 1.5)
+				var freed: Array = log.about_freed_callbacks()
+				check(freed.is_empty(), "an epilogue that arrives after the player left calls nothing on the freed game %s" % str(freed))
+				continue
+			"menu":   # the player's own way out: the game is the current scene, and the menu replaces it
+				var errors_before: int = log.about_freed_callbacks().size()
+				var saved_token: String = backend.token
+				OS.set_environment("MC_BACKEND_URL", backend.base_url)   # the menu starts the backend: the stand-in here
+				current_scene = game
+				game._go_to_menu()
+				for i in 3:
+					await process_frame
+				var left: bool = not is_instance_valid(game) and current_scene != null and current_scene.scene_file_path == "res://scenes/main_menu.tscn"
+				stand_in.hold = false
+				await serve_until(stand_in, func() -> bool: return false, 1.5)
+				var freed: Array = log.about_freed_callbacks().slice(errors_before)
+				check(left and freed.is_empty(), "an epilogue that arrives after the Main Menu calls nothing on the freed game %s" % str(freed))
+				backend.shutdown()
+				OS.unset_environment("MC_BACKEND_URL")
+				backend.token = saved_token
+				if current_scene != null:
+					current_scene.queue_free()
+					await process_frame
+				continue
+			"refused":
+				stand_in.hold = false
+				var answered: bool = await serve_until(stand_in, func() -> bool: return not game.ending_ui.body.text.begins_with("The chronicler"), 5.0)
+				check(answered and game.ending_ui.body.text == "The tale is told." and game.ending_ui.source.text == "The epilogue could not be loaded.",
+					"a refused epilogue (ok false) is not shown as an empty one ('%s' / '%s')" % [game.ending_ui.body.text, game.ending_ui.source.text])
+			"told":
+				stand_in.hold = false
+				var answered: bool = await serve_until(stand_in, func() -> bool: return not game.ending_ui.body.text.begins_with("The chronicler"), 5.0)
+				check(answered and game.ending_ui.body.text == "The castle sleeps." and game.ending_ui.source.text.contains("retold"),
+					"an accepted epilogue is shown ('%s')" % game.ending_ui.body.text)
+		game.queue_free()
+		await process_frame
+	OS.remove_logger(log)
+	backend.base_url = saved_url
+	stand_in.stop()

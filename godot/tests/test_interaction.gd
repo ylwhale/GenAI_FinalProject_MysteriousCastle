@@ -17,7 +17,11 @@ extends SceneTree
 ##  - ceilings over every hall and the camera never ending up behind a wall, ceiling, beam or arch;
 ##  - v3 combat (G21): the Hollow Knight (dual until fought) and the stone guardians (always hostile) are fought
 ##    with their own engine actions and the shared swing numbers; health bars per foe; the fallen Shadow opens
-##    the way to the Heart, and destroying it ends the game.
+##    the way to the Heart, and destroying it ends the game;
+##  - review fixes: the Heart seen trembling before it shatters (RC-2), a fatal vial leaves the player dead (RC-3), a
+##    double click on "Take up the vigil" does not answer its confirmation (RC-1), a click walks to every object and
+##    uses it, the fountain from all sides (RC-4, GEO-2), no door's [E] through a wall (GEO-5), and the camera never
+##    through a ceiling the head touches (GEO-1).
 
 var passed := 0
 var failed := 0
@@ -108,6 +112,19 @@ func motion(at: Vector2, relative: Vector2) -> void:
 ## A left click: press, one frame, release (like a quick real click).
 func click(at: Vector2) -> void:
 	mouse(MOUSE_BUTTON_LEFT, true, at)
+	await process_frame
+	mouse(MOUSE_BUTTON_LEFT, false, at)
+
+
+## The second click of a double click: the press carries the double-click flag, as the OS marks it.
+func second_click(at: Vector2) -> void:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.double_click = true
+	ev.position = root.get_final_transform() * at
+	ev.global_position = ev.position
+	_send(ev)
 	await process_frame
 	mouse(MOUSE_BUTTON_LEFT, false, at)
 
@@ -223,6 +240,14 @@ func _run() -> void:
 	await ending_closes_menu_test()
 	await new_game_instance()
 	await fatal_counter_attack_test()
+	await new_game_instance()
+	await wrong_vial_defeat_test()
+	await new_game_instance()
+	await vigil_double_click_test()
+	await new_game_instance()
+	await click_reach_tests()
+	await door_prompt_tests()
+	await head_against_ceiling_camera_tests()
 
 	print("interaction tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -1106,6 +1131,10 @@ func defeat_test() -> void:
 	check(menu.visible and menu.option_buttons.has("destroy") and not menu.option_buttons.has("vigil") and menu.option_buttons["cancel"].has_focus(),
 		"the Heart's menu offers Destroy (not the vigil); Step away has the focus %s" % str(menu.option_buttons.keys()))
 	menu.option_buttons["destroy"].pressed.emit()
+	# Review RC-2: the reply's heart_destroyed hid the Heart at once, so its scene shook an invisible mesh.
+	check(game.ending_scene == "combat_victory" and game.refs["heart"].visible, "the Heart is still there when its scene begins")
+	await frames(12)
+	check(game.refs["heart"].visible, "the Heart trembles before it shatters (0.2 s into the scene)")
 	var over: bool = await wait_for(func() -> bool: return game.ending_shown, 60)
 	check(over and game.test_actions[-1]["action"] == "destroy_heart" and game.ending_scene == "combat_victory",
 		"Destroy the Heart asks the backend, and its ending plays (%s)" % game.ending_scene)
@@ -1339,3 +1368,279 @@ func fatal_counter_attack_test() -> void:
 	var over: bool = await wait_for(func() -> bool: return game.ending_shown, 120)
 	await frames(150)
 	check(over and p.dead and p.visual.current == "Death_A", "a fatal counter-attack leaves the player lying dead (%s)" % p.visual.current)
+
+
+## Review RC-3: a wrong vial that takes the last of the player's health ends the game in defeat. The reaction to a
+## wrong vial (Hit_A) must not stand the dead player back up for the defeat scene and under the Defeat screen.
+func wrong_vial_defeat_test() -> void:
+	var p = game.player
+	sim["health"] = 10
+	var s := state("alchemy_lab", true)
+	game.apply_state(s, false)
+	var vial = game.interactable("vial_crimson")
+	await teleport(Vector3(vial.global_position.x, 9.1, vial.global_position.z + 1.6), "alchemy_lab", vial.global_position)
+	game.test_responder = Callable()   # the request is recorded; its answer arrives later, as over HTTP
+	game._use(vial)
+	await frames(1)
+	var menu = game.choice_menu
+	check(menu.visible and menu.option_buttons.has("crimson"), "the vials' menu is open %s" % str(menu.option_buttons.keys()))
+	menu.option_buttons["crimson"].pressed.emit()
+	await frames(15)
+	check(game.test_actions.size() == 1 and game.test_actions[0]["action"] == "use_reagent", "the crimson vial is asked for %s" % str(game.test_actions))
+	var st := state("alchemy_lab", true)
+	st["health"] = 0
+	st["ending"] = "defeat"
+	game._on_action_result("use_reagent", true, {"ok": true, "state": st, "message": "The reagent burns.",
+		"effects": {"health_delta": -10, "reagent": "wrong"}})
+	game.test_responder = respond
+	check(game.ending_shown and p.dead and p.visual.current == "Death_A",
+		"the wrong vial at 10 health: the player falls (%s, dead %s)" % [p.visual.current, p.dead])
+	await frames(150)
+	check(p.dead and p.visual.current == "Death_A", "and stays down for the defeat scene (%s)" % p.visual.current)
+	var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 400)
+	check(shown and game.ending_ui.title.text == "Defeat" and p.visual.current == "Death_A",
+		"under the Defeat screen the player still lies dead (%s, '%s')" % [p.visual.current, game.ending_ui.title.text])
+
+
+## Review RC-1: "Take up the vigil" opens its confirmation (it cannot be undone) in the same menu, where "Yes, I take
+## up the vigil" often lies right under the cursor. The second click of a double click, or a second click as fast,
+## must not answer a question the player has not seen; a click once it is shown still does.
+func vigil_double_click_test() -> void:
+	var heart = game.interactable("heart")
+	var menu = game.choice_menu
+	var s := state("heart_chamber", true)
+	for f in ["seal_truth", "seal_courage", "corvin_understood"]:
+		s["flags"][f] = true
+	s["seals"] = {"truth": true, "courage": true, "mercy": false}
+	game.apply_state(s, false)
+	game.region_request = "test"
+	var window_was: Vector2i = root.size
+	root.size = Vector2i(1600, 900)   # a 16:9 window, as in the review's case
+	await frames(2)
+	# A place in reach of the Heart from which its menu's "Take up the vigil" lies where the confirmation's Yes opens
+	# (in the middle of the screen, wherever the Heart's menu was).
+	var at := Vector2(-1, -1)
+	var hp: Vector3 = heart.global_position
+	var seen: Array = []
+	for dz in [-3.0, -2.5, -2.0, 2.0, 2.5, 3.0, 3.4]:
+		for dx in [0.0, -1.0, 1.0, -2.0, 2.0]:
+			var pos := Vector3(hp.x + dx, -8.9, hp.z + dz)
+			await teleport(pos, "heart_chamber", hp)
+			if not game.object_in_reach(heart) or game.region_at(pos) != "heart_chamber":
+				continue
+			game._use(heart)
+			await frames(1)
+			var vig = menu.option_buttons.get("vigil")
+			if vig == null:
+				menu._choose("cancel")
+				continue
+			var c: Vector2 = vig.get_global_rect().get_center()
+			vig.pressed.emit()
+			await frames(1)
+			var yes_rect: Rect2 = menu.option_buttons["accept"].get_global_rect() if menu.option_buttons.has("accept") else Rect2()
+			menu._choose("cancel")
+			await frames(1)
+			seen.append("%s in %s" % [str(c), str(yes_rect)])
+			if yes_rect.has_point(c):
+				at = c
+				break
+		if at.x >= 0.0:
+			break
+	check(at.x >= 0.0 and game.test_actions.is_empty(), "a place by the Heart where \"Take up the vigil\" lies over the confirmation's Yes %s" % str(seen.slice(0, 3)))
+	if at.x < 0.0:
+		game.region_request = ""
+		root.size = window_was
+		return
+	for second in ["double", "fast"]:
+		game.test_actions.clear()
+		game._use(heart)
+		await frames(30)   # the Heart's menu read: its options take clicks
+		motion(at, Vector2.ZERO)
+		await click(at)
+		await frames(1)
+		check(menu.visible and str(game.choice_context.get("kind")) == "vigil_confirm", "%s: the click on Take up the vigil asks the second question" % second)
+		await frames(8)   # about 0.15 s
+		if second == "double":
+			await second_click(at)
+		else:
+			await click(at)
+		await frames(3)
+		check(game.test_actions.is_empty() and menu.visible and str(game.choice_context.get("kind")) == "vigil_confirm",
+			"%s click: the second click does not take up the vigil, the question stays %s" % [second, str(game.test_actions)])
+		if second == "fast":
+			await frames(30)
+			await click(centre(menu.option_buttons["accept"]))
+			await frames(2)
+			check(game.test_actions.size() == 1 and game.test_actions[0]["action"] == "take_up_vigil" and not menu.visible,
+				"a click on Yes once the question is shown takes up the vigil %s" % str(game.test_actions))
+		elif menu.visible:
+			menu._choose("cancel")
+			await frames(1)
+	game.region_request = ""
+	root.size = window_was
+	await frames(2)
+
+
+## Review RC-4 / GEO-2: a left click on every object walks there and uses it, from the location's spawn point (every
+## door open); the broken fountain (the Brass Key, on the main route) also from all sides of its basin.
+func click_reach_tests() -> void:
+	var p = game.player
+	var f := door_flags(true)
+	var s := {"location": "courtyard", "location_name": "Courtyard", "health": 100, "max_health": 100, "inventory": [], "flags": f,
+		"shadow_hp": 60, "shadow_max_hp": 60, "knight_hp": 60, "knight_max_hp": 60, "guardians_hp": 40, "guardians_max_hp": 40,
+		"enemies": {"shadow": enemy(60, 60), "hollow_knight": enemy(60, 60), "guardians": enemy(40, 40)},
+		"seals": {"truth": false, "courage": false, "mercy": false}, "braziers_lit": [], "ending": null, "turn": 1,
+		"stage": "x", "objective": "x", "journal": [], "notes": [], "history": [], "player_name": "P"}
+	game.test_responder = func(_a: String, _args: Dictionary) -> Array:   # refused: nothing changes, no panel opens
+		return [true, {"ok": false, "reason": "test", "message": ""}]
+	game.apply_state(s, false)
+	await wait_for(func() -> bool: return game.nav_synced(), 300)
+	var tries: Array = []
+	for it in game.refs["interactables"]:
+		if it.kind == "door" or it.kind == "npc":
+			continue
+		var at: Vector3 = it.global_position
+		var region: String = game.region_at(Vector3(at.x, CastleBuilder.storey_floor(at.y) + 0.1, at.z))
+		tries.append([it, game.SPAWNS.get(region, Vector3.ZERO), region])
+	var fountain = game.interactable("fountain")
+	for start in [Vector3(8, 0.1, -6), Vector3(-6, 0.1, -12), Vector3(-6, 0.1, -6), Vector3(4.5, 0.1, -6), Vector3(0, 0.1, -12), Vector3(5, 0.1, -2)]:
+		tries.append([fountain, start, "courtyard"])
+	var fails: Array = []
+	for t in tries:
+		var it = t[0]
+		game.cancel_pending_actions("test")
+		if game.choice_menu.visible:
+			game.choice_menu._choose("cancel")
+		game.region_request = "test"   # no enter_area requests (no backend here)
+		await teleport(t[1], t[2])
+		game.test_actions.clear()
+		var first := ""
+		for attempt in 30:
+			first = game.click_object(it)
+			if first != "queued":
+				break
+			await frames(10)
+		var used := func() -> bool: return not game.test_actions.is_empty() or game.choice_menu.visible
+		if first == "walk":
+			await wait_for(func() -> bool: return used.call() or (not p.is_following_path() and game.walk_object == null), 1500)
+		if not used.call():
+			fails.append("%s from %s: %s/%s" % [it.id, str(t[1]), first, game.last_walk_result])
+		if game.choice_menu.visible:
+			game.choice_menu._choose("cancel")
+	check(tries.size() >= 30 and fails.is_empty(), "a click walks to each of %d objects and uses it %s" % [tries.size(), str(fails)])
+	game.region_request = ""
+	game.test_responder = respond
+
+
+## Review GEO-5: [E] offers a door only through the doorway, never through a wall: in the castle gate's north-east
+## corner the sun seal (in the courtyard, 3.07 m away behind the wall) is not offered. From the side a door opens from
+## (in front of it), [E] still offers every door.
+func door_prompt_tests() -> void:
+	var p = game.player
+	sim["guardians"] = 0   # overcome: they stand by the prison gate and would be nearer than it
+	var s := state("castle_gate", false)
+	game.apply_state(s, false)
+	await wait_for(func() -> bool: return game.nav_synced(), 300)
+	game.region_request = "test"
+	await teleport(Vector3(10.0, 0.1, 10.0), "castle_gate")
+	p.face_direction(deg_to_rad(-45))
+	p.autoplay_input = Vector2(0, -1)   # into the corner, as a player walking there
+	await frames(90)
+	p.autoplay_input = Vector2.ZERO
+	await frames(10)
+	var seal = game.interactable("door_stair_seal")
+	var d: float = seal.global_position.distance_to(p.global_position + Vector3(0, 1.0, 0))
+	check(game.region_at(p.global_position) == "castle_gate" and d < seal.radius, "the player stands in the gate's corner, %.2f m from the sun seal" % d)
+	check(game.nearest != seal and not game.hud.prompt_label.text.contains("sun-marked"),
+		"no [E] prompt for the sun seal through the wall ('%s')" % game.hud.prompt_label.text)
+	# Every door from in front of it, on the side the backend opens it from (world.json open_from).
+	var fronts := {"door_courtyard_gate": [Vector3(0, 0.1, 10.2), "castle_gate"], "door_library_door": [Vector3(-14.0, 0.1, -10), "courtyard"],
+		"door_stair_seal": [Vector3(14, 0.1, 5.8), "courtyard"], "door_hidden_door": [Vector3(10.2, 9.1, -34), "throne_room"],
+		"trapdoor_lever": [Vector3(-10, -8.9, -33.2), "catacombs"], "door_prison_gate": [Vector3(6, -8.9, -6.2), "guardians_hall"],
+		"door_heart_door": [Vector3(0, -8.9, 9.8), "crypt"]}
+	var missing: Array = []
+	for id in fronts:
+		await teleport(fronts[id][0], fronts[id][1], game.interactable(id).global_position)
+		if game.nearest == null or game.nearest.id != id:
+			missing.append("%s (nearest %s)" % [id, game.nearest.id if game.nearest != null else "none"])
+	check(missing.is_empty(), "in front of each door [E] offers it %s" % str(missing))
+	game.region_request = ""
+
+
+## The camera's spot against the castle: "" when the camera is in the open and nothing lies between the arm's pivot and it.
+func camera_fault() -> String:
+	var p = game.player
+	var space = game.get_world_3d().direct_space_state
+	var mask: int = 1 | game.builder.CEILING_LAYER
+	var cam: Vector3 = p.camera.global_position
+	var pq := PhysicsPointQueryParameters3D.new()
+	pq.position = cam
+	pq.collision_mask = mask
+	pq.exclude = [p.get_rid()]
+	var inside: Array = space.intersect_point(pq, 1)
+	if not inside.is_empty():
+		return "camera %s inside %s" % [str(cam), str(inside[0]["collider"].name)]
+	var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(p.camera_yaw.global_position, cam, mask, [p.get_rid()]))
+	if not hit.is_empty():
+		return "camera %s behind %s" % [str(cam), str(hit["collider"].name)]
+	return ""
+
+
+## Review GEO-1: with the player's head against a ceiling (the shut trapdoor at the top of the chapel stair, the chapel's
+## dais over the stair, the lintel of an archway during a jump) the camera's probe started inside that ceiling, the
+## spring arm ignored it and the camera went through, into the chapel or behind the wall above the lintel (M7, G19).
+func head_against_ceiling_camera_tests() -> void:
+	var p = game.player
+	game.region_request = "test"
+	game.apply_state(state("catacombs", true), false)
+	var trap = game.refs["door_chapel_trapdoor"]
+	trap.set_open(false, false)   # the hatch shut, every other door open
+	await frames(4)
+	# The chapel stair walked up until the head meets the shut trapdoor; then the camera turned round.
+	await teleport(Vector3(-7.0, -8.3, -33.75), "catacombs")
+	p.face_direction(-PI / 2.0)
+	p.autoplay_input = Vector2(0, -1)
+	await frames(400)
+	p.autoplay_input = Vector2.ZERO
+	await frames(10)
+	var under: Vector3 = p.global_position
+	check(under.x > 3.0 and under.y > -3.0, "the walk up the chapel stair stops under the shut trapdoor (%s)" % str(under))
+	var faults: Array = []
+	for off in [0.0, 90.0, 180.0, -90.0]:
+		p.camera_yaw.rotation.y = -PI / 2.0 + deg_to_rad(off)
+		p.camera_pitch.rotation.x = deg_to_rad(-16)
+		await frames(3)
+		var why := camera_fault()
+		if why != "":
+			faults.append("trapdoor shut, yaw %+d: %s" % [off, why])
+	# Jumps: on the stair under the dais (trapdoor open), and in archways on the three storeys, looking down.
+	trap.set_open(true, false)
+	await frames(4)
+	var jumps: Array = []
+	for x in [3.0, 3.3, 3.6]:
+		jumps.append([Vector3(x, -9.0 + 9.0 * (x + 8.0) / 16.0 + 0.1, -33.75), "catacombs", -PI / 2.0, [0.0], [-16.0]])
+	for spot in [[Vector3(-12.0, 0.05, 14.0), "castle_gate", PI / 2.0], [Vector3(0.0, 0.05, -20.0), "courtyard", 0.0],
+			[Vector3(-12.0, 9.05, 14.0), "royal_hall", PI / 2.0], [Vector3(6.0, -8.95, -20.0), "catacombs", PI]]:
+		jumps.append(spot + [[0.0, 90.0, 180.0, -90.0], [-40.0, -60.0]])
+	var cases := 0
+	for j in jumps:
+		for off in j[3]:
+			for pitch in j[4]:
+				await teleport(j[0], j[1])
+				p.face_direction(j[2])
+				p.camera_yaw.rotation.y = j[2] + deg_to_rad(off)
+				p.camera_pitch.rotation.x = deg_to_rad(pitch)
+				await frames(6)
+				Input.action_press("jump")
+				await physics_frame
+				Input.action_release("jump")
+				cases += 1
+				for i in 80:
+					await physics_frame
+					var why := camera_fault()
+					if why != "":
+						faults.append("jump at %s yaw %+d pitch %d, frame %d: %s" % [str(j[0]), off, pitch, i, why])
+						break
+	check(cases == 35 and faults.is_empty(), "head against a ceiling: the camera never goes through it (%d jumps, 4 turns under the trapdoor) %s"
+		% [cases, str(faults.slice(0, 4))])
+	game.region_request = ""

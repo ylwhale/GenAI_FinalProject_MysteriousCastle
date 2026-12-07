@@ -251,10 +251,12 @@ def _line_ok(world, npc, line, state, granted=()):
 
 def test_every_fallback_line_passes_the_output_checks_in_its_state(world):
     """Common lines in the state of the first meeting (the least the NPC may know); outcome lines in the state right
-    after the action (applied) or before it (refused); the confirmation lines in the state of the pending verdict."""
+    after the action (applied) or before it (refused); the confirmation lines in the state of the pending verdict;
+    the lines of a phase ("small_talk:forgiven", policy.phase_of) in the first state of that phase."""
+    from backend.ai.policy import phase_of
     fallback = load_fallback_lines()
     meet = {npc: (GameState() if info["location"] == "castle_gate" else None) for npc, info in world.npcs.items()}
-    after = {}
+    after, phases = {}, {}
     for route in ROUTES.values():
         eng = Engine(world)
         for action, args, actor in route:
@@ -264,6 +266,8 @@ def test_every_fallback_line_passes_the_output_checks_in_its_state(world):
             for npc, info in world.npcs.items():  # the first time the player stands where the NPC is
                 if meet[npc] is None and eng.state.location == info["location"]:
                     meet[npc] = eng.state.clone()
+                if phase_of(npc, eng.state):
+                    phases.setdefault((npc, phase_of(npc, eng.state)), eng.state.clone())
             if actor != "player":
                 from backend.ai.policy import Proposal
                 key, _ = outcome_text(actor, Proposal(action, args), out.to_dict(), eng.state)
@@ -277,6 +281,8 @@ def test_every_fallback_line_passes_the_output_checks_in_its_state(world):
             text = line.replace("{player}", "Mira").replace("{fact}", "the old tale")
             if (npc, key) in after:
                 state, granted = after[(npc, key)]
+            elif not key.startswith(("outcome:", "confirm:")) and ":" in key:
+                state, granted = phases[(npc, key.rsplit(":", 1)[1])], []
             else:
                 state, granted = meet[npc], []
             check = _line_ok(world, npc, text, state, granted)

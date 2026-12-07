@@ -10,8 +10,15 @@ extends Control
 ## The same panel asks the other questions of the game (open_choices): which vial to pour, who brought the night
 ## upon Morvane (the Seal of Truth), what to do with the Heart of Dawn, and a confirmation a character asks for in
 ## a conversation. Each option is a button with an id; the option marked "focus" (the safe one) has the focus.
+## Such a question takes no mouse click for ARM_SECONDS after it opens (its options fade in meanwhile), and no second
+## click of a double click for DOUBLE_CLICK_SECONDS: "Take up the vigil" opens its irreversible confirmation in this
+## same panel, often with "Yes" right under the cursor, and the second click of a double click answered a question
+## the player had never seen (review RC-1). Keys are not held back (the safe option has the focus).
 
 signal chosen(choice: String)   # talk | attack | cancel, or the id of an open_choices option
+
+const ARM_SECONDS := 0.35
+const DOUBLE_CLICK_SECONDS := 1.0
 
 var backdrop: Control
 var panel: PanelContainer
@@ -24,6 +31,7 @@ var options_box: VBoxContainer
 var option_buttons: Dictionary = {}   # option id -> Button (open_choices)
 var hint: Label
 var mode: String = ""                 # npc (Talk/Attack) | options
+var open_seconds: float = INF         # game time since open_choices opened the question (INF: the Talk/Attack menu)
 
 
 func _init() -> void:
@@ -87,6 +95,7 @@ func _init() -> void:
 ## Opens next to the clicked character (clamped to the screen).
 func open_for(who: String, screen_pos: Vector2) -> void:
 	mode = "npc"
+	open_seconds = INF
 	title.text = who
 	text.visible = false
 	talk_row.visible = true
@@ -126,6 +135,8 @@ func open_choices(heading: String, question: String, options: Array, screen_pos:
 		if not b.disabled and (focus == null or bool(o.get("focus", false))):
 			focus = b
 	options_box.visible = true
+	open_seconds = 0.0
+	options_box.modulate.a = 0.4
 	var at := screen_pos
 	if at.x < 0.0:
 		var screen := get_viewport_rect().size
@@ -159,7 +170,21 @@ func _on_backdrop_input(event: InputEvent) -> void:
 		_choose("cancel")
 
 
+func _process(delta: float) -> void:
+	if visible and open_seconds < DOUBLE_CLICK_SECONDS:
+		open_seconds += delta
+		options_box.modulate.a = clampf(0.4 + 0.6 * open_seconds / ARM_SECONDS, 0.4, 1.0)
+
+
+## Whether a mouse button event is held back from the open question (see the header).
+func ignores_click(event: InputEventMouseButton) -> bool:
+	return open_seconds < ARM_SECONDS or (event.pressed and event.double_click and open_seconds < DOUBLE_CLICK_SECONDS)
+
+
 func _input(event: InputEvent) -> void:
+	if visible and event is InputEventMouseButton and ignores_click(event):
+		get_viewport().set_input_as_handled()   # before the buttons and the backdrop see it
+		return
 	if visible and event is InputEventKey and event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		_choose("cancel")

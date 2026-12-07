@@ -17,6 +17,12 @@ const GRAVITY := 15.0
 const TURN_SPEED := 12.0
 const ZOOM_MIN := 2.4
 const ZOOM_MAX := 7.5
+## The camera arm's pivot above the feet. Its probe (radius 0.25) reaches 2.0 m there, above the head (1.9 m): with
+## the head against a ceiling it starts inside that ceiling, the arm's cast ignores a collider it starts in, and the
+## camera went through it (review GEO-1: the shut trapdoor, the chapel's dais over its stair, a lintel in a jump).
+## Then the pivot drops to PIVOT_LOW, where the probe lies inside the body's capsule.
+const PIVOT_HEIGHT := 1.75
+const PIVOT_LOW := 1.6
 
 var controls_locked: bool = false:
 	set(v):
@@ -41,6 +47,7 @@ var nav_arrive: Callable          # returns true when the goal is reached (e.g. 
 var _nav_check_t: float = 0.0
 var _nav_check_pos: Vector3 = Vector3.ZERO
 var last_move_speed: float = 0.0  # horizontal speed of the last physics frame (tests)
+var _probe_query: PhysicsShapeQueryParameters3D
 
 
 func _init() -> void:
@@ -225,7 +232,9 @@ const CLOSE_CAMERA := 0.9  # metres: a camera pushed this close by a wall stops 
 
 
 func _physics_process(delta: float) -> void:
-	camera_yaw.global_position = global_position + Vector3(0, 1.75, 0)
+	camera_yaw.global_position = global_position + Vector3(0, PIVOT_HEIGHT, 0)
+	if _probe_blocked():
+		camera_yaw.global_position = global_position + Vector3(0, PIVOT_LOW, 0)
 	# Pushed in by a wall, the camera would look through the inside of the player's head.
 	camera.set_cull_mask_value(PORTRAIT_HIDDEN_LAYER, spring.get_hit_length() > CLOSE_CAMERA)
 	if not is_on_floor():
@@ -263,6 +272,17 @@ func _physics_process(delta: float) -> void:
 		var want := atan2(dir.x, dir.z)
 		visual.rotation.y = lerp_angle(visual.rotation.y, want, clampf(delta * TURN_SPEED, 0, 1))
 	_update_animation()
+
+
+## Whether the camera arm's probe, at the pivot, already overlaps a wall, door or ceiling.
+func _probe_blocked() -> bool:
+	if _probe_query == null:
+		_probe_query = PhysicsShapeQueryParameters3D.new()
+		_probe_query.shape = spring.shape
+		_probe_query.collision_mask = spring.collision_mask
+		_probe_query.exclude = [get_rid()]
+	_probe_query.transform = Transform3D(Basis(), camera_yaw.global_position)
+	return not get_world_3d().direct_space_state.intersect_shape(_probe_query, 1).is_empty()
 
 
 func _update_animation() -> void:

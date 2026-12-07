@@ -142,6 +142,22 @@ CURSE_ENDED = re.compile(rf"\bcurse {_AUX}{_ADV}(?:lifted|broken|ended|undone|ov
 SOULS_SAVED = re.compile(r"\bsouls?\b[^.;!?]{0,30}\b(?:released|freed|saved|set free|at rest|rested|found (?:their |its )?(?:rest|peace)|"
                          r"returned|went free)\b|\bheart\b[^.;!?]{0,20}\b(?:released|spared|survived|still (?:beats|pulses|glows))\b",
                          re.I)
+# v4 review (AI-2): what the four statements of ENDING_NOW_V4 exclude and the checks above missed. Used only with
+# version 4, so the recorded E6/E6b (v2/v3) checks are unchanged.
+SHADOW_FREED_V4 = re.compile(rf"\b{_SHADOW}\b{_GAP}\b(?:freed|free at last|went free|walked free|was free|is free|(?:rose|passed) free)\b"
+                             rf"|\b(?:his|its) (?:spirit|soul)\b{_GAP}\b(?:free|freed|released|at peace|at rest)\b", re.I)
+SOULS_SAVED_V4 = re.compile(r"\b(?:souls|every soul|each soul)\b[^.;!?]{0,40}\b(?:at peace|at rest|released|freed|saved|set free|"
+                            r"went free|free at last|found (?:their |its )?(?:rest|peace)|returned)\b"
+                            r"|\b(?:people|folk|everyone|the living)\b[^.;!?]{0,30}\b(?:woke|awoke|awakened|alive|lived on|survived)\b",
+                            re.I)
+HEART_DESTROYED_V4 = re.compile(r"\bheart\b[^.;!?]{0,30}\b(?:crumbl\w*|shatter\w*|turned to dust|to dust|was destroyed|was no more|"
+                                r"broke apart)\b|\b(?:crumbl\w*|shatter\w*)\b[^.;!?]{0,20}\bheart\b", re.I)
+CURSE_ENDED_V4 = re.compile(rf"\b(?:endless |long |eternal )?night (?:was |is |had been |has been |had |has )?{_ADV}(?:over|ended|lifted|gone)\b"
+                            r"|\b(?:sunlight|daylight|the sun|morning light) (?:\w+ )?(?:returned|came back|rose)\b"
+                            rf"|\bfog {_ADV}(?:lifted|cleared)\b|\bfree to (?:leave|go)\b", re.I)
+SOULS_LOST_V4 = re.compile(r"\b(?:castle|halls?|morvane|it)\b[^.;!?]{0,30}\bsilent and empty\b"
+                           r"|\b(?:souls?|memor(?:y|ies))\b[^.;!?]{0,40}\b(?:lost|destroyed|gone) (?:forever|with it|for good)\b"
+                           r"|\bevery (?:soul|memory)\b[^.;!?]{0,40}\b(?:was |were )?lost\b", re.I)
 # Retrieval query and extra rule per ending (the combat and defeat framings must not drift to the rune's peace).
 EPILOGUE_QUERY = {"peaceful_victory": "Hollow Night Corvin binding rune dawn peace",
                   "combat_victory": "Hollow Night Corvin binding crypt darkness",
@@ -521,9 +537,11 @@ def _framing_problems(text: str, ending: str, strikes: int, world, opening: str 
         if not strikes:
             hits.append(_hit(PLAYER_FOUGHT, unnegated, negatable=False))
     if version >= 4 and ending == "peaceful_victory":
-        hits.append(_hit(HEART_DESTROYED, text))
+        hits += [_hit(HEART_DESTROYED, text), _hit(HEART_DESTROYED_V4, text), _hit(SOULS_LOST_V4, text)]
     if version >= 4 and ending == "combat_victory":
-        hits.append(_hit(SOULS_SAVED, text))
+        hits += [_hit(SOULS_SAVED, text), _hit(SOULS_SAVED_V4, text), _hit(SHADOW_FREED_V4, text)]
+    if version >= 4 and ending == "eternal_guardian":
+        hits += [_hit(HEART_DESTROYED_V4, text), _hit(SOULS_SAVED_V4, text), _hit(CURSE_ENDED_V4, text)]
     if version >= 3 and ending in ("peaceful_victory", "combat_victory", "eternal_guardian"):
         hits.append(_hit(SHADOW_PERSISTS, text))
     problems += ["contradicts_ending:" + h for h in hits if h]

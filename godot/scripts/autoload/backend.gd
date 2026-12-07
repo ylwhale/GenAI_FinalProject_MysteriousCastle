@@ -125,8 +125,12 @@ func request_json(method: int, path: String, body: Dictionary, callback: Callabl
 	http.timeout = timeout
 	http.use_threads = true
 	add_child(http)
+	# Taken now: after the Main Menu's change_scene_to_file a lambda of the freed game can still report is_valid().
+	var owner_id := callback.get_object_id()
 	http.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, data: PackedByteArray) -> void:
 		http.queue_free()
+		if not is_instance_id_valid(owner_id) or not callback.is_valid():   # its object is gone (the player left the game before the answer; review RC-5)
+			return
 		var parsed: Variant = null
 		if result == HTTPRequest.RESULT_SUCCESS:
 			parsed = JSON.parse_string(data.get_string_from_utf8())

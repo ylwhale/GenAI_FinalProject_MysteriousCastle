@@ -58,6 +58,7 @@ const PATH_Y_TOLERANCE := 2.5
 const FALL_DEPTH := 3.0
 const PICK_DISTANCE := 60.0
 const NAV_SYNC_FRAMES := 20   # physics frames until a rebaked navigation mesh is used by path queries
+const NAV_BAKE_FRAMES := 4    # physics frames a bake may run on a worker thread before the game waits for it
 # Combat (left click on a hostile character, the Talk/Attack menu's Attack, or F). The backend applies the
 # damage (engine rule fight_shadow); the client only decides whether a swing can reach its target.
 const ATTACK_RANGE := 2.4     # metres between the player's and the target's centres (horizontal)
@@ -110,7 +111,15 @@ var _nav_dirty: bool = false
 var _nav_baked_frame: int = -1000
 var _nav_repush_due: bool = false   # the baked mesh is pushed to the navigation server once more (bake_navigation)
 var _nav_pushed_frame: int = -1000
-var nav_bake_ms: float = 0.0        # how long the last navigation bake took (tests report it)
+var nav_bake_ms: float = 0.0        # how long the last navigation bake took, parse to mesh (tests report it)
+var nav_bake_main_ms: float = 0.0   # the part of it on the main thread: the parse of the colliders
+var _nav_task: int = -1             # the WorkerThreadPool task baking the next mesh (-1: none)
+var _nav_task_mesh: NavigationMesh = null
+var _nav_task_frame: int = 0
+var _nav_task_t0: int = 0
+# The player is lit only by the lights of the storey it is on (review GEO-3)
+var lit_storey: int = 0             # that storey (1, 2, 3; 0 before the first frame)
+var _storey_lights: Array = []      # [Light3D, the storey layers it lights]
 var hovered_npc: NPC = null
 var hovered_object: Interactable = null
 var hover_action: String = ""       # what a left click would do now: talk | attack | choose | use | ""
@@ -181,6 +190,10 @@ func _ready() -> void:
 	nav_region.name = "Navigation"
 	add_child(nav_region)
 	bake_navigation()
+	for l: Light3D in find_children("*", "Light3D", true, false):
+		if not (l is DirectionalLight3D) and l.light_cull_mask & CastleBuilder.PLAYER_LAYER:
+			_storey_lights.append([l, l.light_cull_mask & ~CastleBuilder.PLAYER_LAYER])
+	_light_player_storey()
 	_build_ui()
 	Backend.status_changed.connect(func(_info: Dictionary) -> void: hud.set_ai_status(Backend.status_text()))
 	Backend.backend_failed.connect(_on_backend_failed)
@@ -472,8 +485,10 @@ func _sync_level_three(state: Dictionary, flags: Dictionary, animate: bool) -> v
 		if handle.get_meta("pulled", false) != pulled:
 			handle.set_meta("pulled", pulled)
 			_tween(handle, "rotation_degrees:x", -35.0 if pulled else 35.0, animate, 0.5)
+	# The ending that destroys it hides it in its scene, after it has trembled (review RC-2: the reply's flag hid it
+	# at once, before the scene began).
 	var heart: Node3D = refs.get("heart")
-	if heart and bool(flags.get("heart_destroyed", false)) and ending_scene != "combat_victory":
+	if heart and bool(flags.get("heart_destroyed", false)) and state.get("ending") != "combat_victory":
 		heart.visible = false
 
 
@@ -706,8 +721,12 @@ func _physics_process(_delta: float) -> void:
 	var frame := Engine.get_physics_frames()
 	# A navigation mesh assigned within two physics steps of the previous one can be dropped by the navigation
 	# server (found in review: the map kept the closed doors). Space the bakes, and push each mesh again a few steps
-	# later; paths are trusted only some frames after that push (nav_synced).
-	if _nav_dirty and frame - _nav_baked_frame >= 3:
+	# later; paths are trusted only some frames after that push (nav_synced). A bake runs on a worker thread; its mesh
+	# is assigned when done, or after NAV_BAKE_FRAMES steps at the latest (this step then waits for it).
+	if _nav_task >= 0:
+		if WorkerThreadPool.is_task_completed(_nav_task) or frame - _nav_task_frame >= NAV_BAKE_FRAMES:
+			_finish_bake()
+	elif _nav_dirty and frame - _nav_baked_frame >= 3:
 		bake_navigation()
 	elif _nav_repush_due and frame - _nav_baked_frame >= 4:
 		NavigationServer3D.region_set_navigation_mesh(nav_region.get_rid(), nav_region.navigation_mesh)
@@ -727,6 +746,7 @@ func _physics_process(_delta: float) -> void:
 		else:
 			last_click = _click_talk(queued["npc"])
 	_update_targets()
+	_light_player_storey()
 	if not started or ending_shown:
 		return
 	var r := region_at(player.global_position)
@@ -755,6 +775,8 @@ func _update_targets() -> void:
 			if d < it.radius and d < best:
 				if it.kind == "npc" and not has_line_of_sight(refs["npc_" + str(it.data["npc"])]):
 					continue
+				if it.kind == "door" and not door_in_sight(it):
+					continue
 				best = d
 				nearest = it
 	var hover: Dictionary = {}
@@ -763,6 +785,32 @@ func _update_targets() -> void:
 	set_hover(hover)
 	if started:
 		hud.set_prompt(_prompt_text() if can_act else "")
+
+
+## [E] offers a door only through its doorway: nothing between the player's chest and the door's point but the door
+## itself (its leaf, frame or lever). Found in review (GEO-5): the sun seal was offered through the castle gate's wall.
+func door_in_sight(it: Interactable) -> bool:
+	var q := PhysicsRayQueryParameters3D.create(player.global_position + Vector3(0, 1.0, 0), it.global_position, 1, [player.get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty() or str((hit["collider"] as Node).get_meta("interactable_id", "")) == it.id:
+		return true
+	var door: Node = refs.get(it.id)
+	return door is Door and door.is_ancestor_of(hit["collider"])
+
+
+## The player is lit only by the lights of its storey: no shadows are cast between the storeys, so a light below or
+## above shone on it through the floor slab (found in review, GEO-3: the Heart chamber's violet at the castle gate).
+## The lights' cull masks change when the player's storey does.
+func _light_player_storey() -> void:
+	var s := LevelAtmosphere.storey_of(player.global_position.y + 1.0)
+	if s == lit_storey:
+		return
+	lit_storey = s
+	var bit: int = CastleBuilder.LEVEL_LAYERS[s]
+	for e: Array in _storey_lights:
+		var l: Light3D = e[0]
+		if is_instance_valid(l):
+			l.light_cull_mask = int(e[1]) | (CastleBuilder.PLAYER_LAYER if int(e[1]) & bit else 0)
 
 
 func _prompt_text() -> String:
@@ -798,8 +846,13 @@ func _prompt_text() -> String:
 
 # ------------------------------------------------- navigation and selection
 ## Builds the walkable area from the static colliders, including closed doors, so a click-to-walk
-## path never leads through a door the backend has not opened. Rebuilt whenever a door changes.
+## path never leads through a door the backend has not opened. Rebuilt whenever a door changes. The colliders are
+## read here; the bake itself (17-30 ms for the three storeys, found in review GEO-4: a frame froze at every door)
+## runs on a worker thread, and until its mesh is in the map nav_synced() is false, so clicks wait for it.
 func bake_navigation() -> void:
+	if _nav_task >= 0:   # one bake at a time: another follows once this one's mesh is in
+		_nav_dirty = true
+		return
 	var t0 := Time.get_ticks_usec()
 	var nm := NavigationMesh.new()
 	nm.agent_radius = 0.5
@@ -811,16 +864,34 @@ func bake_navigation() -> void:
 	nm.geometry_collision_mask = 1
 	var source := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(nm, source, self)
-	NavigationServer3D.bake_from_source_geometry_data(nm, source)
-	nav_region.navigation_mesh = nm
-	nav_bake_ms = (Time.get_ticks_usec() - t0) / 1000.0
-	_nav_baked_frame = Engine.get_physics_frames()
+	_nav_task_mesh = nm
+	_nav_task_t0 = t0
+	_nav_task_frame = Engine.get_physics_frames()
+	_nav_task = WorkerThreadPool.add_task(NavigationServer3D.bake_from_source_geometry_data.bind(nm, source), true, "navigation bake")
 	_nav_dirty = false
+	nav_bake_main_ms = (Time.get_ticks_usec() - t0) / 1000.0
+
+
+## The worker's mesh goes into the map (waiting for the worker if it is not done yet).
+func _finish_bake() -> void:
+	WorkerThreadPool.wait_for_task_completion(_nav_task)
+	_nav_task = -1
+	nav_region.navigation_mesh = _nav_task_mesh
+	_nav_task_mesh = null
+	nav_bake_ms = (Time.get_ticks_usec() - _nav_task_t0) / 1000.0
+	_nav_baked_frame = Engine.get_physics_frames()
 	_nav_repush_due = true
 
 
+func _exit_tree() -> void:
+	if _nav_task >= 0:   # a task is waited for before its mesh and the scene go
+		WorkerThreadPool.wait_for_task_completion(_nav_task)
+		_nav_task = -1
+
+
 func nav_synced() -> bool:
-	return not _nav_dirty and not _nav_repush_due and not doors_moving() and Engine.get_physics_frames() - _nav_pushed_frame > NAV_SYNC_FRAMES
+	return not _nav_dirty and _nav_task < 0 and not _nav_repush_due and not doors_moving() \
+		and Engine.get_physics_frames() - _nav_pushed_frame > NAV_SYNC_FRAMES
 
 
 func npc_interactable(npc_id: String) -> Interactable:
@@ -1547,7 +1618,7 @@ func _on_action_result(action: String, ok: bool, data: Dictionary) -> void:
 			if str(effects.get("voice", "")) != "":
 				_voice(str(effects["voice"]), str(effects.get("voice_speaker", "")))
 		"use_reagent":
-			if effects.get("reagent") == "wrong":
+			if effects.get("reagent") == "wrong" and not player.dead:   # a fatal vial: the death pose stays (review RC-3)
 				player.visual.play_once("Hit_A")
 				_shake()
 		"light_brazier":
@@ -1991,7 +2062,7 @@ func _on_ending(ending: String) -> void:
 	ending_ui.show_ending(ending, "Turns taken: %d    Health: %d / %d" % [int(s.get("turn", 0)), int(s.get("health", 0)), int(s.get("max_health", 100))], player_name())
 	_update_controls()
 	Backend.post("/narrate", {"kind": "epilogue"}, func(ok: bool, data: Dictionary) -> void:
-		if ok:
+		if accepted(ok, data):   # a refused one (HTTP 200, ok false) is not shown as an empty epilogue (review RC-5)
 			ending_ui.set_epilogue(str(data.get("text", "")), bool(data.get("used_model", false)))
 		else:
 			ending_ui.set_epilogue("The tale is told.", false, false), 60.0)

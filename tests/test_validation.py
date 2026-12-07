@@ -148,6 +148,39 @@ def test_claims_of_opening_doors_lighting_seals_or_ending_the_curse_are_false(wo
     assert _check(world, "The curse is broken at last.", allowed=frozenset({"ending"})).ok
 
 
+# v3 review AI-1: perfect, passive, progressive and stative phrasings (each passed before the fix), and their negations.
+@pytest.mark.parametrize("line,kinds", [
+    ("I have opened the hidden door for you.", {"door"}),
+    ("I have unbarred the way to the Heart for you.", {"door"}),
+    ("The door to the Heart lies open. Go.", {"heart_open"}),
+    ("The portcullis stands open now.", {"gate_open"}),
+    ("I have lit the Seal of Truth for you.", {"seal"}),
+    ("By my oath, the Seal of Courage has been lit.", {"seal_courage"}),
+    ("The three seals burn now.", {"seal_truth", "seal_courage", "seal_mercy"}),
+    ("The curse has ended.", {"ending"}),
+    ("It is over. The curse is no more.", {"ending"}),
+    ("The endless night is over.", {"ending"}),
+])
+def test_perfect_passive_and_stative_claims(line, kinds):
+    from backend.ai.validation import state_claims
+    assert set(state_claims(line)) == kinds, line
+    assert state_claims(line, frozenset(kinds)) == []          # true once the engine did it, or the state says so
+
+
+@pytest.mark.parametrize("line", ["Until the door to the Heart stands open, the Heart sleeps.",
+                                  "If the Seal of Truth is lit, the dead will know.", "The curse is no more than a tale to you?",
+                                  "No one has opened the hidden door in three hundred years."])
+def test_conditions_and_negations_of_those_claims_are_not_claims(line):
+    from backend.ai.validation import state_claims
+    assert state_claims(line) == [], line
+
+
+@pytest.mark.parametrize("line", ["The decree on the lectern belongs to you now.", "I am giving you the decree. Keep it.",
+                                  "Bless me, I'll hand over Isolde's journal, here you go.", "I have given you the key."])
+def test_perfect_and_progressive_gifts_are_false_claims(world, line):
+    assert "false_claim" in _check(world, line).problems, line
+
+
 def test_speaker_labels_with_an_article_name(world):
     assert "wrong_speaker" in _check(world, "The Hollow Knight: Halt.").problems
     assert _check(world, "The Hollow Knight: Halt.", npc="The Hollow Knight").ok

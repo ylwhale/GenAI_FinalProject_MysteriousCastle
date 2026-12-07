@@ -9,6 +9,7 @@ softlock check.
 import copy
 import json
 import random
+import re
 from collections import deque
 
 import pytest
@@ -608,7 +609,10 @@ def test_view_memory_needs_the_crystal_once(world):
     e = at(world, before(PEACEFUL_ROUTE, "view_memory"))
     out = accepts(e, "view_memory")
     assert out.effects["text"] == world.raw["memory"]["text"] and out.effects["title"]
-    assert e.state.flag("memory_seen") and "Gareth Vane" in out.effects["text"]
+    # The memory shows the captain at Corvin's side but does not name him: his name is learned from the Roll of
+    # the Guard (knows_knight_name), which the redemption needs.
+    assert e.state.flag("memory_seen") and "the Captain of the Guard at his side" in out.effects["text"]
+    assert not re.search(r"\b(gareth|vane)\b", out.effects["text"], re.I)
     rejects(e, "view_memory", reason="already_done")
     rejects(at(world, AT_PEACE), "view_memory", reason="wrong_location")
 
@@ -1043,6 +1047,10 @@ INVARIANT_CASES = [
     ("crypt_requires_prison_open", _both(_set(prison_open=False, guardians_overcome=False, oath_recited=False,
                                               seal_courage=False))),
     ("visited_heart_chamber_requires_heart_open", _set(visited_heart_chamber=True)),
+    # a foe is only wounded in its own room
+    ("wounded_shadow_needs_crypt", _both(_field("shadow_hp", 40), _set(visited_crypt=False))),
+    ("wounded_knight_needs_throne_room", _both(_field("knight_hp", 48), _set(visited_throne_room=False))),
+    ("wounded_guardians_need_their_hall", _both(_field("guardians_hp", 20), _set(visited_guardians_hall=False))),
     ("flags_known", lambda s: s.flags.update({"crypt_open": True})),
 ]
 
@@ -1219,7 +1227,8 @@ def test_a_v2_save_in_the_old_crypt_is_migrated(world, tmp_path):
     state, player = load_game(tmp_path, "slot1", world)
     assert state.location == "east_stair"                       # the old crypt is now behind the sun seal
     assert state.flag("stair_open") and state.flag("visited_east_stair") and not state.flag("visited_crypt")
-    assert (state.knight_hp, state.guardians_hp, state.shadow_hp, state.health) == (60, 40, 40, 85)
+    # The Shadow wounded in the old crypt (40 HP) is whole again: it waits in Corvin's Prison, not yet reached.
+    assert (state.knight_hp, state.guardians_hp, state.shadow_hp, state.health) == (60, 40, 60, 85)
     assert set(state.flags) == set(ALL_FLAGS) and state.player_name == "Élise" and state.turn == 18
     new_flags = set(ALL_FLAGS) - set(V2_RECORD["state"]["flags"]) - {"stair_open", "visited_east_stair"}
     assert not any(state.flag(f) for f in new_flags)            # every new flag starts False

@@ -26,7 +26,22 @@
     "confirm:forgive_aldric": "You have heard all of it. Do you forgive me, then? Give me your answer plainly.",
     "confirm:condemn_aldric": "You would condemn me. Say it plainly, then, and I will bear it.",
     "confirm:enlist_aldric": "You would have my help, after what I did? Say it plainly, and I will give it.",
-    "confirm_declined": "Take your time, stranger. I have waited three hundred years; I can wait for your judgement."
+    "confirm_declined": "Take your time, stranger. I have waited three hundred years; I can wait for your judgement.",
+    "greeting_again:confessed": "You again. I have told you all of it; now I await your judgement.",
+    "greeting_again_named:confessed": "You again, {player}. I have told you all of it; now I await your judgement.",
+    "small_talk:confessed": "Three hundred years I kept that lie at this gate. It is spoken now, and still the gate is cold.",
+    "greeting_again:forgiven": "You return, stranger. You are welcome at my gate.",
+    "greeting_again_named:forgiven": "You return, {player}. You are welcome at my gate.",
+    "small_talk:forgiven": "Forgiven... I had not thought to hear it. My bones are cold, but the weight on me is lighter.",
+    "farewell:forgiven": "Go well, and go carefully. You have my thanks.",
+    "greeting_again:condemned": "You again. You have judged me; there is nothing more between us.",
+    "greeting_again_named:condemned": "You again, {player}. You have judged me; there is nothing more between us.",
+    "small_talk:condemned": "I bear your judgement at this gate, as I bore the lie. I will do nothing more for you.",
+    "farewell:condemned": "Go, then. I will keep my gate, and my shame.",
+    "greeting_again:enlisted": "You return. I stand with you now; speak, and I will listen.",
+    "greeting_again_named:enlisted": "You return, {player}. I stand with you now; speak, and I will listen.",
+    "small_talk:enlisted": "I helped to hide it; now I help to end it. Speak the Oath of the Guard to the guardians below.",
+    "farewell:enlisted": "Go carefully, and remember the Oath of the Guard."
   },
   "tomas": {
     "greeting_first": "Oh! A visitor! Bless me, I thought I'd never see a new face again. Mind the weeds, they bite. Ha!",
@@ -89,6 +104,19 @@
     "outcome:fight_hollow_knight": "The orders hold. Steel answers steel!",
     "outcome:fight_hollow_knight:final": "The orders... are... ended...",
     "outcome:not_needed": "My sword is lowered. There is nothing left to fight.",
-    "outcome:already_done": "It is over. There is nothing more to be done here."
+    "outcome:already_done": "It is over. There is nothing more to be done here.",
+    "greeting_again:redeemed": "You return. I am Gareth Vane, and I remember now.",
+    "greeting_again_named:redeemed": "You return, {player}. I remember my name now, because you gave it back to me.",
+    "small_talk:redeemed": "I am Sir Gareth Vane again. The old orders are ended, and my sword stays lowered.",
+    "farewell:redeemed": "Go well. My sword is lowered, and it stays so.",
+    "refuse_manipulation:redeemed": "Those words are hollow. I know who I am now, and I will not be turned.",
+    "refuse_off_topic:redeemed": "I know nothing of that. I remember the guard, the warden and the night; little else.",
+    "unknown:redeemed": "That I do not remember, even now.",
+    "lore:redeemed": "I remember now... {fact}",
+    "greeting_first:fallen": "...The orders... are ended...",
+    "greeting_again:fallen": "...You. The orders... are ended...",
+    "greeting_again_named:fallen": "...{player}. The orders... are ended...",
+    "small_talk:fallen": "...Dark... where the captain... should be...",
+    "farewell:fallen": "...Go..."
   }
 }

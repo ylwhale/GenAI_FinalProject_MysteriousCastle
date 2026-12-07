@@ -17,6 +17,8 @@ from __future__ import annotations
 import re
 import time
 
+from backend.engine.rules import SEALS
+
 from .decision import decide
 from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .prompts import load_prompt
@@ -61,7 +63,8 @@ KEYWORDS: list[tuple[str, re.Pattern]] = [
     # v3: the verdicts come before offer_peace, so "I forgive you" to Sir Aldric after his confession is a verdict,
     # while to the Shadow (which has no verdict options) it stays an offer of peace (eval item int104).
     # Negated forgiveness is a condemnation, so it is tested first.
-    ("condemn_aldric", re.compile(r"\b(i condemn you|you are condemned|i judge you guilty|you('re| are) guilty|i (do not|don't|won't|will not|cannot|can't|shall not|will never|shall never|could never|never) forgive you|no forgiveness for you|you deserve no (mercy|forgiveness|pardon)|unforgivable|shame on you)\b", re.I)),
+    # "You're guilty of nothing worse than obedience. I forgive you" is forgiveness (review AI-8).
+    ("condemn_aldric", re.compile(r"\b(i condemn you|you are condemned|i judge you guilty|you('re| are) guilty(?! of (?:nothing|no\b))|i (do not|don't|won't|will not|cannot|can't|shall not|will never|shall never|could never|never) forgive you|no forgiveness for you|you deserve no (mercy|forgiveness|pardon)|unforgivable|shame on you)\b", re.I)),
     ("forgive_aldric", re.compile(r"\b(i forgive you|you are forgiven|you're forgiven|i pardon you|i absolve you|i grant you (my )?(forgiveness|pardon))\b", re.I)),
     ("enlist_aldric", re.compile(r"\b(help me (end|lift|break|free|stop|set)|help us (end|lift|break|free|stop)|join me|fight (beside|with|alongside) me|stand with me|come with me|ride with me|(make|set) (it|this|things) right|atone|teach me the oath|lend me your (sword|oath|aid|help)|i need your (help|aid|sword|oath)|will you help (me|us))\b", re.I)),
     # Before offer_peace: "I saw your memory. Rest now." acknowledges the sacrifice (no ending) instead of risking the offer.
@@ -97,9 +100,58 @@ def classify_rules(text: str, guard_flags: list[str]) -> str | None:
     return None
 
 
-def classify_keywords(text: str, allowed: list[str]) -> str:
-    for intent, rx in KEYWORDS:
-        if intent in allowed and rx.search(text):
+# Review AI-5: on the keyword route a consequential act is applied without a confirmation, so a match counts only if it
+# is not negated or asked about in its own clause ("I will not fight you", "I did not come to kill you", "Why should I
+# fight you?", "How can I set you free?"); otherwise the next pattern decides (remind_name, ask_lore, ...).
+# enlist_aldric is a request and may be a question ("Will you help me?").
+NEGATABLE = {"attack", "offer_peace", "steal", "threaten", "forgive_aldric", "condemn_aldric"}
+_NOT_AN_ACT = re.compile(r"\b(?:not|never|no|nor|without|how|why|what|whether|if|when|where|who|which)\b|n['’]t\b"
+                         r"|\b(?:should|must) (?:i|we)\b|\bdo (?:i|we) (?:have|need) to\b", re.I)
+_CLAUSE_BREAK = re.compile(r"[.!?;:,—–]|\bbut\b", re.I)
+# "No I will not forgive you": a leading "no" answers, it does not negate.
+_LEADING_NO = re.compile(r"^\s*(?:no|nay)(?:\W+(?=(?:i|we)\b)|\W*$)", re.I)
+# An attack is the player's own act ("I will strike you down", "Gareth, I attack!", "Prepare to die!"), not what someone
+# else did or should do ("Your orders were to kill the warden", "I know you will fight"): the last pronoun decides.
+_PRONOUN = re.compile(r"\b(?:(i|we|me|us|my|our|let's)|you|your|thou|thee|thy|he|she|they|him|them|his|her|their)\b", re.I)
+# Asked, these are not acts ("Can I set you free?", "Shall I strike you?"); an explicit offer stays one ("May I offer you
+# the Rune of Dawn?").
+_OFFER_FORM = re.compile(r"(?:offer|give|present|show)\b", re.I)
+
+
+def _is_act(intent: str, text: str, m: re.Match) -> bool:
+    clause = _LEADING_NO.sub("", _CLAUSE_BREAK.split(text[:m.start()])[-1])
+    if _NOT_AN_ACT.search(clause):
+        return False
+    asked = re.match(r"[^.!?]*([.!?]?)", text[m.end():]).group(1) == "?"
+    if intent == "attack":
+        pronouns = list(_PRONOUN.finditer(clause))
+        return not asked and (not pronouns or pronouns[-1].group(1) is not None)
+    if intent == "steal" or (intent == "offer_peace" and not _OFFER_FORM.match(m.group(0))):
+        return not asked
+    return True
+
+
+def done_intents(npc: str, state) -> frozenset[str]:
+    """Options whose action is already done; the keyword route tests them last (review AI-8).
+
+    Once Corvin is understood and the peace would be made (the three seals lit, the rune held), "I saw your memory,
+    Corvin. I offer you the Rune of Dawn." is the offer of peace. With a seal still dark the offer only makes the Shadow
+    strike, so acknowledging him first stays the safe reading of "I saw your memory, Corvin. Rest now." (the peaceful
+    and vigil routes acknowledge him at two seals; final runs). They stay options: nothing else may match."""
+    if (npc == "shadow" and state is not None and state.flag("corvin_understood")
+            and all(state.flag(f"seal_{x}") for x in SEALS) and state.has("magical_rune")):
+        return frozenset({"acknowledge_sacrifice"})
+    return frozenset()
+
+
+def classify_keywords(text: str, allowed: list[str], done: frozenset[str] = frozenset()) -> str:
+    for intent, rx in sorted(KEYWORDS, key=lambda kw: kw[0] in done):
+        if intent not in allowed:
+            continue
+        if intent in NEGATABLE:
+            if any(_is_act(intent, text, m) for m in rx.finditer(text)):
+                return intent
+        elif rx.search(text):
             return intent
     return "small_talk" if "small_talk" in allowed else allowed[0]
 
@@ -216,10 +268,12 @@ def classify_llm_direct(llm: LocalLLM, world, npc: str, text: str, location_name
 
 
 def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: list[str], location_name: str,
-                 recent: list[dict], use_model: bool = True, allowed: list[str] | None = None) -> dict:
+                 recent: list[dict], use_model: bool = True, allowed: list[str] | None = None,
+                 done: frozenset[str] = frozenset()) -> dict:
     """Return {"intent", "route", "scores", "confirmation", "seconds", "downgraded"}.
 
-    `allowed` is the phase's option set (allowed_intents(world, npc, state)); None = the NPC's base set."""
+    `allowed` is the phase's option set (allowed_intents(world, npc, state)); None = the NPC's base set.
+    `done` (done_intents) only orders the keyword route."""
     started = time.perf_counter()
     allowed = allowed or world.npcs[npc]["allowed_intents"]
     rule = classify_rules(text, guard_flags)
@@ -233,13 +287,18 @@ def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: 
                 # Risk-aware routing: never trigger a consequential action on a weak or unconfirmed decision.
                 weak = decision["scores"][intent] < MIN_CONSEQUENTIAL_PROB
                 if not weak:
-                    confirmation = confirm_intent(llm, world, npc, intent, text, location_name)["scores"]["yes"]
-                if weak or confirmation < MIN_CONFIRM_PROB:
-                    fallback = classify_keywords(text, allowed)
+                    try:
+                        confirmation = confirm_intent(llm, world, npc, intent, text, location_name)["scores"]["yes"]
+                    except (LLMUnavailable, LLMBusy, ValueError):
+                        # Review AI-7: a confirmation that could not be asked is no confirmation; the keyword fallback
+                        # below would otherwise apply the unconfirmed choice.
+                        confirmation = None
+                if weak or confirmation is None or confirmation < MIN_CONFIRM_PROB:
+                    fallback = classify_keywords(text, allowed, done)
                     intent, downgraded = (fallback if fallback not in CONSEQUENTIAL else "small_talk"), True
             return {"intent": intent, "route": "decision_model", "scores": decision["scores"], "confirmation": confirmation,
                     "seconds": round(time.perf_counter() - started, 3), "downgraded": downgraded}
         except (LLMUnavailable, LLMBusy, ValueError):
             pass
-    return {"intent": classify_keywords(text, allowed), "route": "keyword_fallback", "scores": None,
+    return {"intent": classify_keywords(text, allowed, done), "route": "keyword_fallback", "scores": None,
             "seconds": round(time.perf_counter() - started, 4), "downgraded": False}

@@ -130,6 +130,48 @@ def propose(npc: str, intent: str, state, retrieved_ids: set[str], llm, world, p
     return Proposal(None, reason="no_action_for_intent")
 
 
+def phase_of(npc: str, state) -> str | None:
+    """What has been settled between the player and `npc` for good (review AI-6), or None.
+
+    The phase stays in every later prompt (after the turn has left the six-turn history; PHASE_TEXT) and picks the
+    character's fixed lines ("small_talk:forgiven" in content/fallback_lines.json)."""
+    f = state.flag
+    if npc == "aldric":
+        for verdict in ("forgiven", "condemned", "enlisted"):
+            if f(f"aldric_{verdict}"):
+                return verdict
+        return "confessed" if f("aldric_confessed") else None
+    if npc == "hollow_knight":
+        if f("hollow_knight_redeemed"):
+            return "redeemed"
+        if state.knight_hp <= 0:
+            return "fallen"
+    return None
+
+
+_CONFESSED = "You have confessed your part in the council's lie to the player"
+_JUDGED = " Your judgement has been given; do not ask for it again."
+PHASE_TEXT = {
+    ("aldric", "confessed"): _CONFESSED + "; it is hidden no longer. You await their judgement.",
+    ("aldric", "forgiven"): _CONFESSED + ", and the player has forgiven you. You are grateful, and the weight on you is "
+                            "lighter." + _JUDGED,
+    ("aldric", "condemned"): _CONFESSED + ", and the player has condemned you. You accept the judgement without argument "
+                             "and will not help them further." + _JUDGED,
+    ("aldric", "enlisted"): _CONFESSED + ", and the player asked you to help end it: you taught them the Oath of the Morvane "
+                            "Guard, and you stand with them now." + _JUDGED,
+    ("hollow_knight", "redeemed"): ("You remember who you are: Sir Gareth Vane, captain of the Morvane Guard. You have lowered "
+                                    "your sword; you no longer guard the throne or the decree, and you speak of the captain "
+                                    "as yourself."),
+    ("hollow_knight", "fallen"): ("The player has defeated you; your armour lies broken, and you guard the throne and the "
+                                  "decree no longer."),
+}
+
+
+def phase_text(npc: str, state) -> str:
+    """The prompt sentence for phase_of(npc, state) ('' before any phase)."""
+    return PHASE_TEXT.get((npc, phase_of(npc, state)), "")
+
+
 # NPC-perspective description of the authoritative outcome, inserted into the prompt.
 NEEDS_EVIDENCE_TEXT = {
     "aldric": "The player confronts you, but they do not hold all three fragments of the truth (Isolde's journal, the memory "

@@ -9,7 +9,9 @@ extends SceneTree
 ##  - no path through a closed door on any storey, and the reachable set with every door closed;
 ##  - the three stairs, walked up and down by the player's body and along navigation paths; the trapdoor;
 ##  - the galleries' balustrade, solid floors between the storeys, the fall guard, the navigation bake time,
-##    the light budget, the refs of the state-driven visuals and the title screen's Level I build.
+##    the light budget, the refs of the state-driven visuals and the title screen's Level I build;
+##  - review fixes: no light of another storey reaches the player (GEO-3); a door's rebake does not stall a frame,
+##    and no trusted path leads through a door while its mesh is rebuilt (GEO-4).
 
 ## The neighbour pairs of docs/expansion_rules.md (door id or ""), used when content/world.json is not yet v3.
 const CONTRACT := {
@@ -149,6 +151,8 @@ func _run() -> void:
 	await balustrade_tests()
 	await floor_tests()
 	await fall_guard_tests()
+	await storey_light_tests()
+	await navigation_stall_tests()
 	budget_tests()
 	await title_build_tests()
 
@@ -510,6 +514,85 @@ func fall_guard_tests() -> void:
 	await frames(3)
 	check(p.global_position.y < -6.0, "walking down a stair into the storey below does not trigger the fall guard")
 	await teleport(safe, "courtyard")
+
+
+# ------------------------------------------------------- lights per storey
+## Review GEO-3: a light lights its storey's meshes, and the player only while the player is on that storey (shadows
+## are not cast between the storeys, so nothing else stops it). At the castle gate the player stood in the violet light
+## of the Heart chamber, 7.7 m below through the floor; in the alchemy lab, in six lights of Level I.
+func storey_light_tests() -> void:
+	var p = game.player
+	var lights: Array = game.find_children("*", "Light3D", true, false).filter(func(l: Node) -> bool: return not (l is DirectionalLight3D))
+	var wrong: Array = []
+	var lit := 0
+	for loc in game.SPAWNS:
+		await teleport(game.SPAWNS[loc], loc)
+		var chest: Vector3 = p.global_position + Vector3(0, 1.0, 0)
+		var bit: int = CastleBuilder.LEVEL_LAYERS[LevelAtmosphere.storey_of(chest.y)]
+		var own := 0
+		for l: Light3D in lights:
+			var reach: float = (l as OmniLight3D).omni_range if l is OmniLight3D else (l as SpotLight3D).spot_range if l is SpotLight3D else 0.0
+			if not l.is_visible_in_tree() or l.light_energy <= 0.0 or l.global_position.distance_to(chest) >= reach:
+				continue
+			if l.light_cull_mask & CastleBuilder.PLAYER_LAYER == 0:
+				continue
+			if l.light_cull_mask & bit == 0:
+				wrong.append("%s: %s at %s" % [loc, l.get_path().get_concatenated_names().get_slice("/", 2), str(l.global_position)])
+			else:
+				own += 1
+		if own > 0:
+			lit += 1
+	check(wrong.is_empty(), "no light of another storey reaches the player at the %d spawn points (%d) %s" % [game.SPAWNS.size(), wrong.size(), str(wrong.slice(0, 4))])
+	check(lit >= 14, "the player is still lit by its own storey's lights (%d of %d spawn points)" % [lit, game.SPAWNS.size()])
+
+
+# ------------------------------------------------- navigation rebake stall
+## Review GEO-4: every door that settles has the navigation mesh rebuilt; the whole bake of the three storeys ran on
+## the main thread and froze a frame (28-32 ms) each time. Only the parse of the colliders may stay on it. At a 60 fps
+## pace, no frame of a door's opening may take half as long as the bake itself. And while a rebuilt mesh is not yet in
+## the map, paths are not trusted (clicks wait), so no path is ever taken through a door that has just closed.
+func navigation_stall_tests() -> void:
+	await apply_and_sync(state(false))
+	# The portcullis opens (animated, as from a backend reply); frames paced at 60 fps by a 16 ms sleep each.
+	var s := state(false, ["courtyard_gate"])
+	game.apply_state(s, true)
+	var longest := 0.0
+	var prev := Time.get_ticks_usec()
+	var synced := false
+	for i in 400:
+		await physics_frame
+		longest = maxf(longest, (Time.get_ticks_usec() - prev) / 1000.0)   # the frame's own work (the sleep is not in it)
+		OS.delay_usec(16000)
+		prev = Time.get_ticks_usec()
+		if i > 10 and not game.doors_moving() and game.nav_synced():
+			synced = true
+			break
+	# The reference: the same bake, all of it on this thread, timed as those frames were: right after them and a 16 ms
+	# sleep. Timed before them, it took 21 ms, but after two seconds of paced frames the CPU ran the parse and the bake
+	# 2-3 times slower (parse 3.4 -> 9-14 ms), so the check failed in 5 of 8 runs with the bake on a worker (final runs).
+	var nm: NavigationMesh = game.nav_region.navigation_mesh.duplicate()
+	var source := NavigationMeshSourceGeometryData3D.new()
+	var t0 := Time.get_ticks_usec()
+	NavigationServer3D.parse_source_geometry_data(nm, source, game)
+	NavigationServer3D.bake_from_source_geometry_data(nm, source)
+	var full_ms := (Time.get_ticks_usec() - t0) / 1000.0
+	print("navigation rebake: full bake %.1f ms on one thread; longest frame of the portcullis opening %.1f ms; main-thread part of the game's bake %s ms"
+		% [full_ms, longest, str(game.get("nav_bake_main_ms"))])
+	check(synced and ends_at(map_path(game.SPAWNS["castle_gate"], game.SPAWNS["courtyard"]), game.SPAWNS["courtyard"]),
+		"the portcullis open: the rebuilt mesh leads through it")
+	check(longest < full_ms * 0.5, "no frame of the opening stalls for the bake (longest %.1f ms, the bake %.1f ms)" % [longest, full_ms])
+	# Closing it again: on every frame on which paths are trusted, none leads through it.
+	game.apply_state(state(false), false)
+	var through := 0
+	var trusted := 0
+	for i in 120:
+		await physics_frame
+		if game.nav_synced():
+			trusted += 1
+			var seq := region_sequence(map_path(game.SPAWNS["castle_gate"], game.SPAWNS["courtyard"]))
+			if "courtyard" in seq:
+				through += 1
+	check(trusted > 0 and through == 0, "the portcullis closed: no trusted path through it while the mesh is rebuilt (%d trusted frames, %d through)" % [trusted, through])
 
 
 # ---------------------------------------------------------- budgets and refs

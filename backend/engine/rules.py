@@ -179,6 +179,13 @@ def check_invariants(s: GameState, world: World) -> list[str]:
     for loc, needed in LOCATION_REQUIRES.items():
         if f(f"visited_{loc}"):
             v.extend(f"visited_{loc}_requires_{flag}" for flag in needed if not f(flag))
+    # A foe is only wounded where it stands (found in review: a save could begin with the Shadow fallen).
+    if s.shadow_hp < SHADOW_MAX_HP and not f("visited_crypt"):
+        v.append("wounded_shadow_needs_crypt")
+    if s.knight_hp < HOLLOW_KNIGHT_MAX_HP and not f("visited_throne_room"):
+        v.append("wounded_knight_needs_throne_room")
+    if s.guardians_hp < GUARDIANS_MAX_HP and not f("visited_guardians_hall"):
+        v.append("wounded_guardians_need_their_hall")
     # Doors open only under their rule (keys and fragments are never removed once obtained).
     if f("gate_open") and not s.has("iron_key"):
         v.append("gate_needs_iron_key")
@@ -547,7 +554,7 @@ class Engine:
         with self.lock:
             before = self.state
             try:
-                if action not in ALL_ACTIONS:
+                if not isinstance(action, str) or action not in ALL_ACTIONS:
                     raise Rejected("unknown_action", "That is not something you can do.")
                 owner = NPC_ACTIONS.get(action)
                 if actor == "player" and action not in WORLD_ACTIONS:
@@ -666,7 +673,7 @@ class Engine:
     # ----------------------------------------------------- world actions
     def _pre_talk_to(self, s, args):
         npc = args.get("npc")
-        self._require(npc in self.world.npcs, "invalid_argument", "There is nobody like that here.")
+        self._require(isinstance(npc, str) and npc in self.world.npcs, "invalid_argument", "There is nobody like that here.")
         self._require(self.world.npcs[npc]["location"] == s.location, "npc_not_present", "They are not here.")
 
     def _do_talk_to(self, s, args):
@@ -677,7 +684,7 @@ class Engine:
 
     def _pre_enter_area(self, s, args):
         area = args.get("area")
-        self._require(area in self.world.locations, "invalid_argument", "There is no such place.")
+        self._require(isinstance(area, str) and area in self.world.locations, "invalid_argument", "There is no such place.")
         self._require(area != s.location, "already_done", "You are already there.")
         self._require(area in self.world.locations[s.location]["neighbors"], "not_adjacent", "You cannot get there from here.")
         door = self.world.door_between(s.location, area)
@@ -724,7 +731,7 @@ class Engine:
 
     def _pre_open_door(self, s, args):
         door_id = args.get("door")
-        self._require(door_id in self.world.doors, "invalid_argument", "There is no such door.")
+        self._require(isinstance(door_id, str) and door_id in self.world.doors, "invalid_argument", "There is no such door.")
         door = self.world.doors[door_id]
         self._require(s.location in door["between"], "wrong_location", "That door is not here.")
         self._require(not s.flag(door["flag"]), "already_done", "It is already open.")

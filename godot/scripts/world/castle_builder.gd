@@ -1266,7 +1266,9 @@ func _door_interactables() -> void:
 		interactables.append(Interactable.make("door_" + door_id, "door", names[door_id], at, 3.2, {"door": door_id}))
 	if 1 in levels:
 		interactables.append(Interactable.make("chest", "object", "Old chest", Vector3(-13.6, 0.8, 2.5), 2.6))
-		interactables.append(Interactable.make("fountain", "object", "Broken fountain", Vector3(0, 0.8, -6), 3.6))
+		# Reach 4.0: the walkable floor begins 3.15 m from the basin's centre (collider 2.65 + agent 0.5), and a click's
+		# path ended up to 3.47 m out, past the old click reach of 3.1 (radius - 0.5; review RC-4 / GEO-2).
+		interactables.append(Interactable.make("fountain", "object", "Broken fountain", Vector3(0, 0.8, -6), 4.0))
 
 
 func _make_shadowy(shadow: NPC) -> void:
