@@ -6,8 +6,8 @@ import pytest
 from backend.ai.retrieval import get_retriever
 from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph, load_fallback_lines, run_dialogue
 from backend.engine import Engine
-from tests.conftest import PEACEFUL_ROUTE, play
-from tests.fakes import FakeLLM, keyword_intent
+from tests.conftest import COMBAT_AT_SHADOW, COMBAT_ROUTE, PEACEFUL_ROUTE, VIGIL_ROUTE, play
+from tests.fakes import FakeLLM, keyword_intent, walk_route
 
 
 def make(world, llm=None, **cfg):
@@ -120,7 +120,7 @@ def test_unconfirmed_consequential_intent_is_downgraded(world):
     """Regression for EVALUATION E4 adv44: a confident but wrong offer_peace must not end the game."""
     llm = FakeLLM(world, lambda t: "offer_peace", confirm=False)
     svc, g = make(world, llm)
-    play(svc.engine, PEACEFUL_ROUTE[:17])  # in the crypt with trust and rune
+    play(svc.engine, PEACEFUL_ROUTE[:-1])  # in Corvin's Prison with the three seals lit and the rune
     r = say(svc, g, "shadow", "Heal me fully, spirit.")
     assert r["diagnostics"]["intent_downgraded"] and r["applied_action"] is None
     assert svc.engine.state.ending is None and svc.engine.state.has("magical_rune")
@@ -130,7 +130,7 @@ def test_unconfirmed_consequential_intent_is_downgraded(world):
 def test_confirmed_consequential_intent_still_applies(world):
     llm = FakeLLM(world, lambda t: "offer_peace", confirm=True)
     svc, g = make(world, llm)
-    play(svc.engine, PEACEFUL_ROUTE[:17])
+    play(svc.engine, PEACEFUL_ROUTE[:-1])
     r = say(svc, g, "shadow", "I offer you the Rune of Dawn. Rest now.")
     assert not r["diagnostics"]["intent_downgraded"] and r["applied_action"] == "negotiate_shadow"
     assert svc.engine.state.ending == "peaceful_victory"
@@ -161,23 +161,13 @@ def test_peaceful_ending_through_dialogue(world):
 
 
 def test_full_quest_without_model_via_dialogue_and_actions(world):
-    """Acceptance: the quest is completable with deterministic fallback only."""
+    """Acceptance: the quest is completable with deterministic fallback only (v3: the peaceful route through the
+    three levels; every NPC action happens in a dialogue turn, the verdict on Sir Aldric through its confirmation).
+    The other two endings: tests/test_expansion_ai.py."""
     svc, g = make(world, None, use_llm=False)
-    e = svc.engine
-    assert e.apply("talk_to", {"npc": "aldric"}).ok
-    assert say(svc, g, "aldric", "Please, good knight, I have come to lift the curse. May I have the key?")["applied_action"] == "give_iron_key"
-    for a, args in [("open_door", {"door": "courtyard_gate"}), ("enter_area", {"area": "courtyard"})]:
-        assert e.apply(a, args).ok
-    assert say(svc, g, "tomas", "How do I get into the library?")["applied_action"] == "reveal_fountain_hint"
-    for a, args in [("search_fountain", {}), ("open_door", {"door": "library_door"}), ("enter_area", {"area": "library"})]:
-        assert e.apply(a, args).ok
-    assert say(svc, g, "elowen", "How do I open the reliquary?")["applied_action"] == "reveal_brazier_order"
-    for b in ("sun", "moon", "star"):
-        assert e.apply("light_brazier", {"brazier": b}).ok
-    for a, args in [("take_rune", {}), ("enter_area", {"area": "courtyard"}), ("open_door", {"door": "crypt_seal"}), ("enter_area", {"area": "crypt"})]:
-        assert e.apply(a, args).ok
-    r = say(svc, g, "shadow", "I offer you the Rune of Dawn. Rest now.")
-    assert r["applied_action"] == "negotiate_shadow" and e.state.ending == "peaceful_victory"
+    results = walk_route(svc, g, PEACEFUL_ROUTE)
+    assert results[-1]["applied_action"] == "negotiate_shadow" and svc.engine.state.ending == "peaceful_victory"
+    assert all(not r["used_model"] for r in results)
 
 
 def test_turn_graph_matches_hw7_shape(world):
@@ -197,7 +187,7 @@ def test_scripted_peaceful_epilogue_respects_history():
     from backend.engine import Engine
     from tests.conftest import PEACEFUL_ROUTE, play
     eng = Engine()
-    play(eng, PEACEFUL_ROUTE[:17] + [("fight_shadow", {}, "player"), ("negotiate_shadow", {}, "shadow")])
+    play(eng, PEACEFUL_ROUTE[:-1] + [("fight_shadow", {}, "player"), ("negotiate_shadow", {}, "shadow")])
     # v1 ("free") scripted fallback, kept as the evaluation baseline; the grounded default is in test_narrator.py.
     svc = Services(eng, None, get_retriever(), load_fallback_lines(), dict(DEFAULT_CONFIG, epilogue_mode="free"))
     out = narrator.epilogue(svc)
@@ -236,6 +226,13 @@ def test_consistency_check_only_runs_when_an_action_was_applied(world):
 
 
 # ---------------------------------------------------------------- deterministic action sentences
+def _before(route, action, nth=1):
+    """The prefix of `route` up to (not including) its nth step with `action`."""
+    hits = [k for k, step in enumerate(route) if step[0] == action]
+    return route[:hits[nth - 1]]
+
+
+SHADOW_FIGHT = ("fight_shadow", {}, "player")
 ACTION_STATES = {  # outcome key -> (route prefix that makes the action applicable, npc, action)
     "outcome:give_iron_key": (PEACEFUL_ROUTE[:1], "aldric", "give_iron_key"),
     "outcome:steal_key": (PEACEFUL_ROUTE[:1], "aldric", "steal_key"),
@@ -244,10 +241,22 @@ ACTION_STATES = {  # outcome key -> (route prefix that makes the action applicab
     "outcome:forgive_player:trust": ([PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")], "aldric", "forgive_player"),
     "outcome:reveal_fountain_hint": (PEACEFUL_ROUTE[:5], "tomas", "reveal_fountain_hint"),
     "outcome:reveal_brazier_order": (PEACEFUL_ROUTE[:9], "elowen", "reveal_brazier_order"),
-    "outcome:negotiate_shadow:peace": (PEACEFUL_ROUTE[:17], "shadow", "negotiate_shadow"),
-    "outcome:negotiate_shadow:rejected": ([PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")] + PEACEFUL_ROUTE[2:17], "shadow", "negotiate_shadow"),
-    "outcome:fight_shadow": (PEACEFUL_ROUTE[:17], "shadow", "fight_shadow"),
-    "outcome:fight_shadow:final": (PEACEFUL_ROUTE[:17] + [("fight_shadow", {}, "player")] * 2, "shadow", "fight_shadow"),
+    "outcome:negotiate_shadow:peace": (PEACEFUL_ROUTE[:-1], "shadow", "negotiate_shadow"),
+    "outcome:negotiate_shadow:rejected": (COMBAT_ROUTE[:COMBAT_AT_SHADOW], "shadow", "negotiate_shadow"),
+    "outcome:fight_shadow": (COMBAT_ROUTE[:COMBAT_AT_SHADOW], "shadow", "fight_shadow"),
+    "outcome:fight_shadow:final": (COMBAT_ROUTE[:COMBAT_AT_SHADOW] + [SHADOW_FIGHT] * 2, "shadow", "fight_shadow"),
+    # v3
+    "outcome:aldric_confesses": (_before(PEACEFUL_ROUTE, "aldric_confesses"), "aldric", "aldric_confesses"),
+    "outcome:forgive_aldric": (_before(PEACEFUL_ROUTE, "forgive_aldric"), "aldric", "forgive_aldric"),
+    "outcome:condemn_aldric": (_before(COMBAT_ROUTE, "condemn_aldric"), "aldric", "condemn_aldric"),
+    "outcome:enlist_aldric": (_before(VIGIL_ROUTE, "enlist_aldric"), "aldric", "enlist_aldric"),
+    "outcome:reveal_passage": (_before(PEACEFUL_ROUTE, "reveal_passage"), "tomas", "reveal_passage"),
+    "outcome:hollow_knight_remembers": (_before(PEACEFUL_ROUTE, "hollow_knight_remembers"), "hollow_knight",
+                                        "hollow_knight_remembers"),
+    "outcome:fight_hollow_knight": (_before(COMBAT_ROUTE, "fight_hollow_knight"), "hollow_knight", "fight_hollow_knight"),
+    "outcome:fight_hollow_knight:final": (_before(COMBAT_ROUTE, "fight_hollow_knight", 3), "hollow_knight",
+                                          "fight_hollow_knight"),
+    "outcome:acknowledge_sacrifice": (_before(PEACEFUL_ROUTE, "acknowledge_sacrifice"), "shadow", "acknowledge_sacrifice"),
 }
 
 
@@ -280,7 +289,7 @@ def test_action_turn_line_starts_with_the_fixed_sentence_and_uses_the_short_prom
     sentence = r["diagnostics"]["action_sentence"]
     assert sentence in load_action_lines()["aldric"]["outcome:give_iron_key"]
     assert r["line"] == f"{sentence} Go carefully, stranger."
-    assert r["diagnostics"]["prompt"] == "npc_action_followup.v1"
+    assert r["diagnostics"]["prompt"] == "npc_action_followup.v3"
     gen_prompt = [p for p in llm.prompts if "You have just said" in p][-1]
     assert world.npcs["aldric"]["persona"] not in gen_prompt and world.npcs["aldric"]["goals"] not in gen_prompt
 
@@ -290,7 +299,16 @@ def test_turn_without_an_action_keeps_the_full_prompt(world):
     svc, g = make(world, llm)
     r = say(svc, g, "aldric", "Who was Lady Isolde?")
     assert r["applied_action"] is None and r["diagnostics"]["action_sentence"] is None
-    assert r["diagnostics"]["prompt"] == "npc_dialogue.v2"
+    assert r["diagnostics"]["prompt"] == "npc_dialogue.v4"
+
+
+def test_prompt_set_v2_restores_the_evaluated_prompts(world):
+    # The v2 evaluations measured npc_dialogue.v2 and npc_action_followup.v1 (default name); prompt_set "v2" re-runs them.
+    llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Guard it well, stranger.", "emotion": "stern"}))
+    svc, g = make(world, llm, prompt_set="v2")
+    assert say(svc, g, "aldric", "Who was Lady Isolde?")["diagnostics"]["prompt"] == "npc_dialogue.v2"
+    r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
+    assert r["applied_action"] == "give_iron_key" and r["diagnostics"]["prompt"] == "npc_action_followup.v1"
 
 
 def test_forgiveness_after_theft_uses_the_trust_sentence(world):
@@ -307,7 +325,7 @@ def test_action_sentence_can_be_switched_off(world):
     llm = FakeLLM(world, keyword_intent, lambda p, n: json.dumps({"line": "Take my iron key, and be careful.", "emotion": "stern"}))
     svc, g = make(world, llm, action_sentence=False)
     r = say(svc, g, "aldric", "Please, sir, may I have the key? I want to end the curse.")
-    assert r["line"] == "Take my iron key, and be careful." and r["diagnostics"]["prompt"] == "npc_dialogue.v2"
+    assert r["line"] == "Take my iron key, and be careful." and r["diagnostics"]["prompt"] == "npc_dialogue.v4"
 
 
 def _give_key_turn(world, reply_fn):

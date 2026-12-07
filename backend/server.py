@@ -26,10 +26,10 @@ from backend.ai.llm import LocalLLM  # noqa: E402
 from backend.ai.retrieval import get_retriever  # noqa: E402
 from backend.ai.validation import guard_input  # noqa: E402
 from backend.ai.workflow import (DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph,  # noqa: E402
-                                 greeting_line, load_fallback_lines, player_name_of, run_dialogue)
+                                 greeting_line, load_fallback_lines, player_name_of, resolve_confirmation, run_dialogue)
 from backend.engine import Engine, load_world  # noqa: E402
 from backend.engine.names import DEFAULT_PLAYER_NAME, MAX_NAME_CHARS, is_custom_name, sanitize_player_name  # noqa: E402
-from backend.engine.rules import WORLD_ACTIONS  # noqa: E402
+from backend.engine.rules import COMBAT_ACTIONS, WORLD_ACTIONS  # noqa: E402
 from backend.engine.saves import SaveError, list_saves, load_game, save_game  # noqa: E402
 from backend.paths import default_data_dir, find_model  # noqa: E402
 
@@ -69,11 +69,16 @@ class Backend:
         self.traces: list[dict] = []
         self.dialogue_lock = threading.Lock()
         self.started = time.time()
-        # Highest swing number applied this game. The client numbers each attack swing (fight_shadow
-        # args["swing"]); a number at or below this one is a repeat of a blow already applied and is refused,
-        # so one swing can never deal damage twice. Reset by a new game and by loading a save.
+        # Highest swing number applied this game. The client numbers each attack swing (args["swing"] of
+        # fight_shadow, fight_hollow_knight and fight_guardians, one shared counter); a number at or below this
+        # one is a repeat of a blow already applied and is refused, so one swing can never deal damage twice.
+        # Reset by a new game and by loading a save.
         self.last_swing = 0
         self.swing_lock = threading.Lock()
+        # The verdict on Sir Aldric waiting for the player's confirmation (SPEC U2), at most one per game: set by the
+        # /dialogue turn that proposed it, applied or dropped by POST /confirm, cleared by any other action, talk,
+        # dialogue turn, new game or load.
+        self.pending_confirm: dict | None = None
 
     def start(self) -> None:
         self.llm.start_loading()
@@ -87,6 +92,7 @@ class Backend:
         name, problem = check_player_name((body or {}).get("player_name"))
         self.engine.new_game(name)
         self.last_swing = 0
+        self.pending_confirm = None
         return {"ok": True, "player_name": name, "name_problem": problem, "name_message": NAME_MESSAGES.get(problem, ""),
                 "state": self.engine.view()}
 
@@ -98,11 +104,12 @@ class Backend:
         return {"ok": True, "state": self.engine.view()}
 
     def action(self, body) -> dict:
+        self.pending_confirm = None
         action, args = body.get("action"), body.get("args") or {}
         if action not in WORLD_ACTIONS or not isinstance(args, dict):
             return {"ok": False, "reason": "unknown_action", "message": "That is not something you can do.", "state": self.engine.view()}
         args = {str(k)[:32]: (str(v)[:64] if isinstance(v, str) else v) for k, v in list(args.items())[:4]}
-        if action == "fight_shadow" and "swing" in args:
+        if action in COMBAT_ACTIONS and "swing" in args:
             swing = args.pop("swing")
             if (not isinstance(swing, (int, float)) or isinstance(swing, bool) or not math.isfinite(swing)
                     or swing != int(swing) or not 1 <= swing <= MAX_SWING):
@@ -117,12 +124,16 @@ class Backend:
                 "effects": outcome.get("effects", {}), "state": self.engine.view()}
 
     def talk(self, body) -> dict:
+        self.pending_confirm = None
         npc = body.get("npc")
         out = self.engine.apply("talk_to", {"npc": npc})
         if not out.ok:
             return {"ok": False, "reason": out.reason, "message": out.message, "state": self.engine.view()}
-        lines = self.svc.fallback_lines[npc]
-        greeting = greeting_line(lines, bool(out.effects.get("first_meeting", False)), player_name_of(self.engine.state))
+        lines = self.svc.fallback_lines.get(npc) or {}
+        if "greeting_first" in lines and "greeting_again" in lines:
+            greeting = greeting_line(lines, bool(out.effects.get("first_meeting", False)), player_name_of(self.engine.state))
+        else:  # a character without scripted lines yet must not turn a talk into an HTTP 500
+            greeting = f"{self.world.npc_name(npc)} watches you in silence."
         return {"ok": True, "npc": npc, "npc_name": self.world.npc_name(npc), "npc_title": self.world.npcs[npc].get("title", ""),
                 "line": greeting,
                 "history": self.engine.state.memory.get(npc, []), "state": self.engine.view()}
@@ -136,7 +147,26 @@ class Backend:
         if self.engine.state.ending:
             return {"ok": False, "reason": "game_over", "message": "The tale has ended."}
         with self.dialogue_lock:
+            self.pending_confirm = None
             result = run_dialogue(self.dialogue_graph, self.svc, npc, text)
+            self.pending_confirm = result.get("confirm")
+        return self._dialogue_reply(result)
+
+    def confirm(self, body) -> dict:
+        """POST /confirm {"id", "accept"}: the player's answer to a pending verdict (SPEC U2)."""
+        cid, accept = body.get("id"), body.get("accept")
+        if not isinstance(accept, bool):
+            return {"ok": False, "reason": "invalid_request"}
+        with self.dialogue_lock:
+            pending = self.pending_confirm
+            if (pending is None or not isinstance(cid, str)
+                    or not hmac.compare_digest(cid.encode("utf-8"), str(pending["id"]).encode("utf-8"))):
+                return {"ok": False, "reason": "no_pending", "message": "", "state": self.engine.view()}
+            self.pending_confirm = None
+            result = resolve_confirmation(self.svc, pending, accept)
+        return self._dialogue_reply(result)
+
+    def _dialogue_reply(self, result: dict) -> dict:
         self._record(result)
         diag = result["diagnostics"]
         return {"ok": True, **{k: v for k, v in result.items() if k != "diagnostics"},
@@ -177,10 +207,11 @@ class Backend:
             state.player_name = DEFAULT_PLAYER_NAME
         self.engine.replace_state(state)
         self.last_swing = 0  # the client numbers its swings from 1 again after loading
+        self.pending_confirm = None
         return {"ok": True, "player": player, "state": self.engine.view()}
 
     def saves(self, _body) -> dict:
-        saves = list_saves(self.data_dir)
+        saves = list_saves(self.data_dir, self.world)
         for entry in saves:
             if "player_name" in entry and check_player_name(entry["player_name"])[1]:
                 entry["player_name"] = DEFAULT_PLAYER_NAME
@@ -215,6 +246,7 @@ ROUTES = {
     ("POST", "/action"): ("action", True),
     ("POST", "/talk"): ("talk", True),
     ("POST", "/dialogue"): ("dialogue", True),
+    ("POST", "/confirm"): ("confirm", True),
     ("POST", "/narrate"): ("narrate", True),
     ("POST", "/save"): ("save", True),
     ("POST", "/load"): ("load", True),

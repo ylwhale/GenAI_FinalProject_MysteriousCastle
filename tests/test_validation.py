@@ -108,3 +108,54 @@ def test_speaker_labels_vs_lead_ins(world):
 def test_unicode_ellipsis_ends_a_sentence_for_the_name_check(world):
     from backend.ai.validation import unknown_entities
     assert unknown_entities("Smoke\u2026 Remember the warden who kept watch.", world.entity_names()) == []
+
+
+# ---------------------------------------------------------------- v3 (S11)
+def _check(world, line, npc="Sir Aldric", granted=(), allowed=frozenset()):
+    return check_npc_line(line, npc_name=npc, known_names=world.entity_names(), hidden_secrets=[], items_granted=list(granted),
+                          allowed_claims=allowed)
+
+
+def test_new_proper_nouns_are_known_and_invented_ones_are_not(world):
+    names = world.entity_names()
+    for line in ["The Hollow Knight guards the Throne Room.", "Isolde's Journal lies in the Royal Bedchamber.",
+                 "Light the Seal of Truth in the Ancient Catacombs.", "Corvin's Prison lies beyond the Hall of Guardians.",
+                 "Sir Gareth Vane was Captain of the Guard.", "Bran, Maelis and Edwin are named in the Book of the Lost.",
+                 "The Memory Crystal and the Royal Decree are fragments of the truth.", "Speak at the Oath Stone."]:
+        assert unknown_entities(line, names) == [], line
+    for line, invented in [("Beware the Hollow Lord.", "Hollow Lord"), ("Ask the Royal Knight.", "Royal Knight"),
+                           ("The Stone Warden waits below.", "Stone Warden"), ("Seek the Eternal Flame.", "Eternal Flame")]:
+        assert any(invented in u for u in unknown_entities(line, names)), line
+
+
+def test_fragments_of_the_truth_are_items_only_the_engine_gives(world):
+    for line in ["Here, take the decree; it is yours.", "Take this journal, stranger.", "I give you the crystal."]:
+        assert "false_claim" in _check(world, line).problems, line
+    assert _check(world, "Take this journal, stranger.", granted=["isolde_journal"]).ok
+    # Negated orders are not gifts: the Hollow Knight's own words.
+    assert _check(world, "None shall take the decree.", npc="The Hollow Knight").ok
+    assert _check(world, "You cannot take the rune from me.").ok
+
+
+def test_claims_of_opening_doors_lighting_seals_or_ending_the_curse_are_false(world):
+    for line in ["I open the hidden door for you.", "Let me unseal the stair.", "The gate is open to you now.",
+                 "I light the Seal of Mercy.", "The curse is broken at last.", "You have broken the curse.",
+                 "The castle is free."]:
+        assert "false_claim" in _check(world, line).problems, line
+    for line in ["Until the curse is lifted, I keep this gate.", "If the seal is lit, the guardians wake.",
+                 "I hope the curse is broken one day.", "Only the rune can open the sun seal."]:
+        assert _check(world, line).ok, (line, _check(world, line).problems)
+    assert _check(world, "The curse is broken at last.", allowed=frozenset({"ending"})).ok
+
+
+def test_speaker_labels_with_an_article_name(world):
+    assert "wrong_speaker" in _check(world, "The Hollow Knight: Halt.").problems
+    assert _check(world, "The Hollow Knight: Halt.", npc="The Hollow Knight").ok
+    assert _check(world, "Hollow Knight: Halt.", npc="The Hollow Knight").ok
+    assert "wrong_speaker" in _check(world, "The Shadow: begone.").problems
+    assert _check(world, "The Vigil Verse: first the Sun.", npc="Archivist Elowen").ok
+
+
+def test_article_names_cover_every_character_named_with_the(world):
+    from backend.ai.validation import ARTICLE_NAMES
+    assert {info["name"] for info in world.npcs.values() if info["name"].startswith("The ")} <= ARTICLE_NAMES

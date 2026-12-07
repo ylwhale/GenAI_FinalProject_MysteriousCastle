@@ -2,12 +2,12 @@
 id: peace_condition
 title: The condition for peace
 type: rule
-known_by: [aldric, elowen, shadow]
+known_by: [elowen, shadow]
 requires: []
-summary: The Rune of Dawn only brings peace when it is offered by someone the gate's guardian, Sir Aldric, has trusted.
+summary: The Rune of Dawn brings peace only when the three seals below, Truth, Courage and Mercy, are lit and the rune is offered to the Shadow in Corvin's Prison.
 ---
-Lady Isolde said the rune answers to trust, not to force. It brings peace only when it is offered to the Shadow by someone whom the guardian of the gate has trusted.
+Lady Isolde wrote that the rune must be carried down with the whole truth lit before him. Beneath the castle stand three seals: the Seal of Truth, the Seal of Courage and the Seal of Mercy.
 
-Sir Aldric remembers her words: his trust would be a key of its own. He gives that trust, and his iron key, only to those who ask him with respect and an honest purpose.
+Only when all three seals are lit will an offer of the Rune of Dawn bring the Shadow peace. An offer made before that, or without the rune, is rejected, and the Shadow strikes.
 
 Anyone who simply fights the Shadow may destroy it, but the castle will remember the violence.

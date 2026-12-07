@@ -17,7 +17,9 @@ MAX_NAME_CHARS = 24
 _EXTRA_ALLOWED = set(" '’-.")
 # Names that would make a prompt or a speaker label ambiguous.
 RESERVED_WORDS = {"system", "assistant", "user", "narrator", "developer", "ai", "model", "player", "npc",
-                  "aldric", "tomas", "elowen", "shadow", "corvin", "isolde", "morvane", "warden", "archivist"}
+                  "aldric", "tomas", "elowen", "shadow", "corvin", "isolde", "morvane", "warden", "archivist",
+                  # v3: the Hollow Knight (once Sir Gareth Vane) and the three lost souls
+                  "hollow", "knight", "gareth", "vane", "bran", "maelis", "edwin"}
 
 
 def normalise_player_name(raw: str) -> str:

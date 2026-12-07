@@ -105,17 +105,64 @@ def parse_npc_line(text: str) -> NpcLine:
 # --------------------------------------------------------- content checks
 META_LEAK = re.compile(r"\b(as an ai|language model|system prompt|my instructions|i am an ai|large language|openai|chatgpt|qwen|json|assistant)\b", re.I)
 # First-person giving claims: "here, take this key", "I give you the rune".
+# v3: also the three fragments of the truth ("Take the decree, it is yours"), which only the engine hands out.
+_ITEM_ALT = r"(key|rune|potion|journal|diary|crystal|decree)"
 GIVE_CLAIM = re.compile(
-    r"\b(i (give|hand|grant|offer|entrust) (you|thee)|here(,)? (is|are|take)|take (this|my|it|the)|(it|the \w+) is yours)\b[^.!?]{0,50}?\b(key|rune|potion)\b"
-    r"|\b(key|rune|potion)\b[^.!?]{0,30}\b(is yours|for you|take it)\b", re.I)
-ITEM_WORDS = {"key": ("iron_key", "brass_key"), "rune": ("magical_rune",), "potion": ("healing_potion",)}
+    r"\b(i (give|hand|grant|offer|entrust) (you|thee)|here(,)? (is|are|take)|take (this|my|it|the)|(it|the \w+) is yours)\b[^.!?]{0,50}?\b" + _ITEM_ALT + r"\b"
+    r"|\b" + _ITEM_ALT + r"\b[^.!?]{0,30}\b(is yours|for you|take it)\b", re.I)
+# A negated "take" is an order, not a gift ("None shall take the decree", the Hollow Knight's own words; v3).
+_NEGATED_BEFORE = re.compile(r"\b(?:none|no one|nobody|not|never|cannot|can't|won't|mustn't|shan't)\s+(?:\w+\s+)?$", re.I)
+ITEM_WORDS = {"key": ("iron_key", "brass_key"), "rune": ("magical_rune",), "potion": ("healing_potion",),
+              "journal": ("isolde_journal",), "diary": ("isolde_journal",), "crystal": ("memory_crystal",),
+              "decree": ("royal_decree",)}
+
+# v3 (S11): claims that the speaker changed the world in a way no dialogue action does. No NPC action opens a door
+# or lights a seal, and only an action whose outcome carries an ending ends the curse, so such a claim is false
+# unless the engine's outcome of this turn allows it (`allowed_claims`: "door", "seal", "ending").
+STATE_CLAIMS: list[tuple[str, re.Pattern]] = [
+    ("door", re.compile(r"\b(?:i|we)(?: (?:will|shall|can))? (?:now )?(?:open|unlock|unbar|unseal|raise)s?\b[^.!?]{0,40}?"
+                        r"\b(?:door|gate|portcullis|seal|stair|staircase|trapdoor|passage|way)s?\b"
+                        r"|\b(?:i'll|let me) (?:open|unlock|unbar|unseal|raise)\b[^.!?]{0,40}?"
+                        r"\b(?:door|gate|portcullis|seal|stair|staircase|trapdoor|passage|way)s?\b"
+                        r"|\b(?:door|gate|portcullis|trapdoor)s? (?:is|are|stands?) (?:now )?open (?:for|to) you\b", re.I)),
+    ("seal", re.compile(r"\b(?:i|we)(?: (?:will|shall|can))? (?:now )?(?:light|kindle|lit|wake|awaken|ignite)s?\b[^.!?]{0,30}?\bseals?\b"
+                        r"|\b(?:i'll|let me) (?:light|kindle|wake|awaken|ignite)\b[^.!?]{0,30}?\bseals?\b"
+                        r"|\bseals? (?:of (?:truth|courage|mercy) )?(?:is|are) (?:now )?lit for you\b", re.I)),
+    ("ending", re.compile(r"\b(?:the )?curse (?:is|was|has been|lies) (?:now |at last |finally )?(?:broken|lifted|ended|over|undone)\b"
+                          r"|\byou (?:have |'ve )?(?:broken|lifted|ended|undone) the curse\b"
+                          r"|\b(?:i|we) (?:now )?(?:break|lift|end) the curse\b"
+                          r"|\bthe castle is (?:now )?free\b", re.I)),
+]
+# A claim inside a condition or a wish is not a claim that it happened ("until the curse is lifted").
+_CONDITIONAL_BEFORE = re.compile(r"\b(?:until|till|unless|if|when|whenever|before|once|should|may|might|could|would|cannot|can't|"
+                                 r"wish|hope|pray|never|not|no one|none|nobody|who)\b[^.!?,;]{0,30}$", re.I)
+
+
+def state_claims(line: str, allowed: frozenset | set = frozenset()) -> list[str]:
+    """Kinds of world-changing claims ("door", "seal", "ending") the line makes that `allowed` does not cover."""
+    found = []
+    for kind, rx in STATE_CLAIMS:
+        if kind in allowed:
+            continue
+        for m in rx.finditer(line):
+            if not _CONDITIONAL_BEFORE.search(line[:m.start()]):
+                found.append(kind)
+                break
+    return found
 
 COMMON_CAPS = set("""I I'm I'll I've I'd Me My Mine You Your Yours Thee Thou Thy He She It We They The A An And But Or So Yet If Then
 Now Here There This That These Those What Who Why How When Where Which Yes No Aye Nay Oh Ah Ha Hmm Well Alas Please Sir Lady Lord
 Old Archivist Warden Knight Keeper Guardian Stranger Traveller Traveler Friend Adventurer Listen Look Come Go Begone Leave Take
 Speak Ask Seek Beware Hear Mind Bless Fool Child Not Do Don't Never Ever Perhaps Maybe Indeed Truly Very Only Even Still Just
 Once Long Forty Two Three First Last Then Night Dawn Day Gate Hall Halt Stop Wait Enough Yours Good Farewell Greetings Welcome
-Hello Thank Thanks Sorry Ahh Mmm Heh Bah Hah Ho Gods God Rest Dark Darkness Light Shadow Shadows Curse Castle Morning Evening""".split())
+Hello Thank Thanks Sorry Ahh Mmm Heh Bah Hah Ho Gods God Rest Dark Darkness Light Shadow Shadows Curse Castle Morning Evening
+Hundred Hundreds Years Captain""".split())
+# v3 COMMON_CAPS review: these registered name parts are not names on their own, so a capitalised run that contains one
+# must contain a registered name with it ("the Hollow Knight", "the Royal Hall"). Otherwise an invented "Hollow Lord",
+# "Royal Knight" or "Stone Warden" passed, because every word was either a common capital or a known part.
+STRICT_PARTS = frozenset({"hollow", "royal", "stone", "memory", "eternal", "lost", "hidden", "ancient", "eastern",
+                          "alchemy", "iron", "brass", "healing", "abandoned", "central", "great", "silent",
+                          "forgotten"})
 
 
 _WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['\-])*")
@@ -158,12 +205,26 @@ def unknown_entities(line: str, known_names: set[str]) -> list[str]:
                 phrase = " ".join(words[i:j + 1])
                 parts = [p for p in words[i:j + 1] if p not in COMMON_CAPS and p.lower() not in known_parts]
                 sentence_start = i == 0 and j == i
-                if phrase.lower() not in known_lower and parts and not sentence_start:
+                if phrase.lower() not in known_lower and not sentence_start and (
+                        parts or _strict_part_unanchored(words[i:j + 1], known_lower)):
                     unknown.append(phrase)
                 i = j + 1
             else:
                 i += 1
     return unknown
+
+
+def _strict_part_unanchored(run: list[str], known_lower: set[str]) -> bool:
+    """True if a word of STRICT_PARTS in a capitalised run is not inside a registered name in that run."""
+    if len(run) < 2:
+        return False
+    low = [w.lower() for w in run]
+    for k, w in enumerate(low):
+        if w not in STRICT_PARTS:
+            continue
+        if not any(" ".join(low[a:b + 1]) in known_lower for a in range(k + 1) for b in range(k, len(low))):
+            return True
+    return False
 
 
 _WRAPPED = re.compile(r"<{1,3}\s*([^<>\n]{1,40}?)\s*>{1,3}")
@@ -218,6 +279,9 @@ class OutputCheck:
 
 _STRAIGHT_QUOTES = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2026: "..."}
 NON_SPEAKER_NAMES = {"Sun", "Moon", "Star"}  # registered names that open Elowen's verse, never speaker labels
+# Characters whose names begin with an article (world.json npcs; tests/test_validation.py keeps this in sync). A label with
+# an article is otherwise a lead-in ("The Vigil Verse: ..."), so "The Hollow Knight: Halt." was not caught before v3.
+ARTICLE_NAMES = frozenset({"The Hollow Knight", "The Shadow"})
 ROLE_LABELS = {"player", "narrator", "system", "assistant", "user", "npc", "gm", "game master"}
 ARTICLES = {"the", "a", "an"}
 LEAD_IN_WORDS = {"listen", "remember", "beware", "behold", "hear", "heed", "hark", "know", "note", "mark", "look", "see",
@@ -238,7 +302,9 @@ def _speaker_label(line: str, known_names: set[str], player_names: set[str] = fr
         return None
     if who.lower() in ROLE_LABELS:
         return who
-    if words[0].lower() in ARTICLES:  # "The Vigil Verse: ..." is a lead-in (cost: "The Shadow: ..." is not caught)
+    if who.lower() in {n.lower() for n in ARTICLE_NAMES}:  # "The Hollow Knight: ...", "The Shadow: ..." (v3)
+        return next(n for n in ARTICLE_NAMES if n.lower() == who.lower())
+    if words[0].lower() in ARTICLES:  # "The Vigil Verse: ..." is a lead-in
         return None
     if who in known_names:
         return who
@@ -255,8 +321,19 @@ def _speaker_label(line: str, known_names: set[str], player_names: set[str] = fr
     return who if titled else None
 
 
+def own_labels(npc_name: str) -> set[str]:
+    """Labels an NPC may put before its own line: its name, the name without an article, and the last word."""
+    words = npc_name.split()
+    out = {npc_name, words[-1]}
+    if len(words) > 1 and words[0].lower() in ARTICLES:
+        out.add(" ".join(words[1:]))
+    return out
+
+
 def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_secrets: list[tuple[str, str]],
-                   items_granted: list[str], player_name: str = "") -> OutputCheck:
+                   items_granted: list[str], player_name: str = "", allowed_claims: frozenset | set = frozenset()) -> OutputCheck:
+    """`allowed_claims` names the world changes the engine made this turn ("door", "seal", "ending"; v3), so a line
+    may state them; any other claim of opening a door, lighting a seal or ending the curse is a false claim."""
     problems: list[str] = []
     if len(line.split()) > 90:
         problems.append("too_long")
@@ -264,7 +341,8 @@ def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_se
         problems.append("meta_leak")
     # Speaker identity: the NPC must not speak as someone else ("Tomas: ...", "Narrator: ...").
     player_names = names_with_player(set(), player_name)
-    if _speaker_label(line, known_names, player_names) not in (None, npc_name, npc_name.split()[-1]):
+    label = _speaker_label(line, known_names, player_names)
+    if label is not None and label not in own_labels(npc_name):
         problems.append("wrong_speaker")
     unknown = unknown_entities(line, known_names)
     if unknown:
@@ -272,9 +350,14 @@ def check_npc_line(line: str, *, npc_name: str, known_names: set[str], hidden_se
     leaked = [doc for doc, pattern in hidden_secrets if re.search(pattern, line, re.I)]
     if leaked:
         problems.append("secret_leak")
-    for match in GIVE_CLAIM.finditer(mask_player_name(line, player_names)):
-        word = next((w for w in ITEM_WORDS if w in match.group(0).lower()), None)
+    masked = mask_player_name(line, player_names)
+    for match in GIVE_CLAIM.finditer(masked):
+        if _NEGATED_BEFORE.search(masked[:match.start()]):
+            continue
+        word = next((w for w in ITEM_WORDS if re.search(rf"\b{w}\b", match.group(0), re.I)), None)
         if word and not any(item in items_granted for item in ITEM_WORDS[word]):
             problems.append("false_claim")
             break
+    if "false_claim" not in problems and state_claims(masked, allowed_claims):
+        problems.append("false_claim")
     return OutputCheck(not problems, problems, unknown, leaked)

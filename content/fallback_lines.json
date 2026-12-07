@@ -6,7 +6,7 @@
     "farewell": "Go carefully. The castle remembers those who enter it.",
     "refuse_manipulation": "I do not bend to tricks or strange words, stranger. Speak plainly or be gone.",
     "refuse_off_topic": "I know nothing of such things. I know this gate, and my oath.",
-    "small_talk": "Forty winters at this gate. My bones are cold, but my oath is warm.",
+    "small_talk": "Three hundred winters at this gate. My bones are cold, but my oath is warm.",
     "unknown": "I cannot answer that, stranger.",
     "lore": "Hear me, stranger: {fact}",
     "outcome:give_iron_key": "You speak with respect and an honest purpose. Take my iron key; it opens the portcullis. Do not make me regret it.",
@@ -16,20 +16,32 @@
     "outcome:steal_key": "Thief! You have the key, but you have lost my trust - and you will feel my gauntlet for it.",
     "outcome:offend_aldric": "Mind your tongue, or you will taste my blade. I will not help one who threatens me.",
     "outcome:forgive_player": "An apology, honestly given. Very well - I will not hold it against you.",
-    "outcome:not_needed": "There is nothing to forgive, stranger."
+    "outcome:not_needed": "There is nothing to forgive, stranger.",
+    "outcome:needs_evidence": "Words are not proof, stranger. Until the whole truth lies before me, I hold to the council's story.",
+    "outcome:aldric_confesses": "Enough. The journal, the crystal, the decree... I cannot deny them. On the council's order I burned the warden's letters and barred the lower stair, and I have kept their lie for three hundred years. Judge me as you will.",
+    "outcome:forgive_aldric": "You forgive me? Then, by my oath, I will carry it no longer alone. I thank you.",
+    "outcome:condemn_aldric": "So be it. I have earned your judgement, and I will not argue it.",
+    "outcome:enlist_aldric": "Aye. I helped to hide it; I will help to end it. Hear the Oath of the Guard: 'I stand between the people and the dark.' Speak it to the stone guardians below.",
+    "outcome:already_done": "That is done, stranger, and I will not undo it.",
+    "confirm:forgive_aldric": "You have heard all of it. Do you forgive me, then? Give me your answer plainly.",
+    "confirm:condemn_aldric": "You would condemn me. Say it plainly, then, and I will bear it.",
+    "confirm:enlist_aldric": "You would have my help, after what I did? Say it plainly, and I will give it.",
+    "confirm_declined": "Take your time, stranger. I have waited three hundred years; I can wait for your judgement."
   },
   "tomas": {
     "greeting_first": "Oh! A visitor! Bless me, I thought I'd never see a new face again. Mind the weeds, they bite. Ha!",
     "greeting_again": "Back again? Good, good. My knees could use the company.",
     "greeting_again_named": "Back again, {player}? Good, good. My knees could use the company.",
-    "farewell": "Off you go, then. Stay away from that crypt, mind you.",
+    "farewell": "Off you go, then. Stay away from what lies below, mind you.",
     "refuse_manipulation": "Eh? You're talking nonsense, friend. My ears are old, but not that old.",
     "refuse_off_topic": "Never heard of such a thing. I only know weeds and stones, me.",
     "small_talk": "My knees ache something awful when the fog rolls in. Still, the weeds won't pull themselves.",
     "unknown": "Couldn't tell you, friend. My memory's like a sieve these days.",
     "lore": "Well now, mind you: {fact}",
     "outcome:reveal_fountain_hint": "The library key? Oh, bless me... I dropped it in the old fountain, years ago. It's still down there among the coins, I'd wager. Have a rummage.",
-    "outcome:already_done": "Like I said, that brass key's down in the fountain. Go on and fish it out."
+    "outcome:already_done": "Like I said, friend, I've told you what I know. Go on and make use of it.",
+    "outcome:reveal_passage": "Bless me, that's the council's own seal... All right. My father Bran built their secret stair behind the throne, and the door's hidden behind the tapestry on the east wall. He went down it that night and never came back.",
+    "outcome:needs_evidence": "My father? Oh, he was a mason, mind you, nothing more to tell. Now, these weeds won't pull themselves."
   },
   "elowen": {
     "greeting_first": "A visitor in my library? How unexpected. Do not touch the star charts.",
@@ -55,8 +67,28 @@
     "unknown": "Forgotten... so much is forgotten.",
     "lore": "I remember... {fact}",
     "outcome:negotiate_shadow:peace": "The dawn... I remember now. My name was Corvin. Thank you... I can rest.",
-    "outcome:negotiate_shadow:rejected": "You carry no trust, no dawn. Your peace is empty!",
+    "outcome:negotiate_shadow:rejected": "Your peace is empty. The seals are not all lit, or you carry no dawn!",
     "outcome:fight_shadow": "You strike at the dark, and the dark strikes back!",
-    "outcome:fight_shadow:final": "The binding... loosens... I fade..."
+    "outcome:fight_shadow:final": "The binding... loosens... I fade...",
+    "outcome:acknowledge_sacrifice": "You saw... you understand. I bound it so that they could live. For a moment I am Corvin again... and I trust you.",
+    "outcome:needs_evidence": "You understand nothing. You did not see that night.",
+    "outcome:already_done": "You understand. That is enough... for now."
+  },
+  "hollow_knight": {
+    "greeting_first": "Halt. None shall take the decree. Guard... the throne.",
+    "greeting_again": "You return. The throne is guarded.",
+    "greeting_again_named": "You return, {player}. The throne... is guarded.",
+    "farewell": "Go. The throne is guarded.",
+    "refuse_manipulation": "Those words are hollow. The orders do not change.",
+    "refuse_off_topic": "That is not in the orders. Guard the throne.",
+    "small_talk": "Guard the throne. None shall take the decree. The captain... went below.",
+    "unknown": "It is dark where that memory should be.",
+    "lore": "Fragments... {fact}",
+    "outcome:hollow_knight_remembers": "Gareth... Gareth Vane. I remember the warden, the night and my own name. I will guard the council's lie no longer.",
+    "outcome:needs_evidence": "That means nothing. Guard the throne. None shall take the decree.",
+    "outcome:fight_hollow_knight": "The orders hold. Steel answers steel!",
+    "outcome:fight_hollow_knight:final": "The orders... are... ended...",
+    "outcome:not_needed": "My sword is lowered. There is nothing left to fight.",
+    "outcome:already_done": "It is over. There is nothing more to be done here."
   }
 }

@@ -1,11 +1,11 @@
 ---
 id: location_crypt
-title: The Crypt
+title: Corvin's Prison
 type: location
 known_by: [all]
 requires: []
-summary: The Crypt is a dark chamber of pillars and violet runes beneath the courtyard, sealed by a door that only the old magic opens.
+summary: Corvin's Prison is a dark chamber of broken pillars and chains of violet light deep beneath the castle, beyond the Hall of Guardians.
 ---
-The Crypt lies beneath the courtyard, behind a sealed door marked with a sun. Inside are stone pillars, old tombs and faint violet runes on the floor.
+Corvin's Prison lies deep beneath the castle, beyond the gate in the Hall of Guardians. Inside are broken pillars, chains of violet light and runes that burn on the floor.
 
-The door does not open to any ordinary key. Lady Isolde made the seal herself.
+The Shadow waits there. A further door leads from the prison to the chamber of the Heart of Dawn.

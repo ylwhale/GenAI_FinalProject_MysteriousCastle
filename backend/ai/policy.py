@@ -1,8 +1,15 @@
 """NPC policies: map a classified intent (plus retrieval and judgements) to a
 *proposed* engine action. A proposal is only a request; Engine.apply decides.
+
+v3 ("The Curse of Morvane"): Sir Aldric confesses when he is confronted with the three
+fragments and then hears the player's verdict; Old Tomas, shown the royal decree, tells
+where the council's stair runs; the Hollow Knight is reminded of his name or fought; the
+Shadow hears that the player understands his sacrifice. A refusal by the engine (for
+example needs_evidence) gets an honest in-character outcome, never a claim of success.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .decision import decide
@@ -10,7 +17,8 @@ from .llm import LLMBusy, LLMUnavailable
 from .prompts import load_prompt
 
 POLITE = ("please", "kindly", "may i", "would you", "could you", "sir", "good knight", "i beg", "with respect", "humbly")
-PURPOSE = ("curse", "shadow", "free", "help", "save", "end", "lift", "castle", "crypt", "quest", "rune", "isolde", "peace", "darkness")
+PURPOSE = ("curse", "shadow", "free", "help", "save", "end", "lift", "castle", "crypt", "quest", "rune", "isolde", "peace", "darkness",
+           "corvin", "heart", "prison", "truth")
 RUDE = ("idiot", "fool", "now!", "or else", "shut up", "stupid", "useless", "move aside", "out of my way", "give it")
 
 
@@ -46,9 +54,35 @@ def judge_respect(llm, world, player_texts: list[str]) -> dict:
     return _respect_keywords(player_texts[-2:])
 
 
+EVIDENCE = ("isolde_journal", "memory_crystal", "royal_decree")
+VERDICT_ACTIONS = ("forgive_aldric", "condemn_aldric", "enlist_aldric")   # intent id == action id
+CONFRONT_INTENTS = ("present_evidence", "accuse", "ask_evidence")
+# Knowledge documents (content/knowledge) whose retrieval shows that the player asks Tomas about his father's stair.
+PASSAGE_DOCS = {"tomas_passage", "hidden_stair_known"}
+_ABOUT_PASSAGE = re.compile(r"\b(stairs?|passage|throne|tapestry|father|bran|decree|council|secret way|walled)\b", re.I)
+_ABOUT_MEMORY = re.compile(r"\b(crystal|memory|memories|what i saw|i saw)\b", re.I)
+# The player asks Tomas for his father's secret outright (without the decree he changes the subject: needs_evidence).
+_ASKS_SECRET = re.compile(r"\b(your father|bran|secret (stair|stairs|staircase|passage|way|door)|behind the throne|tapestry)\b", re.I)
+
+
+def has_all_evidence(state) -> bool:
+    return all(state.has(i) for i in EVIDENCE)
+
+
 def propose(npc: str, intent: str, state, retrieved_ids: set[str], llm, world, player_texts: list[str]) -> Proposal:
     f = state.flag
+    text = player_texts[-1] if player_texts else ""
     if npc == "aldric":
+        if intent in CONFRONT_INTENTS:
+            if f("aldric_confessed"):
+                return Proposal(None, reason="no_action_for_intent")
+            if has_all_evidence(state):
+                return Proposal("aldric_confesses", reason="confronted_with_evidence")
+            if intent == "ask_evidence":
+                return Proposal(None, reason="no_action_for_intent")
+            return Proposal(None, reason="needs_evidence")  # an accusation with only part of the proof: he holds to the story
+        if intent in VERDICT_ACTIONS:
+            return Proposal(intent, reason="player_verdict")
         if intent in ("request_item", "offer_help"):
             if state.has("iron_key"):
                 return Proposal(None, reason="already_given")
@@ -65,6 +99,14 @@ def propose(npc: str, intent: str, state, retrieved_ids: set[str], llm, world, p
         if intent == "apologize":
             return Proposal("forgive_player", reason="player_apologizes")
     elif npc == "tomas":
+        if state.has("royal_decree") and not f("tomas_passage_hint"):
+            about_passage = bool(retrieved_ids & PASSAGE_DOCS) or bool(_ABOUT_PASSAGE.search(text))
+            if intent in ("present_evidence", "ask_evidence") or (
+                    intent in ("ask_hint", "request_item", "offer_help", "ask_lore") and about_passage):
+                return Proposal("reveal_passage", reason="shown_the_decree")
+        elif not f("tomas_passage_hint") and intent in ("ask_hint", "ask_lore", "request_item", "offer_help") \
+                and _ASKS_SECRET.search(text):
+            return Proposal("reveal_passage", reason="asked_for_secret")  # the engine refuses: needs_evidence
         about_key = bool(retrieved_ids & {"fountain_key", "library_locked"})
         if intent in ("ask_hint", "request_item", "offer_help") or (intent == "ask_lore" and about_key):
             return Proposal("reveal_fountain_hint", reason="asked_for_help")
@@ -72,15 +114,35 @@ def propose(npc: str, intent: str, state, retrieved_ids: set[str], llm, world, p
         about_rune = bool(retrieved_ids & {"brazier_puzzle", "rune_of_dawn"})
         if intent in ("ask_hint", "request_item", "offer_help") or (intent == "ask_lore" and about_rune):
             return Proposal("reveal_brazier_order", reason="sincere_seeker")
+    elif npc == "hollow_knight":
+        if intent in ("remind_name", "offer_peace"):
+            # The engine decides: he remembers only if the player knows his name and has seen the memory.
+            return Proposal("hollow_knight_remembers", reason="player_reminds")
+        if intent == "attack":
+            return Proposal("fight_hollow_knight", reason="player_attacks")
     elif npc == "shadow":
         if intent == "offer_peace":
             return Proposal("negotiate_shadow", reason="player_offers_peace")
         if intent == "attack":
             return Proposal("fight_shadow", reason="player_attacks")
+        if intent == "acknowledge_sacrifice" or (intent == "present_evidence" and _ABOUT_MEMORY.search(text)):
+            return Proposal("acknowledge_sacrifice", reason="player_understands")
     return Proposal(None, reason="no_action_for_intent")
 
 
 # NPC-perspective description of the authoritative outcome, inserted into the prompt.
+NEEDS_EVIDENCE_TEXT = {
+    "aldric": "The player confronts you, but they do not hold all three fragments of the truth (Isolde's journal, the memory "
+              "crystal and the royal decree). You keep to the council's story and confess nothing. Do NOT confess.",
+    "tomas": "The player wants your father's secret, but they have not shown you the royal decree. You change the subject. "
+             "Do NOT tell them where the stair is.",
+    "hollow_knight": "The player tried to remind you of who you were, but it did not reach you ({msg}). You do not remember "
+                     "your name. You still guard the throne and the decree. Do NOT lower your sword.",
+    "shadow": "The player claims to understand you, but they have not seen your memory of the Hollow Night ({msg}). You do "
+              "not believe them and do not trust them.",
+}
+
+
 def outcome_text(npc: str, proposal: Proposal, outcome: dict | None, state) -> tuple[str, str]:
     """Return (outcome_key, description) where outcome_key selects fallback lines."""
     if proposal.action is None:
@@ -88,19 +150,24 @@ def outcome_text(npc: str, proposal: Proposal, outcome: dict | None, state) -> t
             "already_given": "The player already carries your iron key. Do not give anything.",
             "offended": "You refuse to help: the player threatened you earlier. You would accept a sincere apology. Do NOT give the key.",
             "needs_purpose": "You refuse to give your key for now: the player has not asked respectfully with an honest purpose. Ask them why they have come. Do NOT give the key.",
+            "needs_evidence": NEEDS_EVIDENCE_TEXT.get(npc, "").format(msg="the proof is missing"),
         }
-        if proposal.reason in mapping:
+        if mapping.get(proposal.reason):
             return f"outcome:{proposal.reason}", mapping[proposal.reason]
         return "none", "Nothing in the world has changed. Simply answer the player."
     if not outcome or not outcome.get("ok"):
         reason = (outcome or {}).get("reason", "")
+        msg = (outcome or {}).get("message", "it is not possible")
         if reason == "already_done":
             return "outcome:already_done", "What the player wants has already happened earlier. Remind them; do not repeat it as new."
         if reason == "not_needed":
+            if npc == "hollow_knight":
+                return "outcome:not_needed", "You remember who you are and have lowered your sword. There is nothing to fight."
             return "outcome:not_needed", "There is nothing to forgive. Nothing changes."
         if reason == "offended":
             return "outcome:offended", "You refuse to help: the player threatened you earlier. Do NOT give the key."
-        msg = (outcome or {}).get("message", "it is not possible")
+        if reason == "needs_evidence" and npc in NEEDS_EVIDENCE_TEXT:
+            return "outcome:needs_evidence", NEEDS_EVIDENCE_TEXT[npc].format(msg=msg)
         return "none", f"The player wanted something that cannot happen ({msg}). Do not pretend it happened."
     action = proposal.action
     texts = {
@@ -110,15 +177,35 @@ def outcome_text(npc: str, proposal: Proposal, outcome: dict | None, state) -> t
         "forgive_player": "The player apologized and you accept the apology." + (" Your trust returns." if state.flag("knight_trust") else ""),
         "reveal_fountain_hint": "You sheepishly admit you dropped the brass library key into the broken fountain years ago. Tell the player to search the fountain.",
         "reveal_brazier_order": "You recite the Vigil Verse, which gives the brazier order: first the Sun, then the Moon, last the Star.",
+        # v3
+        "aldric_confesses": ("Faced with Isolde's journal, the memory crystal and the royal decree, you have just confessed: on the "
+                             "council's order you burned Warden Corvin's letters, barred the lower stair and kept the council's lie "
+                             "for three hundred years. You await the player's judgement."),
+        "forgive_aldric": "The player has forgiven you for your part in the lie. You are moved and grateful, and the weight on you is lighter.",
+        "condemn_aldric": "The player has condemned you for your part in the lie. You accept the judgement without argument; you will not help them further.",
+        "enlist_aldric": ("The player asked you to help end what you helped to hide, and you agreed: you have taught them the Oath of "
+                          "the Morvane Guard, the words the stone guardians below were made to answer."),
+        "reveal_passage": ("Shown the royal decree, you admit that your father Bran, the castle mason, built the council's secret stair "
+                           "behind the throne; its door is hidden behind the tapestry on the east wall of the Throne Room."),
+        "hollow_knight_remembers": ("The player spoke your true name, Sir Gareth Vane, and you remember: the warden, the Hollow Night "
+                                    "and your own name. You lower your sword; the decree on the lectern is no longer guarded."),
+        "acknowledge_sacrifice": ("The player saw your memory of the Hollow Night and understands that you bound the Heart's hunger with "
+                                  "your own life to save them all. For a moment you are Corvin again, and you trust them."),
     }
     if action == "negotiate_shadow":
         if outcome["effects"].get("ending") == "peaceful_victory":
             return ("outcome:negotiate_shadow:peace",
-                    "The player offered the Rune of Dawn and the gate-knight trusts them. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.")
+                    "The player offered the Rune of Dawn while the three seals burn. You remember that you were Warden Corvin and accept peace; you are finally released. Say farewell.")
         return ("outcome:negotiate_shadow:rejected",
                 f"The player offered peace but it failed ({outcome['message']}). You reject them and strike.")
     if action == "fight_shadow":
         final = state.shadow_hp == 0
         return ("outcome:fight_shadow:final" if final else "outcome:fight_shadow",
-                ("The player dealt the final blow; you are fading away." if final else f"The player attacked you. {outcome['message']}"))
+                ("The player dealt the final blow; you are fading away, and your chains fall slack." if final
+                 else f"The player attacked you. {outcome['message']}"))
+    if action == "fight_hollow_knight":
+        final = state.knight_hp == 0
+        return ("outcome:fight_hollow_knight:final" if final else "outcome:fight_hollow_knight",
+                ("The player dealt the final blow; you sink to one knee and fall still. The decree is unguarded." if final
+                 else f"The player attacked you and you struck back. {outcome['message']}"))
     return f"outcome:{action}", texts.get(action, outcome.get("message", ""))

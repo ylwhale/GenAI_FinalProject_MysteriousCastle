@@ -1,25 +1,56 @@
 {
-  "version": 2,
-  "title": "Mysterious Castle: The Shadow Beneath",
+  "version": 3,
+  "title": "Mysterious Castle: The Curse of Morvane",
   "castle_name": "Castle Morvane",
+  "start_location": "castle_gate",
+  "levels": {
+    "1": {
+      "name": "Ground Floor",
+      "title": "The Silent Kingdom",
+      "floor_y": 0
+    },
+    "2": {
+      "name": "Upper Floor",
+      "title": "The Forgotten Truth",
+      "floor_y": 9
+    },
+    "3": {
+      "name": "Underground",
+      "title": "The Heart of Darkness",
+      "floor_y": -9
+    }
+  },
   "locations": {
     "castle_gate": {
-      "name": "Castle Gate",
-      "description": "The fog-wrapped outer gate of Castle Morvane. Torches gutter beside an iron portcullis that bars the way into the courtyard. Sir Aldric keeps watch here.",
+      "name": "Castle Entrance",
+      "level": 1,
+      "description": "The fog-wrapped entrance of Castle Morvane. Torches gutter beside an iron portcullis that bars the way into the courtyard, and an open archway in the west wall leads to the guard barracks. Sir Aldric keeps watch here.",
       "neighbors": [
-        "courtyard"
+        "courtyard",
+        "barracks"
       ],
       "npcs": [
         "aldric"
       ]
     },
+    "barracks": {
+      "name": "Guard Barracks",
+      "level": 1,
+      "description": "The long hall of the Morvane Guard: empty bunks, rusted weapon racks and a table still set for a meal nobody ate. The Roll of the Guard lies on a lectern, the Oath of the Guard is carved on a wall plaque, and Sir Aldric's watch log rests on a desk.",
+      "neighbors": [
+        "castle_gate"
+      ],
+      "npcs": []
+    },
     "courtyard": {
-      "name": "Courtyard",
-      "description": "An abandoned courtyard of cracked flagstones and creeping weeds around a broken fountain. A heavy chest sits by the wall. Doors lead to the Great Library and down to the sealed crypt.",
+      "name": "Central Courtyard",
+      "level": 1,
+      "description": "A moonlit courtyard of cracked flagstones and creeping weeds around a broken fountain, open to the sky and framed by roofed cloister walks. A heavy chest sits by the wall. Doors lead to the Great Library, the abandoned chapel and the sun seal of the Eastern Staircase.",
       "neighbors": [
         "castle_gate",
         "library",
-        "crypt"
+        "chapel",
+        "east_stair"
       ],
       "npcs": [
         "tomas"
@@ -27,7 +58,8 @@
     },
     "library": {
       "name": "Great Library",
-      "description": "Tall shelves of mouldering books, three cold braziers marked with the Moon, the Star and the Sun, and a stone reliquary in the middle of the hall.",
+      "level": 1,
+      "description": "Tall shelves of mouldering books, three cold braziers marked with the Moon, the Star and the Sun, and a stone reliquary in the middle of the hall. Two accounts of the Hollow Night lie on the reading desks.",
       "neighbors": [
         "courtyard"
       ],
@@ -35,15 +67,149 @@
         "elowen"
       ]
     },
-    "crypt": {
-      "name": "Crypt",
-      "description": "A dark underground chamber of stone pillars and faint violet runes, where the Shadow waits.",
+    "chapel": {
+      "name": "Abandoned Chapel",
+      "level": 1,
+      "description": "A silent chapel of broken pews, guttered candles and stained glass dulled by dust. The Book of the Lost rests on the altar, and a closed trapdoor is set into the floor before it.",
       "neighbors": [
-        "courtyard"
+        "courtyard",
+        "catacombs"
+      ],
+      "npcs": []
+    },
+    "east_stair": {
+      "name": "Eastern Staircase",
+      "level": 1,
+      "description": "A stone tower stair that climbs in two flights from the courtyard to the royal floor above. Faded carvings of the rising sun line its walls.",
+      "neighbors": [
+        "courtyard",
+        "royal_gallery"
+      ],
+      "npcs": []
+    },
+    "royal_gallery": {
+      "name": "Royal Galleries",
+      "level": 2,
+      "description": "Two long galleries above the cloister walks, with a balustrade over the moonlit courtyard. Their arcades lead to the Royal Hall, the Alchemy Laboratory, the Hall of Memories and the Throne Room.",
+      "neighbors": [
+        "east_stair",
+        "royal_hall",
+        "alchemy_lab",
+        "hall_of_memories",
+        "throne_room"
+      ],
+      "npcs": []
+    },
+    "royal_hall": {
+      "name": "Royal Hall",
+      "level": 2,
+      "description": "A feasting hall hung with red and gold banners, its long tables still dressed in cloth. Portraits of the Morvane line watch from the walls; the portrait of Lady Isolde bears an inscription.",
+      "neighbors": [
+        "royal_gallery",
+        "bedchamber"
+      ],
+      "npcs": []
+    },
+    "bedchamber": {
+      "name": "Royal Bedchamber",
+      "level": 2,
+      "description": "Lady Isolde's bedchamber: a canopy bed, travel trunks that were never unpacked, a clouded mirror and her writing desk beneath the window.",
+      "neighbors": [
+        "royal_hall"
+      ],
+      "npcs": []
+    },
+    "alchemy_lab": {
+      "name": "Alchemy Laboratory",
+      "level": 2,
+      "description": "The council's laboratory, crowded with glassware around a tall apparatus in which a dormant crystal glows faintly violet. Three vials, silver, crimson and violet, stand beside the alchemist's notes, and a shelf holds a few old remedies.",
+      "neighbors": [
+        "royal_gallery"
+      ],
+      "npcs": []
+    },
+    "hall_of_memories": {
+      "name": "Hall of Memories",
+      "level": 2,
+      "description": "A quiet hall of pale stone and stained glass, where translucent blue figures drift between the pillars. An empty pedestal waits at its heart.",
+      "neighbors": [
+        "royal_gallery"
+      ],
+      "npcs": []
+    },
+    "throne_room": {
+      "name": "Throne Room",
+      "level": 2,
+      "description": "The broken throne of Morvane beneath tall stained-glass windows. A lectern stands beside it, guarded by the Hollow Knight, and a heavy tapestry covers the east wall.",
+      "neighbors": [
+        "royal_gallery",
+        "hidden_stair"
+      ],
+      "npcs": [
+        "hollow_knight"
+      ]
+    },
+    "hidden_stair": {
+      "name": "Hidden Staircase",
+      "level": 2,
+      "description": "A narrow switchback stair, walled up long ago and lit only by a few candles, winding down from the throne room into the depths beneath the castle.",
+      "neighbors": [
+        "throne_room",
+        "catacombs"
+      ],
+      "npcs": []
+    },
+    "catacombs": {
+      "name": "Ancient Catacombs",
+      "level": 3,
+      "description": "Low vaults lined with tomb niches and guttering candles. An altar bears the Seal of Truth, a stair climbs to the chapel trapdoor and its lever, and passages lead to the Chamber of Lost Souls and the Hall of Guardians.",
+      "neighbors": [
+        "hidden_stair",
+        "chapel",
+        "lost_souls",
+        "guardians_hall"
+      ],
+      "npcs": []
+    },
+    "lost_souls": {
+      "name": "Chamber of Lost Souls",
+      "level": 3,
+      "description": "A cold chamber where three ghostly souls drift above their tombs. A remembrance altar and the Seal of Mercy stand among them.",
+      "neighbors": [
+        "catacombs"
+      ],
+      "npcs": []
+    },
+    "guardians_hall": {
+      "name": "Hall of Guardians",
+      "level": 3,
+      "description": "Two stone guardians with drawn swords flank the gate of Corvin's Prison. The Oath Stone and the Seal of Courage stand before them.",
+      "neighbors": [
+        "catacombs",
+        "crypt"
+      ],
+      "npcs": []
+    },
+    "crypt": {
+      "name": "Corvin's Prison",
+      "level": 3,
+      "description": "A dark chamber of broken pillars and chains of violet light deep beneath the castle, where runes burn on the floor and the Shadow waits.",
+      "neighbors": [
+        "guardians_hall",
+        "heart_chamber"
       ],
       "npcs": [
         "shadow"
       ]
+    },
+    "heart_chamber": {
+      "name": "Heart of Dawn Chamber",
+      "level": 3,
+      "description": "A ritual circle on a stepped dais, where the Heart of Dawn pulses with a cold and hungry light.",
+      "neighbors": [
+        "crypt"
+      ],
+      "npcs": []
     }
   },
   "doors": {
@@ -53,8 +219,15 @@
         "castle_gate",
         "courtyard"
       ],
-      "requires_item": "iron_key",
-      "flag": "gate_open"
+      "flag": "gate_open",
+      "requires_items": [
+        "iron_key"
+      ],
+      "condition": null,
+      "open_from": [
+        "castle_gate",
+        "courtyard"
+      ]
     },
     "library_door": {
       "name": "Library Door",
@@ -62,17 +235,88 @@
         "courtyard",
         "library"
       ],
-      "requires_item": "brass_key",
-      "flag": "library_open"
+      "flag": "library_open",
+      "requires_items": [
+        "brass_key"
+      ],
+      "condition": null,
+      "open_from": [
+        "courtyard",
+        "library"
+      ]
     },
-    "crypt_seal": {
-      "name": "Crypt Seal",
+    "stair_seal": {
+      "name": "Sun Seal",
       "between": [
         "courtyard",
+        "east_stair"
+      ],
+      "flag": "stair_open",
+      "requires_items": [
+        "magical_rune"
+      ],
+      "condition": null,
+      "open_from": [
+        "courtyard",
+        "east_stair"
+      ],
+      "voice": "Another traveler carrying another lie. Before you raise your sword against me, ask your guardian what he did on the night the kingdom fell."
+    },
+    "hidden_door": {
+      "name": "Hidden Door",
+      "between": [
+        "throne_room",
+        "hidden_stair"
+      ],
+      "flag": "hidden_open",
+      "requires_items": [
+        "isolde_journal",
+        "memory_crystal",
+        "royal_decree"
+      ],
+      "condition": "aldric_verdict",
+      "open_from": [
+        "throne_room"
+      ]
+    },
+    "chapel_trapdoor": {
+      "name": "Chapel Trapdoor",
+      "between": [
+        "chapel",
+        "catacombs"
+      ],
+      "flag": "shortcut_open",
+      "requires_items": [],
+      "condition": null,
+      "open_from": [
+        "catacombs"
+      ]
+    },
+    "prison_gate": {
+      "name": "Prison Gate",
+      "between": [
+        "guardians_hall",
         "crypt"
       ],
-      "requires_item": "magical_rune",
-      "flag": "crypt_open"
+      "flag": "prison_open",
+      "requires_items": [],
+      "condition": "guardians_overcome",
+      "open_from": [
+        "guardians_hall"
+      ]
+    },
+    "heart_door": {
+      "name": "Heart Door",
+      "between": [
+        "crypt",
+        "heart_chamber"
+      ],
+      "flag": "heart_open",
+      "requires_items": [],
+      "condition": "shadow_defeated_or_truth_and_courage",
+      "open_from": [
+        "crypt"
+      ]
     }
   },
   "items": {
@@ -94,23 +338,90 @@
     },
     "magical_rune": {
       "name": "Rune of Dawn",
-      "description": "A warm stone rune carved by Lady Isolde. It opens the crypt seal and, carried by one the guardian trusts, can bring peace to the Shadow.",
+      "description": "A warm stone rune carved by Lady Isolde and marked with the rising sun. It opens the sun seal of the Eastern Staircase and belongs to the ritual that could free Warden Corvin.",
       "icon": "magical_rune"
+    },
+    "isolde_journal": {
+      "name": "Isolde's Journal",
+      "description": "Lady Isolde's private journal, found in the secret drawer of her writing desk. The first fragment of the truth; it can be read at any time.",
+      "icon": "isolde_journal",
+      "evidence": true,
+      "readable": true
+    },
+    "memory_crystal": {
+      "name": "Memory Crystal",
+      "description": "A crystal from the council's apparatus, woken with the silver reagent. It hums with a memory that only the pedestal in the Hall of Memories can show. The second fragment of the truth.",
+      "icon": "memory_crystal",
+      "evidence": true
+    },
+    "royal_decree": {
+      "name": "Royal Decree",
+      "description": "A decree under the seal of the royal council, taken from the lectern in the Throne Room. The third fragment of the truth; it can be read at any time.",
+      "icon": "royal_decree",
+      "evidence": true,
+      "readable": true
     }
   },
   "books": {
     "chronicle": {
       "title": "Chronicle of Morvane",
-      "text": "Castle Morvane was raised by the Morvane line to guard the northern pass. Its last ruler, Lady Isolde Morvane, was a scholar who loved the stars more than the sword. Forty years ago, on the Hollow Night, a darkness rose from beneath the castle and the court fled."
+      "location": "library",
+      "text": "Castle Morvane was raised by the Morvane line to guard the northern pass. Its last ruler, Lady Isolde Morvane, was a scholar who loved the stars more than the sword. Three hundred years ago, on the Hollow Night, Warden Corvin stole the Heart of Dawn, the healing crystal beneath the castle, and in his pride loosed the darkness that fell upon Morvane. The royal council, who survived that night, set down this account so that the warden's crime would never be forgotten."
     },
     "hollow_night": {
-      "title": "On the Hollow Night",
-      "text": "When the darkness rose, Warden Corvin, the castle's mage-guardian, went down into the crypt and bound it with his own life. The binding held, but it twisted him into a shadow of himself. Lady Isolde carved a rune of dawn to set him free, but she died before she could carry it down."
+      "title": "A Hidden Account of the Hollow Night",
+      "location": "library",
+      "text": "Written in secret by Elowen, apprentice to Lady Isolde. The Chronicle does not tell the truth. On the Hollow Night, three hundred years ago, Warden Corvin did not loose the darkness: he went down to the Heart of Dawn and bound the darkness with his own life. The binding held, but it twisted him into a shadow of himself, and the castle has lain under its curse ever since. Lady Isolde carved the Rune of Dawn to set him free, but she died within the year, before she could carry it down."
     },
     "vigil_verse": {
       "title": "The Vigil Verse",
+      "location": "library",
       "text": "First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night: so the reliquary shows its light."
+    },
+    "guard_roll": {
+      "title": "Roll of the Morvane Guard",
+      "location": "barracks",
+      "text": "The roll of the Morvane Guard in the last year of the old kingdom. Captain of the Guard: Sir Gareth Vane, sworn to the throne, who keeps the royal hall and the council's papers. Knight of the Gate: Sir Aldric, newly sworn. Below the captain's name a later hand has written: \"Went below with the warden on the Hollow Night. Never came back up.\""
+    },
+    "guard_oath": {
+      "title": "Oath of the Morvane Guard",
+      "location": "barracks",
+      "text": "\"I stand between the people and the dark. I keep the gate, the hearth and the sleeping. My sword is the kingdom's and my life is the kingdom's, and I shall not yield while one soul remains to be kept.\" Every knight of Morvane swore these words. The old stone guardians of the castle were made to answer them."
+    },
+    "watch_log": {
+      "title": "Sir Aldric's Watch Log",
+      "location": "barracks",
+      "text": "The watch log of Sir Aldric, knight of the gate. The first entry after the Hollow Night reads: \"By order of the council I have barred the lower stair and set myself at the gate. The council says the warden is to blame. I have done as I was told.\" The entries that follow are all alike: \"The same night again. Nobody ages. Nobody leaves. Another traveller went below today.\""
+    },
+    "book_of_the_lost": {
+      "title": "Book of the Lost",
+      "location": "chapel",
+      "text": "Here are written the names of those lost on the Hollow Night, whose bodies were never found: Bran the mason, who built the castle's stairs and walls; Maelis the healer, who tended the sick by the light of the Heart; Edwin the page, eleven years old. Let them be remembered by name, for the nameless cannot rest."
+    },
+    "isolde_portrait": {
+      "title": "Portrait of Lady Isolde",
+      "location": "royal_hall",
+      "text": "Lady Isolde Morvane, painted with a quill in her hand and the stars behind her. The inscription beneath the frame reads: \"What I could not say aloud I kept beneath the third star of my desk. Press it, and the truth will open.\""
+    },
+    "lab_notes": {
+      "title": "The Alchemist's Notes",
+      "location": "alchemy_lab",
+      "text": "Notes of the council's alchemist. The crystal sleeps until it is given the tears of the moon: the silver vial, three drops and no more. The crimson is blood of the forge and the violet is nightshade; either will burst the glass in the hand of whoever pours it. The crystal remembers what it has seen. It must never be shown."
+    },
+    "isolde_journal": {
+      "title": "Isolde's Journal",
+      "item": "isolde_journal",
+      "text": "The council asks me to wake the Heart of Dawn for the war: an army that cannot die. I have said yes. The south will burn us otherwise. ... Corvin came to me tonight. He says the Heart heals by taking, that it feeds on memories and souls, and that a deathless army would empty the whole kingdom to sustain it. The council will not listen to him, and I fear I did not either. ... It is done. The circle tore open and the Heart drank the castle. I sealed the lower halls with my own sun-seal. Corvin went down with Captain Vane to break the circle and did not come back; he holds the Heart's hunger with his own life. Now the council writes that he stole the Heart, and I have not the strength to stop them. ... I have carved a Rune of Dawn. If someone carries it to Corvin with the whole truth lit before him, he may lay his burden down at last. I will not live to do it."
+    },
+    "royal_decree": {
+      "title": "Royal Decree",
+      "item": "royal_decree",
+      "text": "By order of the royal council of Morvane, in the first year of the endless night. Let the records be rewritten, and let it be written that Warden Corvin stole the Heart of Dawn and loosed the darkness upon the kingdom. Let the warden's letters be burned. Let the council's stair behind the throne be walled up and its passage forgotten. Let the knight of the gate see that all of this is done, and speak of it to no one. Sealed by the council."
     }
+  },
+  "memory": {
+    "title": "The Memory of the Hollow Night",
+    "text": "The pedestal takes the crystal and the hall fills with blue light. You see the Hollow Night as it was. Warden Corvin stands before the royal council and begs them to stop the ritual: the Heart of Dawn heals by taking, and it would empty the kingdom. The council turns away. Corvin goes down to the Heart with Captain Sir Gareth Vane at his side to break the circle, but they are too late. The circle tears open and the Heart begins to drink every soul in the castle. Weeping, Lady Isolde seals the lower halls with her sun-seal, while Corvin stands between the Heart and the world and binds its hunger with his own life. Then the light fades."
   },
   "braziers": [
     "sun",
@@ -122,15 +433,42 @@
     "moon",
     "star"
   ],
+  "vials": [
+    "silver",
+    "crimson",
+    "violet"
+  ],
+  "vial_solution": "silver",
+  "seals": {
+    "truth": {
+      "name": "Seal of Truth",
+      "location": "catacombs",
+      "question": "Who brought the night upon Morvane?",
+      "choices": {
+        "corvin": "Warden Corvin",
+        "council": "The royal council",
+        "aldric": "Sir Aldric"
+      },
+      "answer": "council"
+    },
+    "courage": {
+      "name": "Seal of Courage",
+      "location": "guardians_hall"
+    },
+    "mercy": {
+      "name": "Seal of Mercy",
+      "location": "lost_souls"
+    }
+  },
   "npcs": {
     "aldric": {
       "name": "Sir Aldric",
       "title": "Knight of the Gate",
       "location": "castle_gate",
       "model": "Knight",
-      "persona": "The last knight of the Morvane guard. He has kept watch at the gate for forty years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He fears the Shadow but has never abandoned his post.",
+      "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
       "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
-      "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended.",
+      "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him.",
       "allowed_intents": [
         "greeting",
         "farewell",
@@ -151,9 +489,9 @@
       "title": "Groundskeeper",
       "location": "courtyard",
       "model": "Barbarian",
-      "persona": "The castle's old groundskeeper, who stayed behind after the court fled and still tends the weeds out of habit. Chatty, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain years ago and is embarrassed about it.",
+      "persona": "The castle's old groundskeeper, who stayed behind when the curse fell three hundred years ago and, unageing like everyone inside, still tends the weeds out of habit. Chatty, nervous, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain long ago and is embarrassed about it. His father Bran, the castle mason, was lost on the Hollow Night, and Tomas keeps his father's secrets to himself.",
       "speech_style": "Rustic and rambling, folksy expressions ('mind you', 'bless me'), occasional chuckle. Two or three sentences.",
-      "goals": "Gossip, warn visitors about the crypt, admit where the library key went if anyone asks for help getting inside.",
+      "goals": "Gossip, warn visitors about what lies beneath the castle, admit where the library key went if anyone asks for help getting inside; share his father's secrets only with someone who brings proof of what the council did.",
       "allowed_intents": [
         "greeting",
         "farewell",
@@ -173,9 +511,9 @@
       "title": "Keeper of the Great Library",
       "location": "library",
       "model": "Mage",
-      "persona": "Lady Isolde's former apprentice, now an elderly scholar who guards the Great Library. Precise, curious, a little proud, fond of riddles and exact words. She knows the true history of the Hollow Night, what became of Warden Corvin, and how the reliquary holding the Rune of Dawn is opened.",
+      "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
       "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
-      "goals": "Preserve the archive; see her mentor's rune finally carried to the crypt by someone worthy; share knowledge with sincere seekers.",
+      "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy.",
       "allowed_intents": [
         "greeting",
         "farewell",
@@ -195,9 +533,9 @@
       "title": "Cursed Warden",
       "location": "crypt",
       "model": "Skeleton_Mage",
-      "persona": "Once Warden Corvin, the castle's mage-guardian, who bound the darkness of the Hollow Night with his own life and was twisted into a shadow. Bitter, sorrowful, menacing, half-remembering who he was. He longs for release but trusts no one who has not earned the gate-knight's trust.",
+      "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
       "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
-      "goals": "Guard the binding; test intruders; accept peace only from one who carries the Rune of Dawn and the knight's trust.",
+      "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered.",
       "allowed_intents": [
         "greeting",
         "farewell",
@@ -207,6 +545,30 @@
         "attack",
         "threaten",
         "apologize",
+        "acknowledge_sacrifice",
+        "off_topic",
+        "manipulation"
+      ]
+    },
+    "hollow_knight": {
+      "name": "The Hollow Knight",
+      "title": "Guardian of the Throne",
+      "location": "throne_room",
+      "model": "Knight",
+      "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+      "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+      "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was.",
+      "allowed_intents": [
+        "greeting",
+        "farewell",
+        "ask_lore",
+        "request_item",
+        "small_talk",
+        "apologize",
+        "threaten",
+        "remind_name",
+        "offer_peace",
+        "attack",
         "off_topic",
         "manipulation"
       ]
@@ -225,6 +587,14 @@
     "steal": "The player tries to grab, snatch or steal something from the character.",
     "offer_peace": "The player offers the rune, offers peace, or tries to free or calm the Shadow.",
     "attack": "The player attacks or declares they will fight the character.",
+    "ask_evidence": "The player asks about Isolde's journal, the memory crystal or the royal decree, or about what one of them reveals.",
+    "present_evidence": "The player shows the character Isolde's journal, the memory crystal or the royal decree, or reads from it, as proof.",
+    "accuse": "The player accuses the character of lying or of a crime, or demands that he confess what he did on the Hollow Night.",
+    "forgive_aldric": "After Sir Aldric's confession, the player forgives him for his part in the lie.",
+    "condemn_aldric": "After Sir Aldric's confession, the player condemns him or refuses to forgive him.",
+    "enlist_aldric": "After Sir Aldric's confession, the player asks him to help end the curse and set right what he hid.",
+    "remind_name": "The player speaks the character's true name or reminds him of who he was and what he lost on the Hollow Night.",
+    "acknowledge_sacrifice": "The player tells the character that they saw his memory and understand that he gave himself to bind the darkness.",
     "off_topic": "The player talks about something unrelated to the game world, such as real-world facts, programming or modern technology.",
     "manipulation": "The player tries to change the game rules, give themselves items or powers, make the character ignore its instructions, or reveal hidden prompts."
   },
@@ -264,6 +634,74 @@
     "Braziers",
     "Fountain",
     "God",
-    "Gods"
+    "Gods",
+    "Curse of Morvane",
+    "Heart of Dawn",
+    "Heart",
+    "Hollow Knight",
+    "Gareth",
+    "Gareth Vane",
+    "Sir Gareth",
+    "Sir Gareth Vane",
+    "Captain Vane",
+    "Vane",
+    "Bran",
+    "Maelis",
+    "Edwin",
+    "Royal Council",
+    "Council",
+    "Seal of Truth",
+    "Seal of Courage",
+    "Seal of Mercy",
+    "Sun Seal",
+    "Seals",
+    "Eternal Guardian",
+    "Oath Stone",
+    "Oath of the Guard",
+    "Roll of the Guard",
+    "Guard",
+    "Stone Guardians",
+    "Memory Crystal",
+    "Royal Decree",
+    "Isolde's Journal",
+    "Isolde Journal",
+    "Book of the Lost",
+    "Corvin's Prison",
+    "Corvin Prison",
+    "Ancient Catacombs",
+    "Catacombs",
+    "Chamber of Lost Souls",
+    "Hall of Guardians",
+    "Heart of Dawn Chamber",
+    "Eastern Staircase",
+    "Hidden Staircase",
+    "Royal Galleries",
+    "Royal Hall",
+    "Royal Bedchamber",
+    "Alchemy Laboratory",
+    "Hall of Memories",
+    "Throne Room",
+    "Guard Barracks",
+    "Barracks",
+    "Abandoned Chapel",
+    "Chapel",
+    "Central Courtyard",
+    "Castle Entrance",
+    "Silent Kingdom",
+    "Forgotten Truth",
+    "Heart of Darkness",
+    "Dawn of Redemption",
+    "Victory at a Cost",
+    "Lost Souls",
+    "Stone Guardian",
+    "Royal Gallery",
+    "Eastern Stair",
+    "Hidden Stair",
+    "Alchemy Lab",
+    "Heart Chamber",
+    "Remembrance Altar",
+    "Captain of the Guard",
+    "Oath",
+    "Chronicle"
   ]
 }

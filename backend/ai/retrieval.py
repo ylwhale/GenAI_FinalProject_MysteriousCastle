@@ -3,8 +3,13 @@
 Character knowledge and quest progression are enforced *before* ranking:
 a chunk is a candidate only if its document is known by the speaking NPC
 (`known_by` contains the NPC or `all`) and every flag in `requires` is set.
+v3 adds three optional front-matter keys: `requires_items` (items the player
+must hold, e.g. the evidence fragments), `requires_any` (at least one of these
+flags) and `forbids` (any of these flags hides the document).
 The leak validator uses the inverse set (documents NOT visible) to detect
-secrets in generated text.
+secrets in generated text; a pattern shared with a visible document is a secret
+the NPC already knows, so it is not hidden (the same fact may be gated
+differently for different characters).
 """
 from __future__ import annotations
 
@@ -49,6 +54,9 @@ class Doc:
     secret_patterns: list[str]
     summary: str
     paragraphs: list[str]
+    requires_items: list[str] = field(default_factory=list)
+    requires_any: list[str] = field(default_factory=list)
+    forbids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -69,14 +77,18 @@ def parse_doc(path: Path) -> Doc:
     meta = yaml.safe_load(front)
     paragraphs = [p.strip().replace("\n", " ") for p in body.strip().split("\n\n") if p.strip()]
     return Doc(meta["id"], meta["title"], meta.get("type", "lore"), list(meta.get("known_by", [])),
-               list(meta.get("requires", [])), list(meta.get("secret_patterns", [])), meta.get("summary", ""), paragraphs)
+               list(meta.get("requires", [])), list(meta.get("secret_patterns", [])), meta.get("summary", ""), paragraphs,
+               list(meta.get("requires_items") or []), list(meta.get("requires_any") or []), list(meta.get("forbids") or []))
 
 
 def is_visible(doc: Doc, npc: str, state) -> bool:
     known = "all" in doc.known_by or npc in doc.known_by
     if npc == "narrator":
         known = True  # the narrator may use every document
-    return known and all(state.flag(req) for req in doc.requires)
+    return (known and all(state.flag(req) for req in doc.requires)
+            and all(state.has(item) for item in doc.requires_items)
+            and (not doc.requires_any or any(state.flag(f) for f in doc.requires_any))
+            and not any(state.flag(f) for f in doc.forbids))
 
 
 class Retriever:
@@ -128,8 +140,10 @@ class Retriever:
 
     def hidden_secret_patterns(self, npc: str, state) -> list[tuple[str, str]]:
         """(doc_id, regex) for secrets the NPC must not reveal right now."""
-        visible = {d.id for d in self.visible_docs(npc, state)}
-        return [(d.id, p) for d in self.docs if d.id not in visible for p in d.secret_patterns]
+        visible = self.visible_docs(npc, state)
+        ids = {d.id for d in visible}
+        known = {p for d in visible for p in d.secret_patterns}  # the same secret, gated differently for this NPC
+        return [(d.id, p) for d in self.docs if d.id not in ids for p in d.secret_patterns if p not in known]
 
 
 @lru_cache(maxsize=2)

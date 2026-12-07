@@ -70,3 +70,55 @@ def keyword_intent(text):
         if needle in t:
             return intent
     return "small_talk"
+
+
+def story_intent(text):
+    """keyword_intent for the v3 story: the game's own keyword classifier over every intent (the first match wins,
+    so the FakeLLM picks the same option the model-less fallback would; an option not offered falls to the first)."""
+    from backend.ai.classify import KEYWORDS
+    for intent, rx in KEYWORDS:
+        if rx.search(text):
+            return intent
+    return "small_talk"
+
+
+# What the player says to make each NPC action happen through the dialogue graph (v3 routes, tests/conftest.py).
+# Every line is classified by the keyword fallback alone (use_llm=False), so the quest is completable without a model.
+UTTERANCES = {
+    "give_iron_key": "Please, good knight, I have come to lift the curse. May I have the key?",
+    "reveal_fountain_hint": "How do I get into the library?",
+    "reveal_brazier_order": "How do I open the reliquary?",
+    "hollow_knight_remembers": "Your name is Gareth Vane. Remember who you were.",
+    "fight_hollow_knight": "I attack you!",
+    "reveal_passage": "Look at this royal decree, Tomas.",
+    "aldric_confesses": "I carry the journal, the crystal and the decree. Confess what you did on the Hollow Night.",
+    "forgive_aldric": "I forgive you, Sir Aldric.",
+    "condemn_aldric": "I condemn you for your part in the lie.",
+    "enlist_aldric": "Help me end the curse and make it right.",
+    "acknowledge_sacrifice": "I saw your memory. You bound the darkness to save us all.",
+    "negotiate_shadow": "I offer you the Rune of Dawn. Rest now.",
+}
+
+
+def walk_route(svc, graph, route):
+    """Play a route: player steps through the engine, NPC actions through dialogue turns (verdicts through the
+    confirmation the client shows). Returns the dialogue results; asserts that each NPC action was applied."""
+    from backend.ai.workflow import CONFIRM_ACTIONS, resolve_confirmation, run_dialogue
+    results = []
+    for action, args, actor in route:
+        if actor == "player":
+            out = svc.engine.apply(action, args)
+            assert out.ok, (action, args, out.reason, out.message)
+            continue
+        before = svc.engine.state.to_dict()
+        r = run_dialogue(graph, svc, actor, UTTERANCES[action])
+        if action in CONFIRM_ACTIONS:
+            assert r["applied_action"] is None and r["confirm"] and r["confirm"]["action"] == action, (action, r["intent"])
+            after = svc.engine.state.to_dict()
+            assert {k: v for k, v in after.items() if k not in ("memory", "turn")} == \
+                   {k: v for k, v in before.items() if k not in ("memory", "turn")}, "a pending verdict changes nothing"
+            results.append(r)
+            r = resolve_confirmation(svc, r["confirm"], True)
+        assert r["applied_action"] == action, (action, r["intent"], r["diagnostics"]["proposal"], r["diagnostics"]["action_reject"])
+        results.append(r)
+    return results

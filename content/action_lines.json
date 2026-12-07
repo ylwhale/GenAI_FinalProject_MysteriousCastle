@@ -1,5 +1,5 @@
 {
-  "_comment": "Deterministic action sentences. When the engine has applied an NPC action, the NPC's line starts with one of these (chosen by turn number), so the outcome is always stated correctly; the local model only adds one follow-up sentence (prompt npc_action_followup.v1). Keys match policy.outcome_text outcome keys.",
+  "_comment": "Deterministic action sentences. When the engine has applied an NPC action, the NPC's line starts with one of these (chosen by turn number), so the outcome is always stated correctly; the local model only adds one follow-up sentence (prompt npc_action_followup.v1, v3 in the game). Keys match policy.outcome_text outcome keys.",
   "aldric": {
     "outcome:give_iron_key": [
       "Then take my iron key; it opens the portcullis.",
@@ -25,6 +25,26 @@
       "An apology, honestly given. I forgive you, and my trust returns.",
       "Aye, I accept your apology. You have my trust again.",
       "So be it. I forgive the theft, and I will trust you once more."
+    ],
+    "outcome:aldric_confesses": [
+      "Enough. On the council's order I burned the warden's letters and barred the lower stair, and I have kept their lie for three hundred years.",
+      "I cannot deny it any longer. I burned Corvin's letters on the council's order, barred the lower stair and kept their lie at this gate.",
+      "By my oath, it is true. I burned the warden's letters for the council and barred the stair, and I kept their lie for three hundred years."
+    ],
+    "outcome:forgive_aldric": [
+      "You forgive me? Then, by my oath, I will carry it no longer alone.",
+      "Forgiven... after three hundred years. I thank you, stranger.",
+      "Aye. Your mercy is more than I deserve, and I thank you for it."
+    ],
+    "outcome:condemn_aldric": [
+      "So be it. I have earned your judgement, and I will not argue it.",
+      "Aye, condemn me. It is no more than I deserve.",
+      "Your judgement is just. I will bear it at this gate."
+    ],
+    "outcome:enlist_aldric": [
+      "Aye, I will help you end what I helped to hide. Hear the Oath of the Guard: 'I stand between the people and the dark.'",
+      "Then learn the oath the stone guardians below were made to answer: 'I stand between the people and the dark.'",
+      "By my oath, I will help. Speak these words to the stone guardians: 'I stand between the people and the dark.'"
     ]
   },
   "tomas": {
@@ -32,6 +52,11 @@
       "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there.",
       "Mind you, the library key's at the bottom of the broken fountain. I dropped it. Search the basin.",
       "Oh, the brass key? It slipped into the fountain years back. Go and fish it out."
+    ],
+    "outcome:reveal_passage": [
+      "Bless me, that's the council's own seal. My father Bran built their stair behind the throne; the door's behind the tapestry on the east wall.",
+      "Mind you, I swore I'd never tell. My father Bran built the council's secret stair, and its door hides behind the tapestry in the Throne Room.",
+      "Oh, that decree... All right. Behind the tapestry on the east wall of the Throne Room is the stair my father Bran built for the council."
     ]
   },
   "elowen": {
@@ -48,9 +73,9 @@
       "Light, at last. Corvin remembers, and lays down the dark."
     ],
     "outcome:negotiate_shadow:rejected": [
-      "No trust, no dawn. Your peace is empty!",
+      "Not while the seals are dark, and not without the dawn. Your peace is empty!",
       "Hollow words. The dark strikes back!",
-      "Peace? Not from you. Feel the cold."
+      "Peace? Not yet. Feel the cold."
     ],
     "outcome:fight_shadow": [
       "You strike at the dark, and the dark strikes back!",
@@ -61,6 +86,28 @@
       "The binding... loosens... I fade...",
       "Darkness... unravels... no more...",
       "So ends the warden's watch... in smoke..."
+    ],
+    "outcome:acknowledge_sacrifice": [
+      "You saw it... you understand. For a moment I am Corvin again, and I trust you.",
+      "Then someone knows at last what I gave. I trust you, traveller.",
+      "You saw that night, and you do not call me thief. Corvin... trusts you."
+    ]
+  },
+  "hollow_knight": {
+    "outcome:hollow_knight_remembers": [
+      "Gareth... Gareth Vane. I remember the warden, the night and my own name.",
+      "Sir Gareth Vane, captain of the Morvane Guard... I remember now. I lower my sword.",
+      "My name... Gareth. The captain did not come back, because the captain was me."
+    ],
+    "outcome:fight_hollow_knight": [
+      "The orders hold. Steel answers steel!",
+      "None shall take the decree. My blade answers yours!",
+      "Guard the throne... strike, and be struck!"
+    ],
+    "outcome:fight_hollow_knight:final": [
+      "The orders... are... ended...",
+      "The throne... unguarded... at last...",
+      "Dark... where the captain... should be..."
     ]
   }
 }
