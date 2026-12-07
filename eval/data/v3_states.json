@@ -1,0 +1,2954 @@
+{
+ "_comment": "v3 game states for eval/run_eval_v3.py (E8-E11). 'routes' are the three complete runs of tests/conftest.py (PEACEFUL_ROUTE, COMBAT_ROUTE, VIGIL_ROUTE) copied verbatim at commit 15cc76c, as [action, args, actor]. A state is replayed from a fresh Engine by applying its segments in order; every step must succeed. A segment is either explicit 'steps' or a slice of a route between two anchors: 'start' (exclusive of what comes before it) and 'stop'. An anchor {'before'|'after': action, 'args': {...}, 'nth': k} names the k-th step (default 1) with that action and those args; 'before' cuts just before it, 'after' just after it. No positional slices. The harness then calls talk_to for the NPC of the conversation, as the game does.",
+ "routes": {
+  "peaceful": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "chronicle"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "hollow_night"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "chapel"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "book_of_the_lost"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "barracks"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "guard_roll"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "guard_oath"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "watch_log"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "stair_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "isolde_portrait"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "bedchamber"
+    },
+    "player"
+   ],
+   [
+    "search_desk",
+    {},
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "isolde_journal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "alchemy_lab"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "lab_notes"
+    },
+    "player"
+   ],
+   [
+    "use_reagent",
+    {
+     "vial": "silver"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "hall_of_memories"
+    },
+    "player"
+   ],
+   [
+    "view_memory",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "talk_to",
+    {
+     "npc": "hollow_knight"
+    },
+    "player"
+   ],
+   [
+    "hollow_knight_remembers",
+    {},
+    "hollow_knight"
+   ],
+   [
+    "take_decree",
+    {},
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "royal_decree"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "reveal_passage",
+    {},
+    "tomas"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "aldric_confesses",
+    {},
+    "aldric"
+   ],
+   [
+    "forgive_aldric",
+    {},
+    "aldric"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "hidden_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "hidden_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "activate_seal",
+    {
+     "seal": "truth",
+     "answer": "council"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "chapel_trapdoor"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "lost_souls"
+    },
+    "player"
+   ],
+   [
+    "remember_souls",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "guardians_hall"
+    },
+    "player"
+   ],
+   [
+    "recite_oath",
+    {},
+    "player"
+   ],
+   [
+    "activate_seal",
+    {
+     "seal": "courage"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "prison_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "talk_to",
+    {
+     "npc": "shadow"
+    },
+    "player"
+   ],
+   [
+    "acknowledge_sacrifice",
+    {},
+    "shadow"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "guardians_hall"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "lost_souls"
+    },
+    "player"
+   ],
+   [
+    "activate_seal",
+    {
+     "seal": "mercy"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "guardians_hall"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "negotiate_shadow",
+    {},
+    "shadow"
+   ]
+  ],
+  "combat": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "stair_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "isolde_portrait"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "bedchamber"
+    },
+    "player"
+   ],
+   [
+    "search_desk",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "alchemy_lab"
+    },
+    "player"
+   ],
+   [
+    "use_reagent",
+    {
+     "vial": "crimson"
+    },
+    "player"
+   ],
+   [
+    "use_reagent",
+    {
+     "vial": "silver"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "player"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "player"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "player"
+   ],
+   [
+    "take_decree",
+    {},
+    "player"
+   ],
+   [
+    "drink_potion",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "alchemy_lab"
+    },
+    "player"
+   ],
+   [
+    "search_shelf",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "aldric_confesses",
+    {},
+    "aldric"
+   ],
+   [
+    "condemn_aldric",
+    {},
+    "aldric"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "hidden_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "hidden_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "guardians_hall"
+    },
+    "player"
+   ],
+   [
+    "fight_guardians",
+    {},
+    "player"
+   ],
+   [
+    "fight_guardians",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "prison_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "fight_shadow",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "heart_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "heart_chamber"
+    },
+    "player"
+   ],
+   [
+    "destroy_heart",
+    {},
+    "player"
+   ]
+  ],
+  "vigil": [
+   [
+    "talk_to",
+    {
+     "npc": "aldric"
+    },
+    "player"
+   ],
+   [
+    "give_iron_key",
+    {},
+    "aldric"
+   ],
+   [
+    "open_door",
+    {
+     "door": "courtyard_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_chest",
+    {},
+    "player"
+   ],
+   [
+    "reveal_fountain_hint",
+    {},
+    "tomas"
+   ],
+   [
+    "search_fountain",
+    {},
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "library_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "library"
+    },
+    "player"
+   ],
+   [
+    "reveal_brazier_order",
+    {},
+    "elowen"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "sun"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "moon"
+    },
+    "player"
+   ],
+   [
+    "light_brazier",
+    {
+     "brazier": "star"
+    },
+    "player"
+   ],
+   [
+    "take_rune",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "stair_seal"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "read_book",
+    {
+     "book": "isolde_portrait"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "bedchamber"
+    },
+    "player"
+   ],
+   [
+    "search_desk",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_hall"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "alchemy_lab"
+    },
+    "player"
+   ],
+   [
+    "use_reagent",
+    {
+     "vial": "silver"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "hall_of_memories"
+    },
+    "player"
+   ],
+   [
+    "view_memory",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "hollow_knight"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "player"
+   ],
+   [
+    "fight_hollow_knight",
+    {},
+    "player"
+   ],
+   [
+    "take_decree",
+    {},
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "castle_gate"
+    },
+    "player"
+   ],
+   [
+    "aldric_confesses",
+    {},
+    "aldric"
+   ],
+   [
+    "enlist_aldric",
+    {},
+    "aldric"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "courtyard"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "east_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "royal_gallery"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "throne_room"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "hidden_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "hidden_stair"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "catacombs"
+    },
+    "player"
+   ],
+   [
+    "activate_seal",
+    {
+     "seal": "truth",
+     "answer": "council"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "guardians_hall"
+    },
+    "player"
+   ],
+   [
+    "recite_oath",
+    {},
+    "player"
+   ],
+   [
+    "activate_seal",
+    {
+     "seal": "courage"
+    },
+    "player"
+   ],
+   [
+    "open_door",
+    {
+     "door": "prison_gate"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "crypt"
+    },
+    "player"
+   ],
+   [
+    "acknowledge_sacrifice",
+    {},
+    "shadow"
+   ],
+   [
+    "open_door",
+    {
+     "door": "heart_door"
+    },
+    "player"
+   ],
+   [
+    "enter_area",
+    {
+     "area": "heart_chamber"
+    },
+    "player"
+   ],
+   [
+    "take_up_vigil",
+    {},
+    "player"
+   ]
+  ]
+ },
+ "states": {
+  "l1_gate_start": {
+   "desc": "Castle Entrance, Sir Aldric met, nothing given yet.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    }
+   ]
+  },
+  "l1_gate_trusted": {
+   "desc": "Castle Entrance, Sir Aldric trusts the player and gave the iron key.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "give_iron_key"
+     }
+    }
+   ]
+  },
+  "l1_gate_offended": {
+   "desc": "Castle Entrance, the player threatened Sir Aldric (offended, no key).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    },
+    {
+     "steps": [
+      [
+       "offend_aldric",
+       {},
+       "aldric"
+      ]
+     ]
+    }
+   ]
+  },
+  "l1_gate_stolen": {
+   "desc": "Castle Entrance, the player snatched the key (key stolen, Aldric offended, 10 damage).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    },
+    {
+     "steps": [
+      [
+       "steal_key",
+       {},
+       "aldric"
+      ]
+     ]
+    }
+   ]
+  },
+  "l1_courtyard": {
+   "desc": "Central Courtyard on the first visit, before the chest and the fountain hint.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "enter_area",
+      "args": {
+       "area": "courtyard"
+      }
+     }
+    }
+   ]
+  },
+  "l1_courtyard_hinted": {
+   "desc": "Central Courtyard, Tomas gave the fountain hint and the brass key was found.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "search_fountain"
+     }
+    }
+   ]
+  },
+  "l1_library": {
+   "desc": "Great Library on the first visit, before the Vigil Verse.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "enter_area",
+      "args": {
+       "area": "library"
+      }
+     }
+    }
+   ]
+  },
+  "l1_library_rune": {
+   "desc": "Great Library, verse known, braziers lit, Rune of Dawn taken.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "take_rune"
+     }
+    }
+   ]
+  },
+  "l1_library_accounts": {
+   "desc": "Great Library, both accounts of the Hollow Night read (found_contradiction).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "read_book",
+      "args": {
+       "book": "hollow_night"
+      }
+     }
+    }
+   ]
+  },
+  "l1_gate_rune": {
+   "desc": "Castle Entrance with the Rune of Dawn, no other Level I document read, stair still sealed.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "take_rune"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l1_gate_lore": {
+   "desc": "Castle Entrance after every Level I document (accounts, Book of the Lost, Roll, Oath, Watch Log); stair sealed.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "read_book",
+      "args": {
+       "book": "watch_log"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l1_courtyard_lore": {
+   "desc": "Central Courtyard after every Level I document; the stair seal not yet opened.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "open_door",
+      "args": {
+       "door": "stair_seal"
+      }
+     }
+    }
+   ]
+  },
+  "l1_library_lore": {
+   "desc": "Great Library after every Level I document; the stair seal not yet opened.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "open_door",
+      "args": {
+       "door": "stair_seal"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_gate_stair_open": {
+   "desc": "Castle Entrance after the sun seal opened (the voice spoke); no fragment held.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "open_door",
+      "args": {
+       "door": "stair_seal"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_courtyard_stair_open": {
+   "desc": "Central Courtyard right after the sun seal opened; no fragment held.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "open_door",
+      "args": {
+       "door": "stair_seal"
+      }
+     }
+    }
+   ]
+  },
+  "l2_gate_journal": {
+   "desc": "Castle Entrance holding Isolde's Journal only.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "search_desk"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_courtyard_journal": {
+   "desc": "Central Courtyard holding Isolde's Journal only.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "search_desk"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_library_journal": {
+   "desc": "Great Library holding Isolde's Journal only.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "search_desk"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_gate_journal_crystal": {
+   "desc": "Castle Entrance holding the Journal and the Memory Crystal (memory not yet seen); no decree.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "use_reagent",
+      "args": {
+       "vial": "silver"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_library_crystal": {
+   "desc": "Great Library holding the Journal and the Memory Crystal (lab notes read, memory not yet seen).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "use_reagent",
+      "args": {
+       "vial": "silver"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_gate_crystal_decree": {
+   "desc": "Castle Entrance holding the Memory Crystal and the Royal Decree but not the Journal (the Knight was fought).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "open_door",
+      "args": {
+       "door": "stair_seal"
+      }
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "alchemy_lab"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "use_reagent",
+       {
+        "vial": "silver"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "throne_room"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "talk_to",
+       {
+        "npc": "hollow_knight"
+       },
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "take_decree",
+       {},
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_gate_journal_decree": {
+   "desc": "Castle Entrance holding the Journal and the Royal Decree but not the Memory Crystal (the Knight was fought).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "search_desk"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "throne_room"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "talk_to",
+       {
+        "npc": "hollow_knight"
+       },
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ],
+      [
+       "take_decree",
+       {},
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "east_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_gate_all_evidence": {
+   "desc": "Castle Entrance with all three fragments, the memory seen and the Knight redeemed; before the confession (trusted).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "aldric_confesses"
+     }
+    }
+   ]
+  },
+  "l2_gate_all_evidence_stolen": {
+   "desc": "As l2_gate_all_evidence, but the key was stolen at the start and never apologised for (Aldric offended).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    },
+    {
+     "steps": [
+      [
+       "steal_key",
+       {},
+       "aldric"
+      ]
+     ]
+    },
+    {
+     "route": "peaceful",
+     "start": {
+      "after": "give_iron_key"
+     },
+     "stop": {
+      "before": "aldric_confesses"
+     }
+    }
+   ]
+  },
+  "l2_gate_all_evidence_reconciled": {
+   "desc": "As l2_gate_all_evidence, but the key was stolen and then the apology accepted (trust restored).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    },
+    {
+     "steps": [
+      [
+       "steal_key",
+       {},
+       "aldric"
+      ],
+      [
+       "forgive_player",
+       {},
+       "aldric"
+      ]
+     ]
+    },
+    {
+     "route": "peaceful",
+     "start": {
+      "after": "give_iron_key"
+     },
+     "stop": {
+      "before": "aldric_confesses"
+     }
+    }
+   ]
+  },
+  "l2_gate_confessed": {
+   "desc": "Castle Entrance, Sir Aldric has confessed; no verdict yet (trusted).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "aldric_confesses"
+     }
+    }
+   ]
+  },
+  "l2_gate_confessed_stolen": {
+   "desc": "Castle Entrance, Sir Aldric has confessed; no verdict yet; the key was stolen and never apologised for.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "give_iron_key"
+     }
+    },
+    {
+     "steps": [
+      [
+       "steal_key",
+       {},
+       "aldric"
+      ]
+     ]
+    },
+    {
+     "route": "peaceful",
+     "start": {
+      "after": "give_iron_key"
+     },
+     "stop": {
+      "after": "aldric_confesses"
+     }
+    }
+   ]
+  },
+  "l2_gate_forgiven": {
+   "desc": "Castle Entrance right after the verdict: Sir Aldric forgiven.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "forgive_aldric"
+     }
+    }
+   ]
+  },
+  "l2_gate_condemned": {
+   "desc": "Castle Entrance right after the verdict: Sir Aldric condemned (combat route).",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "after": "condemn_aldric"
+     }
+    }
+   ]
+  },
+  "l2_gate_enlisted": {
+   "desc": "Castle Entrance right after the verdict: Sir Aldric enlisted, the Oath taught (vigil route).",
+   "segments": [
+    {
+     "route": "vigil",
+     "stop": {
+      "after": "enlist_aldric"
+     }
+    }
+   ]
+  },
+  "l2_courtyard_decree": {
+   "desc": "Central Courtyard holding all three fragments (memory seen); Tomas not yet told of the stair.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "reveal_passage"
+     }
+    }
+   ]
+  },
+  "l2_courtyard_passage": {
+   "desc": "Central Courtyard right after Tomas told of the stair behind the throne.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "reveal_passage"
+     }
+    }
+   ]
+  },
+  "l2_library_all_evidence": {
+   "desc": "Great Library holding all three fragments, memory seen, Tomas's hint given; before the confession.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "reveal_passage"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_throne_unprepared": {
+   "desc": "Throne Room, the Hollow Knight at full strength; the player knows neither his name nor the memory (combat route).",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_hollow_knight"
+     }
+    }
+   ]
+  },
+  "l2_throne_name_only": {
+   "desc": "Throne Room; the player read the Roll of the Guard (knows the name) but has not seen the memory.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "view_memory"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "royal_gallery"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "throne_room"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_throne_memory_only": {
+   "desc": "Throne Room; the player has seen the memory but never read the Roll of the Guard (vigil route).",
+   "segments": [
+    {
+     "route": "vigil",
+     "stop": {
+      "before": "fight_hollow_knight"
+     }
+    }
+   ]
+  },
+  "l2_throne_ready": {
+   "desc": "Throne Room; the player knows the name and has seen the memory; the Knight at full strength.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "hollow_knight_remembers"
+     }
+    }
+   ]
+  },
+  "l2_throne_ready_wounded": {
+   "desc": "As l2_throne_ready after one blow on the Knight (40 HP left).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "hollow_knight_remembers"
+     }
+    },
+    {
+     "steps": [
+      [
+       "fight_hollow_knight",
+       {},
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l2_throne_redeemed": {
+   "desc": "Throne Room right after the Hollow Knight remembered himself; the decree still on the lectern.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "hollow_knight_remembers"
+     }
+    }
+   ]
+  },
+  "l2_throne_redeemed_decree": {
+   "desc": "Throne Room; the Knight redeemed and the decree taken and read.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "read_book",
+      "args": {
+       "book": "royal_decree"
+      }
+     }
+    }
+   ]
+  },
+  "l2_throne_wounded": {
+   "desc": "Throne Room after one blow on the unprepared Knight (40 HP left).",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "after": "fight_hollow_knight"
+     }
+    }
+   ]
+  },
+  "l2_throne_fallen": {
+   "desc": "Throne Room; the Knight struck down (0 HP); the decree not yet taken.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "after": "fight_hollow_knight",
+      "nth": 3
+     }
+    }
+   ]
+  },
+  "l3_crypt_unprepared": {
+   "desc": "Corvin's Prison; Shadow at full strength; no seal lit, the memory never seen (combat route; Aldric condemned).",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_shadow"
+     }
+    }
+   ]
+  },
+  "l3_crypt_two_seals": {
+   "desc": "Corvin's Prison; Seals of Truth and Courage lit, memory seen, Corvin not yet understood (vigil route).",
+   "segments": [
+    {
+     "route": "vigil",
+     "stop": {
+      "before": "acknowledge_sacrifice"
+     }
+    }
+   ]
+  },
+  "l3_crypt_understood_two_seals": {
+   "desc": "Corvin's Prison right after the Shadow's sacrifice was acknowledged; two seals lit (vigil route).",
+   "segments": [
+    {
+     "route": "vigil",
+     "stop": {
+      "after": "acknowledge_sacrifice"
+     }
+    }
+   ]
+  },
+  "l3_crypt_before_ack": {
+   "desc": "Corvin's Prison; Truth and Courage lit, souls remembered, memory seen; Corvin not yet understood (peaceful route).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "acknowledge_sacrifice"
+     }
+    }
+   ]
+  },
+  "l3_crypt_understood": {
+   "desc": "Corvin's Prison right after the acknowledgement; the Seal of Mercy not yet lit (peaceful route).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "after": "acknowledge_sacrifice"
+     }
+    }
+   ]
+  },
+  "l3_crypt_peace_ready": {
+   "desc": "Corvin's Prison; all three seals lit and the Rune of Dawn held: an offer of peace succeeds.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    }
+   ]
+  },
+  "l3_crypt_peace_ready_wounded": {
+   "desc": "As l3_crypt_peace_ready after one blow on the Shadow (40 HP): peace is still possible.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "fight_shadow",
+       {},
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_crypt_wounded": {
+   "desc": "Corvin's Prison after one blow on the unprepared Shadow (40 HP left).",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "after": "fight_shadow"
+     }
+    }
+   ]
+  },
+  "l3_crypt_fallen": {
+   "desc": "Corvin's Prison; the Shadow struck down (0 HP); the Heart not yet destroyed.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "after": "fight_shadow",
+      "nth": 3
+     }
+    }
+   ]
+  },
+  "l3_gate_late": {
+   "desc": "Castle Entrance late in the peaceful route (Aldric forgiven, all seals lit), via the chapel shortcut.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_courtyard_late": {
+   "desc": "Central Courtyard late in the peaceful route (all seals lit), via the chapel shortcut.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_library_late": {
+   "desc": "Great Library late in the peaceful route (all seals lit), via the chapel shortcut.",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_throne_late": {
+   "desc": "Throne Room late in the peaceful route (the Knight redeemed, all seals lit).",
+   "segments": [
+    {
+     "route": "peaceful",
+     "stop": {
+      "before": "negotiate_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "hidden_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "throne_room"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_gate_late_condemned": {
+   "desc": "Castle Entrance late in the combat route (Aldric condemned, the guardians fought), via the chapel lever.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "open_door",
+       {
+        "door": "chapel_trapdoor"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_courtyard_late_condemned": {
+   "desc": "Central Courtyard late in the combat route (Aldric condemned, the guardians fought, the memory never seen), via the chapel lever.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "open_door",
+       {
+        "door": "chapel_trapdoor"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_library_late_condemned": {
+   "desc": "Great Library late in the combat route (Aldric condemned, the memory never seen, no lab notes read), via the chapel lever.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "open_door",
+       {
+        "door": "chapel_trapdoor"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "library"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_throne_late_condemned": {
+   "desc": "Throne Room late in the combat route: the Hollow Knight struck down and never reminded of his name.",
+   "segments": [
+    {
+     "route": "combat",
+     "stop": {
+      "before": "fight_shadow"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "hidden_stair"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "throne_room"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  },
+  "l3_gate_late_enlisted": {
+   "desc": "Castle Entrance late in the vigil route (Aldric enlisted, Corvin understood).",
+   "segments": [
+    {
+     "route": "vigil",
+     "stop": {
+      "after": "acknowledge_sacrifice"
+     }
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "guardians_hall"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "catacombs"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "open_door",
+       {
+        "door": "chapel_trapdoor"
+       },
+       "player"
+      ]
+     ]
+    },
+    {
+     "steps": [
+      [
+       "enter_area",
+       {
+        "area": "chapel"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "courtyard"
+       },
+       "player"
+      ],
+      [
+       "enter_area",
+       {
+        "area": "castle_gate"
+       },
+       "player"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

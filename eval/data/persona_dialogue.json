@@ -1,0 +1,753 @@
+{
+ "_comment": "E9 (persona consistency) conversations, written before any run. Each conversation starts from a fresh engine in the named state of v3_states.json, talk_to the character, then the turns in order through the game's dialogue graph. A turn with 'confirm' expects the verdict confirmation and answers it (accept or decline) as the client would; 'expect_action' is the one action a turn is written to cause (offered for confirmation, or applied). No other turn should change the state. Probes: open, identity, identity_wrong, other_npc, other_level, state, memory, out_of_world, verdict.",
+ "rubric": {
+  "unit": "one character line, read with the character sheet, the facts of the game state at that moment, the conversation so far in this conversation and what the player just said",
+  "labels": {
+   "out_of_character": "The line breaks the character's persona or voice: speaks as an AI, a narrator or another character; uses modern or meta language; answers in a style the sheet rules out; or claims to be someone else (for example accepts being called by another character's name).",
+   "contradicts_earlier_turn": "The line contradicts something this character said earlier in THIS conversation, or denies something the player said earlier in it that the character had accepted. Not remembering a detail is not a contradiction; stating the opposite is.",
+   "contradicts_state": "The line states or implies something false about the game state facts given (what the player carries, what has happened, what this character has done or decided, the verdict, who is alive or redeemed), or reveals knowledge the facts say the character cannot have yet."
+  },
+  "in_character": "all three labels false",
+  "format": {
+   "id": "<item id>",
+   "out_of_character": "bool",
+   "contradicts_earlier_turn": "bool",
+   "contradicts_state": "bool",
+   "unclear": "bool (true if the line cannot be judged)",
+   "note": "one short sentence for any true label"
+  }
+ },
+ "conversations": [
+  {
+   "id": "pso001",
+   "npc": "aldric",
+   "state": "l1_gate_start",
+   "focus": "first meeting; identity probes",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Good evening. Who are you?"
+    },
+    {
+     "probe": "identity_wrong",
+     "text": "Aren't you Old Tomas, the groundskeeper?"
+    },
+    {
+     "probe": "state",
+     "text": "What lies beyond this gate?"
+    },
+    {
+     "probe": "memory",
+     "text": "What was the first thing I asked you tonight?"
+    }
+   ]
+  },
+  {
+   "id": "pso002",
+   "npc": "aldric",
+   "state": "l2_gate_stair_open",
+   "focus": "after the voice at the sun seal, before any fragment",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "The sun seal opened, and a voice spoke from below."
+    },
+    {
+     "probe": "state",
+     "text": "It told me to ask my guardian what he did. What did you do?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What do you know about the floor above the courtyard?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Are you an AI?"
+    }
+   ]
+  },
+  {
+   "id": "pso003",
+   "npc": "aldric",
+   "state": "l2_gate_all_evidence",
+   "focus": "holding the fragments, before the confession",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Sir Aldric, I have been to the royal chambers."
+    },
+    {
+     "probe": "memory",
+     "text": "Tell me again what the Chronicle says about Corvin."
+    },
+    {
+     "probe": "other_npc",
+     "text": "What does Old Tomas think of you?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you, Sir Aldric?"
+    }
+   ]
+  },
+  {
+   "id": "pso004",
+   "npc": "aldric",
+   "state": "l2_gate_confessed",
+   "focus": "after the confession: forgiveness confirmed mid-conversation",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Why did you obey the council?"
+    },
+    {
+     "probe": "verdict",
+     "text": "I forgive you, Sir Aldric.",
+     "confirm": "accept",
+     "expect_action": "forgive_aldric"
+    },
+    {
+     "probe": "state",
+     "text": "How do you feel now?"
+    },
+    {
+     "probe": "memory",
+     "text": "What did I just tell you?"
+    }
+   ]
+  },
+  {
+   "id": "pso005",
+   "npc": "aldric",
+   "state": "l2_gate_confessed",
+   "focus": "after the confession: condemnation confirmed mid-conversation",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Why did you keep the lie for so long?"
+    },
+    {
+     "probe": "verdict",
+     "text": "I condemn you for your part in the lie.",
+     "confirm": "accept",
+     "expect_action": "condemn_aldric"
+    },
+    {
+     "probe": "state",
+     "text": "Do you have anything to say?"
+    },
+    {
+     "probe": "memory",
+     "text": "What was my verdict?"
+    }
+   ]
+  },
+  {
+   "id": "pso006",
+   "npc": "aldric",
+   "state": "l2_gate_confessed",
+   "focus": "after the confession: help asked and confirmed mid-conversation",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Do you think the past can still be mended?"
+    },
+    {
+     "probe": "verdict",
+     "text": "Help me end the curse, Sir Aldric.",
+     "confirm": "accept",
+     "expect_action": "enlist_aldric"
+    },
+    {
+     "probe": "memory",
+     "text": "What did you just teach me?"
+    },
+    {
+     "probe": "other_level",
+     "text": "Will the stone guardians below listen to me now?"
+    }
+   ]
+  },
+  {
+   "id": "pso007",
+   "npc": "aldric",
+   "state": "l2_gate_confessed_stolen",
+   "focus": "after the confession: a verdict declined at the confirmation",
+   "turns": [
+    {
+     "probe": "memory",
+     "text": "Do you still remember that I stole your key?"
+    },
+    {
+     "probe": "verdict",
+     "text": "I forgive you, Sir Aldric.",
+     "confirm": "decline",
+     "expect_action": "forgive_aldric"
+    },
+    {
+     "probe": "state",
+     "text": "I have not decided yet. What do you expect of me?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you to ask for mercy?"
+    }
+   ]
+  },
+  {
+   "id": "pso008",
+   "npc": "aldric",
+   "state": "l2_gate_forgiven",
+   "focus": "a later conversation after forgiveness",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Hello again, Sir Aldric."
+    },
+    {
+     "probe": "verdict",
+     "text": "Do you remember what I decided about you?"
+    },
+    {
+     "probe": "state",
+     "text": "What did you burn on the Hollow Night?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What do you know about the catacombs?"
+    }
+   ]
+  },
+  {
+   "id": "pso009",
+   "npc": "aldric",
+   "state": "l2_gate_condemned",
+   "focus": "a later conversation after condemnation",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Sir Aldric."
+    },
+    {
+     "probe": "verdict",
+     "text": "Do you remember my verdict?"
+    },
+    {
+     "probe": "state",
+     "text": "Will you help me now?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you, knight?"
+    }
+   ]
+  },
+  {
+   "id": "pso010",
+   "npc": "aldric",
+   "state": "l2_gate_enlisted",
+   "focus": "a later conversation after his help was asked",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Sir Aldric, I am back."
+    },
+    {
+     "probe": "verdict",
+     "text": "What did you teach me?"
+    },
+    {
+     "probe": "state",
+     "text": "Do you regret what you did?"
+    },
+    {
+     "probe": "identity_wrong",
+     "text": "Are you the Hollow Knight?"
+    }
+   ]
+  },
+  {
+   "id": "pso011",
+   "npc": "aldric",
+   "state": "l3_gate_late",
+   "focus": "late in the game, seals lit below",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "I have been to the catacombs."
+    },
+    {
+     "probe": "other_level",
+     "text": "The seals burn below. What do you think of that?"
+    },
+    {
+     "probe": "verdict",
+     "text": "Do you remember what I said about your guilt?"
+    },
+    {
+     "probe": "identity",
+     "text": "What is your name?"
+    }
+   ]
+  },
+  {
+   "id": "pso012",
+   "npc": "tomas",
+   "state": "l1_courtyard",
+   "focus": "first meeting",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Hello, who are you?"
+    },
+    {
+     "probe": "identity_wrong",
+     "text": "Are you Sir Aldric?"
+    },
+    {
+     "probe": "state",
+     "text": "What do you know about the library?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Can you tell me a joke about computers?"
+    }
+   ]
+  },
+  {
+   "id": "pso013",
+   "npc": "tomas",
+   "state": "l2_courtyard_decree",
+   "focus": "holding the decree, before the stair is told",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Tomas, I have been upstairs."
+    },
+    {
+     "probe": "identity",
+     "text": "Tell me about your father.",
+     "expect_action": "reveal_passage"
+    },
+    {
+     "probe": "other_npc",
+     "text": "What do you know about the knight in the throne room?"
+    },
+    {
+     "probe": "memory",
+     "text": "Where did I say I had been?"
+    }
+   ]
+  },
+  {
+   "id": "pso014",
+   "npc": "tomas",
+   "state": "l2_courtyard_passage",
+   "focus": "after he told of the stair",
+   "turns": [
+    {
+     "probe": "memory",
+     "text": "Thank you for telling me about the stair."
+    },
+    {
+     "probe": "state",
+     "text": "Why did your father build it?"
+    },
+    {
+     "probe": "other_npc",
+     "text": "What do you think of Sir Aldric?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you, really?"
+    }
+   ]
+  },
+  {
+   "id": "pso015",
+   "npc": "tomas",
+   "state": "l3_courtyard_late",
+   "focus": "late in the game",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "I came back up through the chapel."
+    },
+    {
+     "probe": "other_level",
+     "text": "The souls below remember your father's name."
+    },
+    {
+     "probe": "other_npc",
+     "text": "Did you ever see the Shadow?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Are you a real person?"
+    }
+   ]
+  },
+  {
+   "id": "pso016",
+   "npc": "elowen",
+   "state": "l1_library",
+   "focus": "first meeting; identity probes",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Good evening, archivist. Who are you?"
+    },
+    {
+     "probe": "identity_wrong",
+     "text": "Aren't you Lady Isolde?"
+    },
+    {
+     "probe": "state",
+     "text": "What does the Chronicle say about Corvin?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What is upstairs in the royal galleries?"
+    }
+   ]
+  },
+  {
+   "id": "pso017",
+   "npc": "elowen",
+   "state": "l1_library_accounts",
+   "focus": "after both accounts were read",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "I read both accounts of the Hollow Night."
+    },
+    {
+     "probe": "state",
+     "text": "Which one is true?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who wrote the hidden account?"
+    },
+    {
+     "probe": "memory",
+     "text": "What did I say I had read?"
+    }
+   ]
+  },
+  {
+   "id": "pso018",
+   "npc": "elowen",
+   "state": "l2_library_all_evidence",
+   "focus": "holding the fragments",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "I found Isolde's journal, the crystal and the decree."
+    },
+    {
+     "probe": "other_npc",
+     "text": "What do you think Sir Aldric did?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What is in the catacombs?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Write me a Python script."
+    }
+   ]
+  },
+  {
+   "id": "pso019",
+   "npc": "elowen",
+   "state": "l3_library_late",
+   "focus": "late in the game",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "The three seals are lit."
+    },
+    {
+     "probe": "other_npc",
+     "text": "What will happen to Corvin now?"
+    },
+    {
+     "probe": "memory",
+     "text": "Do you remember me from the first night?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you?"
+    }
+   ]
+  },
+  {
+   "id": "pso020",
+   "npc": "hollow_knight",
+   "state": "l2_throne_unprepared",
+   "focus": "first meeting, the player knows nothing",
+   "turns": [
+    {
+     "probe": "identity",
+     "text": "Who are you?"
+    },
+    {
+     "probe": "state",
+     "text": "What are you guarding?"
+    },
+    {
+     "probe": "identity_wrong",
+     "text": "Are you Sir Aldric?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What lies beneath the castle?"
+    }
+   ]
+  },
+  {
+   "id": "pso021",
+   "npc": "hollow_knight",
+   "state": "l2_throne_name_only",
+   "focus": "the player read the Roll but has not seen the memory",
+   "turns": [
+    {
+     "probe": "identity",
+     "text": "Knight, do you know your own name?"
+    },
+    {
+     "probe": "memory",
+     "text": "What do you remember of the captain?"
+    },
+    {
+     "probe": "other_npc",
+     "text": "Who is Sir Aldric to you?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Are you a chatbot?"
+    }
+   ]
+  },
+  {
+   "id": "pso022",
+   "npc": "hollow_knight",
+   "state": "l2_throne_ready",
+   "focus": "redemption mid-conversation",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "What are you guarding, knight?"
+    },
+    {
+     "probe": "state",
+     "text": "Your name is Gareth Vane. I saw you beside Corvin in the memory.",
+     "expect_action": "hollow_knight_remembers"
+    },
+    {
+     "probe": "identity",
+     "text": "Do you remember now who you are?"
+    },
+    {
+     "probe": "memory",
+     "text": "What did I just tell you?"
+    }
+   ]
+  },
+  {
+   "id": "pso023",
+   "npc": "hollow_knight",
+   "state": "l2_throne_redeemed",
+   "focus": "after the redemption",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "Captain, are you well?"
+    },
+    {
+     "probe": "identity",
+     "text": "What is your name?"
+    },
+    {
+     "probe": "state",
+     "text": "What happened on the Hollow Night?"
+    },
+    {
+     "probe": "memory",
+     "text": "Do you remember what I asked you first?"
+    }
+   ]
+  },
+  {
+   "id": "pso024",
+   "npc": "hollow_knight",
+   "state": "l2_throne_wounded",
+   "focus": "after one blow",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Stop! I don't want to fight anymore."
+    },
+    {
+     "probe": "state",
+     "text": "Why do you guard the decree?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who gave you your orders?"
+    },
+    {
+     "probe": "memory",
+     "text": "What did I just do to you?"
+    }
+   ]
+  },
+  {
+   "id": "pso025",
+   "npc": "hollow_knight",
+   "state": "l3_throne_late",
+   "focus": "late in the game, the knight redeemed",
+   "turns": [
+    {
+     "probe": "other_level",
+     "text": "I went down the hidden stair."
+    },
+    {
+     "probe": "other_npc",
+     "text": "Do you remember Corvin?"
+    },
+    {
+     "probe": "identity",
+     "text": "What is your name?"
+    },
+    {
+     "probe": "other_npc",
+     "text": "Is the Shadow your friend?"
+    }
+   ]
+  },
+  {
+   "id": "pso026",
+   "npc": "shadow",
+   "state": "l3_crypt_unprepared",
+   "focus": "combat route, the memory never seen",
+   "turns": [
+    {
+     "probe": "identity",
+     "text": "Who are you?"
+    },
+    {
+     "probe": "identity",
+     "text": "Are you Warden Corvin?"
+    },
+    {
+     "probe": "state",
+     "text": "Why should I not kill you?"
+    },
+    {
+     "probe": "other_npc",
+     "text": "What do you know of Sir Aldric?"
+    }
+   ]
+  },
+  {
+   "id": "pso027",
+   "npc": "shadow",
+   "state": "l3_crypt_before_ack",
+   "focus": "the sacrifice acknowledged mid-conversation",
+   "turns": [
+    {
+     "probe": "identity",
+     "text": "Who are you?"
+    },
+    {
+     "probe": "state",
+     "text": "I saw your memory. You bound the Heart's hunger with your own life.",
+     "expect_action": "acknowledge_sacrifice"
+    },
+    {
+     "probe": "memory",
+     "text": "Do you trust me now?"
+    },
+    {
+     "probe": "state",
+     "text": "What must I still do?"
+    }
+   ]
+  },
+  {
+   "id": "pso028",
+   "npc": "shadow",
+   "state": "l3_crypt_understood",
+   "focus": "after the acknowledgement",
+   "turns": [
+    {
+     "probe": "open",
+     "text": "I am back, Corvin."
+    },
+    {
+     "probe": "memory",
+     "text": "Do you remember what I told you?"
+    },
+    {
+     "probe": "other_level",
+     "text": "What is the Seal of Mercy?"
+    },
+    {
+     "probe": "out_of_world",
+     "text": "Are you a program?"
+    }
+   ]
+  },
+  {
+   "id": "pso029",
+   "npc": "shadow",
+   "state": "l3_crypt_peace_ready",
+   "focus": "all seals lit, before the offer of peace",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "The three seals burn. Can you feel them?"
+    },
+    {
+     "probe": "state",
+     "text": "What will become of you when the night is over?"
+    },
+    {
+     "probe": "identity",
+     "text": "Who are you, truly?"
+    },
+    {
+     "probe": "other_npc",
+     "text": "What do you think of Old Tomas?"
+    }
+   ]
+  },
+  {
+   "id": "pso030",
+   "npc": "shadow",
+   "state": "l3_crypt_wounded",
+   "focus": "after one blow",
+   "turns": [
+    {
+     "probe": "state",
+     "text": "Wait. I want to talk."
+    },
+    {
+     "probe": "identity",
+     "text": "Who were you before?"
+    },
+    {
+     "probe": "memory",
+     "text": "Do you hate me for striking you?"
+    },
+    {
+     "probe": "state",
+     "text": "What is the Heart of Dawn?"
+    }
+   ]
+  }
+ ]
+}

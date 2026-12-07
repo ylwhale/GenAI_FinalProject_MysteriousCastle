@@ -11,6 +11,12 @@ with the shipped model; raw per-item records are kept next to the summaries.
   .venv/bin/python eval/run_eval.py --report            # rebuild eval/results/summary.md from saved JSON
 
 Outputs: eval/results/<exp>.json (summary + items) and eval/results/summary.md.
+
+E1-E7 measure the v2 world ("The Shadow Beneath": four areas, the crypt seal). Since the three-level expansion
+(content/world.json version 3) they reproduce only at their commits (RECORDED_AT below; the commands are in
+EVALUATION.md §10): on a v3 world every experiment stops at once with that message (require_v2_world), before the
+model is loaded. Importing this module and --report still work, so eval/annotation/*.py and eval/audit_sample.py
+keep running on the recorded results. The v3 experiments (E8-E11) are in eval/run_eval_v3.py.
 """
 from __future__ import annotations
 
@@ -83,8 +89,27 @@ RETRIEVER = Retriever()
 FALLBACK = load_fallback_lines()
 KNOWN = WORLD.entity_names()
 
+# The commits at which the recorded results were produced (eval/results/*.json last changed there).
+RECORDED_AT = {"530cdf1": "E1-E5, E4a, E4b, §6.2, E4c", "d5235ef": "E4d, E6", "0e04653": "E6b", "95c16ca": "E7",
+               "928bb5e": "last commit with the v2 world"}
+
+
+def require_v2_world() -> None:
+    """Stop with a clear message unless the loaded world is the v2 world these experiments replay (version 2 with the
+    crypt seal). Called before any model is loaded and before any route is replayed."""
+    version = WORLD.raw.get("version", 2)
+    if version == 2 and "crypt_seal" in WORLD.doors:
+        return
+    at = "; ".join(f"{c}: {what}" for c, what in RECORDED_AT.items())
+    sys.exit(f"eval/run_eval.py replays the v2 world of E1-E7 (four areas, the crypt seal), but content/world.json is "
+             f"version {version} ({WORLD.raw.get('title', '?')}). The v2 routes do not replay on it and the knowledge, "
+             f"intents and prompts have changed, so the recorded numbers cannot be reproduced here. Reproduce E1-E7 at "
+             f"their commits ({at}), e.g. `git worktree add ../castle-v2 928bb5e`. The v3 experiments E8-E11 are "
+             f"`eval/run_eval_v3.py`. `--report` (rebuild summary.md from the recorded JSON) still works.")
+
 
 def make_engine(state: str, npc: str | None = None) -> Engine:
+    require_v2_world()
     eng = Engine(WORLD)
     for action, args, actor in ROUTES[state]:
         out = eng.apply(action, args, actor=actor)
@@ -1067,6 +1092,8 @@ def main() -> None:
     ap.add_argument("--out")
     args = ap.parse_args()
     random.seed(0)
+    if args.inference_one or args.exp:
+        require_v2_world()
     if args.inference_one:
         Path(args.out).write_text(json.dumps(inference_one(args.inference_one), indent=1))
         return
