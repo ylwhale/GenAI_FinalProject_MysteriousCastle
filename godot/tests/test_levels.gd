@@ -532,6 +532,19 @@ func budget_tests() -> void:
 	check(missing.is_empty(), "the refs of every state-driven visual exist %s" % str(missing))
 	check(game.refs["seals"].size() == 3 and game.refs["seals"].values().all(func(s) -> bool: return not s["glow"].visible and not s["light"].visible),
 		"three seals, dark until activated")
+	# Integration run: the prompt read "[E]  Touch the Truth" (the altar's carved word).
+	var seal_prompts := {}
+	var talk_prompts := {}
+	for it in game.refs["interactables"]:
+		if str(it.id).begins_with("seal_"):
+			seal_prompts[it.id] = it.prompt
+		elif it.id in ["npc_hollow_knight", "npc_shadow", "npc_aldric"]:
+			talk_prompts[it.id] = it.prompt
+	# ... and "[E]  Talk to The Hollow Knight": a title inside a sentence takes a small "the".
+	check(talk_prompts == {"npc_hollow_knight": "Talk to the Hollow Knight", "npc_shadow": "Talk to the Shadow", "npc_aldric": "Talk to Sir Aldric"},
+		"the characters' prompts read as sentences %s" % str(talk_prompts))
+	check(seal_prompts == {"seal_truth": "Touch the Seal of Truth", "seal_courage": "Touch the Seal of Courage", "seal_mercy": "Touch the Seal of Mercy"},
+		"the seals' prompts name the Seal of Truth, Courage and Mercy %s" % str(seal_prompts))
 	var no_visual: Array = []
 	for it in game.refs["interactables"]:
 		if it.kind != "npc" and it.kind != "door" and not game.refs.has("visual_" + it.id):

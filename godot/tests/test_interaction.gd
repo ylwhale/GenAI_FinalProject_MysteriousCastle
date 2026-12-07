@@ -242,7 +242,7 @@ func shadow_choice_tests() -> void:
 	game.test_pointer = sp
 	await frames(2)
 	check(game.hover_action == "choose" and Cur.current == "choose" and shadow.highlighted, "hovering the Shadow shows the Talk-or-fight cursor and glow")
-	check(game.hud.prompt_label.text.contains("Talk to The Shadow or fight"), "the prompt offers both (%s)" % game.hud.prompt_label.text)
+	check(game.hud.prompt_label.text.contains("Talk to the Shadow or fight"), "the prompt offers both (%s)" % game.hud.prompt_label.text)
 	game.test_pointer = Vector2(2, 2)
 	await frames(2)
 	check(Cur.current == "arrow" and not shadow.highlighted, "the cursor and glow clear off the Shadow")
@@ -407,7 +407,7 @@ func combat_tests() -> void:
 	await frames(2)
 	check(game.hover_action == "attack" and Cur.current == "attack" and shadow.highlight_color == shadow.HOVER_ATTACK, "attack cursor and red glow on the hostile Shadow")
 	var prompt: String = game.hud.prompt_label.text
-	check(prompt.begins_with("[Click]") and prompt.contains("Attack The Shadow") and prompt.contains("[E]"), "the prompt says a click attacks and [E] talks (%s)" % prompt)
+	check(prompt.begins_with("[Click]") and prompt.contains("Attack the Shadow") and prompt.contains("[E]"), "the prompt says a click attacks and [E] talks (%s)" % prompt)
 	game.test_pointer = Vector2(2, 2)
 
 	# Many clicks during one swing and its cooldown: one blow.
@@ -954,7 +954,7 @@ func v3_combat_tests() -> void:
 	game.test_pointer = screen_of(knight)
 	await frames(2)
 	var prompt: String = hud.prompt_label.text
-	check(game.hover_action == "attack" and prompt.contains("Attack The Hollow Knight") and prompt.contains("[E]"), "red hover and a prompt to attack or talk (%s)" % prompt)
+	check(game.hover_action == "attack" and prompt.contains("Attack the Hollow Knight") and prompt.contains("[E]"), "red hover and a prompt to attack or talk (%s)" % prompt)
 	game.test_pointer = Vector2(2, 2)
 	# [E] still talks to him (peace stays possible); F strikes him in reach.
 	await frames(3)

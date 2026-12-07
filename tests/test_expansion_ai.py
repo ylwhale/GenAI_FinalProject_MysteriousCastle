@@ -5,8 +5,8 @@ import re
 
 import pytest
 
-from backend.ai.classify import (CONSEQUENTIAL, KEYWORDS, MAX_OPTIONS, allowed_intents, classify_keywords, intent_options,
-                                 route_intent)
+from backend.ai.classify import (CONFIRM_DESCRIPTIONS, CONSEQUENTIAL, KEYWORDS, MAX_OPTIONS, VERDICT_INTENTS, allowed_intents,
+                                 classify_keywords, confirm_description, intent_options, route_intent)
 from backend.ai.decision import build_decision_prompt
 from backend.ai.policy import outcome_text, propose
 from backend.ai.prompts import load_prompt
@@ -129,6 +129,35 @@ def test_unconfirmed_verdict_is_downgraded(world):
     r = run_dialogue(g, svc, "aldric", "Well, that is quite a story.")
     assert r["diagnostics"]["intent_downgraded"] and r["confirm"] is None and r["applied_action"] is None
     assert not svc.engine.state.flag("aldric_forgiven")
+
+
+@pytest.mark.parametrize("verdict", VERDICT_INTENTS)
+def test_verdict_confirmation_asks_about_the_plain_act(world, verdict):
+    """Integration runs with Qwen3.5-4B: asked whether "I forgive you." does "After Sir Aldric's confession, the player
+    forgives him for his part in the lie", the model said no (p(yes) 0.15), and it said no to six requests for Aldric's
+    help, so neither the client's suggested line nor the vigil ending could be reached. The yes/no question now names the
+    bare act; the first decision still offers the world's description of the intent."""
+    text = {"forgive_aldric": "I forgive you.", "condemn_aldric": "I cannot forgive you.",
+            "enlist_aldric": "Will you help me set right what you hid?"}[verdict]
+    llm = FakeLLM(world, lambda t: verdict)
+    svc, g = make(world, llm)
+    play(svc.engine, _before(PEACEFUL_ROUTE, "forgive_aldric"))
+    r = run_dialogue(g, svc, "aldric", text)
+    assert r["confirm"]["action"] == verdict and not r["diagnostics"]["intent_downgraded"]
+    asked = [p for p in llm.prompts if "Answer yes only if the utterance" in p]
+    assert len(asked) == 1
+    assert confirm_description(world, verdict) == CONFIRM_DESCRIPTIONS[verdict] in asked[0]
+    assert world.intents[verdict] not in asked[0] and "confession" not in asked[0]
+    assert any(world.intents[verdict] in p for p in llm.prompts if p not in asked)  # the first decision
+    # The suggested lines the client offers after the confession reach the verdict without a model as well.
+    allowed = allowed_intents(world, "aldric", svc.engine.state)
+    assert classify_keywords(text, allowed) == verdict
+
+
+def test_only_the_verdicts_have_plain_confirmation_descriptions(world):
+    assert set(CONFIRM_DESCRIPTIONS) == set(VERDICT_INTENTS)
+    for intent in CONSEQUENTIAL - set(VERDICT_INTENTS):
+        assert confirm_description(world, intent) == world.intents[intent]
 
 
 # ---------------------------------------------------------------- policies and their fixed lines

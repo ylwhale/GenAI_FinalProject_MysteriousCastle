@@ -479,6 +479,16 @@ func movement_selection_dialogue_tests(game) -> void:
 	check(meshes.size() > 0 and meshes.all(func(m) -> bool: return m.layers == 2), "the player's meshes are on render layer 2")
 	check(not dl.portrait_cam.get_cull_mask_value(2) and p.camera.get_cull_mask_value(2), "the portrait camera skips layer 2; the game camera does not")
 
+	# Integration run: a long objective stays left of the toasts instead of running under them.
+	s["objective"] = "Find Isolde's Journal in the royal chambers - the inscription on Lady Isolde's portrait in the Royal Hall may help"
+	game.apply_state(s, false)
+	game.hud.toast("Welcome to Castle Morvane.")
+	await frames(3)
+	var toast_rect: Rect2 = game.hud.toast_box.get_child(game.hud.toast_box.get_child_count() - 1).get_global_rect()
+	var objective_rect: Rect2 = game.hud.objective_label.get_global_rect()
+	check(objective_rect.end.x < toast_rect.position.x and not objective_rect.intersects(toast_rect),
+		"a long objective ends left of the toasts (%.0f < %.0f)" % [objective_rect.end.x, toast_rect.position.x])
+
 	# Review fix: a 24-character name stays on screen in the HUD.
 	var screen_w: float = game.get_viewport().get_visible_rect().size.x
 	for long_name in ["MAXIMILIAN VON HOHENBERG", "山田太郎山田太郎山田太郎山田太郎山田太郎山田太郎"]:
@@ -489,6 +499,22 @@ func movement_selection_dialogue_tests(game) -> void:
 		check(col.get_global_rect().end.x <= screen_w + 0.5, "a long name stays on screen (right edge %.0f of %.0f)" % [col.get_global_rect().end.x, screen_w])
 	s["player_name"] = "Élise"
 	game.apply_state(s, false)
+
+	# An area's introduction that arrives after the player has left the area is not shown (integration run: the
+	# library's shelves were described in the barracks); the introduction of the area the player is in is.
+	var region_before: String = game.current_region
+	game.current_region = "barracks"
+	game.hud.narration_label.text = ""
+	game._on_area_narration("library", true, {"text": "Tall shelves of mouldering books."})
+	check(game.hud.narration_label.text == "", "a late introduction of the library is not shown in the barracks")
+	game._on_area_narration("barracks", true, {"text": "Rows of cold bunks under the arrow slits."})
+	check(game.hud.narration_label.text == "Rows of cold bunks under the arrow slits.", "the introduction of the area the player is in is shown")
+	game._on_enter_reply("castle_gate", true, {"ok": true, "message": "", "state": s})
+	check(game.hud._narration_t <= 0.0 and game.narration_area == "", "walking on into the next area ends the barracks' introduction")
+	game._voice("Another traveler carrying another lie.", "shadow")
+	game._on_enter_reply("courtyard", true, {"ok": true, "message": "", "state": s})
+	check(game.hud._narration_t > 0.0, "a voice's subtitle is not ended by the next area")
+	game.current_region = region_before
 
 	# The ending screen hides the area narration and the fallen Shadow's name tag (final combat run).
 	game.hud.narrate("You step past the sealed door into the Crypt.", 30.0)
@@ -971,7 +997,7 @@ func v3_tests() -> void:
 	se["flags"]["knows_knight_name"] = true
 	se["flags"]["memory_seen"] = true
 	game.apply_state(se, false)
-	check("I forgive you." in game.quick_lines("aldric") and "Help me end the curse." in game.quick_lines("aldric"), "with the three fragments: the verdicts for Sir Aldric")
+	check("I forgive you." in game.quick_lines("aldric") and "Will you help me set right what you hid?" in game.quick_lines("aldric"), "with the three fragments: the verdicts for Sir Aldric")
 	check(game.quick_lines("hollow_knight")[0].contains("Gareth") and game.quick_lines("shadow")[0].contains("memory"), "the knight's name; the Shadow's memory")
 	se["evidence"] = ["royal_decree"]
 	game.apply_state(se, false)
@@ -1011,6 +1037,20 @@ func ending_scene_tests() -> void:
 					"C: chains of light bind the player to the Heart; at the gate a new traveller walks in")
 			"defeat":
 				check(game.player.dead, "defeat: the player has fallen")
+		# Integration run: the retelling of a whole peaceful run (about 2,000 characters) pushed the title and the
+		# buttons off the screen; the epilogue now scrolls between them, and a short one still shows whole.
+		var ui: EndingUI = game.ending_ui
+		var screen: Rect2 = ui.get_viewport_rect()
+		# Long enough to overflow the headless test window as well (1600 x 1600; the game's is 1600 x 900).
+		var long_text := " ".join(PackedStringArray(range(90).map(func(i: int) -> String:
+			return "In the Hall of Guardians you spoke the Oath of the Morvane Guard (%d)." % i)))
+		for text in [long_text, "The castle sleeps."]:
+			ui.set_epilogue(text, true)
+			await frames(3)
+			var on_screen: bool = screen.encloses(ui.title.get_global_rect()) and screen.encloses(ui.buttons.get_global_rect())
+			var whole: bool = ui.body_scroll.get_v_scroll_bar().max_value <= ui.body_scroll.size.y + 1.0
+			check(on_screen and (whole == (text != long_text)),
+				"%s: title and buttons on screen with a %d-character epilogue (scrolls: %s)" % [ending, text.length(), not whole])
 		game.queue_free()
 		await process_frame
 	var distinct := {}

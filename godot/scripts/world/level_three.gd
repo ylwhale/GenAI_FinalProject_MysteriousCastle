@@ -93,7 +93,7 @@ static func seal_altar(b: CastleBuilder, seal_id: String, at: Vector3, yaw_deg: 
 	word.position = Vector3(0, 0.75, 0.57)
 	word.rotation_degrees = Vector3.ZERO
 	b.click_box("seal_" + seal_id, at + Vector3(0, 1.3, 0), Vector3(1.6, 2.6, 1.6), yaw_deg)
-	b.add_interactable("seal_" + seal_id, "object", "Touch the %s" % title.capitalize(), at + Vector3(0, 1.2, 0), 2.7, {"seal": seal_id}, n)
+	b.add_interactable("seal_" + seal_id, "object", "Touch the Seal of %s" % title.capitalize(), at + Vector3(0, 1.2, 0), 2.7, {"seal": seal_id}, n)
 	b.refs["seals"][seal_id] = {"node": n, "glow": glow, "light": l}
 
 

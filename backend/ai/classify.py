@@ -28,6 +28,24 @@ CONSEQUENTIAL = {"steal", "attack", "offer_peace", "threaten", "forgive_aldric",
 # The verdicts on Sir Aldric are also confirmed by the player in the client before they are applied (workflow.CONFIRM_ACTIONS).
 VERDICT_INTENTS = ("forgive_aldric", "condemn_aldric", "enlist_aldric")
 EVIDENCE_ITEMS = ("isolde_journal", "memory_crystal", "royal_decree")
+# The yes/no confirmation sees the utterance alone, so it is asked what the utterance does: the plain act, without
+# the phase the world's description names ("After Sir Aldric's confession, ...") and without details the player need
+# not say ("... for his part in the lie", "... end the curse and set right what he hid"). Measured with Qwen3.5-4B
+# after the confession (integration runs): with the world's descriptions p(yes) was 0.15 for "I forgive you." and
+# 0.05-0.26 for six requests for Aldric's help, so neither the client's suggested line nor the vigil ending could be
+# reached; with the detailed descriptions still 0.07 for "I forgive you." and 0.07-0.08 for two of the six requests
+# the first decision files under enlist_aldric. With the plain ones below: 0.91-0.99 for five ways of forgiving,
+# 0.98-1.00 for three of condemning, 0.51-0.97 for those six requests and 0.66 for the client's suggested "Will you
+# help me set right what you hid?" (game.gd quick_lines, which was "Help me end the curse.", filed by the first
+# decision under offer_help at 0.98, so it could not enlist him either); at most 0.10 for "Why should I forgive you?"
+# and "Why did you lie?", 0.36 for "I forgive the council." and 0.22 for "I will set right what you hid." (all
+# below MIN_CONFIRM_PROB; every verdict is confirmed by the player in the client as well). The options only exist
+# after the confession (allowed_intents), so nothing is lost; the first decision keeps the world's descriptions.
+CONFIRM_DESCRIPTIONS = {
+    "forgive_aldric": "The player forgives Sir Aldric.",
+    "condemn_aldric": "The player says they will not forgive Sir Aldric, or condemns him.",
+    "enlist_aldric": "The player asks Sir Aldric to help them or to make amends.",
+}
 MAX_OPTIONS = 16
 MIN_CONSEQUENTIAL_PROB = 0.5
 MIN_CONFIRM_PROB = 0.5
@@ -153,6 +171,11 @@ def classify_semif(llm: LocalLLM, world, npc: str, text: str, location_name: str
     return decide(llm, evidence, criterion, intent_options(world, allowed or npc_info["allowed_intents"]))
 
 
+def confirm_description(world, intent: str) -> str:
+    """What the yes/no confirmation asks the utterance to do (CONFIRM_DESCRIPTIONS, else the world's description)."""
+    return CONFIRM_DESCRIPTIONS.get(intent, world.intents[intent])
+
+
 def confirm_intent(llm: LocalLLM, world, npc: str, intent: str, text: str, location_name: str) -> dict:
     """Second SemIf decision (yes/no) that verifies a consequential intent before it is accepted.
 
@@ -161,7 +184,7 @@ def confirm_intent(llm: LocalLLM, world, npc: str, intent: str, text: str, locat
     """
     npc_info = world.npcs[npc]
     criterion = load_prompt("intent_confirm.v1").render("criterion", npc_name=npc_info["name"],
-                                                         intent_description=world.intents[intent])
+                                                         intent_description=confirm_description(world, intent))
     evidence = {"game": "Mysterious Castle, a fantasy role-playing game",
                 "character": f"{npc_info['name']} ({npc_info['title']})", "location": location_name,
                 "player_latest_utterance": text}

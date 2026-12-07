@@ -16,6 +16,7 @@ var title: Label
 var hero: Label
 var subtitle: Label
 var body: Label
+var body_scroll: ScrollContainer
 var source: Label
 var buttons: HBoxContainer
 
@@ -28,13 +29,19 @@ func _init() -> void:
 	bg.color = Color(0.02, 0.01, 0.04, 0.82)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	# The column fills the screen's height and the epilogue scrolls between the title and the buttons: the v3 retelling
+	# of a whole peaceful run (about 2,000 characters) pushed the title off the top and the buttons off the bottom of a
+	# centred column (integration run), so the ending screen could not be left.
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 18)
-	col.custom_minimum_size = Vector2(900, 0)
-	center.add_child(col)
+	col.add_theme_constant_override("separation", 14)
+	col.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	col.anchor_top = 0.0
+	col.anchor_bottom = 1.0
+	col.offset_left = -460
+	col.offset_right = 460
+	col.offset_top = 28
+	col.offset_bottom = -28
+	add_child(col)
 	title = UITheme.title_label("", 64)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
@@ -44,13 +51,20 @@ func _init() -> void:
 	subtitle = UITheme.title_label("", 24, UITheme.PARCHMENT)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(subtitle)
+	body_scroll = ScrollContainer.new()
+	body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(body_scroll)
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER  # a short epilogue sits in the middle of the free space
 	body.custom_minimum_size = Vector2(860, 0)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_font_override("font", UITheme.serif())
-	body.add_theme_font_size_override("font_size", 24)
-	col.add_child(body)
+	body.add_theme_font_size_override("font_size", 22)
+	body_scroll.add_child(body)
 	source = Label.new()
 	source.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	source.add_theme_color_override("font_color", UITheme.DIM)
@@ -92,6 +106,7 @@ func show_ending(ending: String, stats: String, who: String = "") -> void:
 
 func set_epilogue(text: String, used_model: bool, retold: bool = true) -> void:
 	body.text = text
+	body_scroll.scroll_vertical = 0
 	if not retold:
 		source.text = "The epilogue could not be loaded."
 	elif used_model:

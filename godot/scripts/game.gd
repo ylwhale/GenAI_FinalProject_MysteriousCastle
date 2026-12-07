@@ -145,6 +145,7 @@ var pending_confirm: Dictionary = {} # a character's question waiting for the pl
 var last_refusal: String = ""       # the reason of the last request the backend refused (tests)
 var last_voice: String = ""         # the last voice line shown (the sun seal's voice from below)
 # Endings
+var narration_area: String = ""     # the area whose introduction the subtitle shows ("" for none, or a voice)
 var ending_scene: String = ""       # the ending whose scene is playing or has played
 var ending_camera: Camera3D = null
 var _interactables_by_id: Dictionary = {}
@@ -781,13 +782,13 @@ func _prompt_text() -> String:
 		"talk":
 			if nearest != null and nearest.id == "npc_" + hovered_npc.npc_id:
 				return "[E] or click  " + nearest.prompt
-			return "[Click]  Walk to %s and talk" % hovered_npc.display_name
+			return "[Click]  Walk to %s and talk" % hovered_npc.name_in_sentence()
 		"attack":
 			if not bool(ENEMIES.get(hovered_npc.npc_id, {}).get("talk", true)):
 				return "[Click]  Attack the %s" % hovered_npc.display_name
-			return "[Click]  Attack %s     [E]  Talk" % hovered_npc.display_name
+			return "[Click]  Attack %s     [E]  Talk" % hovered_npc.name_in_sentence()
 		"choose":
-			return "[Click]  Talk to %s or fight" % hovered_npc.display_name
+			return "[Click]  Talk to %s or fight" % hovered_npc.name_in_sentence()
 		"use":
 			if nearest == hovered_object:
 				return "[E] or click  " + hovered_object.prompt
@@ -1344,6 +1345,9 @@ func _request_enter(area: String) -> void:
 func _on_enter_reply(area: String, ok: bool, data: Dictionary) -> void:
 	region_request = ""
 	if accepted(ok, data) or (ok and data.get("reason") == "already_done"):
+		if narration_area != "" and narration_area != area:
+			hud.end_narration()
+			narration_area = ""
 		current_region = area
 		apply_state(data.get("state", {}) if data.get("state") is Dictionary else {})
 		hud.toast(str(data.get("message", "")), UITheme.GOLD, 3.0)
@@ -1363,8 +1367,16 @@ func _on_enter_reply(area: String, ok: bool, data: Dictionary) -> void:
 
 func _narrate_area(area: String) -> void:
 	Backend.post("/narrate", {"kind": "area", "location": area}, func(ok: bool, data: Dictionary) -> void:
-		if ok and str(data.get("text", "")) != "":
-			hud.narrate(str(data["text"]), 12.0), 20.0)
+		_on_area_narration(area, ok, data), 20.0)
+
+
+## An area's introduction is shown only while the player is still in that area: the model can take longer than a
+## visit (integration run: the library's shelves and braziers were described as the player stood in the barracks).
+## It also ends when the player walks on into another area (it lasts 12 s; the crypt's showed in the Heart chamber).
+func _on_area_narration(area: String, ok: bool, data: Dictionary) -> void:
+	if ok and str(data.get("text", "")) != "" and area == current_region and ending_scene == "":
+		hud.narrate(str(data["text"]), 12.0)
+		narration_area = area
 
 
 func face_camera_to(point: Vector3) -> void:
@@ -1552,6 +1564,7 @@ func _voice(text: String, speaker: String) -> void:
 	last_voice = text
 	var who := "A voice rises from far below" if speaker == "shadow" else "A voice"
 	hud.narrate("%s:  \"%s\"" % [who, text], 14.0)
+	narration_area = ""  # a voice is not an area's description: it may follow the player
 	hud.toast(who + "...", UITheme.VIOLET, 4.0)
 
 
@@ -1802,7 +1815,7 @@ func quick_lines(npc_id: String) -> Array:
 			if s.get("verdict") != null or flags.get("aldric_forgiven", false) or flags.get("aldric_condemned", false) or flags.get("aldric_enlisted", false):
 				return ["Thank you, Sir Aldric.", "What lies beneath the throne?", "Tell me about Warden Corvin."]
 			if evidence.size() >= 3:
-				return ["What did you do on the Hollow Night?", "I forgive you.", "I cannot forgive you.", "Help me end the curse."]
+				return ["What did you do on the Hollow Night?", "I forgive you.", "I cannot forgive you.", "Will you help me set right what you hid?"]
 			if not evidence.is_empty():
 				var names := {"isolde_journal": "I have found Isolde's journal.", "memory_crystal": "I have found the memory crystal.",
 					"royal_decree": "I have found the royal decree."}

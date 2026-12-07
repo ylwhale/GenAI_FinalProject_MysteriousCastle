@@ -1,7 +1,11 @@
 extends Node
 ## Windowed input test: drives the real game window with synthesized OS-level input events
 ## (keyboard, mouse buttons, mouse motion, wheel, typed characters) against the real backend and
-## the local model. Run from the repository root:
+## the local model: movement, jumping, the camera, collisions with a closed door, hover and click-to-walk,
+## a conversation typed into the dialogue box, the walk up and down the Eastern Staircase with the keys,
+## and the Talk/Attack menu, a conversation and a fight with the Hollow Knight. The quest steps between
+## (the sun seal; the way to the Throne Room) are applied by the backend's engine (POST /action). Run from
+## the repository root:
 ##   godot --path godot -- --input-test --shots=<dir>
 ## The main menu types the name (default "Élise") on the naming screen with key events first.
 ## Results are printed as INPUT_TEST lines and written to <dir>/input_test_log.txt; the exit code
@@ -257,11 +261,16 @@ func _run() -> void:
 	check(game.click_npc(tomas) == "unreachable", "Old Tomas behind the closed portcullis cannot be walked to")
 	await shot("input_07_unreachable_behind_gate")
 	if Session.has_item("iron_key"):
-		check(await to_east_stair(), "walked through the open sun seal into the Eastern Staircase")
+		var entered := await to_east_stair()
+		check(entered, "walked through the open sun seal into the Eastern Staircase")
+		if entered:
+			await stair_walk()
+			if await to_throne_room():
+				await knight_checks()
+			else:
+				check(false, "reached the Throne Room")
 	else:
 		check(false, "reached the Eastern Staircase")
-	# crypt_checks() (Talk/Attack with the Shadow) needs the crypt, which is on Level III now (behind the hidden
-	# door and the prison gate); it is not run until the walk reaches it again.
 	_finish()
 
 
@@ -298,6 +307,73 @@ func to_east_stair() -> bool:
 	return entered
 
 
+## Turns the camera to `yaw_deg` (0 = north / -Z, 90 = west), as a player does with the mouse, and holds W until
+## `until` holds (or `timeout_s`).
+func walk(yaw_deg: float, until: Callable, timeout_s: float) -> bool:
+	game.player.face_direction(deg_to_rad(yaw_deg))
+	await get_tree().process_frame
+	key(KEY_W, true)
+	var ok := await wait_until(until, timeout_s)
+	key(KEY_W, false)
+	await wait(0.35)
+	return ok
+
+
+## Up and down the Eastern Staircase with the keys: the first flight (east side, 0 -> 4.5 m), the south corridor,
+## the second flight (west side, 4.5 -> 9 m) to the upper landing, through the archway into the Royal Galleries
+## (the border makes the client ask the backend to enter the area), and all the way back down to the tower's foot.
+func stair_walk() -> void:
+	var p: Player = game.player
+	await place(Vector3(26, 0.1, 10.0), Vector3(26, 1.0, 20))   # the north-east corner, at the foot of the first flight
+	await wait(0.5)
+	await walk(180.0, func() -> bool: return p.global_position.z > 21.6, 6.0)
+	check(p.global_position.y > 4.3 and game.current_region == "east_stair",
+		"W climbs the first flight to the south-east landing (y=%.2f, z=%.1f)" % [p.global_position.y, p.global_position.z])
+	await walk(90.0, func() -> bool: return p.global_position.x < 14.6, 6.0)
+	check(absf(p.global_position.y - 4.5) < 0.4 and p.global_position.x < 15.0,
+		"W walks the south corridor at 4.5 m (x=%.1f, y=%.2f)" % [p.global_position.x, p.global_position.y])
+	await walk(0.0, func() -> bool: return p.global_position.z < 10.4, 6.0)
+	check(p.global_position.y > 8.8 and game.region_at(p.global_position) == "east_stair",
+		"W climbs the second flight to the upper landing at 9 m (y=%.2f, z=%.1f)" % [p.global_position.y, p.global_position.z])
+	await shot("input_10_east_stair_upper_landing")
+	await walk(0.0, func() -> bool: return Session.state.get("location") == "royal_gallery", 6.0)
+	await wait(0.5)
+	check(Session.state.get("location") == "royal_gallery" and game.current_region == "royal_gallery" and p.global_position.y > 8.8,
+		"W walks through the archway onto Level II: the backend moved the player to the Royal Galleries (%s)" % Session.state.get("location"))
+	check(game.hud.level_label.text.begins_with("Level II"), "the HUD names the storey (%s)" % game.hud.level_label.text)
+	await shot("input_11_royal_gallery")
+	# ... and down again
+	await walk(180.0, func() -> bool: return p.global_position.z > 21.6, 8.0)
+	check(Session.state.get("location") == "east_stair" and absf(p.global_position.y - 4.5) < 0.4,
+		"W walks back into the tower and down the second flight (%s, y=%.2f)" % [Session.state.get("location"), p.global_position.y])
+	await walk(-90.0, func() -> bool: return p.global_position.x > 25.4, 6.0)
+	await walk(0.0, func() -> bool: return p.global_position.z < 11.0, 6.0)
+	check(p.global_position.y < 0.5 and game.region_at(p.global_position) == "east_stair" and Session.state.get("location") == "east_stair",
+		"W walks down the first flight to the foot of the tower (y=%.2f)" % p.global_position.y)
+	await shot("input_12_east_stair_foot")
+
+
+## The steps from the Eastern Staircase to the Throne Room, applied by the backend's engine (POST /action, validated
+## as always: adjacent locations only); the client mirrors the state and the player is put in the room.
+func to_throne_room() -> bool:
+	for area in ["royal_gallery", "throne_room"]:
+		var res := {}
+		Backend.post("/action", {"action": "enter_area", "args": {"area": area}}, func(ok: bool, data: Dictionary) -> void:
+			res["ok"] = ok and bool(data.get("ok", false))
+			res["data"] = data)
+		await wait_until(func() -> bool: return res.has("ok"), 20.0)
+		if not res.get("ok", false):
+			log_line("enter_area %s refused: %s" % [area, res.get("data", {}).get("reason", "timeout")])
+			return false
+		game.apply_state(res["data"].get("state", {}))
+		game.current_region = area
+		await place(game.SPAWNS[area], game.player.global_position + Vector3(0, 0, -5))
+	await place(Vector3(0, 9.1, -22.5), game.refs["npc_hollow_knight"].global_position + Vector3(0, 1, 0))
+	await wait(1.5)
+	await shot("input_13_throne_room")
+	return game.current_region == "throne_room"
+
+
 func click(canvas_pos: Vector2) -> void:
 	mouse_motion(canvas_pos, Vector2.ZERO)
 	await get_tree().process_frame
@@ -307,30 +383,34 @@ func click(canvas_pos: Vector2) -> void:
 	await get_tree().process_frame
 
 
-func crypt_checks() -> void:
+## The Hollow Knight can be talked to or fought: hover and the Talk/Attack menu, a conversation typed in the chat
+## (the keys move nothing meanwhile), then the fight by clicks, one blow per swing, [E] still talking after blows.
+func knight_checks() -> void:
 	var p: Player = game.player
-	var shadow: NPC = game.refs["npc_shadow"]
+	var knight: NPC = game.refs["npc_hollow_knight"]
 	var router: WorldInput = game.input_router
 	var menu: ChoiceMenu = game.choice_menu
 	var dl: DialogueUI = game.dialogue
-	await shot("input_08_crypt")
+	var hp := func() -> int: return int(Session.state.get("knight_hp", -1))
 
 	# Hover and the Talk/Attack menu
-	var sp := screen_pos_of(shadow)
+	var sp := screen_pos_of(knight)
 	Input.warp_mouse(to_window(sp))
 	mouse_motion(sp, Vector2.ZERO)
 	await wait(0.3)
-	check(game.hovered_npc == shadow and game.hover_action == "choose" and Cursors.current == "choose", "the cursor over the Shadow shows Talk-or-fight (%s)" % Cursors.current)
-	await shot("input_09_hover_shadow")
+	check(game.hovered_npc == knight and game.hover_action == "choose" and Cursors.current == "choose",
+		"the cursor over the Hollow Knight shows Talk-or-fight (%s)" % Cursors.current)
+	await shot("input_14_hover_knight")
 	await click(sp)
 	await wait(0.2)
-	check(menu.visible and not game.combat_engaged and game.attack_requests == 0, "a click on the Shadow opens Talk/Attack, nothing attacked")
-	await shot("input_10_talk_or_attack")
+	check(menu.visible and menu.mode == "npc" and not game.combat_engaged and game.attack_requests == 0,
+		"a click on the Hollow Knight opens Talk/Attack, nothing attacked")
+	await shot("input_15_talk_or_attack")
 
 	# Talk: the walk, then the conversation; the chat takes the keys and clicks.
 	await click(menu.talk_button.get_global_rect().get_center())
 	var opened := await wait_until(func() -> bool: return dl.visible and not dl.waiting, 40.0)
-	check(opened and not game.combat_engaged, "Talk walks to the Shadow and opens a peaceful conversation")
+	check(opened and not game.combat_engaged, "Talk walks to the Hollow Knight and opens a peaceful conversation")
 	if not opened:
 		return
 	# The conversation opens on arrival, while the player still walks; once the controls lock, the walk eases to
@@ -347,68 +427,73 @@ func crypt_checks() -> void:
 	check(p.global_position.distance_to(at) < 0.05 and game.swing.is_empty() and game.attack_requests == 0,
 		"W, A, S, D, Space, F and E typed in the chat move and attack nothing (moved %.3f m)" % p.global_position.distance_to(at))
 	check(dl.input.text.ends_with("wasd f") and dl.visible, "the typed letters went into the chat box (%s)" % dl.input.text)
-	await shot("input_11_typing_in_chat")
+	await shot("input_16_typing_in_chat")
 	dl.input.clear()
 	router.last_world_click = ""
 	await click(dl.log_view.get_global_rect().get_center())
-	await click(screen_pos_of(shadow))
+	await click(screen_pos_of(knight))
 	check(game.attack_requests == 0 and game.swing.is_empty() and not menu.visible and router.last_world_click in ["", "ignored:ui"],
-		"clicks on the history and on the Shadow during the conversation do nothing (%s)" % router.last_world_click)
+		"clicks on the history and on the Hollow Knight during the conversation do nothing (%s)" % router.last_world_click)
 	dl.input.grab_focus()
-	await type_text("Who are you, spirit?")
+	await type_text("Who are you, knight?")
 	await click(dl.send_button.get_global_rect().get_center())
 	await wait(0.3)
 	check(dl.waiting, "a click on Send sends")
 	var answered := await wait_until(func() -> bool: return not dl.waiting, 120.0)
-	log_line("dialogue: \"Who are you, spirit?\" -> \"%s\" (model=%s)" % [game.last_dialogue.get("line", ""), game.last_dialogue.get("used_model")])
-	check(answered and game.attack_requests == 0 and Session.state.get("ending") == null, "the Shadow answers; no fight started")
-	await shot("input_12_shadow_answers")
+	log_line("dialogue: \"Who are you, knight?\" -> \"%s\" (model=%s, intent=%s)" % [game.last_dialogue.get("line", ""),
+		game.last_dialogue.get("used_model"), game.last_dialogue.get("intent")])
+	check(answered and game.attack_requests == 0 and hp.call() == 60 and Session.state.get("ending") == null,
+		"the Hollow Knight answers; no fight started")
+	await shot("input_17_knight_answers")
 	router.last_world_click = ""
 	await click(dl.close_button.get_global_rect().get_center())
-	await click(screen_pos_of(shadow))
+	await click(screen_pos_of(knight))
 	check(not dl.visible and game.attack_requests == 0 and not menu.visible and router.last_world_click == "ignored:ui_just_closed",
 		"Close closes the chat, and a click right after it does not reach the world (%s)" % router.last_world_click)
 	await wait(0.3)
 	check(not p.controls_locked, "controls are back after the conversation")
 
 	# Attack from the menu, then plain clicks attack; the cooldown allows one blow per swing.
-	await place(Vector3(20.5, 0.1, -10), shadow.global_position + Vector3(0, 1, 0))
-	await click(screen_pos_of(shadow))
+	await place(Vector3(2.0, 9.1, -23.5), knight.global_position + Vector3(0, 1, 0))
+	await click(screen_pos_of(knight))
 	await wait(0.2)
 	check(menu.visible, "before any blow the menu asks again")
 	await click(menu.attack_button.get_global_rect().get_center())
 	await wait(0.1)
 	check(game.combat_engaged and game.last_attack in ["approach", "attack"], "Attack: approach and swing (%s)" % game.last_attack)
-	var hit := await wait_until(func() -> bool: return int(Session.state.get("shadow_hp", 60)) == 40, 15.0)
+	var hit := await wait_until(func() -> bool: return hp.call() == 40, 15.0)
 	await wait(0.1)
-	check(hit and shadow.find_children("DamageNumber", "Label3D", true, false).size() > 0, "the blow lands: Shadow 60 -> 40, damage number shown")
-	await shot("input_13_attack_hit")
+	check(hit and knight.find_children("DamageNumber", "Label3D", true, false).size() > 0 and game.last_fight_action == "fight_hollow_knight",
+		"the blow lands: Hollow Knight 60 -> 40, damage number shown (%s)" % game.last_fight_action)
+	check(game.hud.shadow_box.visible and game.hud.boss_id == "hollow_knight", "the boss bar shows the Hollow Knight")
+	await shot("input_18_attack_hit")
 	await wait_until(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and not game.action_in_flight, 5.0)
 	var sent: int = game.attack_requests
 	for i in 5:
-		await click(screen_pos_of(shadow))
+		await click(screen_pos_of(knight))
 	await wait(2.0)
-	check(game.attack_requests == sent + 1 and int(Session.state.get("shadow_hp", 0)) == 20,
-		"five quick clicks: one swing, one blow (requests %d, Shadow %s)" % [game.attack_requests - sent, Session.state.get("shadow_hp")])
+	check(game.attack_requests == sent + 1 and hp.call() == 20,
+		"five quick clicks: one swing, one blow (requests %d, Hollow Knight %d)" % [game.attack_requests - sent, hp.call()])
 
 	# [E] still talks after blows: peace stays possible.
 	await tap(KEY_E)
 	var talk_again := await wait_until(func() -> bool: return dl.visible and not dl.waiting, 30.0)
-	check(talk_again, "[E] opens a conversation with the Shadow after the blows")
-	await shot("input_14_talk_after_blows")
+	check(talk_again, "[E] opens a conversation with the Hollow Knight after the blows")
+	await shot("input_19_talk_after_blows")
 	key(KEY_ESCAPE, true)
 	await get_tree().process_frame
 	key(KEY_ESCAPE, false)
 	await wait(0.5)
 	check(not dl.visible and not p.controls_locked, "Esc closes it")
 
-	# The last blow: the backend ends the fight, the Shadow falls.
+	# The last blow: the Hollow Knight falls; in this story that ends nothing.
 	await wait_until(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and not game.action_in_flight, 5.0)
-	await click(screen_pos_of(shadow))
-	var ended := await wait_until(func() -> bool: return Session.state.get("ending") == "combat_victory", 10.0)
-	await wait(1.2)
-	check(ended and shadow.visual.current.begins_with("Death"), "the last blow wins the fight; the Shadow plays its defeat (%s)" % shadow.visual.current)
-	await shot("input_15_shadow_defeated")
+	await click(screen_pos_of(knight))
+	var fell := await wait_until(func() -> bool: return hp.call() == 0, 10.0)
+	await wait(1.5)
+	check(fell and game.enemy_status("hollow_knight") == "defeated" and knight.visual.current.begins_with("Death") and Session.state.get("ending") == null,
+		"the last blow fells the Hollow Knight; he plays his fall and the game goes on (%s, health %s)" % [knight.visual.current, Session.state.get("health")])
+	await shot("input_20_knight_defeated")
 
 
 func converse(text: String, shot_name: String) -> void:

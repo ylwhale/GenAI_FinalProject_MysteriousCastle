@@ -52,7 +52,10 @@ func _init() -> void:
 	tl.add_child(location_label)
 	objective_label = Label.new()
 	objective_label.add_theme_font_size_override("font_size", 19)
-	objective_label.custom_minimum_size = Vector2(620, 0)
+	# The column ends left of the toasts (x 380 of 1600): at 620 px wide, the level line pushed the objective under the
+	# first toast in every v3 screenshot ("Objective: Speak with Sir Aldric ..." behind "Welcome to Castle Morvane").
+	objective_label.custom_minimum_size = Vector2(340, 0)
+	objective_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	objective_label.add_theme_constant_override("shadow_offset_x", 1)
@@ -227,6 +230,13 @@ func narrate(text: String, seconds: float = 9.0) -> void:
 	narration_label.modulate.a = 0.0
 	_narration_t = seconds
 	create_tween().tween_property(narration_label, "modulate:a", 1.0, 0.8)
+
+
+## Fades the subtitle out now (the player has left the area it describes).
+func end_narration() -> void:
+	if _narration_t > 0.0:
+		_narration_t = 0.0
+		create_tween().tween_property(narration_label, "modulate:a", 0.0, 0.5)
 
 
 func set_ai_status(text: String) -> void:

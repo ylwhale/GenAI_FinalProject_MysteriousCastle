@@ -1227,7 +1227,7 @@ func _npcs() -> void:
 			refs["npc_" + n.npc_id] = n
 			if n.npc_id != "guardians":
 				var radius: float = NPC_RADIUS.get(n.npc_id, 3.0)
-				interactables.append(Interactable.make("npc_" + n.npc_id, "npc", "Talk to " + n.display_name, n.position + Vector3(0, 1.0, 0), radius, {"npc": n.npc_id}))
+				interactables.append(Interactable.make("npc_" + n.npc_id, "npc", "Talk to " + n.name_in_sentence(), n.position + Vector3(0, 1.0, 0), radius, {"npc": n.npc_id}))
 		if n.npc_id in ["aldric", "tomas", "elowen"]:  # soft key light so faces read in the night lighting
 			light(n.position + Vector3(0.0, 3.2, 0.0) + Vector3(sin(n.visual.rotation.y), 0, cos(n.visual.rotation.y)) * 1.4,
 				Color(1.0, 0.86, 0.68), 0.9, 4.5, false)

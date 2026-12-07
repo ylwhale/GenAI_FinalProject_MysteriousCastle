@@ -73,6 +73,11 @@ static func make(p_id: String, p_name: String, glb: String, hide_nodes: Array, a
 	return n
 
 
+## The name inside a sentence: "Talk to the Hollow Knight", not "Talk to The Hollow Knight" (integration run).
+func name_in_sentence() -> String:
+	return "the " + display_name.substr(4) if display_name.begins_with("The ") else display_name
+
+
 func set_tag_color(c: Color) -> void:
 	_tag_color = c
 	if not highlighted:
