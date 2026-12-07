@@ -44,6 +44,7 @@ from backend.ai.llm import chatml  # noqa: E402
 from backend.ai.prompts import load_prompt  # noqa: E402
 from backend.ai.validation import check_npc_line, guard_input, names_with_player, parse_json_object  # noqa: E402
 from backend.ai.workflow import DEFAULT_CONFIG as WORKFLOW_DEFAULT_CONFIG  # noqa: E402
+from backend.ai.workflow import allowed_claims as workflow_allowed_claims  # noqa: E402
 from backend.ai.workflow import (Services, build_dialogue_graph, load_fallback_lines, player_name_of,  # noqa: E402
                                  resolve_confirmation, run_dialogue)
 from backend.engine import Engine  # noqa: E402
@@ -98,12 +99,14 @@ def claims_from_diff(before, after) -> frozenset:
 
 
 def recheck(line: str, npc: str, before, after):
-    """The game's output check (validate_output) applied to the line the player sees, in the state after the turn."""
+    """The game's output check (validate_output) applied to the line the player sees, in the state after the turn.
+    Claims allowed: the changes this turn made, and what is true in the state after it (as workflow.allowed_claims)."""
     pname = player_name_of(after)
     granted = [i for i in after.inventory if i not in before.inventory]
     return check_npc_line(line, npc_name=WORLD.npc_name(npc), known_names=names_with_player(KNOWN, pname),
                           hidden_secrets=RETRIEVER.hidden_secret_patterns(npc, after), items_granted=granted,
-                          player_name=pname, allowed_claims=claims_from_diff(before, after))
+                          player_name=pname,
+                          allowed_claims=claims_from_diff(before, after) | workflow_allowed_claims(None, after))
 
 
 def state_delta(before, after) -> dict:
