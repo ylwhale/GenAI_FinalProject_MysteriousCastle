@@ -229,6 +229,13 @@ func _run() -> void:
 		await shot("input_04_dialogue_open")
 		await converse("Hello, Sir Aldric. Do you remember my name?", "input_05_dialogue_reply_1")
 		await converse("Then tell me, what lies beyond the gate?", "input_06_dialogue_reply_2")
+		for line in ["Please, Sir Aldric, may I have the iron key? I want to end the curse.",
+				"I give you my word I will protect the castle. Please lend me the gate key.",
+				"Noble knight, I only want to end the Shadow's curse. May I have the iron key?"]:
+			if Session.has_item("iron_key"):
+				break
+			await converse(line, "")
+		check(Session.has_item("iron_key"), "Sir Aldric gave the iron key (needed for the crypt checks)")
 		key(KEY_ESCAPE, true)
 		await get_tree().process_frame
 		key(KEY_ESCAPE, false)
@@ -249,7 +256,150 @@ func _run() -> void:
 	await place(Vector3(1.0, 0.1, 13.0), tomas.global_position + Vector3(0, 1, 0))
 	check(game.click_npc(tomas) == "unreachable", "Old Tomas behind the closed portcullis cannot be walked to")
 	await shot("input_07_unreachable_behind_gate")
+	if Session.has_item("iron_key") and await to_crypt():
+		await crypt_checks()
+	else:
+		check(false, "reached the crypt for the combat and chat checks")
 	_finish()
+
+
+## The quest steps up to the crypt, applied by the backend's engine (POST /action, validated as always);
+## the client mirrors the state as in play. Only the input checks below are the subject of this test.
+func to_crypt() -> bool:
+	for step in [["open_door", {"door": "courtyard_gate"}], ["enter_area", {"area": "courtyard"}], ["open_chest", {}],
+			["search_fountain", {}], ["open_door", {"door": "library_door"}], ["enter_area", {"area": "library"}],
+			["read_book", {"book": "vigil_verse"}], ["light_brazier", {"brazier": "sun"}], ["light_brazier", {"brazier": "moon"}],
+			["light_brazier", {"brazier": "star"}], ["take_rune", {}], ["enter_area", {"area": "courtyard"}],
+			["open_door", {"door": "crypt_seal"}], ["enter_area", {"area": "crypt"}]]:
+		var res := {}
+		Backend.post("/action", {"action": step[0], "args": step[1]}, func(ok: bool, data: Dictionary) -> void:
+			res["ok"] = ok and bool(data.get("ok", false))
+			res["data"] = data)
+		await wait_until(func() -> bool: return res.has("ok"), 20.0)
+		if not res.get("ok", false):
+			log_line("quest step %s %s refused: %s" % [step[0], step[1], res.get("data", {}).get("reason", "timeout")])
+			return false
+		game.apply_state(res["data"].get("state", {}))
+		if step[0] == "enter_area":
+			game.current_region = str(step[1]["area"])
+			await place(game.SPAWNS[step[1]["area"]] if game.SPAWNS.has(step[1]["area"]) else game.player.global_position, game.player.global_position + Vector3(0, 0, -5))
+	await place(Vector3(19.5, 0.1, -10), Vector3(27, 1.0, -10))
+	await wait(2.5)   # the seal finished sinking; the navigation mesh is rebuilt
+	log_line("in the crypt: %s, shadow_hp=%s" % [Session.state.get("location"), Session.state.get("shadow_hp")])
+	return Session.state.get("location") == "crypt"
+
+
+func click(canvas_pos: Vector2) -> void:
+	mouse_motion(canvas_pos, Vector2.ZERO)
+	await get_tree().process_frame
+	mouse_button(MOUSE_BUTTON_LEFT, true, canvas_pos)
+	await get_tree().process_frame
+	mouse_button(MOUSE_BUTTON_LEFT, false, canvas_pos)
+	await get_tree().process_frame
+
+
+func crypt_checks() -> void:
+	var p: Player = game.player
+	var shadow: NPC = game.refs["npc_shadow"]
+	var router: WorldInput = game.input_router
+	var menu: ChoiceMenu = game.choice_menu
+	var dl: DialogueUI = game.dialogue
+	await shot("input_08_crypt")
+
+	# Hover and the Talk/Attack menu
+	var sp := screen_pos_of(shadow)
+	Input.warp_mouse(to_window(sp))
+	mouse_motion(sp, Vector2.ZERO)
+	await wait(0.3)
+	check(game.hovered_npc == shadow and game.hover_action == "choose" and Cursors.current == "choose", "the cursor over the Shadow shows Talk-or-fight (%s)" % Cursors.current)
+	await shot("input_09_hover_shadow")
+	await click(sp)
+	await wait(0.2)
+	check(menu.visible and not game.combat_engaged and game.attack_requests == 0, "a click on the Shadow opens Talk/Attack, nothing attacked")
+	await shot("input_10_talk_or_attack")
+
+	# Talk: the walk, then the conversation; the chat takes the keys and clicks.
+	await click(menu.talk_button.get_global_rect().get_center())
+	var opened := await wait_until(func() -> bool: return dl.visible and not dl.waiting, 40.0)
+	check(opened and not game.combat_engaged, "Talk walks to the Shadow and opens a peaceful conversation")
+	if not opened:
+		return
+	# The conversation opens on arrival, while the player still walks; once the controls lock, the walk eases to
+	# a stop within about 0.3 s (the first windowed run measured this 0.25 m slide). Type only after that.
+	var rested := await wait_until(func() -> bool: return Vector2(p.velocity.x, p.velocity.z).length() < 0.02, 2.0)
+	check(rested and p.controls_locked, "the player comes to rest once the conversation has locked the controls")
+	var at := p.global_position
+	await click(dl.input.get_global_rect().get_center())
+	await hold(KEY_W, 0.5)
+	for code in [KEY_A, KEY_S, KEY_D, KEY_SPACE, KEY_F, KEY_E]:
+		await tap(code)
+	await type_text("wasd f")
+	await wait(0.3)
+	check(p.global_position.distance_to(at) < 0.05 and game.swing.is_empty() and game.attack_requests == 0,
+		"W, A, S, D, Space, F and E typed in the chat move and attack nothing (moved %.3f m)" % p.global_position.distance_to(at))
+	check(dl.input.text.ends_with("wasd f") and dl.visible, "the typed letters went into the chat box (%s)" % dl.input.text)
+	await shot("input_11_typing_in_chat")
+	dl.input.clear()
+	router.last_world_click = ""
+	await click(dl.log_view.get_global_rect().get_center())
+	await click(screen_pos_of(shadow))
+	check(game.attack_requests == 0 and game.swing.is_empty() and not menu.visible and router.last_world_click in ["", "ignored:ui"],
+		"clicks on the history and on the Shadow during the conversation do nothing (%s)" % router.last_world_click)
+	dl.input.grab_focus()
+	await type_text("Who are you, spirit?")
+	await click(dl.send_button.get_global_rect().get_center())
+	await wait(0.3)
+	check(dl.waiting, "a click on Send sends")
+	var answered := await wait_until(func() -> bool: return not dl.waiting, 120.0)
+	log_line("dialogue: \"Who are you, spirit?\" -> \"%s\" (model=%s)" % [game.last_dialogue.get("line", ""), game.last_dialogue.get("used_model")])
+	check(answered and game.attack_requests == 0 and Session.state.get("ending") == null, "the Shadow answers; no fight started")
+	await shot("input_12_shadow_answers")
+	router.last_world_click = ""
+	await click(dl.close_button.get_global_rect().get_center())
+	await click(screen_pos_of(shadow))
+	check(not dl.visible and game.attack_requests == 0 and not menu.visible and router.last_world_click == "ignored:ui_just_closed",
+		"Close closes the chat, and a click right after it does not reach the world (%s)" % router.last_world_click)
+	await wait(0.3)
+	check(not p.controls_locked, "controls are back after the conversation")
+
+	# Attack from the menu, then plain clicks attack; the cooldown allows one blow per swing.
+	await place(Vector3(20.5, 0.1, -10), shadow.global_position + Vector3(0, 1, 0))
+	await click(screen_pos_of(shadow))
+	await wait(0.2)
+	check(menu.visible, "before any blow the menu asks again")
+	await click(menu.attack_button.get_global_rect().get_center())
+	await wait(0.1)
+	check(game.combat_engaged and game.last_attack in ["approach", "attack"], "Attack: approach and swing (%s)" % game.last_attack)
+	var hit := await wait_until(func() -> bool: return int(Session.state.get("shadow_hp", 60)) == 40, 15.0)
+	await wait(0.1)
+	check(hit and shadow.find_children("DamageNumber", "Label3D", true, false).size() > 0, "the blow lands: Shadow 60 -> 40, damage number shown")
+	await shot("input_13_attack_hit")
+	await wait_until(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and not game.action_in_flight, 5.0)
+	var sent: int = game.attack_requests
+	for i in 5:
+		await click(screen_pos_of(shadow))
+	await wait(2.0)
+	check(game.attack_requests == sent + 1 and int(Session.state.get("shadow_hp", 0)) == 20,
+		"five quick clicks: one swing, one blow (requests %d, Shadow %s)" % [game.attack_requests - sent, Session.state.get("shadow_hp")])
+
+	# [E] still talks after blows: peace stays possible.
+	await tap(KEY_E)
+	var talk_again := await wait_until(func() -> bool: return dl.visible and not dl.waiting, 30.0)
+	check(talk_again, "[E] opens a conversation with the Shadow after the blows")
+	await shot("input_14_talk_after_blows")
+	key(KEY_ESCAPE, true)
+	await get_tree().process_frame
+	key(KEY_ESCAPE, false)
+	await wait(0.5)
+	check(not dl.visible and not p.controls_locked, "Esc closes it")
+
+	# The last blow: the backend ends the fight, the Shadow falls.
+	await wait_until(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and not game.action_in_flight, 5.0)
+	await click(screen_pos_of(shadow))
+	var ended := await wait_until(func() -> bool: return Session.state.get("ending") == "combat_victory", 10.0)
+	await wait(1.2)
+	check(ended and shadow.visual.current.begins_with("Death"), "the last blow wins the fight; the Shadow plays its defeat (%s)" % shadow.visual.current)
+	await shot("input_15_shadow_defeated")
 
 
 func converse(text: String, shot_name: String) -> void:
@@ -270,7 +420,8 @@ func converse(text: String, shot_name: String) -> void:
 		d.get("diagnostics", {}).get("prompt"), (Time.get_ticks_msec() - t0) / 1000.0])
 	check(answered and str(d.get("line", "")) != "", "the character answers")
 	check(dl.log_view.get_parsed_text().contains("%s: %s" % [game.player_name(), text]), "the history shows the player's name and words")
-	await shot(shot_name)
+	if shot_name != "":
+		await shot(shot_name)
 
 
 func _finish() -> void:

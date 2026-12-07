@@ -1,0 +1,51 @@
+[    4.7s] autoplay start, route=combat, shots=true
+[    4.8s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    8.1s] screenshot 01_castle_gate
+[    8.9s] screenshot 02a_hover_aldric
+[    8.9s] clicked aldric from 5.7 m: walk
+[    9.7s] screenshot 02b_click_to_walk_aldric
+[    9.7s] dialogue with aldric open (walk: arrived, distance 2.9 m)
+[   20.8s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "By my oath, I give you my iron key. I give it, stranger, should you prove worthy." intent=offer_help route=decision_model action=give_iron_key model=true 11.1s
+[   21.2s] screenshot 02_dialogue_aldric
+[   21.5s] screenshot 03_ai_debug_overlay
+[   22.4s] used door_courtyard_gate
+[   25.1s] screenshot 04_portcullis_open
+[   25.2s] entered courtyard
+[   28.2s] screenshot 05_courtyard
+[   28.4s] screenshot 06_pause_menu
+[   28.9s] clicked tomas from 7.8 m: walk
+[   29.9s] dialogue with tomas open (walk: arrived, distance 2.9 m)
+[   37.6s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. I told you, bless me, it's stuck in that broken fountain where the leaves gather." intent=request_item route=decision_model action=reveal_fountain_hint model=true 7.7s
+[   38.0s] screenshot 07_dialogue_tomas
+[   38.9s] used fountain
+[   39.6s] used chest
+[   40.0s] screenshot 08_inventory
+[   40.6s] used door_library_door
+[   42.5s] entered library
+[   45.5s] screenshot 09_library
+[   45.6s] clicked elowen from 4.1 m: walk
+[   45.9s] dialogue with elowen open (walk: arrived, distance 2.9 m)
+[   60.5s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' The order is sung in the Vigil Verse, which we have just recited to light the reliquary." intent=ask_hint route=decision_model action=reveal_brazier_order model=true 14.5s
+[   60.9s] screenshot 10_dialogue_elowen
+[   61.8s] used book_hollow_night
+[   62.2s] screenshot 11_book
+[   62.8s] used brazier_sun
+[   64.1s] used brazier_moon
+[   65.4s] used brazier_star
+[   68.6s] screenshot 12_braziers_reliquary
+[   69.2s] used reliquary
+[   69.6s] screenshot 13_journal
+[   69.7s] entered courtyard
+[   70.4s] used door_crypt_seal
+[   73.2s] entered crypt
+[   76.1s] screenshot 14_crypt_shadow
+[   77.0s] screenshot 15a_hover_shadow
+[   77.3s] screenshot 15b_talk_or_attack
+[   77.3s] chose Attack: approach from 6.9 m
+[   79.0s] screenshot 15c_combat_hit
+[   79.0s] first blow: shadow_hp=40.0 health=85.0
+[   79.5s] click 1 on the Shadow: attack, shadow_hp=20.0 health=70.0
+[   80.4s] click 2 on the Shadow: attack, shadow_hp=0.0 health=70.0
+[   93.0s] screenshot 17_ending
+[   93.0s] ending: combat_victory | epilogue: You stand alone in the vast crypt where violet eyes once haunted the shadows, now extinguished forever by your strikes. At the gate Sir Aldric trusted you and gave you his iron key. In the courtyard Old Tomas admitted he had dropped the library key in the fountain, and you fished it out. You found a healing potion in the courtyard chest. In the library Archivist Elowen recited the Vigil Verse for you. You lit the braziers in the order Sun, Moon, Star, and took the Rune of Dawn from the open reliquary. In the crypt you struck the Shadow three times, and it unravelled into smoke. The Rune of Dawn stayed unused in your pack. The darkness that Warden Corvin bound with his life has finally vanished, leaving Castle Morvane safe once more. The vault stands empty of its guardian, a silent testament to the cost of survival. | Your choices are retold from the game's record; the opening and closing lines are by the local language model.
+[   93.0s] AUTOPLAY_RESULT ending=combat_victory failures=0

@@ -242,9 +242,19 @@ func _start(mode: String, slot: String) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	var a := _t * 0.05
-	camera.position = Vector3(7.0 + sin(a) * 3.0, 4.2 + sin(a * 0.7) * 0.4, 17.5 + cos(a) * 1.5)
-	camera.look_at(Vector3(-1.0, 2.6, -4.0))
+	camera.position = camera_at(_t)
+	camera.look_at(MENU_LOOK_AT)
+
+
+const MENU_LOOK_AT := Vector3(-1.0, 2.6, -4.0)
+
+
+## The title screen's camera: a slow drift on the near side of the gate hall's arcade, looking through its
+## central arch. The earlier path (x 4..10) ran through an arcade pillar and an arch once the halls had
+## roofs (found in review); tests/test_interaction.gd sweeps this path against the castle.
+static func camera_at(t: float) -> Vector3:
+	var a := t * 0.05
+	return Vector3(sin(a) * 1.5, 3.3 + sin(a * 0.7) * 0.3, 20.5 + cos(a) * 1.5)
 
 
 func _autoplay_start() -> void:

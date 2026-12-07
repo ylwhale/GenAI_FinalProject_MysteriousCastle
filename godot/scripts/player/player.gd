@@ -46,7 +46,7 @@ var last_move_speed: float = 0.0  # horizontal speed of the last physics frame (
 func _init() -> void:
 	name = "Player"
 	collision_layer = 2
-	collision_mask = 1
+	collision_mask = 1 | CastleBuilder.CEILING_LAYER
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.42
@@ -68,7 +68,7 @@ func _init() -> void:
 	spring = SpringArm3D.new()
 	spring.spring_length = 4.6
 	spring.margin = 0.25
-	spring.collision_mask = 1
+	spring.collision_mask = 1 | CastleBuilder.CEILING_LAYER  # walls, doors, ceilings, beams and arches
 	var probe := SphereShape3D.new()
 	probe.radius = 0.25
 	spring.shape = probe
@@ -221,8 +221,13 @@ func _remaining_path() -> float:
 
 
 # ------------------------------------------------------------------ physics
+const CLOSE_CAMERA := 0.9  # metres: a camera pushed this close by a wall stops drawing the player's own body
+
+
 func _physics_process(delta: float) -> void:
 	camera_yaw.global_position = global_position + Vector3(0, 1.75, 0)
+	# Pushed in by a wall, the camera would look through the inside of the player's head.
+	camera.set_cull_mask_value(PORTRAIT_HIDDEN_LAYER, spring.get_hit_length() > CLOSE_CAMERA)
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	var input := Vector2.ZERO

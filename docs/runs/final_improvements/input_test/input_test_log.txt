@@ -1,0 +1,80 @@
+[    5.1s] input test start
+[    5.2s] model: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    7.1s] ok   naming screen: one Esc closes the naming screen
+[    7.1s] ok   naming screen: Tab keeps the focus inside the naming screen
+[    7.1s] ok   naming screen: a reserved name is refused with a message (That name belongs to someone else in this tale. Please choose another.)
+[    7.1s] ok   naming screen: the name box still takes keys after the refusal
+[    7.1s] ok   naming screen: typing replaces the refused name (Élise)
+[    7.1s] ok   name typed on the naming screen reached the game state (Élise)
+[    7.1s] ok   HUD shows the name
+[    7.1s] ok   playing with a visible cursor
+[    7.1s] viewport final transform: [X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)], window size (1600, 900)
+[    8.7s] ok   W walks forward (4.56 m)
+[    9.8s] ok   Shift+S runs backwards (7.60 m/s)
+[   10.6s] ok   Left arrow strafes left (2.73 m)
+[   12.7s] ok   Space jumps and lands (1.09 m)
+[   12.8s] ok   right button captures the mouse for looking around
+[   13.0s] ok   dragging turns the camera (-0.70 rad)
+[   13.0s] ok   releasing the button frees the cursor
+[   13.1s] ok   wheel zooms in (4.6 -> 3.4)
+[   15.8s] ok   the closed portcullis blocks the way (z=8.52)
+[   16.2s] screenshot input_01_blocked_by_portcullis
+[   16.9s] cursor at (798.0, 386.0) (wanted (799.9999, 387.1829))
+[   16.9s] ok   the cursor over Sir Aldric highlights him
+[   17.3s] screenshot input_02_hover_aldric
+[   17.5s] ok   a left click starts the walk to him (walk)
+[   17.9s] screenshot input_03_click_to_walk
+[   18.0s] ok   on arrival the dialogue opens (arrived)
+[   19.3s] screenshot input_04_dialogue_open
+[   19.7s] ok   typed into the dialogue box
+[   20.0s] ok   Enter sends; the thinking indicator shows
+[   26.0s] dialogue: "Hello, Sir Aldric. Do you remember my name?" -> "I remember you, stranger. You are Élise. But why have you come to the gate?" (model=true, prompt=npc_dialogue.v3, 6.0s)
+[   26.0s] ok   the character answers
+[   26.0s] ok   the history shows the player's name and words
+[   26.3s] screenshot input_05_dialogue_reply_1
+[   26.6s] ok   typed into the dialogue box
+[   27.0s] ok   Enter sends; the thinking indicator shows
+[   33.7s] dialogue: "Then tell me, what lies beyond the gate?" -> "The Courtyard lies beyond, marked by cracked flagstones and a broken fountain. An old chest stands against the wall there." (model=true, prompt=npc_dialogue.v3, 6.7s)
+[   33.7s] ok   the character answers
+[   33.7s] ok   the history shows the player's name and words
+[   34.0s] screenshot input_06_dialogue_reply_2
+[   34.6s] ok   typed into the dialogue box
+[   34.9s] ok   Enter sends; the thinking indicator shows
+[   44.7s] dialogue: "Please, Sir Aldric, may I have the iron key? I want to end the curse." -> "You speak with respect and an honest purpose. Take my iron key; it opens the portcullis. Do not make me regret it." (model=false, prompt=npc_action_followup.v2, 9.8s)
+[   44.7s] ok   the character answers
+[   44.7s] ok   the history shows the player's name and words
+[   44.7s] ok   Sir Aldric gave the iron key (needed for the crypt checks)
+[   45.1s] ok   Esc closes the dialogue and gives the controls back
+[   45.9s] ok   the player walks again after the dialogue
+[   47.2s] ok   pressing A cancels the walk
+[   47.7s] ok   Old Tomas behind the closed portcullis cannot be walked to
+[   48.1s] screenshot input_07_unreachable_behind_gate
+[   53.3s] in the crypt: crypt, shadow_hp=60.0
+[   53.7s] screenshot input_08_crypt
+[   53.8s] ok   the cursor over the Shadow shows Talk-or-fight (choose)
+[   54.2s] screenshot input_09_hover_shadow
+[   54.4s] ok   a click on the Shadow opens Talk/Attack, nothing attacked
+[   54.8s] screenshot input_10_talk_or_attack
+[   55.2s] ok   Talk walks to the Shadow and opens a peaceful conversation
+[   55.6s] ok   the player comes to rest once the conversation has locked the controls
+[   56.7s] ok   W, A, S, D, Space, F and E typed in the chat move and attack nothing (moved 0.001 m)
+[   56.7s] ok   the typed letters went into the chat box (wasd f)
+[   57.1s] screenshot input_11_typing_in_chat
+[   57.1s] ok   clicks on the history and on the Shadow during the conversation do nothing (ignored:ui)
+[   57.6s] ok   a click on Send sends
+[   63.3s] dialogue: "Who are you, spirit?" -> "I am the Shadow. Once I was Corvin, but now I guard this place." (model=true)
+[   63.3s] ok   the Shadow answers; no fight started
+[   63.6s] screenshot input_12_shadow_answers
+[   63.6s] ok   Close closes the chat, and a click right after it does not reach the world (ignored:ui_just_closed)
+[   63.9s] ok   controls are back after the conversation
+[   64.6s] ok   before any blow the menu asks again
+[   64.8s] ok   Attack: approach and swing (approach)
+[   66.1s] ok   the blow lands: Shadow 60 -> 40, damage number shown
+[   66.5s] screenshot input_13_attack_hit
+[   68.6s] ok   five quick clicks: one swing, one blow (requests 1, Shadow 20.0)
+[   68.7s] ok   [E] opens a conversation with the Shadow after the blows
+[   69.0s] screenshot input_14_talk_after_blows
+[   69.4s] ok   Esc closes it
+[   71.0s] ok   the last blow wins the fight; the Shadow plays its defeat (Death_C_Skeletons)
+[   71.4s] screenshot input_15_shadow_defeated
+[   71.4s] INPUT_TEST_RESULT passed=55 failed=0

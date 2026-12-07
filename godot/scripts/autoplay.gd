@@ -4,7 +4,7 @@ extends Node
 ##
 ## It drives the same entry points a human uses - walking into areas, the
 ## interact key, a left click on a character (then the walk to it), typing into
-## the dialogue box, the attack key - and never calls state-changing backend
+## the dialogue box, the Talk/Attack menu, clicks on the Shadow - and never calls state-changing backend
 ## endpoints directly. Movement between distant points is a teleport (the region
 ## change is still validated by the backend); the last metres to a character are
 ## walked along the navigation mesh after the click.
@@ -165,6 +165,20 @@ func click_at(canvas_pos: Vector2) -> void:
 		Input.parse_input_event(ev)
 
 
+func screen_pos(npc: NPC) -> Vector2:
+	return game.player.camera.unproject_position(npc.global_position + Vector3(0, npc.head_height * 0.6, 0))
+
+
+func press_key(code: int) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventKey.new()
+		ev.keycode = code
+		ev.physical_keycode = code
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+
+
 func say(text: String) -> Dictionary:
 	game.dialogue.input.text = text
 	game.dialogue._submit()
@@ -286,22 +300,48 @@ func _run() -> void:
 	await enter("crypt", Vector3(19.0, 0.1, -10), Vector3(27, 1.5, -10))
 	await wait(2.5)
 	await shot("14_crypt_shadow")
-	if route == "combat" or route == "peaceful":
-		await go_to(Vector3(23.6, 0.1, -10), Vector3(27, 1.0, -10))
-		game.attack_cooldown = 0.0
-		game._on_attack()
-		await wait(0.5)
-		await shot("15_combat")
-		await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
-		await wait(1.0)
-	if route == "combat":
-		while Session.state.get("ending") == null and not game.ending_shown:
-			game.attack_cooldown = 0.0
-			game._on_attack()
-			await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
-			await wait(1.0)
+	# The Shadow can be talked to or fought, so a left click asks (the Talk/Attack menu). Both routes choose
+	# Attack: the combat route fights on with clicks; the peaceful route lands one blow and then talks with [E],
+	# which shows that a blow does not close the way to peace.
+	var shadow: NPC = game.refs["npc_shadow"]
+	await go_to(Vector3(19.5, 0.1, -10), shadow.global_position + Vector3(0, 1.0, 0))
+	await wait_until(func() -> bool: return not game.action_in_flight and game.nav_synced() and game.region_request == "", 10.0)
+	game.test_pointer = screen_pos(shadow)  # the hover highlight, without moving the user's real cursor
+	await wait(0.3)
+	await shot("15a_hover_shadow")
+	game.test_pointer = null
+	click_at(screen_pos(shadow))
+	if await wait_until(func() -> bool: return game.choice_menu.visible, 2.0):
+		await shot("15b_talk_or_attack")
+		click_at(game.choice_menu.attack_button.get_global_rect().get_center())
 	else:
-		if await talk("shadow", Vector3(19.5, 0.1, -10)):
+		_fail("a click on the Shadow did not open the Talk/Attack menu (click: %s)" % game.last_click)
+		game.attack_npc(shadow)
+	await wait(0.1)
+	_log("chose Attack: %s from %.1f m" % [game.last_attack, game.player.global_position.distance_to(shadow.global_position)])
+	if not await wait_until(func() -> bool: return game.attack_requests >= 1 and not game.action_in_flight, 15.0):
+		_fail("the first blow was not struck (attack: %s, walk: %s)" % [game.last_attack, game.last_walk_result])
+	await shot("15c_combat_hit")
+	_log("first blow: shadow_hp=%s health=%s" % [Session.state.get("shadow_hp"), Session.state.get("health")])
+	if route == "combat":
+		var clicks := 0
+		while Session.state.get("ending") == null and not game.ending_shown and clicks < 12:
+			await wait_until(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and not game.action_in_flight, 5.0)
+			var sent: int = game.attack_requests
+			click_at(screen_pos(shadow))
+			clicks += 1
+			await wait_until(func() -> bool: return game.attack_requests > sent or game.swing.is_empty() and game.last_attack != "attack", 3.0)
+			await wait_until(func() -> bool: return not game.action_in_flight, 10.0)
+			_log("click %d on the Shadow: %s, shadow_hp=%s health=%s" % [clicks, game.last_attack, Session.state.get("shadow_hp"), Session.state.get("health")])
+			await wait(0.3)
+	else:
+		await wait(1.2)  # the Shadow's counter-attack plays out
+		game.last_talk_request = ""
+		await press_key(KEY_E)
+		if not await wait_until(func() -> bool: return game.dialogue.visible, 15.0):
+			_fail("[E] did not start a conversation with the Shadow after the blow (talk request: %s)" % game.last_talk_request)
+		else:
+			_log("[E] after the blow: conversation with the Shadow open (shadow_hp=%s)" % Session.state.get("shadow_hp"))
 			await converse("shadow", [
 				"Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace.",
 				"I offer you the Rune of Dawn, in peace. Let the morning come at last, Corvin.",

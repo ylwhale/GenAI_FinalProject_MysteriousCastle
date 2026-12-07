@@ -108,3 +108,68 @@ def test_dialogue_with_absent_npc_rejected(server):
     base, _ = server
     r = call(base, "POST", "/dialogue", {"npc": "shadow", "text": "hi"})[1]
     assert not r["ok"] and r["reason"] == "npc_not_present"
+
+
+def _walk_to_crypt(base, backend):
+    """Put the HTTP game in the crypt with the Shadow at full strength (engine steps, no model)."""
+    from tests.conftest import PEACEFUL_ROUTE, play
+    call(base, "POST", "/new_game")
+    play(backend.engine, PEACEFUL_ROUTE[:-1])
+    assert backend.engine.state.location == "crypt" and backend.engine.state.shadow_hp == 60
+
+
+def test_swing_numbers_apply_each_blow_once(server):
+    """A swing number is applied once: a repeat (a double click, a retried request) deals no second blow."""
+    base, backend = server
+    _walk_to_crypt(base, backend)
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1]
+    assert r["ok"] and r["state"]["shadow_hp"] == 40 and r["state"]["health"] == 85
+    for repeat in (1, 1, 0.0 + 1):
+        r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": repeat}})[1]
+        assert not r["ok"] and r["reason"] == "duplicate_swing"
+        assert r["state"]["shadow_hp"] == 40 and r["state"]["health"] == 85
+    for bad in (0, -3, 1.5, "2", True, None, [2], 10**7, float("inf"), float("nan")):
+        r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": bad}})[1]
+        assert not r["ok"] and r["reason"] == "bad_swing", bad
+    assert backend.engine.state.shadow_hp == 40
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 2}})[1]
+    assert r["ok"] and r["state"]["shadow_hp"] == 20
+    # a stale number (lower than the last applied) is a repeat too
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1]
+    assert r["reason"] == "duplicate_swing" and r["state"]["shadow_hp"] == 20
+
+
+def test_swing_numbers_restart_after_new_game_and_load(server):
+    base, backend = server
+    _walk_to_crypt(base, backend)
+    assert call(base, "POST", "/save", {"slot": "slot2", "player": {"position": [24, 0, -10], "rotation": [0, 0, 0]}})[1]["ok"]
+    assert call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1]["ok"]
+    assert call(base, "POST", "/load", {"slot": "slot2"})[1]["ok"]
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1]
+    assert r["ok"] and r["state"]["shadow_hp"] == 40  # the loaded game starts counting again
+    _walk_to_crypt(base, backend)
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1]
+    assert r["ok"] and r["state"]["shadow_hp"] == 40
+
+
+def test_simultaneous_repeats_of_one_swing_deal_one_blow(server):
+    base, backend = server
+    _walk_to_crypt(base, backend)
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(
+        call(base, "POST", "/action", {"action": "fight_shadow", "args": {"swing": 1}})[1])) for _ in range(6)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert sum(1 for r in results if r["ok"]) == 1
+    assert sum(1 for r in results if r["reason"] == "duplicate_swing") == 5
+    assert backend.engine.state.shadow_hp == 40 and backend.engine.state.health == 85
+
+
+def test_swing_without_number_still_works(server):
+    """Old clients and the evaluation harness send fight_shadow without a swing number; that path is unchanged."""
+    base, backend = server
+    _walk_to_crypt(base, backend)
+    r = call(base, "POST", "/action", {"action": "fight_shadow", "args": {}})[1]
+    assert r["ok"] and r["state"]["shadow_hp"] == 40

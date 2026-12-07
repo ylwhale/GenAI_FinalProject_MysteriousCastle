@@ -1,0 +1,7 @@
+4.11.0
+
+Dafny program verifier finished with 189 verified, 0 errors
+
+Dafny program verifier did not attempt verification
+verified and translated -> verification/generated_py/GameRules-py
+verify exit 0

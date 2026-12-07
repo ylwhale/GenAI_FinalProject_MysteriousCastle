@@ -1,0 +1,52 @@
+[    4.8s] autoplay start, route=peaceful, shots=true
+[    4.8s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    8.1s] screenshot 01_castle_gate
+[    8.9s] screenshot 02a_hover_aldric
+[    8.9s] clicked aldric from 5.7 m: walk
+[    9.7s] screenshot 02b_click_to_walk_aldric
+[    9.7s] dialogue with aldric open (walk: arrived, distance 2.9 m)
+[   17.0s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "By my oath, I give you my iron key. Élise, you speak with respect; take the key." intent=offer_help route=decision_model action=give_iron_key model=true 7.3s
+[   17.4s] screenshot 02_dialogue_aldric
+[   17.6s] screenshot 03_ai_debug_overlay
+[   18.6s] used door_courtyard_gate
+[   21.2s] screenshot 04_portcullis_open
+[   21.4s] entered courtyard
+[   24.3s] screenshot 05_courtyard
+[   24.5s] screenshot 06_pause_menu
+[   25.0s] clicked tomas from 7.8 m: walk
+[   26.0s] dialogue with tomas open (walk: arrived, distance 2.9 m)
+[   33.7s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. Well bless me, I know where that key is, right down in the broken fountain!" intent=request_item route=decision_model action=reveal_fountain_hint model=true 7.7s
+[   34.1s] screenshot 07_dialogue_tomas
+[   35.1s] used fountain
+[   35.8s] used chest
+[   36.2s] screenshot 08_inventory
+[   36.8s] used door_library_door
+[   38.7s] entered library
+[   41.6s] screenshot 09_library
+[   41.8s] clicked elowen from 4.1 m: walk
+[   42.1s] dialogue with elowen open (walk: arrived, distance 2.9 m)
+[   51.2s] say(elowen): "Greetings, Archivist. How should the three braziers be lit?" -> "Listen to the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' Élise, the verse dictates the order: Sun first, then Moon, and lastly Star." intent=ask_hint route=decision_model action=reveal_brazier_order model=true 9.1s
+[   51.6s] screenshot 10_dialogue_elowen
+[   52.6s] used book_hollow_night
+[   53.0s] screenshot 11_book
+[   53.6s] used brazier_sun
+[   54.9s] used brazier_moon
+[   56.2s] used brazier_star
+[   59.4s] screenshot 12_braziers_reliquary
+[   60.0s] used reliquary
+[   60.4s] screenshot 13_journal
+[   60.5s] entered courtyard
+[   61.2s] used door_crypt_seal
+[   64.0s] entered crypt
+[   66.9s] screenshot 14_crypt_shadow
+[   67.8s] screenshot 15a_hover_shadow
+[   68.1s] screenshot 15b_talk_or_attack
+[   68.1s] chose Attack: approach from 6.9 m
+[   69.8s] screenshot 15c_combat_hit
+[   69.8s] first blow: shadow_hp=40.0 health=85.0
+[   70.9s] [E] after the blow: conversation with the Shadow open (shadow_hp=40.0)
+[   78.3s] say(shadow): "Warden Corvin, I know who you were. I bring the Rune of Dawn. Your vigil is over; please rest in peace." -> "Light, at last. Corvin remembers, and lays down the dark. Élise, the dawn you hold is enough for me to sleep." intent=offer_peace route=decision_model action=negotiate_shadow model=true 7.4s
+[   78.6s] screenshot 16_dialogue_shadow
+[   90.6s] screenshot 17_ending
+[   90.6s] ending: peaceful_victory | epilogue: Morning light crept into the crypt beneath Castle Morvane. At the gate Sir Aldric trusted you and gave you his iron key. In the courtyard Old Tomas admitted he had dropped the library key in the fountain, and you fished it out. You found a healing potion in the courtyard chest. In the library Archivist Elowen recited the Vigil Verse for you. You lit the braziers in the order Sun, Moon, Star, and took the Rune of Dawn from the open reliquary. In the crypt you struck the Shadow once, then offered the Shadow the Rune of Dawn; it remembered that it was Warden Corvin and laid down its burden. At dawn the fog lifted from Castle Morvane for the first time in forty years. | Your choices are retold from the game's record (scripted opening and closing).
+[   90.6s] AUTOPLAY_RESULT ending=peaceful_victory failures=0

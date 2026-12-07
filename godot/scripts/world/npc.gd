@@ -15,7 +15,13 @@ var _base_yaw: float = 0.0
 var _target_yaw: float = 0.0
 var _gesture_cooldown: float = 0.0
 var _tag_color: Color = UITheme.GOLD
-static var _highlight_material: ShaderMaterial
+var highlight_color: Color = UITheme.GOLD
+static var _highlight_materials: Dictionary = {}
+## Hover colours by what a left click will do (game.gd): talk, attack, or a choice of the two.
+const HOVER_TALK := Color(1.0, 0.78, 0.38)
+const HOVER_ATTACK := Color(1.0, 0.24, 0.18)
+const HOVER_CHOOSE := Color(0.78, 0.55, 1.0)
+const HOVER_OBJECT := Color(0.62, 0.86, 1.0)
 const HIGHLIGHT_SHADER := """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_back, fog_disabled;
@@ -73,21 +79,59 @@ func set_tag_color(c: Color) -> void:
 		tag.modulate = c
 
 
-## Mouse-over feedback: a brighter, larger name tag and a rim glow on the character's meshes.
-func set_highlight(on: bool) -> void:
-	if on == highlighted:
-		return
-	highlighted = on
-	tag.modulate = Color(1.0, 0.95, 0.75) if on else _tag_color
-	tag.font_size = 52 if on else 44
-	tag.text = ("> " + display_name + " <") if on else display_name
-	if _highlight_material == null:  # a warm rim light around the character's silhouette
+## A rim-glow overlay material in one colour (shared by everything highlighted in that colour).
+static func highlight_material(color: Color) -> ShaderMaterial:
+	var key := color.to_html(false)
+	if not _highlight_materials.has(key):
 		var sh := Shader.new()
 		sh.code = HIGHLIGHT_SHADER
-		_highlight_material = ShaderMaterial.new()
-		_highlight_material.shader = sh
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.set_shader_parameter("glow", color)
+		_highlight_materials[key] = m
+	return _highlight_materials[key]
+
+
+## Mouse-over feedback: a brighter, larger name tag and a rim glow on the character's meshes, in the
+## colour of what a click will do (gold: talk, red: attack, violet: choose between talking and fighting).
+func set_highlight(on: bool, color: Color = HOVER_TALK) -> void:
+	if on == highlighted and (not on or color == highlight_color):
+		return
+	highlighted = on
+	highlight_color = color
+	tag.modulate = color.lightened(0.45) if on else _tag_color
+	tag.font_size = 52 if on else 44
+	tag.text = ("> " + display_name + " <") if on else display_name
 	for m in visual.meshes():
-		m.material_overlay = _highlight_material if on else null
+		m.material_overlay = highlight_material(color) if on else null
+
+
+## A blow landed: a short bright flash on the meshes and a damage number that rises and fades.
+func show_hit(damage: int) -> void:
+	var flash := highlight_material(Color(1.0, 0.95, 0.85))
+	for m in visual.meshes():
+		m.material_overlay = flash
+	var tw := create_tween()
+	tw.tween_interval(0.12)
+	tw.tween_callback(func() -> void:
+		for m in visual.meshes():
+			m.material_overlay = highlight_material(highlight_color) if highlighted else null)
+	var num := Label3D.new()
+	num.text = "-%d" % damage
+	num.font = UITheme.serif()
+	num.font_size = 72
+	num.pixel_size = 0.006
+	num.outline_size = 14
+	num.modulate = Color(1.0, 0.42, 0.3)
+	num.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	num.no_depth_test = true
+	num.position = Vector3(randf_range(-0.25, 0.25), head_height + 0.5, 0)
+	num.name = "DamageNumber"
+	add_child(num)
+	var rise := create_tween()
+	rise.tween_property(num, "position:y", num.position.y + 0.9, 0.9).set_ease(Tween.EASE_OUT)
+	rise.parallel().tween_property(num, "modulate:a", 0.0, 0.9).set_delay(0.3)
+	rise.tween_callback(num.queue_free)
 
 
 func face_point(point: Vector3) -> void:

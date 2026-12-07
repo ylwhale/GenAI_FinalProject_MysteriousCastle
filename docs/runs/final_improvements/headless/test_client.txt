@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:140)
+       [1] post (res://scripts/autoload/backend.gd:147)
+       [2] _on_ending (res://scripts/game.gd:1235)
+client tests: 125 passed, 0 failed
+exit 0

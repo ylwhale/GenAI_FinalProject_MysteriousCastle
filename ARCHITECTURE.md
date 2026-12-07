@@ -6,6 +6,7 @@
 ┌──────────────────────── Godot 4.7 client (godot/) ────────────────────────┐
 │ Presentation: 3D castle (CC0 KayKit), animation, lighting, UI             │
 │ Controls: third-person controller, mouse picking, click-to-walk (navmesh) │
+│ WorldInput: one router for clicks (UI > panels > camera > world target)  │
 │ UI: naming screen, HUD, dialogue panel with live portrait, menus          │
 │ Backend autoload: launches/supervises backend, async HTTP, session token  │
 │ Session autoload: read-only mirror of authoritative state → visuals;      │
@@ -36,6 +37,9 @@ Separation of concerns:
 |---|---|---|
 | 3D presentation & rendering | `godot/scripts/world/`, `godot/scenes/` | Level is assembled in code from modular 4 m KayKit pieces; colliders are explicit boxes. |
 | Player controls & interaction | `godot/scripts/player/`, `godot/scripts/game.gd`, `godot/scripts/world/interactable.gd` | Interaction sends an *action request*; visuals change only after the backend confirms. Mouse selection casts a ray from the camera (walls block it). Click-to-walk follows a path on a `NavigationMesh` baked at runtime from the static colliders, including closed-door blockers. It is rebaked when the mirrored state opens or closes a door, so a path never leads through a door the backend has not opened. Any movement key cancels the walk. |
+| Input routing | `godot/scripts/world_input.gd`, `godot/scripts/ui/choice_menu.gd`, `godot/scripts/ui/cursors.gd` | Godot gives every event to the GUI first; what a Control takes never reaches `_unhandled_input`. WorldInput handles the remaining left clicks: ignored while a panel is open, for two frames after one closes, and while the camera turns; otherwise the first collider under the cursor decides: friendly character → talk, hostile → attack, the Shadow before any fight → Talk/Attack menu, object → use. Hover glows and cursors use the same classification. Opening a conversation or panel cancels walks, queued clicks and swings that have not landed. |
+| Combat (client side) | `godot/scripts/game.gd` (attack_npc, swings) | A swing plays at once; 0.4 s later, if the target is still in reach (same room, line of sight), one numbered `fight_shadow` request is sent. The backend refuses a swing number it has already seen (`server.py`), and the engine applies the blow. Damage numbers, health bars and hit/death animations follow the backend's answer. |
+| Doors | `godot/scripts/world/door.gd`, `CastleBuilder.doorway()` | One builder for all doorways: frame, jamb/lintel/arch colliders and a leaf (hinged door, portcullis or stone seal) whose meshes and collider hang under one moving pivot, so the collision follows the drawn leaf. A hinged leaf is hung on the wall face it opens towards. Doors move only when the mirrored state changes; the navigation mesh is rebaked when they settle. |
 | Game mechanics & authoritative state | `backend/engine/` | Pure Python, no I/O except saves. Same code is used by the game, tests, experiments. |
 | AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. |
 | Local inference | `backend/ai/llm.py` | One `Llama` instance, a lock, deadline-based stopping. |
@@ -144,7 +148,9 @@ uses the earlier prompts unchanged.
    for lighting quality; all target Macs (Apple Silicon) support Metal.
 7. Level assembled in code (`castle_builder.gd`) from modular CC0 pieces with explicit
    box colliders, so the castle is reproducible, diffable and testable headless
-   (`godot/tests/test_client.gd` builds it and checks regions and blockers).
+   (`godot/tests/test_client.gd` builds it and checks regions and blockers). Ceilings,
+   beams and arches are on their own physics layer (3), which the player and the camera's
+   spring arm collide with but mouse picking and the navigation bake ignore.
 
 ## 7. Packaging
 

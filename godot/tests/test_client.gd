@@ -60,8 +60,9 @@ func _run() -> void:
 	# Closed doors block, the mirror opens them only from state.
 	var s := base_state()
 	game.apply_state(s, false)
+	await frames(2)
 	for d in ["courtyard_gate", "library_door", "crypt_seal"]:
-		check(refs["door_" + d]["blocker"].collision_layer == 1, "door blocks while closed: " + d)
+		check(door_blocks(game, d), "door blocks while closed: " + d)
 	check(refs["fountain_key"].visible, "fountain key visible before search")
 	check(not refs["rune"].visible, "rune hidden in closed reliquary")
 	for b in refs["braziers"]:
@@ -72,9 +73,10 @@ func _run() -> void:
 	s["flags"]["chest_opened"] = true
 	s["braziers_lit"] = ["sun", "moon"]
 	game.apply_state(s, false)
-	check(refs["door_courtyard_gate"]["blocker"].collision_layer == 0, "gate collider removed when state says open")
-	check(refs["door_library_door"]["blocker"].collision_layer == 1, "library still blocks")
-	check(is_equal_approx(refs["door_courtyard_gate"]["visual"].position.y, 2.6), "portcullis raised")
+	await frames(2)
+	check(not door_blocks(game, "courtyard_gate"), "gate leaves the way free when state says open")
+	check(door_blocks(game, "library_door"), "library still blocks")
+	check(is_equal_approx(refs["door_courtyard_gate"].pivot.position.y, 2.6), "portcullis raised")
 	check(not refs["fountain_key"].visible, "fountain key gone after search")
 	check(refs["braziers"]["sun"]["flame"].visible and refs["braziers"]["moon"]["flame"].visible, "lit braziers burn")
 	check(not refs["braziers"]["star"]["flame"].visible, "unlit brazier stays dark")
@@ -99,7 +101,8 @@ func _run() -> void:
 	# A later state that closes a door again (e.g. loading an older save) restores the blocker.
 	s["flags"]["gate_open"] = false
 	game.apply_state(s, false)
-	check(refs["door_courtyard_gate"]["blocker"].collision_layer == 1, "door re-blocks when state says closed")
+	await frames(2)
+	check(door_blocks(game, "courtyard_gate"), "door re-blocks when state says closed")
 
 	# Shadow cannot be talked to once defeated.
 	s["shadow_hp"] = 0
@@ -130,6 +133,31 @@ func _run() -> void:
 
 	print("client tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
+
+
+## A player-sized capsule swept through the doorway (3 m, from one side of the wall to the other) is stopped by
+## the door's leaf. Only the leaf can stop it: the jambs, lintel and arch lie outside the capsule's path.
+func door_blocks(game, door_id: String) -> bool:
+	var door = game.refs["door_" + door_id]
+	var q := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.4
+	cap.height = 1.8
+	q.shape = cap
+	var basis: Basis = door.global_transform.basis
+	q.transform = Transform3D(Basis(), door.global_position + Vector3(0, 1.0, 0) + basis.z * 1.5)
+	q.motion = -basis.z * 3.0
+	q.collision_mask = 1
+	var space = game.get_world_3d().direct_space_state
+	var fractions: PackedFloat32Array = space.cast_motion(q)
+	if fractions[0] >= 1.0:
+		return false
+	q.transform.origin += q.motion * fractions[1]
+	q.motion = Vector3.ZERO
+	for hit in space.intersect_shape(q, 8):
+		if hit["collider"] == door.leaf_body:
+			return true
+	return false
 
 
 # ------------------------------------------------------------ controls tests
@@ -313,12 +341,13 @@ func movement_selection_dialogue_tests(game) -> void:
 	s["flags"]["gate_open"] = true
 	game.apply_state(s, false)
 	check(game.click_npc(tomas) == "queued", "a click waits while the navigation mesh is rebuilt")
-	await frames(game.NAV_SYNC_FRAMES + 4)
+	# The mesh is baked, pushed to the navigation server again a few steps later, then trusted (game.nav_synced).
+	await wait_for(func() -> bool: return game.last_click == "walk", game.NAV_SYNC_FRAMES + 30)
 	check(game.last_click == "walk" and game.walk_target == tomas, "after the gate opens the walk goes through it")
 	p.stop_path("cancelled")
 	s["flags"]["gate_open"] = false
 	game.apply_state(s, false)
-	await frames(game.NAV_SYNC_FRAMES + 4)
+	await wait_for(func() -> bool: return game.nav_synced(), game.NAV_SYNC_FRAMES + 30)
 	check(game.path_to_npc(tomas).is_empty(), "closing the door again removes the path")
 
 	# Review fix: pausing mid-walk ends the walk; after Resume the player does not walk on alone.

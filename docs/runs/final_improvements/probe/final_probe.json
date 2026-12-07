@@ -1,0 +1,201 @@
+{
+  "adapter": "Apple M4",
+  "doors": [
+    {
+      "door": "library_door",
+      "gap_pixels": 688,
+      "open": 0.5,
+      "pose": "door_library_half_courtyard",
+      "progress": 0.5
+    },
+    {
+      "door": "library_door",
+      "gap_pixels": 0,
+      "open": 0.25,
+      "pose": "door_library_quarter_inside",
+      "progress": 0.25
+    },
+    {
+      "door": "library_door",
+      "gap_pixels": 0,
+      "open": 1.0,
+      "pose": "door_library_open_inside",
+      "progress": 1.0
+    },
+    {
+      "door": "courtyard_gate",
+      "gap_pixels": 0,
+      "open": 0.5,
+      "pose": "door_portcullis_half",
+      "progress": 0.5
+    },
+    {
+      "door": "crypt_seal",
+      "gap_pixels": 0,
+      "open": 0.5,
+      "pose": "door_seal_half",
+      "progress": 0.5
+    }
+  ],
+  "label": "final",
+  "results": [
+    {
+      "cpu_ms": 0.748,
+      "dark_share": 0.0,
+      "draw_calls": 724,
+      "frame_ms": 8.329,
+      "gap_pixels": 0,
+      "gpu_ms": 5.519,
+      "mean_luma": 0.2277,
+      "pixels": 1440000,
+      "pose": "gate_spawn"
+    },
+    {
+      "cpu_ms": 0.728,
+      "dark_share": 0.0,
+      "draw_calls": 745,
+      "frame_ms": 8.335,
+      "gap_pixels": 0,
+      "gpu_ms": 5.72,
+      "mean_luma": 0.21,
+      "pixels": 1440000,
+      "pose": "gate_up"
+    },
+    {
+      "cpu_ms": 0.626,
+      "dark_share": 0.0083,
+      "draw_calls": 394,
+      "frame_ms": 8.334,
+      "gap_pixels": 0,
+      "gpu_ms": 5.573,
+      "mean_luma": 0.131,
+      "pixels": 1440000,
+      "pose": "gate_corner_up"
+    },
+    {
+      "cpu_ms": 0.44,
+      "dark_share": 0.0001,
+      "draw_calls": 81,
+      "frame_ms": 8.335,
+      "gap_pixels": 0,
+      "gpu_ms": 5.57,
+      "mean_luma": 0.2708,
+      "pixels": 1440000,
+      "pose": "courtyard_library_door"
+    },
+    {
+      "cpu_ms": 0.688,
+      "dark_share": 0.0019,
+      "draw_calls": 456,
+      "frame_ms": 8.336,
+      "gap_pixels": 848,
+      "gpu_ms": 5.421,
+      "mean_luma": 0.2569,
+      "pixels": 1440000,
+      "pose": "courtyard_center"
+    },
+    {
+      "cpu_ms": 0.657,
+      "dark_share": 0.0,
+      "draw_calls": 365,
+      "frame_ms": 8.325,
+      "gap_pixels": 1296,
+      "gpu_ms": 5.521,
+      "mean_luma": 0.201,
+      "pixels": 1440000,
+      "pose": "courtyard_up"
+    },
+    {
+      "cpu_ms": 0.439,
+      "dark_share": 0.0,
+      "draw_calls": 78,
+      "frame_ms": 8.33,
+      "gap_pixels": 0,
+      "gpu_ms": 5.694,
+      "mean_luma": 0.2409,
+      "pixels": 1440000,
+      "pose": "courtyard_east_wall"
+    },
+    {
+      "cpu_ms": 0.09,
+      "dark_share": 0.0,
+      "draw_calls": 89,
+      "frame_ms": 8.333,
+      "gap_pixels": 688,
+      "gpu_ms": 4.854,
+      "mean_luma": 0.2642,
+      "pixels": 1440000,
+      "pose": "courtyard_door_open"
+    },
+    {
+      "cpu_ms": 0.311,
+      "dark_share": 0.0002,
+      "draw_calls": 64,
+      "frame_ms": 8.335,
+      "gap_pixels": 0,
+      "gpu_ms": 5.758,
+      "mean_luma": 0.2039,
+      "pixels": 1440000,
+      "pose": "library"
+    },
+    {
+      "cpu_ms": 0.405,
+      "dark_share": 0.1071,
+      "draw_calls": 65,
+      "frame_ms": 8.334,
+      "gap_pixels": 0,
+      "gpu_ms": 5.124,
+      "mean_luma": 0.1884,
+      "pixels": 1440000,
+      "pose": "library_up"
+    },
+    {
+      "cpu_ms": 0.659,
+      "dark_share": 0.0008,
+      "draw_calls": 800,
+      "frame_ms": 8.333,
+      "gap_pixels": 0,
+      "gpu_ms": 5.717,
+      "mean_luma": 0.2493,
+      "pixels": 1440000,
+      "pose": "library_door_inside"
+    },
+    {
+      "cpu_ms": 0.197,
+      "dark_share": 0.0,
+      "draw_calls": 56,
+      "frame_ms": 8.335,
+      "gap_pixels": 0,
+      "gpu_ms": 5.487,
+      "mean_luma": 0.1785,
+      "pixels": 1440000,
+      "pose": "crypt"
+    },
+    {
+      "cpu_ms": 0.251,
+      "dark_share": 0.0005,
+      "draw_calls": 43,
+      "frame_ms": 8.33,
+      "gap_pixels": 0,
+      "gpu_ms": 5.566,
+      "mean_luma": 0.1513,
+      "pixels": 1440000,
+      "pose": "crypt_up"
+    },
+    {
+      "cpu_ms": 0.712,
+      "dark_share": 0.0,
+      "draw_calls": 803,
+      "frame_ms": 8.328,
+      "gap_pixels": 0,
+      "gpu_ms": 5.768,
+      "mean_luma": 0.1619,
+      "pixels": 1440000,
+      "pose": "crypt_seal_inside"
+    }
+  ],
+  "window": [
+    1600,
+    900
+  ]
+}

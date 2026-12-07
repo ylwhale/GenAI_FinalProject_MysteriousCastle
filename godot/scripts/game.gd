@@ -17,11 +17,19 @@ const SPAWNS := {
 const DOOR_FLAGS := {"courtyard_gate": "gate_open", "library_door": "library_open", "crypt_seal": "crypt_open"}
 const PICK_DISTANCE := 60.0
 const NAV_SYNC_FRAMES := 20   # physics frames until a rebaked navigation mesh is used by path queries
+# Combat (left click on a hostile character, the Talk/Attack menu's Attack, or F). The backend applies the
+# damage (engine rule fight_shadow); the client only decides whether a swing can reach its target.
+const ATTACK_RANGE := 2.4     # metres between the player's and the target's centres (horizontal)
+const ATTACK_COOLDOWN := 0.9  # seconds between swings
+const HIT_DELAY := 0.4        # seconds into the swing animation when the blade meets the target
+const SWINGS := ["1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Chop", "1H_Melee_Attack_Slice_Horizontal"]
 
 ## Set before adding to the tree to build the world without contacting the backend (client tests).
 var test_mode: bool = false
 var last_talk_request: String = ""   # test mode records talk requests instead of sending them
 var test_pointer: Variant = null     # tests: a Vector2 used instead of the mouse position for hovering
+var test_actions: Array = []         # test mode records action requests ({action, args}) instead of sending them
+var test_responder: Callable         # tests: (action, args) -> [ok, data], standing in for the backend
 
 var builder: CastleBuilder
 var refs: Dictionary = {}
@@ -37,6 +45,8 @@ var settings_ui: SettingsUI
 var pause_menu: PauseMenu
 var ending_ui: EndingUI
 var message_ui: OverlayPanel
+var choice_menu: ChoiceMenu
+var input_router: WorldInput
 
 var started: bool = false
 var current_region: String = ""
@@ -56,11 +66,26 @@ var _time: float = 0.0
 var nav_region: NavigationRegion3D
 var _nav_dirty: bool = false
 var _nav_baked_frame: int = -1000
+var _nav_repush_due: bool = false   # the baked mesh is pushed to the navigation server once more (bake_navigation)
+var _nav_pushed_frame: int = -1000
 var hovered_npc: NPC = null
+var hovered_object: Interactable = null
+var hover_action: String = ""       # what a left click would do now: talk | attack | choose | use | ""
 var walk_target: NPC = null         # the character the player is walking to after a click
-var _queued_click: NPC = null       # a click that arrived while the navigation mesh was being rebuilt
-var last_click: String = ""         # talk | walk | unreachable | unavailable | busy | queued
-var last_walk_result: String = ""   # arrived | cancelled | stuck | end
+var walk_object: Interactable = null  # or the object
+var walk_intent: String = ""        # talk | attack | use: what happens on arrival
+var _queued_click: Dictionary = {}  # a click that arrived while the navigation mesh was being rebuilt
+var last_click: String = ""         # talk | walk | choose | attack | approach | use | unreachable | unavailable | busy | queued
+var last_walk_result: String = ""   # arrived | cancelled | conversation | stuck | end
+# Combat
+var combat_engaged: bool = false    # the player chose to fight (Attack, F, or a blow already landed)
+var swing: Dictionary = {}          # the swing in progress until its blade lands: {npc, id, hit_at}
+var swing_seq: int = 0              # numbers the swings; the backend ignores a swing number it has seen
+var attack_requests: int = 0        # fight_shadow requests sent (tests: one per swing at most)
+var last_attack: String = ""        # attack | approach | cooldown | busy | not_hostile | unreachable | missed | cancelled | queued
+var choice_npc: NPC = null
+var _interactables_by_id: Dictionary = {}
+var _hover_materials: Array = []    # meshes of the hovered object that carry the highlight
 
 
 func _ready() -> void:
@@ -70,6 +95,13 @@ func _ready() -> void:
 	refs = builder.build(self)
 	for it in refs["interactables"]:
 		add_child(it)
+		_interactables_by_id[it.id] = it
+	for door_id in DOOR_FLAGS:
+		(refs["door_" + door_id] as Door).settled.connect(func(_d: Door) -> void: _nav_dirty = true)
+	input_router = WorldInput.new()
+	input_router.name = "WorldInput"
+	input_router.game = self
+	add_child(input_router)
 	player = Player.new()
 	add_child(player)
 	player.global_position = refs["spawn"]
@@ -136,6 +168,9 @@ func _build_ui() -> void:
 	for panel in [inventory_ui, journal_ui, book_ui, slots_ui, settings_ui, message_ui]:
 		ui.add_child(panel)
 		panel.closed.connect(_on_panel_closed)
+	choice_menu = ChoiceMenu.new()
+	ui.add_child(choice_menu)
+	choice_menu.chosen.connect(_on_choice)
 	ui.add_child(pause_menu)
 	ending_ui = EndingUI.new()
 	ending_ui.to_menu.connect(_go_to_menu)
@@ -258,27 +293,20 @@ func _sync_world(state: Dictionary, animate: bool) -> void:
 	(refs["rune"] as Node3D).visible = reliquary_open and not bool(flags.get("rune_taken", false))
 
 
+## Doors move only when the backend's state says so. The leaf carries its own collider (door.gd), so the
+## way is blocked exactly as long as the leaf is drawn in it; walking paths are rebuilt when the leaf has
+## settled (Door.settled), so a path never leads through a door the backend has not opened.
 func _set_door(door_id: String, open: bool, animate: bool) -> void:
-	var d: Dictionary = refs.get("door_" + door_id, {})
-	if d.is_empty() or bool(d.get("open", false)) == open:
-		return
-	d["open"] = open
-	var blocker: StaticBody3D = d["blocker"]
-	blocker.collision_layer = 0 if open else 1
-	_nav_dirty = true  # walking paths must follow the doors the backend has opened, and only those
-	var vis: Node3D = d.get("visual")
-	if vis == null:
-		return
-	match door_id:
-		"courtyard_gate":
-			_tween(vis, "position:y", 2.6 if open else 0.0, animate, 2.0)
-		"library_door":
-			_tween(vis, "rotation_degrees:y", -105.0 if open else 0.0, animate, 1.4)
-		"crypt_seal":
-			_tween(vis, "position:y", -2.9 if open else 0.0, animate, 2.2)
-			var l: OmniLight3D = d.get("light")
-			if l:
-				_tween(l, "light_energy", 0.0 if open else 1.5, animate, 2.2)
+	var door: Door = refs.get("door_" + door_id)
+	if door != null:
+		door.set_open(open, animate)
+
+
+func doors_moving() -> bool:
+	for door_id in DOOR_FLAGS:
+		if (refs["door_" + door_id] as Door).moving:
+			return true
+	return false
 
 
 func _tween(obj: Object, prop: String, value: Variant, animate: bool, seconds: float) -> void:
@@ -321,12 +349,29 @@ func _refresh_interactables(state: Dictionary) -> void:
 
 # ------------------------------------------------------------- frame logic
 func _physics_process(_delta: float) -> void:
-	if _nav_dirty:
+	var frame := Engine.get_physics_frames()
+	# A navigation mesh assigned within two physics steps of the previous one can be dropped by the navigation
+	# server (found in review: the map kept the closed doors). Space the bakes, and push each mesh again a few steps
+	# later; paths are trusted only some frames after that push (nav_synced).
+	if _nav_dirty and frame - _nav_baked_frame >= 3:
 		bake_navigation()
-	if _queued_click != null and nav_synced():
+	elif _nav_repush_due and frame - _nav_baked_frame >= 4:
+		NavigationServer3D.region_set_navigation_mesh(nav_region.get_rid(), nav_region.navigation_mesh)
+		_nav_repush_due = false
+		_nav_pushed_frame = frame
+	# Taking manual control drops a click that is waiting for the navigation mesh, as it ends a walk (found in review).
+	if not _queued_click.is_empty() and not player.controls_locked and (player.manual_input() != Vector2.ZERO
+			or player.autoplay_input != Vector2.ZERO or Input.is_action_just_pressed("jump")):
+		_queued_click = {}
+	if not _queued_click.is_empty() and nav_synced():
 		var queued := _queued_click
-		_queued_click = null
-		click_npc(queued)
+		_queued_click = {}
+		if queued.has("object"):
+			click_object(queued["object"])
+		elif queued.get("intent") == "attack":
+			attack_npc(queued["npc"])
+		else:
+			last_click = _click_talk(queued["npc"])
 	_update_targets()
 	if not started or ending_shown:
 		return
@@ -357,24 +402,40 @@ func _update_targets() -> void:
 					continue
 				best = d
 				nearest = it
-	var hover: NPC = null
+	var hover: Dictionary = {}
 	if can_act and not player.camera_dragging and (test_pointer != null or Input.mouse_mode == Input.MOUSE_MODE_VISIBLE):
-		hover = pick_npc_at(test_pointer if test_pointer != null else get_viewport().get_mouse_position())
-	set_hovered(hover)
+		hover = input_router.target_at(test_pointer if test_pointer != null else get_viewport().get_mouse_position())
+	set_hover(hover)
 	if started:
 		hud.set_prompt(_prompt_text() if can_act else "")
 
 
 func _prompt_text() -> String:
 	if walk_target != null:
+		if walk_intent == "attack":
+			return "Closing in on %s  -  move to take control" % walk_target.display_name
 		return "Walking to %s  -  move to take control" % walk_target.display_name
+	if walk_object != null:
+		return "Walking there to %s  -  move to take control" % walk_object.prompt.to_lower()
+	var near_line := ""
 	if nearest != null:
-		if hovered_npc != null and nearest.id == "npc_" + hovered_npc.npc_id:
-			return "[E] or click  " + nearest.prompt
-		return "[E]  " + nearest.prompt
-	if hovered_npc != null:
-		return "[Click]  Walk to %s and talk" % hovered_npc.display_name
-	return ""
+		near_line = "[E]  " + nearest.prompt
+		if nearest.id == "npc_shadow":
+			near_line += "     [F]  Attack" if npc_in_attack_range(refs["npc_shadow"]) else ""
+	match hover_action:
+		"talk":
+			if nearest != null and nearest.id == "npc_" + hovered_npc.npc_id:
+				return "[E] or click  " + nearest.prompt
+			return "[Click]  Walk to %s and talk" % hovered_npc.display_name
+		"attack":
+			return "[Click]  Attack %s     [E]  Talk" % hovered_npc.display_name
+		"choose":
+			return "[Click]  Talk to %s or fight" % hovered_npc.display_name
+		"use":
+			if nearest == hovered_object:
+				return "[E] or click  " + hovered_object.prompt
+			return "[Click]  " + hovered_object.prompt
+	return near_line
 
 
 # ------------------------------------------------- navigation and selection
@@ -395,10 +456,11 @@ func bake_navigation() -> void:
 	nav_region.navigation_mesh = nm
 	_nav_baked_frame = Engine.get_physics_frames()
 	_nav_dirty = false
+	_nav_repush_due = true
 
 
 func nav_synced() -> bool:
-	return not _nav_dirty and Engine.get_physics_frames() - _nav_baked_frame > NAV_SYNC_FRAMES
+	return not _nav_dirty and not _nav_repush_due and not doors_moving() and Engine.get_physics_frames() - _nav_pushed_frame > NAV_SYNC_FRAMES
 
 
 func npc_interactable(npc_id: String) -> Interactable:
@@ -413,16 +475,34 @@ func npc_available(npc: NPC) -> bool:
 	return npc.visible and it != null and it.enabled
 
 
-## The character under a screen position, or null. Walls and closed doors stop the ray first.
-func pick_npc_at(screen_pos: Vector2) -> NPC:
+func interactable(id: String) -> Interactable:
+	return _interactables_by_id.get(id)
+
+
+## The first collider under a screen position (walls and closed doors stop the ray), or null.
+func ray_target(screen_pos: Vector2) -> Object:
 	var cam := player.camera
 	var from := cam.project_ray_origin(screen_pos)
 	var to := from + cam.project_ray_normal(screen_pos) * PICK_DISTANCE
 	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, [player.get_rid()]))
-	if hit.is_empty() or hit["collider"] == null or not (hit["collider"] as Object).has_meta("npc_id"):
-		return null
-	var npc: NPC = refs.get("npc_" + str((hit["collider"] as Object).get_meta("npc_id")))
-	return npc if npc != null and npc_available(npc) else null
+	return null if hit.is_empty() else hit["collider"]
+
+
+## The character under a screen position, or null. Walls and closed doors stop the ray first.
+func pick_npc_at(screen_pos: Vector2) -> NPC:
+	var t: Dictionary = input_router.target_at(screen_pos)
+	return t.get("npc") if t.get("kind") == "npc" else null
+
+
+## friendly: talk only. hostile: a click attacks. dual: both are possible and no fight has begun, so a click
+## asks (the Talk/Attack menu). Only the Shadow can be fought; once a blow has landed (the backend's
+## shadow_hp) or the player chose to fight, it is hostile - and [E] still talks, so peace stays possible.
+func npc_disposition(npc: NPC) -> String:
+	if npc.npc_id != "shadow":
+		return "friendly"
+	if combat_engaged or int(Session.state.get("shadow_hp", 60)) < int(Session.state.get("shadow_max_hp", 60)):
+		return "hostile"
+	return "dual"
 
 
 func has_line_of_sight(npc: NPC) -> bool:
@@ -439,12 +519,29 @@ func npc_in_talk_range(npc: NPC) -> bool:
 	return has_line_of_sight(npc)
 
 
+## A blow can land: close enough (horizontally), nothing between the two, and the target in the player's area
+## (so never through a wall, a closed door or from another room).
+func npc_in_attack_range(npc: NPC, slack: float = 0.0) -> bool:
+	var a := player.global_position
+	var b := npc.global_position
+	if Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z)) > ATTACK_RANGE + slack:
+		return false
+	return region_at(b) == current_region and region_at(a) == current_region and has_line_of_sight(npc)
+
+
+func object_in_reach(it: Interactable) -> bool:
+	return it.global_position.distance_to(player.global_position + Vector3(0, 1.0, 0)) < it.radius
+
+
 ## A walking path that ends within talking range of the character, or an empty array when the
 ## character cannot be reached through the doors that are open now.
 func path_to_npc(npc: NPC) -> PackedVector3Array:
+	return path_to(npc.global_position, npc_interactable(npc.npc_id).radius - 0.4)
+
+
+## A walking path that ends within `reach` (horizontal) of `target`, or an empty array when no open way leads there.
+func path_to(target: Vector3, reach: float) -> PackedVector3Array:
 	var map := get_world_3d().navigation_map
-	var target := npc.global_position
-	var reach := npc_interactable(npc.npc_id).radius - 0.4
 	var me := player.global_position
 	var path := NavigationServer3D.map_get_path(map, me, target, true)
 	if _flat_distance(path, -1, target) <= reach:
@@ -472,61 +569,235 @@ static func _flat_distance(path: PackedVector3Array, index: int, point: Vector3)
 
 
 func set_hovered(npc: NPC) -> void:
-	if npc == hovered_npc:
+	set_hover({} if npc == null else {"kind": "npc", "npc": npc, "action": input_router.action_for(npc)})
+
+
+## Hover feedback for what is under the cursor: a glow in the colour of the click's action, and a cursor
+## that shows it (Cursors): talk (gold), attack (red), talk or fight (violet), use an object (pale blue).
+func set_hover(target: Dictionary) -> void:
+	var npc: NPC = target.get("npc")
+	var obj: Interactable = target.get("interactable")
+	var action: String = target.get("action", "")
+	if npc == hovered_npc and obj == hovered_object and action == hover_action:
 		return
-	if hovered_npc != null and is_instance_valid(hovered_npc):
+	if hovered_npc != null and is_instance_valid(hovered_npc) and hovered_npc != npc:
 		hovered_npc.set_highlight(false)
+	if hovered_object != null and hovered_object != obj:
+		_highlight_object(null)
 	hovered_npc = npc
+	hovered_object = obj
+	hover_action = action
 	if npc != null:
-		npc.set_highlight(true)
-	if DisplayServer.get_name() != "headless":
-		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if npc != null else Input.CURSOR_ARROW)
+		npc.set_highlight(true, {"attack": NPC.HOVER_ATTACK, "choose": NPC.HOVER_CHOOSE}.get(action, NPC.HOVER_TALK))
+	if obj != null:
+		_highlight_object(obj)
+	Cursors.apply(action if action != "" else "arrow")
 
 
-## Left click on a character: talk if in reach, otherwise walk there along the navigation mesh and
-## talk on arrival. Moving by hand cancels the walk (player.gd).
-func click_npc(npc: NPC) -> String:
-	last_click = _click_npc(npc)
+func _highlight_object(it: Interactable) -> void:
+	for m: MeshInstance3D in _hover_materials:
+		if is_instance_valid(m):
+			m.material_overlay = null
+	_hover_materials.clear()
+	if it == null:
+		return
+	var node: Node3D = refs.get("visual_" + it.id)
+	if node == null and it.kind == "door":
+		node = (refs.get(it.id) as Door).pivot
+	if node == null:
+		return
+	var glow := NPC.highlight_material(NPC.HOVER_OBJECT)
+	for m in node.find_children("*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).material_overlay = glow
+		_hover_materials.append(m)
+
+
+## A left click on something in the world (from WorldInput, after the GUI and every panel had their turn).
+func world_click(target: Dictionary, screen_pos: Vector2) -> String:
+	if target.get("kind") == "npc":
+		return click_npc(target["npc"], screen_pos)
+	if target.get("kind") == "object":
+		return click_object(target["interactable"])
+	return "nothing"
+
+
+## Left click on a character, by its disposition: talk to a friendly one (walking there first if needed),
+## attack a hostile one, or ask with the Talk/Attack menu when both are possible and no fight has begun.
+func click_npc(npc: NPC, screen_pos: Vector2 = Vector2(-1, -1)) -> String:
+	match input_router.action_for(npc):
+		"attack":
+			last_click = attack_npc(npc)
+		"choose":
+			last_click = _open_choice(npc, screen_pos)
+		_:
+			last_click = _click_talk(npc)
 	return last_click
 
 
-func _click_npc(npc: NPC) -> String:
-	if not started or ending_shown or _ui_open() or action_in_flight or player.dead:
+func _busy() -> bool:
+	return not started or ending_shown or _ui_open() or action_in_flight or player.dead
+
+
+## Talk if in reach, otherwise walk there along the navigation mesh and talk on arrival. Moving by hand
+## cancels the walk (player.gd).
+func _click_talk(npc: NPC) -> String:
+	if _busy():
 		return "busy"
 	if not npc_available(npc):
 		hud.toast("%s will not speak now." % npc.display_name, UITheme.DIM, 2.5)
 		return "unavailable"
-	walk_target = null
-	player.stop_path("cancelled")
+	cancel_pending_actions("cancelled")
 	if npc_in_talk_range(npc):
 		player.look_at_point(npc.global_position)
 		_start_talk(npc.npc_id)
 		return "talk"
 	if not nav_synced():
-		_queued_click = npc
+		_queued_click = {"npc": npc, "intent": "talk"}
 		return "queued"
 	var path := path_to_npc(npc)
 	if path.is_empty():
 		hud.toast("There is no open way to %s from here." % npc.display_name, UITheme.DANGER, 3.0)
 		return "unreachable"
 	walk_target = npc
+	walk_intent = "talk"
 	player.follow_path(path, func() -> bool: return npc_in_talk_range(npc))
 	return "walk"
+
+
+## Attack a character that can be fought: a swing at once in reach, otherwise a walk into reach and the swing
+## on arrival (moving by hand cancels it). A friendly character is never attacked.
+func attack_npc(npc: NPC) -> String:
+	last_attack = _attack_npc(npc)
+	return last_attack
+
+
+func _attack_npc(npc: NPC) -> String:
+	if _busy():
+		return "busy"
+	if npc_disposition(npc) == "friendly":
+		return "not_hostile"
+	if not npc_available(npc):
+		return "unavailable"
+	# The fight begins (the character turns hostile) only when an attack really starts or waits for the cooldown;
+	# a refused attack leaves the Talk/Attack choice in place (found in review).
+	if not swing.is_empty() or attack_cooldown > 0.0:
+		combat_engaged = true
+		return "cooldown"
+	cancel_pending_actions("cancelled")
+	if npc_in_attack_range(npc):
+		combat_engaged = true
+		_start_swing(npc)
+		return "attack"
+	if not nav_synced():
+		combat_engaged = true
+		_queued_click = {"npc": npc, "intent": "attack"}
+		return "queued"
+	# Like a walk to talk, the approach may cross into the target's room through an open door (the area change is
+	# validated by the backend on the way); the blow itself still needs the same room and line of sight.
+	var path := path_to(npc.global_position, ATTACK_RANGE - 0.5)
+	if path.is_empty():
+		hud.toast("There is no open way to %s from here." % npc.display_name, UITheme.DANGER, 3.0)
+		return "unreachable"
+	combat_engaged = true
+	walk_target = npc
+	walk_intent = "attack"
+	player.follow_path(path, func() -> bool: return npc_in_attack_range(npc))
+	return "approach"
+
+
+## Left click on a usable object: use it in reach ([E] does the same), otherwise walk there and use it.
+func click_object(it: Interactable) -> String:
+	last_click = _click_object(it)
+	return last_click
+
+
+func _click_object(it: Interactable) -> String:
+	if _busy():
+		return "busy"
+	if not it.enabled:
+		return "unavailable"
+	cancel_pending_actions("cancelled")
+	if object_in_reach(it):
+		_use(it)
+		return "use"
+	if not nav_synced():
+		_queued_click = {"object": it}
+		return "queued"
+	var path := path_to(Vector3(it.global_position.x, 0.0, it.global_position.z), it.radius - 0.5)
+	if path.is_empty():
+		hud.toast("You cannot reach that from here.", UITheme.DANGER, 3.0)
+		return "unreachable"
+	walk_object = it
+	walk_intent = "use"
+	player.follow_path(path, func() -> bool: return object_in_reach(it))
+	return "walk"
+
+
+## Ends every automatic action that has not happened yet: a walk (to talk, attack or use), a queued click and a
+## swing whose blade has not landed. Called when a conversation or any panel opens.
+func cancel_pending_actions(reason: String) -> void:
+	if not swing.is_empty():
+		swing = {}
+		last_attack = "cancelled"
+	_queued_click = {}
+	if player.is_following_path():
+		player.stop_path(reason)
+	walk_target = null
+	walk_object = null
+	walk_intent = ""
+
+
+func _open_choice(npc: NPC, screen_pos: Vector2) -> String:
+	if _busy():
+		return "busy"
+	if not npc_available(npc):
+		return "unavailable"
+	cancel_pending_actions("cancelled")
+	choice_npc = npc
+	var at := screen_pos if screen_pos.x >= 0.0 else player.camera.unproject_position(npc.global_position + Vector3(0, npc.head_height, 0))
+	choice_menu.open_for(npc.display_name, at)
+	_update_controls()
+	return "choose"
+
+
+func _on_choice(choice: String) -> void:
+	var npc := choice_npc
+	choice_npc = null
+	_update_controls()
+	if npc == null:
+		return
+	match choice:
+		"talk":
+			last_click = _click_talk(npc)
+		"attack":
+			last_click = attack_npc(npc)
 
 
 func _on_path_finished(reason: String) -> void:
 	last_walk_result = reason
 	var npc := walk_target
+	var obj := walk_object
+	var intent := walk_intent
 	walk_target = null
-	if npc == null:
+	walk_object = null
+	walk_intent = ""
+	if npc == null and obj == null:
 		return
 	match reason:
 		"arrived":
-			if npc_in_talk_range(npc) and started and not ending_shown and not _ui_open() and not action_in_flight:
+			if _busy():
+				return
+			if intent == "attack" and npc != null:
+				if npc_in_attack_range(npc):
+					attack_npc(npc)
+			elif intent == "use" and obj != null:
+				if object_in_reach(obj) and obj.enabled:
+					_use(obj)
+			elif npc != null and npc_in_talk_range(npc):
 				player.look_at_point(npc.global_position)
 				_start_talk(npc.npc_id)
 		"stuck", "end":
-			hud.toast("You could not reach %s." % npc.display_name, UITheme.DANGER, 2.5)
+			hud.toast("You could not reach %s." % (npc.display_name if npc != null else "it"), UITheme.DANGER, 2.5)
 
 
 func region_at(p: Vector3) -> String:
@@ -540,6 +811,8 @@ func region_at(p: Vector3) -> String:
 func _process(delta: float) -> void:
 	_time += delta
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	if not swing.is_empty() and _time >= float(swing["hit_at"]):
+		_resolve_swing()
 	var rune: Node3D = refs.get("rune")
 	if rune and rune.visible:
 		rune.rotation.y += delta * 1.2
@@ -547,7 +820,7 @@ func _process(delta: float) -> void:
 
 
 func _ui_open() -> bool:
-	for c: Control in [dialogue, inventory_ui, journal_ui, book_ui, slots_ui, settings_ui, pause_menu, ending_ui, message_ui]:
+	for c: Control in [dialogue, inventory_ui, journal_ui, book_ui, slots_ui, settings_ui, pause_menu, ending_ui, message_ui, choice_menu]:
 		if c.visible:
 			return true
 	return false
@@ -560,11 +833,11 @@ func _update_controls() -> void:
 	if locked:
 		# The paused tree does not run the player's physics step, which is where a path is normally cancelled,
 		# so stop it here (found in review: after Resume the player kept walking without starting the talk).
-		if walk_target != null or player.is_following_path():
-			player.stop_path("cancelled")
-		walk_target = null
-		_queued_click = null
-		set_hovered(null)
+		# A pending attack ends too: nothing automatic happens behind a panel or a conversation.
+		cancel_pending_actions("cancelled")
+		set_hover({})
+	elif player.controls_locked:
+		input_router.note_ui_closed()  # the click that closed the panel must not reach the world
 	player.controls_locked = locked
 	if DisplayServer.get_name() != "headless" and not player.camera_dragging and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -601,11 +874,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_save("slot1", false)
 	elif event.is_action_pressed("quick_load"):
 		_load("slot1")
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var npc := pick_npc_at(event.position)
-		if npc != null:
-			get_viewport().set_input_as_handled()
-			click_npc(npc)
+	# Left clicks in the world are handled by WorldInput (world_input.gd).
 
 
 func _on_panel_closed() -> void:
@@ -633,9 +902,7 @@ func _request_enter(area: String) -> void:
 			# character, which would otherwise lead straight back across the border (found in review).
 			player.global_position = last_safe_position
 			player.velocity = Vector3.ZERO
-			if player.is_following_path():
-				player.stop_path("refused")
-			walk_target = null
+			cancel_pending_actions("refused")
 			hud.toast(str(data.get("message", "You cannot go that way.")), UITheme.DANGER)
 			apply_state(data.get("state", {})))
 
@@ -655,9 +922,12 @@ func face_camera_to(point: Vector3) -> void:
 func _on_interact() -> void:
 	if not started or ending_shown or _ui_open() or nearest == null or action_in_flight:
 		return
-	var it := nearest
-	walk_target = null
-	player.stop_path("cancelled")
+	_use(nearest)
+
+
+## Uses an interactable the player is in reach of ([E], or a click on it).
+func _use(it: Interactable) -> void:
+	cancel_pending_actions("cancelled")
 	player.look_at_point(it.global_position)
 	match it.kind:
 		"npc":
@@ -683,6 +953,12 @@ func _on_interact() -> void:
 func _do_action(action: String, args: Dictionary) -> void:
 	if action_in_flight:
 		return
+	if test_mode:
+		test_actions.append({"action": action, "args": args})
+		if test_responder.is_valid():
+			var r: Array = test_responder.call(action, args)
+			_on_action_result(action, bool(r[0]), r[1])
+		return
 	action_in_flight = true
 	Backend.post("/action", {"action": action, "args": args}, func(ok: bool, data: Dictionary) -> void:
 		action_in_flight = false
@@ -707,7 +983,7 @@ func _on_action_result(action: String, ok: bool, data: Dictionary) -> void:
 		"drink_potion":
 			player.visual.play_once("Use_Item")
 		"fight_shadow":
-			_combat_visuals(int(effects.get("health_delta", 0)))
+			_combat_visuals(effects)
 
 
 func _item_name(item_id: String) -> String:
@@ -728,33 +1004,107 @@ func _flash_braziers() -> void:
 
 
 # ------------------------------------------------------------------ combat
+## F: an explicit attack on the Shadow when it is in reach (like the Talk/Attack menu's Attack); otherwise a
+## swing at the air that changes nothing.
 func _on_attack() -> void:
-	if not started or ending_shown or _ui_open() or attack_cooldown > 0.0:
+	# Keys are not clicks: F works while the right button turns the camera (found in review); only panels,
+	# the ending, death and a request in flight stop it.
+	if _busy() or attack_cooldown > 0.0 or not swing.is_empty():
 		return
-	attack_cooldown = 0.9
-	player.visual.play_once("1H_Melee_Attack_Slice_Diagonal")
+	if walk_intent == "attack":
+		return  # an approach is under way and swings on arrival; an air swing now would only start the cooldown
 	var shadow: NPC = refs.get("npc_shadow")
-	if current_region != "crypt" or shadow == null or not shadow.visible or action_in_flight:
+	if shadow != null and npc_available(shadow) and npc_in_attack_range(shadow):
+		attack_npc(shadow)
 		return
-	if player.global_position.distance_to(shadow.global_position) > 4.5 or int(Session.state.get("shadow_hp", 0)) <= 0:
+	attack_cooldown = ATTACK_COOLDOWN
+	player.visual.play_once(SWINGS[0])
+	if current_region == "crypt" and shadow != null and npc_available(shadow):
 		hud.toast("Get closer to the Shadow to strike it.", UITheme.DIM, 2.0)
+
+
+## Starts a swing: the animation now, the blow when the blade lands (HIT_DELAY, _resolve_swing).
+func _start_swing(npc: NPC) -> void:
+	attack_cooldown = ATTACK_COOLDOWN
+	swing_seq += 1
+	swing = {"npc": npc, "id": swing_seq, "hit_at": _time + HIT_DELAY}
+	player.look_at_point(npc.global_position)
+	player.visual.play_once(SWINGS[swing_seq % SWINGS.size()])
+
+
+## The blade lands. If the target is still in reach and nothing has opened in between, the backend is asked to
+## apply the blow (fight_shadow, numbered so it can be applied once only); the damage, the health bars and the
+## hit reaction follow its answer. One swing sends at most one request.
+func _resolve_swing() -> void:
+	var npc: NPC = swing["npc"]
+	var id: int = swing["id"]
+	swing = {}
+	if _busy():
+		last_attack = "cancelled"
 		return
-	player.look_at_point(shadow.global_position)
-	_do_action("fight_shadow", {})
+	if not npc_available(npc) or not npc_in_attack_range(npc, 0.6):
+		last_attack = "missed"
+		hud.toast("Your blow falls short.", UITheme.DIM, 1.6)
+		return
+	attack_requests += 1
+	_do_action("fight_shadow", {"swing": id})
 
 
-func _combat_visuals(health_delta: int) -> void:
+func _combat_visuals(effects: Dictionary) -> void:
 	var shadow: NPC = refs.get("npc_shadow")
 	if shadow == null:
 		return
-	shadow.visual.play_once("Hit_A", "Idle_Combat")
-	if health_delta < 0:
+	var dealt := -int(effects.get("shadow_delta", 0))
+	if dealt > 0:
+		shadow.show_hit(dealt)
+		_spark(shadow.global_position + Vector3(0, shadow.head_height * 0.7, 0))
+		if int(Session.state.get("shadow_hp", 0)) > 0:  # the final blow plays the defeat instead (_on_ending)
+			shadow.visual.play_once("Hit_A" if swing_seq % 2 == 1 else "Hit_B", "Idle_Combat")
+	if int(effects.get("health_delta", 0)) < 0:
 		var tw := create_tween()
 		tw.tween_interval(0.45)
 		tw.tween_callback(func() -> void:
 			shadow.visual.play_once("Spellcast_Shoot", "Idle_Combat")
-			player.visual.play_once("Hit_A")
-			_shake())
+			if not player.dead:  # a fatal counter-attack keeps the death pose (found in review)
+				player.visual.play_once("Hit_A")
+				_shake())
+
+
+func _spark(at: Vector3) -> void:
+	var p := CPUParticles3D.new()
+	p.one_shot = true
+	p.emitting = false
+	p.amount = 24
+	p.lifetime = 0.45
+	p.explosiveness = 0.95
+	p.direction = Vector3.UP
+	p.spread = 80.0
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 4.5
+	p.gravity = Vector3(0, -6, 0)
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.3
+	var ramp := Gradient.new()   # bright, then fading out
+	ramp.set_color(0, Color(1.0, 0.85, 0.55, 1.0))
+	ramp.set_color(1, Color(1.0, 0.45, 0.2, 0.0))
+	p.color_ramp = ramp
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.09, 0.09)   # sparks of 5-12 cm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	# Without keep_scale a particle billboard ignores the particle's scale: the first windowed run drew every
+	# spark as a 1 m opaque square that hid the Shadow (screenshot input_13).
+	m.billboard_keep_scale = true
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	qm.material = m
+	p.mesh = qm
+	p.position = at
+	add_child(p)
+	p.emitting = true
+	get_tree().create_timer(1.0).timeout.connect(p.queue_free)
 
 
 func _shake() -> void:
@@ -766,6 +1116,7 @@ func _shake() -> void:
 
 # ---------------------------------------------------------------- dialogue
 func _start_talk(npc_id: String) -> void:
+	cancel_pending_actions("conversation")  # no walk or swing goes on into a conversation
 	last_talk_request = npc_id
 	if test_mode:
 		return
@@ -852,6 +1203,9 @@ func _end_talk() -> void:
 # ------------------------------------------------------------------ endings
 func _on_ending(ending: String) -> void:
 	ending_shown = true
+	if choice_menu.visible:  # a late reply can end the game while the menu is open (found in review)
+		choice_menu.visible = false
+		choice_npc = null
 	_update_controls()
 	var shadow: NPC = refs.get("npc_shadow")
 	match ending:
@@ -859,7 +1213,7 @@ func _on_ending(ending: String) -> void:
 			player.die()
 		"combat_victory":
 			if shadow:
-				shadow.visual.hold("Death_A")
+				shadow.visual.hold("Death_C_Skeletons" if shadow.visual.anim.has_animation("Death_C_Skeletons") else "Death_A")
 				(shadow.get_meta("smoke") as CPUParticles3D).emitting = false
 				shadow.tag.visible = false  # its name floated over the ending title (final combat run)
 		"peaceful_victory":

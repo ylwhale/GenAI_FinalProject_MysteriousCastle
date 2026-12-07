@@ -9,6 +9,7 @@ import argparse
 import hmac
 import json
 import logging
+import math
 import os
 import secrets
 import sys
@@ -34,6 +35,7 @@ from backend.paths import default_data_dir, find_model  # noqa: E402
 
 VERSION = "1.0.0"
 MAX_BODY = 16 * 1024
+MAX_SWING = 1_000_000  # swing numbers count up from 1 per game; a larger one cannot come from the client
 log = logging.getLogger("castle.server")
 
 NAME_MESSAGES = {
@@ -67,6 +69,11 @@ class Backend:
         self.traces: list[dict] = []
         self.dialogue_lock = threading.Lock()
         self.started = time.time()
+        # Highest swing number applied this game. The client numbers each attack swing (fight_shadow
+        # args["swing"]); a number at or below this one is a repeat of a blow already applied and is refused,
+        # so one swing can never deal damage twice. Reset by a new game and by loading a save.
+        self.last_swing = 0
+        self.swing_lock = threading.Lock()
 
     def start(self) -> None:
         self.llm.start_loading()
@@ -79,6 +86,7 @@ class Backend:
     def new_game(self, body) -> dict:
         name, problem = check_player_name((body or {}).get("player_name"))
         self.engine.new_game(name)
+        self.last_swing = 0
         return {"ok": True, "player_name": name, "name_problem": problem, "name_message": NAME_MESSAGES.get(problem, ""),
                 "state": self.engine.view()}
 
@@ -94,6 +102,15 @@ class Backend:
         if action not in WORLD_ACTIONS or not isinstance(args, dict):
             return {"ok": False, "reason": "unknown_action", "message": "That is not something you can do.", "state": self.engine.view()}
         args = {str(k)[:32]: (str(v)[:64] if isinstance(v, str) else v) for k, v in list(args.items())[:4]}
+        if action == "fight_shadow" and "swing" in args:
+            swing = args.pop("swing")
+            if (not isinstance(swing, (int, float)) or isinstance(swing, bool) or not math.isfinite(swing)
+                    or swing != int(swing) or not 1 <= swing <= MAX_SWING):
+                return {"ok": False, "reason": "bad_swing", "message": "That is not something you can do.", "state": self.engine.view()}
+            with self.swing_lock:
+                if int(swing) <= self.last_swing:
+                    return {"ok": False, "reason": "duplicate_swing", "message": "", "state": self.engine.view()}
+                self.last_swing = int(swing)
         result = self.turn_graph.invoke({"action": action, "args": args})
         outcome = result.get("outcome") or {}
         return {"ok": bool(outcome.get("ok")), "reason": outcome.get("reason", ""), "message": result.get("story") or outcome.get("message", ""),
@@ -159,6 +176,7 @@ class Backend:
             log.info("loaded save had an unacceptable player name (%s); using the default", problem)
             state.player_name = DEFAULT_PLAYER_NAME
         self.engine.replace_state(state)
+        self.last_swing = 0  # the client numbers its swings from 1 again after loading
         return {"ok": True, "player": player, "state": self.engine.view()}
 
     def saves(self, _body) -> dict:

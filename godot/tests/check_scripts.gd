@@ -1,5 +1,5 @@
 extends SceneTree
-## Loads every project script so parse errors fail fast: godot --headless --path . -s tests/check_scripts.gd
+## Loads every project and test script so parse errors fail fast: godot --headless --path . -s tests/check_scripts.gd
 
 
 func _init() -> void:
@@ -10,6 +10,7 @@ func _init() -> void:
 func _check() -> void:
 	var bad := 0
 	var files := _collect("res://scripts")
+	files.append_array(_collect("res://tests"))  # the test scripts too (a parse error once hid a windowed test)
 	for f in files:
 		var s: Script = load(f)
 		if s == null or not s.can_instantiate():

@@ -210,6 +210,144 @@ separately (EVALUATION.md §6.7–6.8).
   * The regression tests were checked against the code with the fixes reverted: the pause and
     table-top checks fail there and pass with the fixes.
 
+## Phase 9: Roofs, the door builder, left-click combat and input priorities
+
+The last request came with four screenshots: the gate hall open to the sky, the closed library
+door beside its opening, the open library door standing away from the wall, and the crypt
+under a flat dark slab. It asked for roofed halls, one door builder that fixes all doors,
+left-click combat, and one input router with fixed priorities, all with windowed evidence.
+Existing experiments, the AI pipeline and the proofs were not changed. The results of this
+phase are in TEST_REPORT.md §3.2, §3.3, §3.4 and §5, and in `docs/runs/final_improvements/`.
+
+**Root causes of the reported bugs.**
+* *Sky above the gate hall and the courtyard.* These two areas were built as open yards with
+  no ceiling. The library had a flat wooden box under its roof line, and the crypt a flat dark
+  box at 4.25 m (one storey of walls), drawn in a near-black colour (0.08, 0.07, 0.10). Two
+  `wall_broken` pieces had open holes: one in the wall between the courtyard and the crypt,
+  one in the crypt's outer south wall. The visual probe counted
+  583 572 sky pixels looking up in the gate hall and 794 148 in the courtyard (1600 × 900).
+* *The closed library door beside its opening, and the open door away from the wall.* Both
+  have one cause. Inside `wall_doorway.glb` the door mesh sits at x = −0.82, with its origin
+  0.18 m in from its hinge edge (measured from the mesh). The old builder moved the mesh under a
+  hinge node at (−1, 0, 0) with position (1, 0, 0). That discarded the −0.82 offset, so the
+  closed door was drawn 0.82 m to the right, and it swung on a 0.82 m radius instead of about
+  its edge. Measured at the same time: hung where the piece draws it (centred in the 1 m deep
+  reveal), the leaf could not open at all. At 90° its arched top near the hinge would cut up
+  to 0.6 m into the arch, and its iron straps 0.1 m into the jamb.
+* *Clicks.* A left click only ever selected a character to talk to. F attacked the Shadow
+  from up to 4.5 m with no line-of-sight check, and the request went out at once,
+  unnumbered.
+
+**Changes.**
+* **Ceilings and roofs (`castle_builder.gd` `_roofs`).**
+  * Every hall gets a tiled ceiling 8 m up, flush with the two-storey walls: KayKit floor
+    tiles turned over in one MultiMesh, with a backing slab and a collider.
+  * Halls are divided by pillar stacks (decorated base, plain shaft) and arcades of
+    segmental arches, filled up to the ceiling, with end caps.
+  * Wooden beams on stone corbels; the library ceiling is wood.
+  * The crypt's walls were raised to two storeys and it got four pillars, with arcades at
+    6.4 m.
+  * The two broken walls became cracked walls. The two free-standing courtyard columns at
+    (±8, −6) gave way to pillar stacks of the new arcades.
+  * Lighting: candle chandeliers with flickering omni lights replace the moon. Under the
+    roof the moon lit nothing, and it cost a shadow pass.
+  * Ceilings, beams and arches sit on physics layer 3. The player and the spring-arm camera
+    collide with them; mouse picking and the navigation bake ignore them.
+  * New pieces sample a palette texel of the KayKit atlas with the pieces' own materials,
+    so they match in colour.
+* **The door builder (`door.gd`, `CastleBuilder.doorway`).**
+  * All three doorways (portcullis, library door, crypt seal) come from one builder: frame,
+    walls above, jamb, lintel and arch-corner colliders, and a leaf whose meshes and
+    collider hang under one moving pivot.
+  * A hinged leaf keeps its measured size and edge and is hung on the face of the wall it
+    opens towards, hinged at the jamb. It covers the opening exactly when closed (x −1.000
+    to 1.000, y 0 to 2.75), and no vertex enters the wall at any angle (tests).
+  * Doors animate in the physics step. The leaf collider is not `sync_to_physics`: that mode
+    follows only the body's own transform, and a raised portcullis kept blocking.
+  * `settled` triggers the navigation rebake; clicks wait while a door moves.
+* **Left-click combat (`game.gd`, `server.py`).**
+  * Range 2.4 m (horizontal), 0.9 s cooldown, three attack animations.
+  * The blow is resolved 0.4 s into the swing, where the blade lands. It is re-checked
+    then: still in reach, same room, line of sight, nothing opened in between.
+  * Out of reach, the player walks into reach and swings on arrival. A movement key
+    cancels.
+  * Each swing is numbered; the backend refuses a number at or below the last one it
+    applied (reset by a new game and by loading), so one swing deals damage at most once.
+  * The backend's answer drives a damage number, a spark, the hit or defeat animation, the
+    health bars, and the Shadow's counter-attack with the player's hit reaction.
+* **Input router (`world_input.gd`, `choice_menu.gd`, `cursors.gd`).**
+  * Left clicks are handled in one place, after the GUI: ignored while any panel is open,
+    for two frames after one closes, and while the camera is being turned.
+  * Otherwise the first collider under the cursor decides: friendly character → talk;
+    hostile → attack; the Shadow before any fight → a Talk/Attack menu (Talk has the focus,
+    Esc or a click outside cancels); object → use.
+  * Opening a conversation or a panel cancels walks, queued clicks and swings that have not
+    landed.
+  * Hover shows a coloured glow and a cursor drawn for each action (speech bubble, sword,
+    choice, hand).
+  * [E] always talks, so peace stays possible after blows. The engine already allowed
+    `negotiate_shadow` while the Shadow is alive; a new engine test pins this.
+
+**Problems found while testing.**
+* The first visual probe showed the locked crypt through the broken wall from the
+  courtyard. It also showed flicker at the outer gate, whose pieces sat 1 cm in front of a
+  wall line that ran through them. Both were fixed.
+* *The windowed input test never ran in its first attempt.* A parse error in the test script
+  (a type could not be inferred through an untyped variable) left the game at the naming
+  screen until the timeout. `check_scripts.gd` only loaded `scripts/`; it now loads
+  `tests/` too.
+* *The player moved 0.25 m in the second windowed run.* The keys typed into the chat did not
+  move the player. The conversation had opened on arrival while the player was still
+  walking, and the walk eases to a stop after the controls lock. The check now waits until
+  the player is at rest.
+* *Sparks drawn as opaque squares.* The windowed screenshots showed each hit spark as a 1 m
+  opaque square in front of the Shadow. A particle billboard ignores the particle's scale
+  unless `billboard_keep_scale` is set. The sparks are now 5–12 cm, additive and fading.
+
+**Code review.** Four reviewers covered input, combat, doors and the world/camera/performance
+area. Each reviewer's findings went to an independent verifier that tried to refute them,
+with headless probes. Of 14 findings, 12 were confirmed. Two reviewers found the same
+navigation problem, so 11 distinct issues were fixed, each with a regression test:
+* An Attack chosen from the courtyard through the open seal was refused ("no open way")
+  and still turned the Shadow hostile. Approaches now cross rooms like walks to talk, and
+  the fight only begins when an attack really starts.
+* F was ignored while the right button turned the camera. F during an attack approach
+  started an air swing whose cooldown then cancelled the swing on arrival.
+* A click queued while the navigation mesh was rebuilt survived manual movement and later
+  started a walk on its own.
+* A fatal counter-attack stood the dead player up again (the hit reaction replaced the
+  death pose).
+* A late reply that ended the game left the Talk/Attack menu open, with the focus.
+* The same state arriving again while a door moved restarted its animation: the door
+  stalled and settled late.
+* The mid-animation collider test could not fail for the hinged door: the body's origin
+  is on the hinge axis. It now compares whole transforms and queries points that only the
+  moving leaf covers.
+* A navigation mesh assigned within two physics steps of the previous one was dropped by
+  the navigation server. This happened after start-up and could happen after loading a
+  save. Bakes are now spaced, each mesh is pushed again 4 steps later, and paths are
+  trusted only after that.
+* The title screen's camera path ran through a new gate-hall pillar and arch.
+* A 0.2 m slit beside every arcade pillar: the KayKit shaft is ±0.55, not ±0.75, between
+  base and capital.
+
+The two rejected findings:
+* Huge or NaN swing numbers. Only a misbehaving local client could send them. The server
+  now refuses them anyway (`bad_swing`).
+* The closed-seal combat checks were called vacuous. They were not, but they were
+  strengthened with the open-seal case.
+
+With all 11 fixes reverted, 19 of the new checks fail; with the fixes, all pass.
+
+**Results on the final code and the rebuilt app** (details in TEST_REPORT.md):
+* **Test suites:** pytest 622 passed; 32 scripts load; client 125/0; interaction 143/0;
+  Dafny 189 verified.
+* **Windowed input test:** 55/0 with the real model.
+* **Visual probe:** no sky through any ceiling (gate hall looking up: 583 572 gap pixels → 0),
+  GPU 4.85–5.77 ms per frame against 5.39–6.33 ms before.
+* **Both routes:** both endings in a real window from the editor and in the rebuilt app. The
+  offline sandbox run passed with only loopback sockets.
+
 ## Problems encountered and how they were solved
 
 | Problem | Cause | Fix |

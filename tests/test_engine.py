@@ -182,3 +182,14 @@ def test_random_sequences_from_mid_game(world, prefix, seq):
             reached_endings.add(engine.state.ending)
         if engine.state.ending == "peaceful_victory":
             assert engine.state.flag("knight_trust")
+
+
+def test_peace_still_possible_after_striking_the_shadow(engine):
+    """Left-click combat must not close the peaceful ending: a blow or two, then the rune offer, still ends in peace."""
+    route = [r for r in PEACEFUL_ROUTE if r[0] != "negotiate_shadow"]
+    play(engine, route)
+    for expected_hp in (40, 20):
+        out = engine.apply("fight_shadow")
+        assert out.ok and engine.state.shadow_hp == expected_hp and engine.state.ending is None
+    out = engine.apply("negotiate_shadow", actor="shadow")
+    assert out.ok and engine.state.ending == "peaceful_victory"
