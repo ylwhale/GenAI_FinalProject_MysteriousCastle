@@ -1,13 +1,16 @@
 class_name OverlayPanel
 extends Control
-## Centered modal panel with a title, content column and a close button.
+## Centered modal panel with a title, content column and a close button. The content scrolls when it is
+## taller than the screen allows (a long journal, a long document); otherwise the panel just fits it.
 
 signal closed
 
 var panel: PanelContainer
 var title: Label
+var scroll: ScrollContainer
 var content: VBoxContainer
 var close_button: Button
+var _fit_wait: int = 0
 
 
 func _init() -> void:
@@ -30,10 +33,18 @@ func _init() -> void:
 	title = UITheme.title_label("", 32)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	# With vertical scrolling off the scroll container is exactly as tall as its content (the panel's old layout);
+	# _fit turns scrolling on only when the content would not fit on the screen.
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(scroll)
 	content = VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(content)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
 	close_button = Button.new()
 	close_button.text = "Close"
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -44,6 +55,28 @@ func _init() -> void:
 
 func open() -> void:
 	visible = true
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2.ZERO
+	scroll.scroll_vertical = 0
+	_fit_wait = 2   # wrapped labels know their height once the containers have laid them out
+	set_process(true)
+
+
+## Caps the content at the screen height minus room for the title and the close button; scrolls the rest.
+func _fit() -> void:
+	var limit := maxf(240.0, get_viewport_rect().size.y - 240.0)
+	if content.get_combined_minimum_size().y > limit:
+		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		scroll.custom_minimum_size = Vector2(content.get_combined_minimum_size().x + 16.0, limit)
+
+
+func _process(_delta: float) -> void:
+	if _fit_wait <= 0:
+		set_process(false)
+		return
+	_fit_wait -= 1
+	if _fit_wait == 0:
+		_fit()
 
 
 func close() -> void:

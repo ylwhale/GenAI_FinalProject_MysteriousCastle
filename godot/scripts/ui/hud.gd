@@ -1,14 +1,28 @@
 class_name HUD
 extends Control
 ## Objective, health, interaction prompt, toasts, narration, AI status, debug overlay.
+## Top left: the storey ("Level II — The Forgotten Truth") over the location name. Top right, under the
+## player's health: the health bar of the foe of this location (the boss bar), only while the player is there.
 
+## The foes and the one location each is fought in (engine rules: fight_hollow_knight, fight_guardians, fight_shadow).
+const BOSSES := {
+	"throne_room": {"id": "hollow_knight", "name": "The Hollow Knight", "color": Color(0.45, 0.62, 0.95), "hp": "knight_hp", "max": "knight_max_hp", "max_default": 60},
+	"guardians_hall": {"id": "guardians", "name": "The Stone Guardians", "color": Color(0.62, 0.60, 0.58), "hp": "guardians_hp", "max": "guardians_max_hp", "max_default": 40},
+	"crypt": {"id": "shadow", "name": "The Shadow", "color": Color(0.5, 0.25, 0.85), "hp": "shadow_hp", "max": "shadow_max_hp", "max_default": 60},
+}
+const ROMAN := ["", "I", "II", "III", "IV"]
+
+var level_label: Label
 var location_label: Label
 var name_label: Label
 var objective_label: Label
 var health_bar: ProgressBar
 var health_text: Label
-var shadow_box: VBoxContainer
+var shadow_box: VBoxContainer      # the boss bar (named for the Shadow, its first foe)
+var boss_label: Label
 var shadow_bar: ProgressBar
+var boss_fill: StyleBoxFlat
+var boss_id: String = ""           # the foe the boss bar shows now ("" = hidden)
 var prompt_label: Label
 var toast_box: VBoxContainer
 var narration_label: Label
@@ -25,6 +39,15 @@ func _init() -> void:
 	tl.position = Vector2(28, 22)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tl)
+	level_label = Label.new()
+	level_label.add_theme_font_override("font", UITheme.serif())
+	level_label.add_theme_font_size_override("font_size", 17)
+	level_label.add_theme_color_override("font_color", UITheme.DIM.lightened(0.25))
+	level_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	level_label.add_theme_constant_override("shadow_offset_x", 1)
+	level_label.add_theme_constant_override("shadow_offset_y", 1)
+	level_label.visible = false
+	tl.add_child(level_label)
 	location_label = UITheme.title_label("", 30)
 	tl.add_child(location_label)
 	objective_label = Label.new()
@@ -62,20 +85,20 @@ func _init() -> void:
 	tr.add_child(health_bar)
 	shadow_box = VBoxContainer.new()
 	shadow_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sl := Label.new()
-	sl.text = "The Shadow"
-	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	sl.add_theme_color_override("font_color", UITheme.VIOLET)
-	shadow_box.add_child(sl)
+	boss_label = Label.new()
+	boss_label.text = "The Shadow"
+	boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	boss_label.add_theme_color_override("font_color", UITheme.VIOLET)
+	shadow_box.add_child(boss_label)
 	shadow_bar = ProgressBar.new()
 	shadow_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow_bar.custom_minimum_size = Vector2(300, 14)
 	shadow_bar.max_value = 60
 	shadow_bar.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color(0.5, 0.25, 0.85)
-	fill.set_corner_radius_all(4)
-	shadow_bar.add_theme_stylebox_override("fill", fill)
+	boss_fill = StyleBoxFlat.new()
+	boss_fill.bg_color = Color(0.5, 0.25, 0.85)
+	boss_fill.set_corner_radius_all(4)
+	shadow_bar.add_theme_stylebox_override("fill", boss_fill)
 	shadow_box.add_child(shadow_bar)
 	shadow_box.visible = false
 	tr.add_child(shadow_box)
@@ -142,10 +165,34 @@ func update_state(state: Dictionary) -> void:
 	health_bar.max_value = int(state.get("max_health", 100))
 	create_tween().tween_property(health_bar, "value", hp, 0.35)
 	health_text.text = "Health  %d / %d" % [hp, int(state.get("max_health", 100))]
-	var in_crypt := str(state.get("location", "")) == "crypt"
-	shadow_box.visible = in_crypt and state.get("ending") == null
-	shadow_bar.max_value = int(state.get("shadow_max_hp", 60))
-	create_tween().tween_property(shadow_bar, "value", int(state.get("shadow_hp", 60)), 0.35)
+	var level := int(state.get("level", 0))
+	level_label.visible = level > 0
+	if level > 0:
+		var roman: String = ROMAN[level] if level < ROMAN.size() else str(level)
+		var level_title := str(state.get("level_title", ""))
+		level_label.text = "Level " + roman + (" — " + level_title if level_title != "" else "")
+	_update_boss(state)
+
+
+## The boss bar: the foe of the player's location, while it has not been redeemed (a defeated foe shows an empty
+## bar). Hit points come from view.enemies, or from the older per-foe fields when a state has no enemies table.
+func _update_boss(state: Dictionary) -> void:
+	var boss: Dictionary = BOSSES.get(str(state.get("location", "")), {})
+	var enemies: Dictionary = state.get("enemies", {}) if state.get("enemies") is Dictionary else {}
+	var info: Dictionary = enemies.get(boss.get("id", ""), {}) if not boss.is_empty() else {}
+	var status := str(info.get("status", ""))
+	var on := not boss.is_empty() and state.get("ending") == null and status != "redeemed"
+	shadow_box.visible = on
+	boss_id = str(boss["id"]) if on else ""
+	if not on:
+		return
+	var max_hp := int(info.get("max_hp", state.get(boss["max"], boss["max_default"])))
+	var hp := int(info.get("hp", state.get(boss["hp"], max_hp)))
+	boss_label.text = str(boss["name"]) + ("  -  defeated" if status == "defeated" or hp <= 0 else "")
+	boss_label.add_theme_color_override("font_color", (boss["color"] as Color).lightened(0.25))
+	boss_fill.bg_color = boss["color"]
+	shadow_bar.max_value = max_hp
+	create_tween().tween_property(shadow_bar, "value", hp, 0.35)
 
 
 func set_prompt(text: String) -> void:

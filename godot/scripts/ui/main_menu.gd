@@ -21,7 +21,9 @@ var _scripted_run: bool = false  # autoplay drives the menu: a refused name star
 func _ready() -> void:
 	get_tree().paused = false
 	var builder := CastleBuilder.new()
-	builder.build(self, true)
+	var built: Dictionary = builder.build(self, true, [1])  # the title view looks into the gate hall: Level I only (LEVEL_DESIGN.md)
+	for it: Node in built["interactables"]:   # nothing is interacted with here, and they are never added to the tree
+		it.free()
 	camera = Camera3D.new()
 	camera.fov = 62
 	add_child(camera)

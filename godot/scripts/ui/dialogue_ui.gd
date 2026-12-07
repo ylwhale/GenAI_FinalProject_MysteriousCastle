@@ -21,6 +21,7 @@ var portrait_view: SubViewport
 var portrait_cam: Camera3D
 var portrait_name: Label
 var waiting: bool = false
+var choosing: bool = false   # a confirmation question is open (game.gd, ChoiceMenu): nothing can be sent
 var npc_name: String = ""
 var player_name: String = "You"
 var portrait_npc: NPC = null
@@ -146,13 +147,14 @@ func open(p_npc_name: String, title: String, history: Array, quick: Array, npc: 
 	visible = true
 	portrait_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if npc != null else SubViewport.UPDATE_DISABLED
 	waiting = false
+	choosing = false
 	_set_waiting(false)
 	input.grab_focus()
 
 
 ## A suggested question fills the text box instead of sending it, so it can be edited first.
 func use_suggestion(text: String) -> void:
-	if waiting:
+	if waiting or choosing:
 		return
 	input.text = text
 	input.caret_column = text.length()
@@ -181,7 +183,7 @@ func add_event(text: String) -> void:
 
 
 func _submit() -> void:
-	if waiting:
+	if waiting or choosing:
 		return
 	var text := input.text.strip_edges()
 	if text == "":
@@ -200,13 +202,26 @@ func reply_received() -> void:
 func _set_waiting(v: bool) -> void:
 	waiting = v
 	thinking.visible = v
-	send_button.disabled = v
-	input.editable = not v
-	for b in suggestions.get_children():
-		(b as Button).disabled = v
+	_lock_input(v or choosing)
 	_dots_t = 0.0
 	if v:
 		thinking.text = "%s is thinking..." % npc_name
+
+
+## While the player answers a character's question (the confirmation menu), the text box, Send and the
+## suggestions are off: a new line would replace the question the backend is waiting on.
+func set_choosing(v: bool) -> void:
+	choosing = v
+	_lock_input(v or waiting)
+	if not v and visible and not waiting:
+		input.grab_focus()
+
+
+func _lock_input(locked: bool) -> void:
+	send_button.disabled = locked
+	input.editable = not locked
+	for b in suggestions.get_children():
+		(b as Button).disabled = locked
 
 
 func set_source(text: String) -> void:

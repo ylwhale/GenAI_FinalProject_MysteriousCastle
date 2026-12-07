@@ -4,6 +4,14 @@ extends Control
 signal to_menu
 signal load_requested
 
+## The four endings (SPEC E5, E6): A the Shadow redeemed, B the Heart destroyed, C the vigil taken up, and defeat.
+const TITLES := {
+	"peaceful_victory": ["The Dawn of Redemption", Color(1.0, 0.85, 0.45)],
+	"combat_victory": ["Victory at a Cost", Color(0.92, 0.42, 0.30)],
+	"eternal_guardian": ["The Eternal Guardian", Color(0.72, 0.52, 1.0)],
+	"defeat": ["Defeat", Color(0.8, 0.2, 0.2)],
+}
+
 var title: Label
 var hero: Label
 var subtitle: Label
@@ -69,10 +77,7 @@ func _init() -> void:
 
 
 func show_ending(ending: String, stats: String, who: String = "") -> void:
-	var names := {"peaceful_victory": ["Peaceful Victory", Color(1.0, 0.85, 0.45)],
-		"combat_victory": ["Combat Victory", Color(0.9, 0.55, 0.35)],
-		"defeat": ["Defeat", Color(0.8, 0.2, 0.2)]}
-	var entry: Array = names.get(ending, ["The End", UITheme.GOLD])
+	var entry: Array = TITLES.get(ending, ["The End", UITheme.GOLD])
 	title.text = entry[0]
 	title.add_theme_color_override("font_color", entry[1])
 	hero.text = "The Tale of " + who if who != "" else ""

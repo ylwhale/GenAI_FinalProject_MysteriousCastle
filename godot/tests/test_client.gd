@@ -5,6 +5,10 @@ extends SceneTree
 ## colliders, props, interactables, UI), and the controls: movement physics and collision, mouse
 ## selection of characters, click-to-walk on the navigation mesh, the dialogue panel and the
 ## player's name. Movement keys are pressed through the input map, as a keyboard would.
+## v3 (the three storeys): every interactable's backend action, the menus (vials, the Seal of Truth, the Heart and
+## the vigil's second confirmation), the dialogue confirmation (U2, POST /confirm), refused requests (HTTP 200 with
+## ok false change nothing), the foes' dispositions, the state's visuals, the journal's quest sections, the HUD's
+## level and boss bar, the inventory's icons and Read, and the four ending scenes.
 
 var passed := 0
 var failed := 0
@@ -24,9 +28,17 @@ func check(cond: bool, what: String) -> void:
 		printerr("FAIL: ", what)
 
 
+## Every door closed (the flags of game.DOOR_FLAGS).
+func closed_doors() -> Dictionary:
+	var f := {}
+	for d in load("res://scripts/game.gd").DOOR_FLAGS.values():
+		f[d] = false
+	return f
+
+
 func base_state() -> Dictionary:
 	return {"location": "castle_gate", "location_name": "Castle Gate", "health": 100, "max_health": 100,
-		"inventory": [], "flags": {"gate_open": false, "library_open": false, "crypt_open": false},
+		"inventory": [], "flags": closed_doors(),
 		"shadow_hp": 60, "shadow_max_hp": 60, "braziers_lit": [], "ending": null, "turn": 0,
 		"stage": "find_gate_key", "objective": "Speak with Sir Aldric.", "journal": [], "notes": [], "history": []}
 
@@ -38,30 +50,44 @@ func _run() -> void:
 	await process_frame
 	var refs: Dictionary = game.refs
 
-	# World construction
-	check(refs["regions"].size() == 4, "four regions")
+	# World construction: the eighteen locations on three storeys (LEVEL_DESIGN.md), their objects and characters.
+	check(refs["regions"].size() == 18, "eighteen regions (%d)" % refs["regions"].size())
+	var per_level := {1: 0, 2: 0, 3: 0}
+	for r in refs["regions"]:
+		per_level[int(refs["regions"][r]["level"])] += 1
+	check(per_level == {1: 6, 2: 7, 3: 5}, "six, seven and five locations on Levels I, II and III %s" % str(per_level))
 	var ids := {}
 	for it in refs["interactables"]:
 		ids[it.id] = true
-	for want in ["npc_aldric", "npc_tomas", "npc_elowen", "npc_shadow", "door_courtyard_gate", "door_library_door",
-			"door_crypt_seal", "chest", "fountain", "reliquary", "book_chronicle", "book_hollow_night",
-			"book_vigil_verse", "brazier_sun", "brazier_moon", "brazier_star"]:
+	for want in ["npc_aldric", "npc_tomas", "npc_elowen", "npc_hollow_knight", "npc_shadow", "npc_guardians",
+			"door_courtyard_gate", "door_library_door", "door_stair_seal", "door_hidden_door", "door_chapel_trapdoor",
+			"door_prison_gate", "door_heart_door", "chest", "fountain", "reliquary", "book_chronicle", "book_hollow_night",
+			"book_vigil_verse", "book_guard_roll", "book_guard_oath", "book_watch_log", "book_book_of_the_lost",
+			"book_isolde_portrait", "book_lab_notes", "brazier_sun", "brazier_moon", "brazier_star", "desk", "vial_silver",
+			"vial_crimson", "vial_violet", "potion_shelf", "memory_pedestal", "decree_lectern", "seal_truth", "seal_courage",
+			"seal_mercy", "trapdoor_lever", "remembrance_altar", "oath_stone", "heart"]:
 		check(ids.has(want), "interactable " + want)
-	for npc in ["aldric", "tomas", "elowen", "shadow"]:
+	check(ids.size() == refs["interactables"].size(), "interactable ids are unique")
+	for npc in ["aldric", "tomas", "elowen", "hollow_knight", "shadow", "guardians"]:
 		check(refs.has("npc_" + npc) and refs["npc_" + npc].visual.anim != null, "npc model+animations " + npc)
+	check(refs["guardians"].size() == 2 and refs["guardians"].all(func(g) -> bool: return g.npc_id == "guardians"),
+		"two stone guardians, one target id")
 
 	# Region mapping: every spawn point lies in its own region; doorways are neutral.
+	check(game.SPAWNS.size() == 18, "a spawn point for every location")
 	for loc in game.SPAWNS:
 		check(game.region_at(game.SPAWNS[loc]) == loc, "spawn inside " + loc)
 	check(game.region_at(Vector3(0, 0, 8)) == "", "portcullis threshold is neutral")
 	check(game.region_at(Vector3(-16, 0, -10)) == "", "library threshold is neutral")
+	check(game.region_at(Vector3(14, 0, 8)) == "" and game.region_at(Vector3(6, -9, -4)) == "" and game.region_at(Vector3(0, -9, 12)) == ""
+		and game.region_at(Vector3(12, 9, -34)) == "", "sun seal, prison gate, heart door and hidden door thresholds are neutral")
 	check(game.region_at(Vector3(100, 0, 100)) == "", "outside the castle")
 
 	# Closed doors block, the mirror opens them only from state.
 	var s := base_state()
 	game.apply_state(s, false)
 	await frames(2)
-	for d in ["courtyard_gate", "library_door", "crypt_seal"]:
+	for d in game.DOOR_FLAGS:
 		check(door_blocks(game, d), "door blocks while closed: " + d)
 	check(refs["fountain_key"].visible, "fountain key visible before search")
 	check(not refs["rune"].visible, "rune hidden in closed reliquary")
@@ -130,23 +156,35 @@ func _run() -> void:
 	check(rec["position"].size() == 3 and rec["rotation"].size() == 3, "player record shape")
 
 	await movement_selection_dialogue_tests(game)
+	game.queue_free()
+	await process_frame
+	await v3_tests()
+	await ending_scene_tests()
 
 	print("client tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
 
 
 ## A player-sized capsule swept through the doorway (3 m, from one side of the wall to the other) is stopped by
-## the door's leaf. Only the leaf can stop it: the jambs, lintel and arch lie outside the capsule's path.
+## the door's leaf. Only the leaf can stop it: the jambs, lintel and arch lie outside the capsule's path. A trapdoor
+## is probed by a ball rising from the stair under it through the hatch.
 func door_blocks(game, door_id: String) -> bool:
 	var door = game.refs["door_" + door_id]
 	var q := PhysicsShapeQueryParameters3D.new()
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.4
-	cap.height = 1.8
-	q.shape = cap
 	var basis: Basis = door.global_transform.basis
-	q.transform = Transform3D(Basis(), door.global_position + Vector3(0, 1.0, 0) + basis.z * 1.5)
-	q.motion = -basis.z * 3.0
+	if door.style == "trapdoor":
+		var ball := SphereShape3D.new()
+		ball.radius = 0.3
+		q.shape = ball
+		q.transform = Transform3D(Basis(), door.global_position + Vector3(0, -0.62, 0.5))
+		q.motion = Vector3(0, 2.0, 0)
+	else:
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.4
+		cap.height = 1.8
+		q.shape = cap
+		q.transform = Transform3D(Basis(), door.global_position + Vector3(0, 1.0, 0) + basis.z * 1.5)
+		q.motion = -basis.z * 3.0
 	q.collision_mask = 1
 	var space = game.get_world_3d().direct_space_state
 	var fractions: PackedFloat32Array = space.cast_motion(q)
@@ -266,8 +304,9 @@ func movement_selection_dialogue_tests(game) -> void:
 	check(top - floor_y > 0.6, "Space jumps (%.2f m)" % (top - floor_y))
 	check(p.is_on_floor() and absf(p.global_position.y - floor_y) < 0.1, "lands back on the floor")
 
-	# --- Collision: walls and the closed portcullis stop the player, even when jumping.
-	await teleport(game, Vector3(-8, 0.1, 14), "castle_gate")
+	# --- Collision: walls and the closed portcullis stop the player, even when jumping. (The west wall's archway into
+	# the barracks is at z 12..16, so the walk runs at z = 10.5.)
+	await teleport(game, Vector3(-8, 0.1, 10.5), "castle_gate")
 	p.camera_yaw.rotation.y = PI / 2.0
 	Input.action_press("move_forward")
 	await frames(120)
@@ -428,9 +467,9 @@ func movement_selection_dialogue_tests(game) -> void:
 	game._end_talk()
 	game.open_dialogue("aldric", {"npc_name": "Sir Aldric", "line": "You again.", "history": []})
 	dl.waiting = true
-	game._on_dialogue_reply(true, {"line": "A STALE ANSWER", "state": s}, old_conversation)
+	game._on_dialogue_reply(true, {"ok": true, "line": "A STALE ANSWER", "state": s}, old_conversation)
 	check(not dl.log_view.get_parsed_text().contains("A STALE ANSWER") and dl.waiting, "a stale reply is not shown and does not unlock the input")
-	game._on_dialogue_reply(true, {"line": "The current answer.", "state": s}, game.dialogue_seq)
+	game._on_dialogue_reply(true, {"ok": true, "line": "The current answer.", "state": s}, game.dialogue_seq)
 	check(dl.log_view.get_parsed_text().contains("The current answer.") and not dl.waiting, "the current reply is shown")
 	game._end_talk()
 	await frames(2)
@@ -457,3 +496,524 @@ func movement_selection_dialogue_tests(game) -> void:
 	var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 400)
 	check(shown and not game.hud.narration_label.visible and not refs["npc_shadow"].tag.visible,
 		"the ending screen hides the narration and the Shadow's name tag")
+
+
+# ----------------------------------------------------------------- v3 tests
+func fresh_game():
+	var g = load("res://scripts/game.gd").new()
+	g.test_mode = true
+	root.add_child(g)
+	await process_frame
+	return g
+
+
+## A v3 view (backend/engine/rules.py view()): levels, the foes, the seals, the evidence and the quests.
+func v3_state(location: String = "castle_gate") -> Dictionary:
+	var s := base_state()
+	s["location"] = location
+	s["location_name"] = location.capitalize()
+	s["player_name"] = "Élise"
+	s["level"] = 1
+	s["level_name"] = "Ground Floor"
+	s["level_title"] = "The Silent Kingdom"
+	s["knight_hp"] = 60
+	s["knight_max_hp"] = 60
+	s["guardians_hp"] = 40
+	s["guardians_max_hp"] = 40
+	s["enemies"] = {"hollow_knight": {"hp": 60, "max_hp": 60, "status": "dormant"}, "guardians": {"hp": 40, "max_hp": 40, "status": "dormant"},
+		"shadow": {"hp": 60, "max_hp": 60, "status": "dormant"}}
+	s["seals"] = {"truth": false, "courage": false, "mercy": false}
+	s["verdict"] = null
+	s["evidence"] = []
+	s["quests"] = [
+		{"id": "sealed_staircase", "title": "The Sealed Staircase", "level": 1, "done": true, "active": false,
+			"steps": [{"id": "speak_with_knight", "text": "Speak with Sir Aldric at the Castle Entrance", "done": true},
+				{"id": "open_stair", "text": "Open the sun seal of the Eastern Staircase with the Rune of Dawn", "done": true}]},
+		{"id": "fragments_of_truth", "title": "The Three Fragments of Truth", "level": 2, "done": false, "active": true,
+			"steps": [{"id": "find_journal", "text": "Find Isolde's Journal in the royal chambers", "done": true},
+				{"id": "find_crystal", "text": "Wake the Memory Crystal and view its memory in the Hall of Memories", "done": false},
+				{"id": "find_decree", "text": "Recover the Royal Decree from the Throne Room", "done": false}]},
+		{"id": "eternal_curse", "title": "Breaking the Eternal Curse", "level": 3, "done": false, "active": false,
+			"steps": [{"id": "seal_truth", "text": "Light the Seal of Truth in the Ancient Catacombs", "done": false}]},
+	]
+	s["stage"] = "find_crystal"
+	return s
+
+
+func texts_of(c: Node) -> String:
+	var out := PackedStringArray()
+	for l in c.find_children("*", "Label", true, false):
+		out.append((l as Label).text)
+	return "\n".join(out)
+
+
+func toasts(game) -> String:
+	return texts_of(game.hud.toast_box)
+
+
+## The WORLD_ACTIONS of the rules engine (backend/engine/rules.py), read from its source: every action the client
+## sends must be one the backend accepts from the world.
+func backend_world_actions() -> PackedStringArray:
+	var out := PackedStringArray()
+	var f := FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../backend/engine/rules.py"), FileAccess.READ)
+	if f == null:
+		return out
+	var src := f.get_as_text()
+	var start := src.find("WORLD_ACTIONS: frozenset[str] = frozenset({")
+	var end := src.find("})", start)
+	if start < 0 or end < 0:
+		return out
+	var rx := RegEx.new()
+	rx.compile("\"([a-z_]+)\"")
+	for m in rx.search_all(src.substr(start, end - start)):
+		out.append(m.get_string(1))
+	return out
+
+
+func v3_tests() -> void:
+	var game = await fresh_game()
+	var refs: Dictionary = game.refs
+	var s := v3_state()
+	game.apply_state(s, false)
+	game.current_region = "castle_gate"
+	game.started = true
+	game._update_controls()
+	await frames(2)
+
+	# --- Every interactable maps to a backend action (or a menu, a conversation, or the guardians' hint).
+	var expected := {"chest": "open_chest", "fountain": "search_fountain", "reliquary": "take_rune", "desk": "search_desk",
+		"potion_shelf": "search_shelf", "memory_pedestal": "view_memory", "decree_lectern": "take_decree", "oath_stone": "recite_oath",
+		"remembrance_altar": "remember_souls", "seal_courage": "activate_seal", "seal_mercy": "activate_seal", "trapdoor_lever": "open_door"}
+	var menus := {"vial_silver": "vials", "vial_crimson": "vials", "vial_violet": "vials", "seal_truth": "seal_truth", "heart": "heart"}
+	var world_actions := backend_world_actions()
+	check(world_actions.size() >= 20 and "fight_guardians" in world_actions, "the backend's world actions were read (%d)" % world_actions.size())
+	var unmapped: Array = []
+	var unknown: Array = []
+	var wrong: Array = []
+	for it in refs["interactables"]:
+		var what: Dictionary = game.interactable_action(it)
+		if what.is_empty():
+			unmapped.append(it.id)
+			continue
+		if what.has("action") and not (str(what["action"]) in world_actions):
+			unknown.append("%s:%s" % [it.id, what["action"]])
+		match it.kind:
+			"door":
+				if what.get("action") != "open_door" or what["args"].get("door") != it.data["door"]:
+					wrong.append(it.id)
+			"book":
+				if what.get("action") != "read_book" or what["args"].get("book") != it.data["book"]:
+					wrong.append(it.id)
+			"brazier":
+				if what.get("action") != "light_brazier" or what["args"].get("brazier") != it.data["brazier"]:
+					wrong.append(it.id)
+			"npc":
+				var npc_id: String = it.data["npc"]
+				if npc_id == "guardians":
+					if not what.has("hint"):
+						wrong.append(it.id)
+				elif what.get("talk") != npc_id:
+					wrong.append(it.id)
+		if expected.has(it.id) and what.get("action") != expected[it.id]:
+			wrong.append(it.id)
+		if menus.has(it.id) and what.get("menu") != menus[it.id]:
+			wrong.append(it.id)
+	check(unmapped.is_empty(), "every interactable does something %s" % str(unmapped))
+	check(unknown.is_empty(), "every action sent is one of the backend's world actions %s" % str(unknown))
+	check(wrong.is_empty(), "every interactable asks for its own action %s" % str(wrong))
+	var seal_args: Dictionary = game.interactable_action(game.interactable("seal_mercy"))["args"]
+	check(seal_args == {"seal": "mercy"} and game.interactable_action(game.interactable("trapdoor_lever"))["args"] == {"door": "chapel_trapdoor"},
+		"the seals send their id; the lever opens the chapel trapdoor")
+	var fight_actions: Array = []
+	for id in game.ENEMIES:
+		fight_actions.append(game.ENEMIES[id]["action"])
+	fight_actions.sort()
+	check(fight_actions == ["fight_guardians", "fight_hollow_knight", "fight_shadow"] and fight_actions.all(func(a) -> bool: return a in world_actions),
+		"one fight action per foe, each a backend action %s" % str(fight_actions))
+	check(game.enemy_of_action("fight_hollow_knight") == "hollow_knight" and game.enemy_of_action("fight_guardians") == "guardians"
+		and game.enemy_of_action("open_door") == "", "fight actions map back to their foe")
+
+	# Using objects sends their action (test mode records it).
+	game.test_actions.clear()
+	for id in ["desk", "potion_shelf", "memory_pedestal", "decree_lectern", "oath_stone", "remembrance_altar", "seal_courage", "door_hidden_door", "trapdoor_lever", "book_isolde_portrait"]:
+		game._use(game.interactable(id))
+	var sent: Array = game.test_actions.map(func(a) -> String: return a["action"])
+	check(sent == ["search_desk", "search_shelf", "view_memory", "take_decree", "recite_oath", "remember_souls", "activate_seal", "open_door", "open_door", "read_book"],
+		"[E] on the Level II and III objects sends their actions %s" % str(sent))
+	check(game.test_actions[7]["args"] == {"door": "hidden_door"} and game.test_actions[9]["args"] == {"book": "isolde_portrait"}, "with their arguments")
+	game.test_actions.clear()
+	game.last_talk_request = ""
+	game._use(game.interactable("npc_guardians"))
+	check(game.test_actions.is_empty() and game.last_talk_request == "" and toasts(game).contains("Oath Stone"),
+		"[E] on the guardians talks to no one and points to the Oath Stone")
+	game._use(game.interactable("npc_hollow_knight"))
+	check(game.last_talk_request == "hollow_knight", "[E] on the Hollow Knight talks to him")
+
+	# --- Menus: the vials.
+	var menu = game.choice_menu
+	game.test_actions.clear()
+	game._use(game.interactable("vial_crimson"))
+	await frames(1)
+	check(menu.visible and menu.mode == "options" and menu.option_buttons.keys() == ["silver", "crimson", "violet", "cancel"],
+		"a vial opens the choice of the three reagents %s" % str(menu.option_buttons.keys()))
+	check(menu.option_buttons["cancel"].has_focus() and game.test_actions.is_empty() and game._ui_open() and game.player.controls_locked,
+		"Step away has the focus; nothing is poured yet; the menu blocks the world")
+	menu.option_buttons["silver"].pressed.emit()
+	await frames(1)
+	check(not menu.visible and game.test_actions.size() == 1 and game.test_actions[0] == {"action": "use_reagent", "args": {"vial": "silver"}},
+		"choosing the silver vial sends use_reagent {vial: silver}")
+	game.test_actions.clear()
+	game._use(game.interactable("vial_violet"))
+	await frames(1)
+	key(KEY_ESCAPE, true)
+	await frames(1)
+	key(KEY_ESCAPE, false)
+	await frames(1)
+	check(not menu.visible and game.test_actions.is_empty() and not game.pause_menu.visible, "Esc steps away: nothing poured, no pause menu")
+
+	# The Seal of Truth: who brought the night upon Morvane?
+	game._use(game.interactable("seal_truth"))
+	await frames(1)
+	check(menu.visible and menu.text.text == "Who brought the night upon Morvane?" and menu.option_buttons.keys() == ["corvin", "council", "aldric", "cancel"],
+		"the Seal of Truth asks its question %s" % str(menu.option_buttons.keys()))
+	check(menu.option_buttons["corvin"].text == "Warden Corvin" and menu.option_buttons["council"].text == "The royal council"
+		and menu.option_buttons["aldric"].text == "Sir Aldric", "with the three answers")
+	menu.option_buttons["council"].pressed.emit()
+	await frames(1)
+	check(game.test_actions.size() == 1 and game.test_actions[0] == {"action": "activate_seal", "args": {"seal": "truth", "answer": "council"}},
+		"the answer is sent as activate_seal {seal: truth, answer: council}")
+
+	# The Heart of Dawn: no option but Step away while the Shadow stands bound and the vigil is not possible.
+	game.test_actions.clear()
+	game._use(game.interactable("heart"))
+	await frames(1)
+	check(menu.visible and menu.option_buttons.keys() == ["cancel"] and menu.text.text.contains("neither broken nor taken up"),
+		"the Heart: only Step away while nothing can be done %s" % str(menu.option_buttons.keys()))
+	menu.option_buttons["cancel"].pressed.emit()
+	await frames(1)
+	var sh := v3_state("heart_chamber")
+	sh["shadow_hp"] = 0
+	sh["enemies"]["shadow"] = {"hp": 0, "max_hp": 60, "status": "defeated"}
+	game.apply_state(sh, false)
+	game._use(game.interactable("heart"))
+	await frames(1)
+	check(menu.option_buttons.keys() == ["destroy", "cancel"] and menu.option_buttons["cancel"].has_focus(), "the Shadow fallen: Destroy the Heart, or Step away")
+	menu.option_buttons["cancel"].pressed.emit()
+	await frames(1)
+	check(game.test_actions.is_empty(), "Step away sends nothing")
+	var sv := v3_state("heart_chamber")
+	sv["flags"]["seal_truth"] = true
+	sv["flags"]["seal_courage"] = true
+	sv["flags"]["corvin_understood"] = true
+	sv["seals"] = {"truth": true, "courage": true, "mercy": false}
+	game.apply_state(sv, false)
+	game._use(game.interactable("heart"))
+	await frames(1)
+	check(menu.option_buttons.keys() == ["vigil", "cancel"], "with Truth, Courage and Corvin's trust (the Shadow standing): Take up the vigil %s" % str(menu.option_buttons.keys()))
+	menu.option_buttons["vigil"].pressed.emit()
+	await frames(1)
+	check(menu.visible and str(game.choice_context.get("kind")) == "vigil_confirm" and menu.text.text.contains("cannot be undone")
+		and menu.option_buttons["cancel"].has_focus() and game.test_actions.is_empty(), "the vigil asks a second time: it cannot be undone")
+	menu.option_buttons["cancel"].pressed.emit()
+	await frames(1)
+	check(game.test_actions.is_empty(), "declining the second question takes up nothing")
+	game._use(game.interactable("heart"))
+	await frames(1)
+	menu.option_buttons["vigil"].pressed.emit()
+	await frames(1)
+	menu.option_buttons["accept"].pressed.emit()
+	await frames(1)
+	check(game.test_actions.size() == 1 and game.test_actions[0]["action"] == "take_up_vigil", "only the explicit second Yes sends take_up_vigil")
+	game.apply_state(s, false)
+
+	# --- Refused requests (HTTP 200, ok false): the message is shown and nothing changes.
+	var door_open := v3_state()
+	door_open["flags"]["gate_open"] = true
+	game._on_action_result("open_door", true, {"ok": false, "reason": "missing_item", "message": "The portcullis is locked.", "state": door_open})
+	await frames(2)
+	check(door_blocks(game, "courtyard_gate") and game.interactable("door_courtyard_gate").enabled and game.last_refusal == "missing_item",
+		"a refused open_door leaves the portcullis shut (the refusal's state is not applied)")
+	check(toasts(game).contains("The portcullis is locked."), "and says why")
+	game._on_action_result("read_book", true, {"ok": false, "reason": "wrong_location", "message": "That is not here.",
+		"effects": {"title": "X", "text": "Y"}, "state": s})
+	check(not game.book_ui.visible, "a refused read opens no book")
+	game._on_action_result("read_book", true, {"ok": true, "message": "You read.", "effects": {"book": "guard_roll", "title": "Roll of the Morvane Guard", "text": "Sir Gareth Vane."}, "state": s})
+	check(game.book_ui.visible and game.book_ui.title.text == "Roll of the Morvane Guard", "an accepted read opens the book")
+	game.book_ui.close()
+	game._on_talk_reply("aldric", true, {"ok": false, "reason": "npc_not_present", "message": "They are not here."})
+	check(not game.dialogue.visible and toasts(game).contains("They are not here.") and not game.action_in_flight, "a refused /talk opens no conversation")
+	game.current_region = "castle_gate"
+	var safe: Vector3 = game.player.global_position
+	game.last_safe_position = safe
+	game.player.global_position = safe + Vector3(0, 0, -3)
+	game.region_request = "courtyard"
+	var moved := v3_state("courtyard")
+	game._on_enter_reply("courtyard", true, {"ok": false, "reason": "locked", "message": "The portcullis bars the way.", "state": moved})
+	check(game.current_region == "castle_gate" and game.hud.location_label.text == "Castle Gate" and game.player.global_position.is_equal_approx(safe)
+		and game.region_request == "", "a refused move puts the player back and changes no area")
+	game._on_enter_reply("castle_gate", true, {"ok": false, "reason": "already_done", "message": "", "state": s})
+	check(game.current_region == "castle_gate", "already being there counts as arriving")
+	game._on_save_reply("slot1", false, true, {"ok": false, "reason": "save_failed", "message": "disk full"})
+	check(toasts(game).contains("Save failed: disk full") and not toasts(game).contains("Game saved"), "a refused save says so (not 'saved')")
+	game._on_save_reply("slot1", false, true, {"ok": true, "slot": "slot1"})
+	check(toasts(game).contains("Game saved (Slot 1)."), "an accepted save says saved")
+	game.test_requests.clear()
+	game._on_loaded(true, {"ok": false, "reason": "load_failed", "message": "That save is damaged.", "state": moved})
+	check(game.hud.location_label.text == "Castle Gate" and game.test_requests.size() == 1 and game.test_requests[0]["path"] == "/new_game",
+		"a refused load applies nothing and starts a new game")
+	game.open_dialogue("aldric", {"npc_name": "Sir Aldric", "line": "Speak.", "history": []})
+	var dl = game.dialogue
+	dl.waiting = true
+	game._on_dialogue_reply(true, {"ok": false, "reason": "game_over", "message": "The tale has ended.", "line": "NOT SHOWN", "state": moved}, game.dialogue_seq)
+	check(dl.log_view.get_parsed_text().contains("The tale has ended.") and not dl.log_view.get_parsed_text().contains("NOT SHOWN")
+		and not dl.waiting and game.hud.location_label.text == "Castle Gate", "a refused dialogue turn shows its message and applies nothing")
+	game._end_talk()
+	await frames(2)
+
+	# --- The dialogue confirmation (U2): the line, then Accept / Decline; the answer goes to POST /confirm.
+	game.open_dialogue("aldric", {"npc_name": "Sir Aldric", "line": "You know, then.", "history": []})
+	dl.waiting = true
+	var confirm := {"id": "c-123", "npc": "aldric", "action": "forgive_aldric", "args": {}, "question": "Forgive Sir Aldric?",
+		"accept": "Forgive him", "decline": "Not yet"}
+	var s2 := v3_state()
+	s2["verdict"] = "forgiven"
+	s2["flags"]["aldric_forgiven"] = true
+	game.test_requests.clear()
+	game.test_responder = func(what: String, body: Dictionary) -> Array:
+		if what == "confirm" and body.get("accept") == true:
+			return [true, {"ok": true, "line": "Then I am forgiven. I will not forget it.", "event": "Sir Aldric is forgiven.", "state": s2, "confirm": null}]
+		return [true, {"ok": true, "line": "As you wish. Think on it.", "state": s, "confirm": null}]
+	game._on_dialogue_reply(true, {"ok": true, "line": "I barred the stair on the council's order.", "state": s, "confirm": confirm}, game.dialogue_seq)
+	await frames(1)
+	check(dl.visible and dl.log_view.get_parsed_text().contains("I barred the stair") and not dl.waiting, "the character's line is shown first")
+	check(menu.visible and menu.title.text == "Sir Aldric" and menu.text.text == "Forgive Sir Aldric?" and menu.option_buttons["accept"].text == "Forgive him"
+		and menu.option_buttons["decline"].text == "Not yet" and menu.option_buttons["decline"].has_focus(), "then the question, with Accept and Decline (Decline focused)")
+	check(game.test_requests.is_empty() and dl.choosing and not dl.input.editable and dl.send_button.disabled, "nothing is sent yet; the text box is locked")
+	var typed: Array = []
+	dl.send_requested.connect(func(t: String) -> void: typed.append(t))
+	dl.input.text = "Wait!"
+	dl._submit()
+	check(typed.is_empty(), "no new line can be sent while the question is open")
+	menu.option_buttons["accept"].pressed.emit()
+	await frames(1)
+	check(game.test_requests.size() == 1 and game.test_requests[0] == {"path": "/confirm", "body": {"id": "c-123", "accept": true}},
+		"Accept posts /confirm {id, accept: true} %s" % str(game.test_requests))
+	check(not menu.visible and dl.visible and dl.log_view.get_parsed_text().contains("Then I am forgiven.") and not dl.choosing and dl.input.editable,
+		"the conversation stays open with the answer; the text box is free again")
+	check(str(root.get_node("Session").state.get("verdict")) == "forgiven", "the confirmed outcome's state is applied")
+	# Decline with Esc: the menu takes Esc (the conversation stays open) and declines.
+	game._on_dialogue_reply(true, {"ok": true, "line": "Will you?", "state": s, "confirm": confirm}, game.dialogue_seq)
+	await frames(1)
+	check(menu.visible, "a second question")
+	key(KEY_ESCAPE, true)
+	await frames(1)
+	key(KEY_ESCAPE, false)
+	await frames(1)
+	check(game.test_requests.size() == 2 and game.test_requests[1]["body"] == {"id": "c-123", "accept": false} and dl.visible and not menu.visible,
+		"Esc declines (POST /confirm accept: false) and the conversation stays open")
+	# A question that is no longer open (the backend forgot it): its answer says so.
+	game.test_responder = func(_what: String, _body: Dictionary) -> Array:
+		return [true, {"ok": false, "reason": "no_pending", "message": "", "state": s}]
+	game._on_dialogue_reply(true, {"ok": true, "line": "Well?", "state": s, "confirm": confirm}, game.dialogue_seq)
+	await frames(1)
+	menu.option_buttons["decline"].pressed.emit()
+	await frames(1)
+	check(dl.log_view.get_parsed_text().contains("The question is no longer open.") and not dl.waiting, "an answer to a question no longer open says so")
+	# Closing the conversation drops the question with it.
+	game._on_dialogue_reply(true, {"ok": true, "line": "Well?", "state": s, "confirm": confirm}, game.dialogue_seq)
+	await frames(1)
+	var sent_before: int = game.test_requests.size()
+	game._end_talk()
+	await frames(1)
+	check(not menu.visible and game.test_requests.size() == sent_before and game.pending_confirm.is_empty() and not game._ui_open(),
+		"closing the conversation closes its question; nothing is sent")
+	game.test_responder = Callable()
+
+	# --- Dispositions (G21).
+	var knight = refs["npc_hollow_knight"]
+	var shadow = refs["npc_shadow"]
+	var g1 = refs["guardians"][0]
+	var aldric = refs["npc_aldric"]
+	game.combat_engaged = false
+	game.apply_state(v3_state(), false)
+	check(game.npc_disposition(shadow) == "dual" and game.npc_disposition(knight) == "dual" and game.npc_disposition(g1) == "hostile"
+		and game.npc_disposition(aldric) == "friendly", "dormant: the Shadow and the Hollow Knight dual, the guardians hostile, Sir Aldric friendly")
+	game._engaged["hollow_knight"] = true
+	check(game.npc_disposition(knight) == "hostile" and game.npc_disposition(shadow) == "dual", "choosing to fight one foe turns only that one hostile")
+	game.combat_engaged = false
+	var sd := v3_state()
+	sd["enemies"]["hollow_knight"]["status"] = "fighting"
+	sd["enemies"]["hollow_knight"]["hp"] = 40
+	sd["enemies"]["shadow"]["status"] = "defeated"
+	sd["enemies"]["shadow"]["hp"] = 0
+	sd["shadow_hp"] = 0
+	sd["enemies"]["guardians"]["status"] = "redeemed"
+	sd["flags"]["oath_recited"] = true
+	sd["flags"]["guardians_overcome"] = true
+	game.apply_state(sd, false)
+	check(game.npc_disposition(knight) == "hostile" and game.npc_disposition(shadow) == "friendly" and game.npc_disposition(g1) == "friendly",
+		"fighting: hostile; defeated or redeemed: never attacked")
+	check(game.interactable("npc_hollow_knight").enabled and not game.interactable("npc_shadow").enabled and not game.interactable("npc_guardians").enabled,
+		"a defeated foe and the overcome guardians cannot be met; a foe in a fight can still be talked to")
+	check(game.attack_npc(shadow) == "not_hostile" and game.attack_npc(g1) == "not_hostile" and game.attack_npc(aldric) == "not_hostile",
+		"attacks on the defeated, the redeemed and the friendly are refused")
+	check(game.enemy_status("hollow_knight", {"knight_hp": 0, "knight_max_hp": 60}) == "defeated"
+		and game.enemy_status("guardians", {"flags": {"oath_recited": true}}) == "redeemed"
+		and game.enemy_status("shadow", {"shadow_hp": 40, "shadow_max_hp": 60}) == "fighting", "without an enemies table the status comes from the older fields")
+	await frames(30)
+
+	# --- State visuals.
+	check(not g1.visible and g1.body.collision_layer == 0 and not refs["shadow_chains"].visible and shadow.visual.current.begins_with("Death"),
+		"the overcome guardians are gone, the fallen Shadow lies in its death pose without its chains")
+	var sw := v3_state()
+	for f in ["desk_searched", "shelf_searched", "decree_taken", "crystal_awakened", "memory_seen", "souls_remembered", "oath_recited", "shortcut_open", "hollow_knight_redeemed"]:
+		sw["flags"][f] = true
+	sw["seals"] = {"truth": true, "courage": false, "mercy": true}
+	sw["enemies"]["hollow_knight"]["status"] = "redeemed"
+	check(not refs["ghosts_memory"].any(func(g) -> bool: return g.visible), "the memory's figures are hidden before the memory is seen")
+	var drawer_z: float = refs["desk_drawer"].position.z
+	game.apply_state(sw, false)
+	await frames(2)
+	check(refs["seals"]["truth"]["glow"].visible and refs["seals"]["truth"]["light"].visible and not refs["seals"]["courage"]["glow"].visible
+		and refs["seals"]["mercy"]["glow"].visible, "lit seals glow, a dark one stays dark")
+	check(not game.interactable("seal_truth").enabled and game.interactable("seal_courage").enabled, "a lit seal cannot be touched again")
+	check(refs["ghosts_memory"].all(func(g) -> bool: return g.visible), "the memory's ghostly figures appear once it is seen")
+	check(not refs["crystal"].visible and refs["crystal_light"].light_color.b > 0.9, "the awakened crystal was lifted from the apparatus (its blue light remains)")
+	check(refs["altar_flames"].all(func(f) -> bool: return f.visible) and refs["altar_light"].visible, "the altar's candles burn for the remembered souls")
+	check(refs["oath_lines"].all(func(l) -> bool: return l.material_override == refs["oath_glow_material"]), "the spoken oath glows on the stone")
+	check(refs["desk_drawer"].position.z > drawer_z + 0.2 and not refs["shelf_potion"].visible and not refs["decree_scroll"].visible,
+		"the drawer is open, the shelf's potion and the decree are taken")
+	check(is_equal_approx(refs["trapdoor_lever_handle"].rotation_degrees.x, -35.0), "the lever is pulled once the trapdoor is open")
+	check(knight.visual.current == "PickUp" and game.interactable("npc_hollow_knight").enabled, "the redeemed Hollow Knight kneels and can be talked to")
+	check(not game.interactable("desk").enabled and not game.interactable("vial_silver").enabled and not game.interactable("memory_pedestal").enabled
+		and not game.interactable("decree_lectern").enabled and not game.interactable("potion_shelf").enabled and not game.interactable("oath_stone").enabled
+		and not game.interactable("remembrance_altar").enabled and not game.interactable("trapdoor_lever").enabled, "used objects can no longer be used")
+	var crystal_holder := v3_state()
+	crystal_holder["inventory"] = [{"id": "memory_crystal", "name": "Memory Crystal", "description": "", "evidence": true, "readable": false}]
+	game.apply_state(crystal_holder, false)
+	check(game.interactable("memory_pedestal").prompt.contains("Memory Crystal"), "the pedestal's prompt follows the crystal in the pack")
+
+	# The sun seal's voice from below.
+	var voice := "Another traveler carrying another lie."
+	game._on_action_result("open_door", true, {"ok": true, "message": "The seal opens.", "effects": {"flags_set": ["stair_open"], "voice": voice, "voice_speaker": "shadow"}, "state": s})
+	check(game.last_voice == voice and game.hud.narration_label.text.contains(voice), "the Shadow's voice is shown as a subtitle when the seal opens")
+
+	# --- The HUD: the storey and the foe of the location.
+	var hl := v3_state("throne_room")
+	hl["level"] = 2
+	hl["level_title"] = "The Forgotten Truth"
+	hl["location_name"] = "Throne Room"
+	game.apply_state(hl, false)
+	check(game.hud.level_label.visible and game.hud.level_label.text == "Level II — The Forgotten Truth" and game.hud.location_label.text == "Throne Room",
+		"the HUD shows the level and the location (%s)" % game.hud.level_label.text)
+	check(game.hud.shadow_box.visible and game.hud.boss_label.text == "The Hollow Knight", "the boss bar of the Throne Room is the Hollow Knight's")
+	game.apply_state(v3_state("castle_gate"), false)
+	check(game.hud.level_label.text == "Level I — The Silent Kingdom" and not game.hud.shadow_box.visible, "Level I; no boss bar at the gate")
+	var hg := v3_state("guardians_hall")
+	hg["level"] = 3
+	hg["level_title"] = "The Heart of Darkness"
+	hg["guardians_hp"] = 20
+	hg["enemies"]["guardians"] = {"hp": 20, "max_hp": 40, "status": "fighting"}
+	game.apply_state(hg, false)
+	await frames(30)
+	check(game.hud.level_label.text == "Level III — The Heart of Darkness" and game.hud.boss_label.text == "The Stone Guardians"
+		and int(game.hud.shadow_bar.max_value) == 40 and is_equal_approx(game.hud.shadow_bar.value, 20.0), "the guardians' bar: 20 of 40")
+
+	# --- The inventory: icons, descriptions, Use only for the potion, Read for the readable fragments.
+	var items := [{"id": "isolde_journal", "name": "Isolde's Journal", "description": "Her journal.", "evidence": true, "readable": true},
+		{"id": "memory_crystal", "name": "Memory Crystal", "description": "It hums.", "evidence": true, "readable": false},
+		{"id": "royal_decree", "name": "Royal Decree", "description": "A decree.", "evidence": true, "readable": true},
+		{"id": "healing_potion", "name": "Healing Potion", "description": "A red draught.", "evidence": false, "readable": false}]
+	game.inventory_ui.show_items(items)
+	var rows: Array = game.inventory_ui.content.get_children()
+	check(rows.size() == 4, "four rows")
+	var icons_ok := true
+	for i in 3:
+		var icon: TextureRect = rows[i].get_child(0)
+		icons_ok = icons_ok and icon.texture != null and icon.texture.resource_path == "res://assets/icons/%s.png" % items[i]["id"]
+	check(icons_ok, "the three fragments have their own icons")
+	check(rows[0].find_child("Read", true, false) != null and rows[2].find_child("Read", true, false) != null and rows[1].find_child("Read", true, false) == null
+		and rows[1].find_child("Use", true, false) == null and rows[3].find_child("Use", true, false) != null, "Read for the journal and the decree; Use only for the potion")
+	check(texts_of(rows[0]).contains("(evidence)") and texts_of(rows[1]).contains("It hums."), "evidence is marked; descriptions shown")
+	game.test_actions.clear()
+	(rows[0].find_child("Read", true, false) as Button).pressed.emit()
+	check(not game.inventory_ui.visible and game.test_actions.size() == 1 and game.test_actions[0] == {"action": "read_book", "args": {"book": "isolde_journal"}},
+		"Read closes the pack and asks to read the journal (read_book)")
+	game.test_actions.clear()
+	game._on_inventory_use("royal_decree")
+	game._on_inventory_use("isolde_journal")
+	check(game.test_actions.is_empty(), "Use does nothing for an item that is not the potion")
+	game.inventory_ui.show_items(items)
+	(game.inventory_ui.content.get_child(3).find_child("Use", true, false) as Button).pressed.emit()
+	check(game.test_actions.size() == 1 and game.test_actions[0]["action"] == "drink_potion", "the potion's Use drinks it")
+
+	# --- The journal: the three quests as sections with their steps, the evidence, the notes.
+	var sj := v3_state()
+	sj["evidence"] = ["isolde_journal"]
+	sj["notes"] = ["book:guard_roll", "memory:hollow_night"]
+	game.journal_ui.show_journal(sj)
+	var jt := texts_of(game.journal_ui.content)
+	check(game.journal_ui.sections == ["sealed_staircase", "fragments_of_truth", "eternal_curse"], "one section per quest %s" % str(game.journal_ui.sections))
+	check(jt.contains("Level I: The Sealed Staircase  (complete)") and jt.contains("Level II: The Three Fragments of Truth") and jt.contains("Level III: Breaking the Eternal Curse"),
+		"sections are titled by level")
+	check(jt.contains("[done]  Find Isolde's Journal") and jt.contains(">  Wake the Memory Crystal") and jt.contains("-  Recover the Royal Decree"),
+		"steps: done, the current one (the stage), and the rest")
+	check(jt.contains("Fragments of the truth (1 / 3)") and jt.contains("[held]  Isolde's Journal") and jt.contains("Royal Decree  (not found)"), "the evidence held")
+	check(jt.contains("Sir Gareth Vane") and jt.contains("Memory of the Hollow Night"), "the notes")
+	check(game.journal_ui.title.text.contains("Élise"), "the journal is the player's")
+	game.journal_ui.close()
+
+	# --- Suggested lines follow the story.
+	check(game.quick_lines("hollow_knight") == game.NPC_QUICK["hollow_knight"] and game.quick_lines("aldric") == game.NPC_QUICK["aldric"],
+		"the opening suggestions, including the Hollow Knight's")
+	var se := v3_state()
+	se["evidence"] = ["isolde_journal", "memory_crystal", "royal_decree"]
+	se["flags"]["knows_knight_name"] = true
+	se["flags"]["memory_seen"] = true
+	game.apply_state(se, false)
+	check("I forgive you." in game.quick_lines("aldric") and "Help me end the curse." in game.quick_lines("aldric"), "with the three fragments: the verdicts for Sir Aldric")
+	check(game.quick_lines("hollow_knight")[0].contains("Gareth") and game.quick_lines("shadow")[0].contains("memory"), "the knight's name; the Shadow's memory")
+	se["evidence"] = ["royal_decree"]
+	game.apply_state(se, false)
+	check(game.quick_lines("aldric")[0] == "I have found the royal decree.", "one fragment: show it to Sir Aldric")
+	game.queue_free()
+	await process_frame
+
+
+## The four endings: each scene plays without error, then the ending screen with its title and colour.
+func ending_scene_tests() -> void:
+	var titles := {"peaceful_victory": "The Dawn of Redemption", "combat_victory": "Victory at a Cost", "eternal_guardian": "The Eternal Guardian", "defeat": "Defeat"}
+	var colours := {}
+	for ending in titles:
+		var game = await fresh_game()
+		var s := v3_state("heart_chamber")
+		game.apply_state(s, false)
+		game.current_region = "heart_chamber"
+		game.player.global_position = Vector3(0, -8.9, 15.0)
+		game.started = true
+		game._update_controls()
+		await frames(2)
+		game._on_ending(ending)
+		var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 600)
+		check(shown and game.ending_scene == ending and game.ending_ui.title.text == titles[ending], "%s: its scene, then '%s' (%s)" % [ending, titles[ending], game.ending_ui.title.text])
+		colours[ending] = game.ending_ui.title.get_theme_color("font_color")
+		match ending:
+			"peaceful_victory":
+				check(not game.refs["npc_shadow"].visible and game.refs["heart_light"].light_color.g > 0.75 and game.ending_camera != null and game.ending_camera.current,
+					"A: the Shadow is gone in golden light; the Heart chamber floods with gold")
+			"combat_victory":
+				var env: Environment = game.refs["environment"]
+				check(not game.refs["heart"].visible and env.adjustment_enabled and env.adjustment_saturation < 0.5 and not game.refs["npc_shadow"].tag.visible,
+					"B: the Heart has shattered and the colour has drained away")
+			"eternal_guardian":
+				var t: Node3D = game.find_child("NewTraveller", false, false)
+				check(t != null and t.position.z < 22.0 and game.ending_camera.global_position.z > 10.0 and game.find_child("VigilChains", false, false) != null,
+					"C: chains of light bind the player to the Heart; at the gate a new traveller walks in")
+			"defeat":
+				check(game.player.dead, "defeat: the player has fallen")
+		game.queue_free()
+		await process_frame
+	var distinct := {}
+	for c in colours.values():
+		distinct[(c as Color).to_html()] = true
+	check(colours.size() == 4 and distinct.size() == 4, "each ending has its own colour %s" % str(distinct.keys()))

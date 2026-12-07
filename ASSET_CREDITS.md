@@ -14,9 +14,9 @@ except for Godot's import.
 
 | Pack | Version | Used for | Licence file |
 |---|---|---|---|
-| KayKit Dungeon Remastered | 1.0 | walls, floors, doorways, gates, pillars, stairs, torches, candles, banners, shelves, tables, chests, barrels, crates, rubble, keys, bottles, coins (≈55 pieces; list in `tools/fetch_assets.sh`) | `LICENSE_Dungeon.txt` |
-| KayKit Character Pack: Adventurers | 1.0 | player (`Rogue_Hooded`), Sir Aldric (`Knight`), Old Tomas (`Barbarian`), Archivist Elowen (`Mage`), including their rigs and animations | `LICENSE_Adventurers.txt` |
-| KayKit Character Pack: Skeletons | 1.0 | the Shadow (`Skeleton_Mage`, tinted and lit violet in code) | `LICENSE_Skeletons.txt` |
+| KayKit Dungeon Remastered | 1.0 | walls, arched windows, floors, doorways, gates, pillars, stairs, balustrades (`barrier`), torches, candles, banners, shelves, tables (with tablecloths), beds, stools, chests, trunks, barrels, crates, rubble, keys, bottles, coins (70 pieces; list in `tools/fetch_assets.sh`) | `LICENSE_Dungeon.txt` |
+| KayKit Character Pack: Adventurers | 1.0 | player (`Rogue_Hooded`), Sir Aldric (`Knight`), Old Tomas (`Barbarian`), Archivist Elowen (`Mage`), the two Stone Guardians (`Knight`, greyed to stone in code, shields hidden), the ghosts of the Hall of Memories, the throne room and the Hall of Lost Souls (`Knight`, `Mage`, `Barbarian`, `Rogue_Hooded`, drawn translucent in code), including their rigs and animations | `LICENSE_Adventurers.txt` |
+| KayKit Character Pack: Skeletons | 1.0 | the Shadow (`Skeleton_Mage`, tinted and lit violet in code); the Hollow Knight (`Skeleton_Warrior`, holding `Skeleton_Blade`) | `LICENSE_Skeletons.txt` |
 
 ## 2D icons and portraits (AI-generated, inherited from HW6/HW7)
 

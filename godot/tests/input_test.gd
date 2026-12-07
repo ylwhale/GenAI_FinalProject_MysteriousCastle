@@ -235,7 +235,7 @@ func _run() -> void:
 			if Session.has_item("iron_key"):
 				break
 			await converse(line, "")
-		check(Session.has_item("iron_key"), "Sir Aldric gave the iron key (needed for the crypt checks)")
+		check(Session.has_item("iron_key"), "Sir Aldric gave the iron key (needed for the walk to the Eastern Staircase)")
 		key(KEY_ESCAPE, true)
 		await get_tree().process_frame
 		key(KEY_ESCAPE, false)
@@ -256,21 +256,24 @@ func _run() -> void:
 	await place(Vector3(1.0, 0.1, 13.0), tomas.global_position + Vector3(0, 1, 0))
 	check(game.click_npc(tomas) == "unreachable", "Old Tomas behind the closed portcullis cannot be walked to")
 	await shot("input_07_unreachable_behind_gate")
-	if Session.has_item("iron_key") and await to_crypt():
-		await crypt_checks()
+	if Session.has_item("iron_key"):
+		check(await to_east_stair(), "walked through the open sun seal into the Eastern Staircase")
 	else:
-		check(false, "reached the crypt for the combat and chat checks")
+		check(false, "reached the Eastern Staircase")
+	# crypt_checks() (Talk/Attack with the Shadow) needs the crypt, which is on Level III now (behind the hidden
+	# door and the prison gate); it is not run until the walk reaches it again.
 	_finish()
 
 
-## The quest steps up to the crypt, applied by the backend's engine (POST /action, validated as always);
-## the client mirrors the state as in play. Only the input checks below are the subject of this test.
-func to_crypt() -> bool:
+## The quest steps up to the sun seal, applied by the backend's engine (POST /action, validated as always); the
+## client mirrors the state as in play. Then the walk by the keys: from the courtyard through the open seal into the
+## Eastern Staircase, where crossing the border makes the client ask the backend to enter the area.
+func to_east_stair() -> bool:
 	for step in [["open_door", {"door": "courtyard_gate"}], ["enter_area", {"area": "courtyard"}], ["open_chest", {}],
 			["search_fountain", {}], ["open_door", {"door": "library_door"}], ["enter_area", {"area": "library"}],
 			["read_book", {"book": "vigil_verse"}], ["light_brazier", {"brazier": "sun"}], ["light_brazier", {"brazier": "moon"}],
 			["light_brazier", {"brazier": "star"}], ["take_rune", {}], ["enter_area", {"area": "courtyard"}],
-			["open_door", {"door": "crypt_seal"}], ["enter_area", {"area": "crypt"}]]:
+			["open_door", {"door": "stair_seal"}]]:
 		var res := {}
 		Backend.post("/action", {"action": step[0], "args": step[1]}, func(ok: bool, data: Dictionary) -> void:
 			res["ok"] = ok and bool(data.get("ok", false))
@@ -283,10 +286,16 @@ func to_crypt() -> bool:
 		if step[0] == "enter_area":
 			game.current_region = str(step[1]["area"])
 			await place(game.SPAWNS[step[1]["area"]] if game.SPAWNS.has(step[1]["area"]) else game.player.global_position, game.player.global_position + Vector3(0, 0, -5))
-	await place(Vector3(19.5, 0.1, -10), Vector3(27, 1.0, -10))
+	var p: Player = game.player
+	await place(Vector3(14, 0.1, 4.5), Vector3(14, 1.0, 12))   # in the courtyard, facing the seal (south)
 	await wait(2.5)   # the seal finished sinking; the navigation mesh is rebuilt
-	log_line("in the crypt: %s, shadow_hp=%s" % [Session.state.get("location"), Session.state.get("shadow_hp")])
-	return Session.state.get("location") == "crypt"
+	await shot("input_08_stair_seal_open")
+	await hold(KEY_W, 1.6)
+	var entered := await wait_until(func() -> bool: return Session.state.get("location") == "east_stair", 20.0)
+	log_line("walked to %s (region %s, at %s)" % [Session.state.get("location"), game.current_region, p.global_position])
+	check(game.region_at(p.global_position) == "east_stair" and p.global_position.y < 1.0, "W walked the player through the doorway onto the staircase's floor")
+	await shot("input_09_east_stair")
+	return entered
 
 
 func click(canvas_pos: Vector2) -> void:

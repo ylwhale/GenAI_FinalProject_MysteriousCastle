@@ -14,12 +14,15 @@ extends SceneTree
 ##    panel; one request per swing; cooldown; no blows through walls or from another room; [E] still talks;
 ##  - the shared door builder: hinged leaves never enter the wall while swinging and the colliders move with
 ##    the leaves; open doors can be walked through and closed ones cannot;
-##  - ceilings over every hall and the camera never ending up behind a wall, ceiling, beam or arch.
+##  - ceilings over every hall and the camera never ending up behind a wall, ceiling, beam or arch;
+##  - v3 combat (G21): the Hollow Knight (dual until fought) and the stone guardians (always hostile) are fought
+##    with their own engine actions and the shared swing numbers; health bars per foe; the fallen Shadow opens
+##    the way to the Heart, and destroying it ends the game.
 
 var passed := 0
 var failed := 0
 var game
-var sim := {"hp": 60, "health": 100, "swings": []}   # the stand-in backend for fight_shadow
+var sim := {"hp": 60, "health": 100, "swings": [], "knight": 60, "guardians": 40}   # the stand-in backend for the fights
 var Cur   # cursors.gd (static members)
 
 
@@ -117,38 +120,71 @@ func screen_of(npc) -> Vector2:
 	return game.player.camera.unproject_position(npc.global_position + Vector3(0, npc.head_height * 0.6, 0))
 
 
+## A point on the floor of Corvin's Prison (Level III) `d` metres in front of the Shadow, on the side of the prison gate.
+func near_shadow(d: float) -> Vector3:
+	var at: Vector3 = game.builder.NPC_TABLE.filter(func(r) -> bool: return r[0] == "shadow")[0][4]
+	return Vector3(at.x, -8.9, at.z - d)
+
+
 func on_screen(p: Vector2) -> bool:
 	return root.get_visible_rect().has_point(p)
 
 
 func state(location: String, doors_open: bool) -> Dictionary:
+	var flags := door_flags(doors_open)
+	if int(sim.get("guardians", 40)) <= 0:
+		flags["guardians_overcome"] = true
 	return {"location": location, "location_name": location.capitalize(), "health": sim["health"], "max_health": 100,
 		"inventory": [{"id": "magical_rune", "name": "Rune of Dawn", "description": ""}],
-		"flags": {"gate_open": doors_open, "library_open": doors_open, "crypt_open": doors_open, "knight_trust": true},
-		"shadow_hp": sim["hp"], "shadow_max_hp": 60, "braziers_lit": [], "ending": null, "turn": 5,
+		"flags": flags,
+		"shadow_hp": sim["hp"], "shadow_max_hp": 60, "knight_hp": sim.get("knight", 60), "knight_max_hp": 60,
+		"guardians_hp": sim.get("guardians", 40), "guardians_max_hp": 40,
+		"enemies": {"shadow": enemy(int(sim["hp"]), 60), "hollow_knight": enemy(int(sim.get("knight", 60)), 60),
+			"guardians": enemy(int(sim.get("guardians", 40)), 40)},
+		"braziers_lit": [], "ending": null, "turn": 5,
 		"stage": "face_shadow", "objective": "Face the Shadow.", "journal": [], "notes": [], "history": [], "player_name": "Élise"}
 
 
-## Stands in for the backend: fight_shadow deals 20 and the Shadow strikes back 15 while it lives; a swing number
-## at or below the last one is refused (as backend/server.py does).
+## An enemies entry as the engine's view gives it (backend/engine/rules.py enemies()).
+func enemy(hp: int, max_hp: int) -> Dictionary:
+	return {"hp": hp, "max_hp": max_hp, "status": "defeated" if hp <= 0 else ("fighting" if hp < max_hp else "dormant")}
+
+
+## Every door's flag (game.DOOR_FLAGS) set to `open`.
+func door_flags(open: bool) -> Dictionary:
+	var f := {"knight_trust": true}
+	for d in load("res://scripts/game.gd").DOOR_FLAGS.values():
+		f[d] = open
+	return f
+
+
+## Stands in for the backend (HTTP 200 and the body's "ok", as backend/server.py answers): each fight deals 20, and
+## the foe strikes back while it stands (the Shadow 15, the Hollow Knight 12, the guardians 10); a swing number at or
+## below the last one is refused (duplicate_swing). The numbers are shared by all three fights.
 func respond(action: String, args: Dictionary) -> Array:
-	if action != "fight_shadow":
-		return [true, {"state": state(game.current_region, true), "effects": {}, "message": ""}]
+	var pools := {"fight_shadow": ["hp", 15, "shadow", "crypt", "shadow_delta"],
+		"fight_hollow_knight": ["knight", 12, "hollow_knight", "throne_room", "knight_delta"],
+		"fight_guardians": ["guardians", 10, "guardians", "guardians_hall", "guardians_delta"]}
+	if not pools.has(action):
+		return [true, {"ok": true, "state": state(game.current_region, true), "effects": {}, "message": ""}]
+	var pool: Array = pools[action]
 	var swing_id := int(args.get("swing", 0))
 	if not sim["swings"].is_empty() and swing_id <= int(sim["swings"][-1]):
-		return [false, {"reason": "duplicate_swing", "state": state("crypt", true)}]
+		return [true, {"ok": false, "reason": "duplicate_swing", "message": "", "state": state(pool[3], true)}]
 	sim["swings"].append(swing_id)
-	sim["hp"] = maxi(0, int(sim["hp"]) - 20)
-	var hurt := 15 if int(sim["hp"]) > 0 else 0
+	sim[pool[0]] = maxi(0, int(sim[pool[0]]) - 20)
+	var hurt: int = pool[1] if int(sim[pool[0]]) > 0 else 0
 	sim["health"] = int(sim["health"]) - hurt
-	return [true, {"state": state("crypt", true), "message": "You strike the Shadow.",
-		"effects": {"shadow_delta": -20, "health_delta": -hurt}}]
+	var effects := {pool[4]: -20, "health_delta": -hurt, "enemy": pool[2], "enemy_delta": -20}
+	if int(sim[pool[0]]) == 0:
+		effects["defeated"] = pool[2]
+	return [true, {"ok": true, "state": state(pool[3], true), "message": "You strike.", "effects": effects}]
 
 
-func fights() -> int:
+func fights(action: String = "fight_shadow") -> int:
 	var n := 0
 	for a in game.test_actions:
-		if a["action"] == "fight_shadow":
+		if a["action"] == action:
 			n += 1
 	return n
 
@@ -163,7 +199,7 @@ func _run() -> void:
 	game.test_responder = respond
 	game.test_pointer = Vector2(2, 2)   # hover follows test_pointer, not the pushed mouse events
 	game.apply_state(state("crypt", true), false)
-	game.player.global_position = Vector3(22.5, 0.1, -10)   # in the crypt, so no area change is requested
+	game.player.global_position = near_shadow(4.5)   # in the crypt, so no area change is requested
 	game.last_safe_position = game.player.global_position
 	game.current_region = "crypt"
 	game.started = true
@@ -181,6 +217,7 @@ func _run() -> void:
 	await door_tests()
 	await ceiling_and_camera_tests()
 	await arcade_and_menu_camera_tests()
+	await v3_combat_tests()
 	await defeat_test()
 	await new_game_instance()
 	await ending_closes_menu_test()
@@ -197,7 +234,7 @@ func shadow_choice_tests() -> void:
 	var shadow = game.refs["npc_shadow"]
 	var router = game.input_router
 	var menu = game.choice_menu
-	await teleport(Vector3(22.5, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(4.5), "crypt", shadow.global_position)
 	check(game.npc_disposition(shadow) == "dual" and router.action_for(shadow) == "choose", "before any fight the Shadow can be talked to or fought")
 	check(not game.npc_in_attack_range(shadow), "the Shadow starts out of sword reach")
 	var sp := screen_of(shadow)
@@ -265,7 +302,7 @@ func chat_versus_world_tests() -> void:
 	var shadow = game.refs["npc_shadow"]
 	var router = game.input_router
 	var dl = game.dialogue
-	await teleport(Vector3(24.6, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.3), "crypt", shadow.global_position)
 	check(game.npc_in_attack_range(shadow), "now within sword reach of the Shadow")
 	game.open_dialogue("shadow", {"npc_name": "The Shadow", "line": "Who disturbs the crypt?", "history": []})
 	await frames(2)
@@ -339,7 +376,7 @@ func combat_tests() -> void:
 	var shadow = game.refs["npc_shadow"]
 	var router = game.input_router
 	var menu = game.choice_menu
-	await teleport(Vector3(21.5, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(5.5), "crypt", shadow.global_position)
 	game.test_actions.clear()
 
 	# Choose Attack out of reach: the player walks into reach, then swings once.
@@ -399,7 +436,7 @@ func combat_tests() -> void:
 
 	# An approach is cancelled by moving by hand, by a conversation and by a panel.
 	for how in ["keys", "conversation", "panel"]:
-		await teleport(Vector3(19.5, 0.1, -10), "crypt", shadow.global_position)
+		await teleport(near_shadow(7.5), "crypt", shadow.global_position)
 		await wait_for(func() -> bool: return game.attack_cooldown <= 0.0, 120)
 		before = fights()
 		await click(screen_of(shadow))
@@ -424,7 +461,7 @@ func combat_tests() -> void:
 		check(fights() == before and game.swing.is_empty(), "no blow after a cancelled approach (%s)" % how)
 
 	# [E] still talks to the Shadow after the fight began (peace stays possible), and F attacks in reach.
-	await teleport(Vector3(24.6, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.3), "crypt", shadow.global_position)
 	await frames(3)
 	check(game.nearest != null and game.nearest.id == "npc_shadow", "[E] targets the Shadow in reach")
 	game.last_talk_request = ""
@@ -454,18 +491,18 @@ func walls_and_friends_tests() -> void:
 	var space = game.get_world_3d().direct_space_state
 
 	# A wall between the player and the Shadow: no target, no blow, even within reach.
-	await teleport(Vector3(25.0, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.0), "crypt", shadow.global_position)
 	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
 	check(game.npc_available(shadow) and game.npc_in_attack_range(shadow), "in reach with nothing between")
 	check(router.target_at(screen_of(shadow)).get("action") == "attack", "with nothing between, the mouse finds the Shadow")
 	var wall := StaticBody3D.new()
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
-	bs.size = Vector3(0.3, 3.0, 3.0)
+	bs.size = Vector3(3.0, 3.0, 0.3)
 	cs.shape = bs
 	wall.add_child(cs)
 	game.add_child(wall)
-	wall.global_position = Vector3(26.0, 1.5, -10)
+	wall.global_position = near_shadow(1.0) + Vector3(0, 1.4, 0)
 	await frames(2)
 	var before := fights()
 	check(not game.npc_in_attack_range(shadow), "a wall in between puts the Shadow out of reach")
@@ -478,17 +515,17 @@ func walls_and_friends_tests() -> void:
 	wall.queue_free()
 	await frames(2)
 
-	# The closed crypt seal: from the courtyard the Shadow is neither a target nor reachable.
-	game.apply_state(state("courtyard", false), false)
+	# The closed prison gate: from the Hall of Guardians the Shadow is neither a target nor reachable.
+	game.apply_state(state("guardians_hall", false), false)
 	await frames(3)
-	await teleport(Vector3(13.0, 0.1, -10), "courtyard", shadow.global_position)
+	await teleport(Vector3(6.0, -8.9, -7.5), "guardians_hall", shadow.global_position)
 	await wait_for(func() -> bool: return game.nav_synced(), 120)
 	var t: Dictionary = router.target_at(screen_of(shadow))
-	check(t.get("kind") != "npc", "the closed seal hides the Shadow from the mouse (%s)" % str(t.get("kind", "nothing")))
-	check(game.npc_available(shadow) and game.attack_npc(shadow) == "unreachable" and game.swing.is_empty(), "no attack through the closed seal (%s)" % game.last_attack)
+	check(t.get("kind") != "npc", "the closed prison gate hides the Shadow from the mouse (%s)" % str(t.get("kind", "nothing")))
+	check(game.npc_available(shadow) and game.attack_npc(shadow) == "unreachable" and game.swing.is_empty(), "no attack through the closed prison gate (%s)" % game.last_attack)
 	await tap(KEY_F)
 	await frames(30)
-	check(fights() == before, "F does nothing through the seal")
+	check(fights() == before, "F does nothing through the prison gate")
 	game.apply_state(state("crypt", true), false)
 	await frames(3)
 
@@ -628,8 +665,8 @@ func door_tests() -> void:
 	var hinge: Vector3 = inv * lib.pivot.global_position
 	check(hinge.distance_to(Vector3(-1.0, 0.0, -0.5)) < 0.01, "the hinge is the jamb's edge on the wall face (%s)" % str(hinge))
 
-	# Mid-animation the collider is where the leaf is drawn.
-	for door_id in ["library_door", "courtyard_gate", "crypt_seal"]:
+	# Mid-animation the collider is where the leaf is drawn (all seven doors of the three storeys).
+	for door_id in game.DOOR_FLAGS:
 		var d = game.refs["door_" + door_id]
 		d.set_open(false, false)
 		await frames(2)
@@ -650,6 +687,9 @@ func door_tests() -> void:
 		elif d.style == "portcullis":
 			now_pt = d.pivot.global_transform * Vector3(0.0, 2.6, 0.0)    # above the closed leaf's top (2.75 - lift / 2)
 			closed_pt = rest * Vector3(0.0, 0.4, 0.0)
+		elif d.style == "trapdoor":
+			now_pt = d.pivot.global_transform * Vector3(0.0, -0.1, 2.6)   # the hatch's far half, swung up
+			closed_pt = rest * Vector3(0.0, -0.1, 2.6)
 		else:
 			now_pt = d.pivot.global_transform * Vector3(0.0, 0.3, 0.0)    # below the floor, where only the sunk slab is
 			closed_pt = rest * Vector3(0.0, 2.4, 0.0)
@@ -667,17 +707,20 @@ func door_tests() -> void:
 		check(absf(d.progress() - 1.0) < 0.001 and total <= int(d.SECONDS[d.style] * 60.0) + 6,
 			"%s finished opening on time (%d frames for a %.1f s animation)" % [door_id, total, d.SECONDS[d.style]])
 
-	# Walking: through the open library door and the open crypt seal; stopped by them when closed.
+	# Walking: through every open door (on all three storeys); stopped by every closed one, even when jumping. The
+	# walk starts 3 m in front of the door on the side it is approached from and runs straight through it.
 	game.region_request = "test"   # no /action enter_area requests (there is no backend here)
-	for door_id in ["library_door", "crypt_seal"]:
+	var approach := {"courtyard_gate": 1.0, "library_door": 1.0, "stair_seal": -1.0, "hidden_door": 1.0, "prison_gate": -1.0, "heart_door": -1.0}
+	for door_id in approach:
 		var d = game.refs["door_" + door_id]
-		var x0 := -13.0 if door_id == "library_door" else 13.0
-		var dir := -1.0 if door_id == "library_door" else 1.0
+		var side: float = approach[door_id]
+		var normal: Vector3 = d.global_transform.basis.z * side   # from the door towards the start
+		var start: Vector3 = d.global_position + normal * 3.0 + Vector3(0, 0.1, 0)
 		for open in [true, false]:
 			d.set_open(open, false)
 			await frames(3)
-			await teleport(Vector3(x0, 0.1, -10), "courtyard")
-			p.face_direction(PI / 2.0 if dir < 0.0 else -PI / 2.0)
+			await teleport(start, game.region_at(start))
+			p.face_direction(atan2(normal.x, normal.z))   # facing through the door (yaw 0 looks along -Z)
 			Input.action_press("move_forward")
 			for i in 4:
 				Input.action_press("jump")
@@ -686,13 +729,12 @@ func door_tests() -> void:
 				await frames(29)
 			Input.action_release("move_forward")
 			await frames(10)
-			var crossed: bool = (p.global_position.x < -17.0) if dir < 0.0 else (p.global_position.x > 17.0)
+			var past: float = -(p.global_position - d.global_position).dot(normal)   # metres beyond the door's centre line
 			if open:
-				check(crossed, "%s open: the player walks through (x=%.2f)" % [door_id, p.global_position.x])
+				check(past > 1.2, "%s open: the player walks through (%.2f m past the door)" % [door_id, past])
 			else:
-				# The library leaf hangs on the library face of the wall (x = -16.5), the seal stands in the middle (+-0.2).
-				var face := 16.5 if door_id == "library_door" else 15.8
-				check(not crossed and absf(p.global_position.x) < face, "%s closed: walking and jumping are stopped at the leaf (x=%.2f)" % [door_id, p.global_position.x])
+				# A hinged leaf hangs on the far face of the wall (0.5 m), the portcullis and the seals stand in it.
+				check(past < 0.4, "%s closed: walking and jumping are stopped at the leaf (%.2f m past the door)" % [door_id, past])
 		d.set_open(true, false)
 	game.region_request = ""
 	await frames(3)
@@ -709,6 +751,12 @@ func _leaf_at(d, point: Vector3) -> bool:
 
 
 # ------------------------------------------------------ ceilings and camera
+## True where the courtyard is open to the sky: its centre between the arcades (x -7.5..7.5; the roofs of the
+## cloister walks and the galleries reach 0.5 m past the arcade lines at x = +-8).
+func _over_open_courtyard(p: Vector3) -> bool:
+	return absf(p.x) < 7.4 and p.z > -19.5 and p.z < 7.5
+
+
 func ceiling_and_camera_tests() -> void:
 	var p = game.player
 	var space = game.get_world_3d().direct_space_state
@@ -716,50 +764,82 @@ func ceiling_and_camera_tests() -> void:
 	var mask := 1 | ceiling_layer
 	check(p.collision_mask & ceiling_layer != 0 and p.spring.collision_mask & ceiling_layer != 0, "the player and the camera collide with ceilings")
 
-	# Every hall is covered: rays straight up and at 45 degrees always hit the roof (or a wall) below 8.6 m.
+	# Every room on every storey is covered: from 1.6 m above its floor, rays straight up and at 45 degrees hit the
+	# roof (or a wall) inside the room's storey: below floor + 8.6 m on Level II and in the stair towers (17.6 m), below
+	# the next storey's floor (floor + 9.1 m) on Levels I and III, whose roofs lie under the floor slab above (the
+	# catacombs' rays may meet the chapel's floor through the stairwell). Only the courtyard's centre sees the sky
+	# (M5): there the ray straight up must escape; in the cloister walks and on the galleries the rays towards the open
+	# centre are not counted (they may look out through the arcades).
 	var misses := 0
 	var high := 0
 	var rays := 0
+	var open_sky := 0
+	var open_points := 0
+	var examples: Array = []
+	var pq := PhysicsPointQueryParameters3D.new()
+	pq.collision_mask = 1
 	for r in game.builder.regions:
-		var rect: Rect2 = game.builder.regions[r].grow(-0.7)
-		var x := rect.position.x
-		while x <= rect.end.x + 0.01:
-			var z := rect.position.y
-			while z <= rect.end.y + 0.01:
-				var from := Vector3(x, 1.6, z)
-				for d in [Vector3.UP, Vector3(1, 1, 0).normalized(), Vector3(-1, 1, 0).normalized(), Vector3(0, 1, 1).normalized(), Vector3(0, 1, -1).normalized()]:
-					rays += 1
-					var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + d * 60.0, mask))
-					if hit.is_empty():
-						misses += 1
-					elif hit["position"].y > 8.6:
-						high += 1
-				z += 1.5
-			x += 1.5
-	check(misses == 0 and high == 0, "ceilings close every hall: %d rays, %d see the sky, %d hit above 8.6 m" % [rays, misses, high])
+		var reg: Dictionary = game.builder.regions[r]
+		var floor_y: float = reg["floor"]
+		var top: float = floor_y + float(reg["height"]) + (0.1 if int(reg["level"]) != 2 and float(reg["height"]) <= 9.0 else -0.4)
+		for rect0: Rect2 in reg["rects"]:
+			var rect := rect0.grow(-0.7)
+			var x := rect.position.x
+			while x <= rect.end.x + 0.01:
+				var z := rect.position.y
+				while z <= rect.end.y + 0.01:
+					var from := Vector3(x, floor_y + 1.6, z)
+					pq.position = from
+					if not space.intersect_point(pq, 1).is_empty():   # inside a stair, a tomb, a pillar
+						z += 1.5
+						continue
+					if r == "courtyard" and _over_open_courtyard(from):
+						open_points += 1   # (from 2.6 m: over the fountain's basin and the characters' heads)
+						if space.intersect_ray(PhysicsRayQueryParameters3D.create(from + Vector3.UP, from + Vector3.UP * 60.0, mask)).is_empty():
+							open_sky += 1
+						z += 1.5
+						continue
+					var dirs := [Vector3.UP, Vector3(0, 1, 1).normalized(), Vector3(0, 1, -1).normalized()]
+					if not (r in ["courtyard", "royal_gallery"]):
+						dirs.append_array([Vector3(1, 1, 0).normalized(), Vector3(-1, 1, 0).normalized()])
+					for d in dirs:
+						rays += 1
+						var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + d * 60.0, mask))
+						if hit.is_empty():
+							misses += 1
+						elif hit["position"].y > top:
+							high += 1
+						if (hit.is_empty() or hit["position"].y > top) and examples.size() < 4:
+							examples.append("%s %s %s" % [r, str(from), str(d)])
+					z += 1.5
+				x += 1.5
+	check(rays > 3000 and misses == 0 and high == 0, "ceilings close every room on the three storeys: %d rays, %d see the sky, %d hit above the room %s" % [rays, misses, high, str(examples)])
+	check(open_points > 20 and open_sky == open_points, "the courtyard's centre is open to the sky (%d of %d points)" % [open_sky, open_points])
 
-	# Ceiling collision: a jump from a high ledge stops under the roof.
-	await teleport(Vector3(0, 6.4, -14), "courtyard")
-	p.velocity = Vector3(0, 12.0, 0)
-	var top := 0.0
-	for i in 40:
-		await physics_frame
-		top = maxf(top, p.global_position.y)
+	# Ceiling collision: a jump from a high ledge stops under the roof, on every storey.
 	var cap: CapsuleShape3D = null
 	for c in p.find_children("*", "CollisionShape3D", true, false):
 		if c.shape is CapsuleShape3D:
 			cap = c.shape
-	var head := top + (cap.height if cap else 1.8)
-	check(head <= 8.06, "the player's head stops at the ceiling (%.2f m)" % head)
+	for spot in [[Vector3(-12, 6.4, -14), "courtyard", 8.06], [Vector3(0, 15.4, 12), "royal_hall", 17.06], [Vector3(-3, -2.6, -1), "crypt", -0.94]]:
+		await teleport(spot[0], spot[1])
+		p.velocity = Vector3(0, 12.0, 0)
+		var top_y := -100.0
+		for i in 40:
+			await physics_frame
+			top_y = maxf(top_y, p.global_position.y)
+		var head := top_y + (cap.height if cap else 1.8)
+		check(head <= float(spot[2]), "the player's head stops at the ceiling in %s (%.2f m)" % [spot[1], head])
 
-	# The camera never ends up behind a wall, the ceiling, a beam, an arch or a pillar.
+	# The camera never ends up behind a wall, a floor, a ceiling, a beam, an arch or a pillar, on any storey and on
+	# the stairs (M7).
 	p.spring.spring_length = p.ZOOM_MAX
 	var probe := SphereShape3D.new()
 	probe.radius = 0.1
 	var bad := 0
 	var poses := 0
 	var skipped := 0
-	var examples: Array = []
+	var cams: Array = []
 	var capq := PhysicsShapeQueryParameters3D.new()
 	var c2 := CapsuleShape3D.new()
 	c2.radius = 0.45
@@ -767,70 +847,275 @@ func ceiling_and_camera_tests() -> void:
 	capq.shape = c2
 	capq.collision_mask = 1
 	capq.exclude = [p.get_rid()]
+	var places: Array = []   # [point on a floor, region]
 	for r in game.builder.regions:
-		var rect: Rect2 = game.builder.regions[r].grow(-1.2)
-		var spots := [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y),
-			rect.get_center(), Vector2(rect.get_center().x, rect.position.y), Vector2(rect.get_center().x, rect.end.y),
-			Vector2(rect.position.x, rect.get_center().y), Vector2(rect.end.x, rect.get_center().y)]
-		for s in spots:
-			var at := Vector3(s.x, 0.15, s.y)
+		var reg: Dictionary = game.builder.regions[r]
+		for rect0: Rect2 in reg["rects"]:
+			var rect := rect0.grow(-1.2)
+			for s in [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y),
+					rect.get_center(), Vector2(rect.get_center().x, rect.position.y), Vector2(rect.get_center().x, rect.end.y),
+					Vector2(rect.position.x, rect.get_center().y), Vector2(rect.end.x, rect.get_center().y)]:
+				places.append([Vector3(s.x, float(reg["floor"]) + 0.15, s.y), r, rect])
+	for ramp in game.builder.ramps:
+		var mid: Vector3 = (ramp["bottom"] + ramp["top"]) / 2.0 + Vector3(0, 0.15, 0)
+		places.append([mid, game.region_at(mid), null])
+	for pl in places:
+		var at: Vector3 = pl[0]
+		var r: String = pl[1]
+		capq.transform = Transform3D(Basis(), at + Vector3(0, 1.0, 0))
+		if not space.intersect_shape(capq, 1).is_empty():
+			if pl[2] == null:
+				skipped += 1
+				continue
+			var toward: Vector2 = ((pl[2] as Rect2).get_center() - Vector2(at.x, at.z)).normalized() * 1.5
+			at += Vector3(toward.x, 0, toward.y)
 			capq.transform = Transform3D(Basis(), at + Vector3(0, 1.0, 0))
 			if not space.intersect_shape(capq, 1).is_empty():
-				var toward: Vector2 = (rect.get_center() - s).normalized() * 1.5
-				at += Vector3(toward.x, 0, toward.y)
-				capq.transform = Transform3D(Basis(), at + Vector3(0, 1.0, 0))
-				if not space.intersect_shape(capq, 1).is_empty():
-					skipped += 1
-					continue
-			await teleport(at, r)
-			for yaw_deg in range(0, 360, 45):
-				for pitch_deg in [-60, -35, -10, 25]:
-					p.camera_yaw.rotation.y = deg_to_rad(yaw_deg)
-					p.camera_pitch.rotation.x = deg_to_rad(pitch_deg)
-					await frames(2)
-					poses += 1
-					var cam: Vector3 = p.camera.global_position
-					var pivot: Vector3 = p.spring.global_position
-					var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(pivot, cam, mask, [p.get_rid()]))
-					var q := PhysicsShapeQueryParameters3D.new()
-					q.shape = probe
-					q.transform = Transform3D(Basis(), cam)
-					q.collision_mask = mask
-					q.exclude = [p.get_rid()]
-					var overlaps: Array = space.intersect_shape(q, 1)
-					if not hit.is_empty() or not overlaps.is_empty() or cam.y > 7.9:
-						bad += 1
-						if examples.size() < 4:
-							examples.append("%s %s yaw %d pitch %d cam %s" % [r, str(at), yaw_deg, pitch_deg, str(cam)])
-	check(poses >= 200 and bad == 0, "camera sweep: %d camera poses at full zoom, %d behind or inside geometry (%d spots skipped) %s" % [poses, bad, skipped, str(examples)])
+				skipped += 1
+				continue
+		var reg: Dictionary = game.builder.regions[r]
+		# The camera stays under the roof: 7.9 m above a storey's floor; over the stairwells (on the stairs, in the
+		# catacombs and the chapel round the trapdoor) up to the floor of the storey above.
+		var stairwell: bool = pl[2] == null or r in ["catacombs", "chapel"]
+		var cam_top: float = float(reg["floor"]) + float(reg["height"]) + (0.1 if stairwell else -1.1)
+		await teleport(at, r)
+		for yaw_deg in range(0, 360, 45):
+			for pitch_deg in [-60, -35, -10, 25]:
+				p.camera_yaw.rotation.y = deg_to_rad(yaw_deg)
+				p.camera_pitch.rotation.x = deg_to_rad(pitch_deg)
+				await frames(2)
+				poses += 1
+				var cam: Vector3 = p.camera.global_position
+				var pivot: Vector3 = p.spring.global_position
+				var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(pivot, cam, mask, [p.get_rid()]))
+				var q := PhysicsShapeQueryParameters3D.new()
+				q.shape = probe
+				q.transform = Transform3D(Basis(), cam)
+				q.collision_mask = mask
+				q.exclude = [p.get_rid()]
+				var overlaps: Array = space.intersect_shape(q, 1)
+				var too_high: bool = cam.y > cam_top and not _over_open_courtyard(cam)
+				if not hit.is_empty() or not overlaps.is_empty() or too_high:
+					bad += 1
+					if cams.size() < 4:
+						cams.append("%s %s yaw %d pitch %d cam %s" % [r, str(at), yaw_deg, pitch_deg, str(cam)])
+	check(poses >= 1000 and bad == 0, "camera sweep on three storeys and the stairs: %d camera poses at full zoom, %d behind or inside geometry (%d spots skipped) %s" % [poses, bad, skipped, str(cams)])
 	p.spring.spring_length = 4.6
 
 
+# ------------------------------------------- v3: the Hollow Knight and the guardians
+## G21 for the two new foes: their own engine actions, the swing numbers shared with the Shadow's fight, health
+## bars per foe, hit reactions, the fall and the redemption; the guardians are always hostile (no Talk/Attack menu,
+## [E] does not talk to them) and crumble when overcome.
+func v3_combat_tests() -> void:
+	var p = game.player
+	var router = game.input_router
+	var hud = game.hud
+	var menu = game.choice_menu
+	var knight = game.refs["npc_hollow_knight"]
+	game.test_responder = respond
+	game.region_request = "test"   # no enter_area requests while an approach crosses a border (no backend here)
+	sim["knight"] = 60
+	sim["guardians"] = 40
+	game.combat_engaged = false
+	var shadow_fights := fights("fight_shadow")
+
+	# --- The Hollow Knight in the Throne Room: Talk or Attack until a fight begins.
+	game.apply_state(state("throne_room", true), false)
+	await teleport(Vector3(0, 9.1, -24.0), "throne_room", knight.global_position)
+	await wait_for(func() -> bool: return game.nav_synced() and game.attack_cooldown <= 0.0 and game.swing.is_empty(), 300)
+	check(game.npc_disposition(knight) == "dual" and router.action_for(knight) == "choose", "before any fight the Hollow Knight can be talked to or fought")
+	check(hud.shadow_box.visible and hud.boss_id == "hollow_knight" and hud.boss_label.text == "The Hollow Knight" and int(hud.shadow_bar.max_value) == 60,
+		"the boss bar names the Hollow Knight in the Throne Room (%s)" % hud.boss_label.text)
+	var sp := screen_of(knight)
+	check(on_screen(sp), "the Hollow Knight is on screen")
+	await click(sp)
+	await frames(1)
+	check(menu.visible and menu.mode == "npc" and menu.title.text == "The Hollow Knight" and menu.talk_button.has_focus(),
+		"a click on him opens the Talk/Attack menu, Talk focused (%s)" % router.last_world_click)
+	var last_swing: int = int(sim["swings"][-1]) if not sim["swings"].is_empty() else 0
+	await click(centre(menu.attack_button))
+	await frames(1)
+	check(game.combat_engaged and game.last_attack in ["approach", "attack"], "Attack starts the fight (%s)" % game.last_attack)
+	var landed: bool = await wait_for(func() -> bool: return fights("fight_hollow_knight") == 1, 500)
+	check(landed and fights("fight_shadow") == shadow_fights and game.last_fight_action == "fight_hollow_knight",
+		"the blow asks for fight_hollow_knight, not fight_shadow")
+	var sw: int = int(game.test_actions[-1]["args"].get("swing", 0))
+	check(sw > last_swing and sw == game.swing_seq and int(sim["knight"]) == 40, "the swing numbers go on from the Shadow's fight (%d after %d)" % [sw, last_swing])
+	await frames(2)
+	check(knight.find_children("DamageNumber", "Label3D", true, false).size() == 1 and knight.visual.current in ["Hit_A", "Hit_B"],
+		"a damage number and a hit reaction on the Hollow Knight (%s)" % knight.visual.current)
+	var struck_back: bool = await wait_for(func() -> bool: return knight.visual.current == "1H_Melee_Attack_Chop", 60)
+	check(struck_back, "he strikes back with his blade")
+	await frames(40)
+	check(is_equal_approx(hud.shadow_bar.value, 40.0) and is_equal_approx(hud.health_bar.value, float(sim["health"])),
+		"his bar and the player's follow the state (%.0f, %.0f)" % [hud.shadow_bar.value, hud.health_bar.value])
+	check(game.npc_disposition(knight) == "hostile" and router.action_for(knight) == "attack", "once fought, a click on him attacks")
+	game.test_pointer = screen_of(knight)
+	await frames(2)
+	var prompt: String = hud.prompt_label.text
+	check(game.hover_action == "attack" and prompt.contains("Attack The Hollow Knight") and prompt.contains("[E]"), "red hover and a prompt to attack or talk (%s)" % prompt)
+	game.test_pointer = Vector2(2, 2)
+	# [E] still talks to him (peace stays possible); F strikes him in reach.
+	await frames(3)
+	if not game.npc_in_attack_range(knight):
+		await teleport(knight.global_position + Vector3(0, 0.1, 2.0), "throne_room", knight.global_position)
+	check(game.nearest != null and game.nearest.id == "npc_hollow_knight", "[E] targets the Hollow Knight in reach")
+	game.last_talk_request = ""
+	await tap(KEY_E)
+	check(game.last_talk_request == "hollow_knight", "[E] talks to him even after blows were exchanged")
+	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
+	await tap(KEY_F)
+	await frames(40)
+	check(fights("fight_hollow_knight") == 2 and int(sim["knight"]) == 20, "F strikes the Hollow Knight (%d left)" % sim["knight"])
+	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
+	await click(screen_of(knight))
+	await frames(40)
+	check(fights("fight_hollow_knight") == 3 and int(sim["knight"]) == 0, "the third blow brings him down")
+	await frames(10)
+	check(knight.visual.current.begins_with("Death") and not knight.tag.visible and not game.npc_available(knight)
+		and game.npc_disposition(knight) == "friendly", "the fallen Hollow Knight lies still and can be neither fought nor talked to (%s)" % knight.visual.current)
+	check(hud.boss_label.text.contains("defeated") and hud.shadow_bar.value < 1.0, "his bar is empty and says so (%s)" % hud.boss_label.text)
+	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
+	await tap(KEY_F)
+	await frames(40)
+	check(fights("fight_hollow_knight") == 3, "F does not strike the fallen knight")
+
+	# Redeemed (Sir Gareth remembered his name): he kneels, is talked to, and is never a target again.
+	var st := state("throne_room", true)
+	st["flags"]["hollow_knight_redeemed"] = true
+	st["enemies"]["hollow_knight"] = {"hp": 20, "max_hp": 60, "status": "redeemed"}
+	st["knight_hp"] = 20
+	game.apply_state(st, false)
+	await frames(2)
+	check(knight.visual.current == "PickUp" and knight.tag.visible and game.npc_available(knight), "the redeemed Hollow Knight kneels (%s)" % knight.visual.current)
+	check(game.npc_disposition(knight) == "friendly" and router.action_for(knight) == "talk" and game.attack_npc(knight) == "not_hostile",
+		"a redeemed foe is talked to and never attacked")
+	check(not hud.shadow_box.visible, "no boss bar for a redeemed foe")
+	game.combat_engaged = false
+
+	# --- The stone guardians in the Hall of Guardians: always hostile.
+	var guardians: Array = game.refs["guardians"]
+	var g1 = guardians[0]
+	var g2 = guardians[1]
+	game.apply_state(state("guardians_hall", true), false)
+	await teleport(Vector3(4.3, -8.9, -8.0), "guardians_hall", g1.global_position)
+	await wait_for(func() -> bool: return game.nav_synced() and game.attack_cooldown <= 0.0 and game.swing.is_empty(), 300)
+	check(game.npc_disposition(g1) == "hostile" and router.action_for(g1) == "attack", "the stone guardians are hostile from the start (no Talk/Attack menu)")
+	check(hud.shadow_box.visible and hud.boss_label.text == "The Stone Guardians" and int(hud.shadow_bar.max_value) == 40, "their bar: The Stone Guardians, 40 (%s)" % hud.boss_label.text)
+	check(game.nearest != null and game.nearest.id == "npc_guardians", "[E] targets the guardians in reach")
+	game.last_talk_request = ""
+	await tap(KEY_E)
+	check(game.last_talk_request == "" and not game.dialogue.visible and fights("fight_guardians") == 0, "[E] does not talk to them (they do not speak) and strikes nothing")
+	game.test_pointer = screen_of(g2)
+	await frames(2)
+	check(game.hover_action == "attack" and g1.highlighted and g2.highlighted, "hovering one guardian marks both, in red")
+	check(hud.prompt_label.text.contains("Attack the Stone Guardians") and not hud.prompt_label.text.contains("Talk"), "the prompt offers only the attack (%s)" % hud.prompt_label.text)
+	game.test_pointer = Vector2(2, 2)
+	await frames(2)
+	last_swing = game.swing_seq
+	await click(screen_of(g2))
+	check(game.last_attack in ["attack", "approach"] and not menu.visible, "a click on a guardian attacks at once (%s)" % game.last_attack)
+	landed = await wait_for(func() -> bool: return fights("fight_guardians") == 1, 400)
+	check(landed and int(game.test_actions[-1]["args"]["swing"]) == last_swing + 1 and int(sim["guardians"]) == 20,
+		"the blow asks for fight_guardians with the next swing number")
+	await frames(2)
+	check(g1.visual.current in ["Hit_A", "Hit_B"] and g2.visual.current in ["Hit_A", "Hit_B"], "the guardians stir and reel (%s, %s)" % [g1.visual.current, g2.visual.current])
+	await frames(40)
+	check(is_equal_approx(hud.shadow_bar.value, 20.0), "their bar follows the state (%.0f)" % hud.shadow_bar.value)
+	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
+	await tap(KEY_F)
+	await frames(30)
+	check(fights("fight_guardians") == 2 and int(sim["guardians"]) == 0, "F deals the second blow; the guardians are overcome")
+	var crumbled: bool = await wait_for(func() -> bool: return not g1.visible and not g2.visible, 200)
+	check(crumbled and g1.body.collision_layer == 0 and g2.body.collision_layer == 0, "they crumble away, colliders and all")
+	check(not game.interactable("npc_guardians").enabled and not game.interactable("oath_stone").enabled, "no guardians to face and no oath left to speak")
+	await wait_for(func() -> bool: return game.nav_synced(), 200)
+	check(game.path_to(Vector3(4.3, -8.9, -5.8), 0.6).size() > 0, "the floor where a guardian stood can be walked on")
+
+	# The peaceful way: the Oath Stone asks for recite_oath; the oath's words glow and the guardians stand aside.
+	sim["guardians"] = 40
+	game.apply_state(state("guardians_hall", true), false)
+	await frames(2)
+	check(g1.visible and g1.body.collision_layer == 1 and game.interactable("oath_stone").enabled, "(a later state brings the guardians back)")
+	game._use(game.interactable("oath_stone"))
+	check(game.test_actions[-1]["action"] == "recite_oath", "[E] at the Oath Stone asks for recite_oath")
+	st = state("guardians_hall", true)
+	st["flags"]["oath_recited"] = true
+	st["flags"]["guardians_overcome"] = true
+	st["enemies"]["guardians"] = {"hp": 40, "max_hp": 40, "status": "redeemed"}
+	game.apply_state(st, true)
+	crumbled = await wait_for(func() -> bool: return not g1.visible and not g2.visible, 200)
+	check(crumbled and game.npc_disposition(g1) == "friendly" and not hud.shadow_box.visible, "after the oath they stand aside; no boss bar")
+	check(game.refs["oath_lines"].all(func(l) -> bool: return l.material_override == game.refs["oath_glow_material"]), "the oath's words glow on the stone")
+
+	# Back to the Shadow's fight for the last test.
+	sim["guardians"] = 40
+	sim["knight"] = 60
+	game.combat_engaged = false
+	game.region_request = ""
+	game.apply_state(state("crypt", true), false)
+	await frames(3)
+
+
 # ------------------------------------------------- the last blow (runs last)
+## v3: the Shadow's fall ends nothing by itself (engine rule fight_shadow): it lies defeated, cannot be struck or
+## talked to, and the way to the Heart is open; destroying the Heart (its menu) is what ends the game.
 func defeat_test() -> void:
 	var p = game.player
 	var shadow = game.refs["npc_shadow"]
 	var router = game.input_router
 	sim["hp"] = 20
 	game.apply_state(state("crypt", true), false)
-	await teleport(Vector3(24.6, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.3), "crypt", shadow.global_position)
 	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
 	var before := fights()
-	var ending := func(action: String, args: Dictionary) -> Array:
+	game.test_responder = func(action: String, args: Dictionary) -> Array:
 		var r: Array = respond(action, args)
-		if action == "fight_shadow" and int(sim["hp"]) == 0:
-			r[1]["state"]["ending"] = "combat_victory"
+		if action == "destroy_heart":
+			var st: Dictionary = state("heart_chamber", true)
+			st["flags"]["heart_destroyed"] = true
+			st["ending"] = "combat_victory"
+			r = [true, {"ok": true, "state": st, "message": "The Heart shatters.", "effects": {"ending": "combat_victory"}}]
 		return r
-	game.test_responder = ending
 	await click(screen_of(shadow))
-	var over: bool = await wait_for(func() -> bool: return game.ending_shown, 120)
-	check(over and fights() == before + 1 and int(sim["hp"]) == 0, "the last blow ends the fight (the backend's ending)")
+	var fell: bool = await wait_for(func() -> bool: return int(sim["hp"]) == 0 and not game.action_in_flight, 120)
+	check(fell and fights() == before + 1 and not game.ending_shown and root.get_node("Session").state.get("ending") == null,
+		"the last blow defeats the Shadow and does not end the game (v3)")
 	await frames(10)
-	check(shadow.visual.current.begins_with("Death"), "the Shadow plays its defeat animation (%s)" % shadow.visual.current)
-	check(router.blocked_reason() == "ending" and not game.npc_available(shadow), "after the ending the world takes no clicks")
+	check(shadow.visual.current.begins_with("Death") and not shadow.tag.visible, "the Shadow plays its defeat animation (%s)" % shadow.visual.current)
+	check(game.enemy_status("shadow") == "defeated" and not game.npc_available(shadow) and game.npc_disposition(shadow) == "friendly"
+		and not game.interactable("npc_shadow").enabled, "the defeated Shadow can be neither fought nor talked to")
+	check(not game.refs["shadow_chains"].visible, "its chains of light are gone")
+	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
 	await click(screen_of(shadow))
 	await frames(60)
-	check(fights() == before + 1 and router.last_world_click == "ignored:ending", "a click on the fallen Shadow does nothing (%s)" % router.last_world_click)
+	check(fights() == before + 1 and router.last_world_click in ["nothing", ""] and game.swing.is_empty(),
+		"a click on the fallen Shadow does nothing (%s)" % router.last_world_click)
+	await tap(KEY_F)
+	await frames(40)
+	check(fights() == before + 1, "F does not strike the fallen Shadow")
+	check(not game.hud.shadow_box.visible or game.hud.boss_label.text.contains("defeated"), "the boss bar shows the Shadow defeated")
+
+	# The Heart of Dawn: its menu offers to destroy it now; choosing that ends the game (the backend's ending).
+	var heart = game.interactable("heart")
+	await teleport(Vector3(0, -8.9, 15.0), "heart_chamber", heart.global_position)
+	game._use(heart)
+	await frames(1)
+	var menu = game.choice_menu
+	check(menu.visible and menu.option_buttons.has("destroy") and not menu.option_buttons.has("vigil") and menu.option_buttons["cancel"].has_focus(),
+		"the Heart's menu offers Destroy (not the vigil); Step away has the focus %s" % str(menu.option_buttons.keys()))
+	menu.option_buttons["destroy"].pressed.emit()
+	var over: bool = await wait_for(func() -> bool: return game.ending_shown, 60)
+	check(over and game.test_actions[-1]["action"] == "destroy_heart" and game.ending_scene == "combat_victory",
+		"Destroy the Heart asks the backend, and its ending plays (%s)" % game.ending_scene)
+	check(router.blocked_reason() == "ending", "after the ending the world takes no clicks")
+	await click(screen_of(shadow))
+	await frames(30)
+	check(router.last_world_click == "ignored:ending", "a click after the ending does nothing (%s)" % router.last_world_click)
+	var shown: bool = await wait_for(func() -> bool: return game.ending_ui.visible, 400)
+	check(shown and game.ending_ui.title.text == "Victory at a Cost" and not game.refs["heart"].visible,
+		"the Heart is gone and the ending screen says Victory at a Cost (%s)" % game.ending_ui.title.text)
 
 
 # ------------------------------------------------- navigation (review fixes)
@@ -843,7 +1128,8 @@ func navigation_tests() -> void:
 	# The state with every door open arrived right after the scene was built; the map must have taken the rebake.
 	await wait_for(func() -> bool: return game.nav_synced(), 200)
 	check(game.nav_synced() and map_path_ends_at(Vector3(0, 0.1, 12), Vector3(0, 0.1, 4)), "after start-up the navigation map has the open portcullis")
-	check(map_path_ends_at(Vector3(10, 0.1, -10), Vector3(22, 0.1, -10)), "and the open crypt seal")
+	check(map_path_ends_at(Vector3(14, 0.1, 4), Vector3(14, 0.1, 10.5)) and map_path_ends_at(Vector3(6, -8.9, -10), Vector3(2, -8.9, 0)),
+		"and the open sun seal and prison gate")
 	# Two bakes one physics step apart: the second must not be lost (found in review).
 	game.apply_state(state("crypt", false), false)
 	await wait_for(func() -> bool: return game.nav_synced(), 200)
@@ -863,7 +1149,7 @@ func review_fix_tests() -> void:
 	game.region_request = "test"   # no enter_area requests while walks cross a border (no backend here)
 
 	# F works while the right button turns the camera.
-	await teleport(Vector3(24.6, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.3), "crypt", shadow.global_position)
 	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
 	var before := fights()
 	mouse(MOUSE_BUTTON_RIGHT, true, Vector2(800, 450))
@@ -875,7 +1161,7 @@ func review_fix_tests() -> void:
 	check(fights() == before + 1, "that swing is one blow")
 
 	# F during a click-started approach does not cancel the swing on arrival.
-	await teleport(Vector3(20.0, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(7.0), "crypt", shadow.global_position)
 	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty(), 120)
 	before = fights()
 	await click(screen_of(shadow))
@@ -889,7 +1175,7 @@ func review_fix_tests() -> void:
 	# A click waiting for the navigation mesh is dropped when the player moves by hand.
 	sim["hp"] = 40   # the two blows above brought the Shadow down to 0
 	game.apply_state(state("crypt", true), false)
-	await teleport(Vector3(19.5, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(7.5), "crypt", shadow.global_position)
 	await wait_for(func() -> bool: return game.attack_cooldown <= 0.0 and game.swing.is_empty() and game.nav_synced(), 200)
 	before = fights()
 	game._nav_dirty = true
@@ -903,21 +1189,21 @@ func review_fix_tests() -> void:
 	check(game._queued_click.is_empty() and not p.is_following_path() and game.walk_intent == "" and fights() == before,
 		"moving by hand drops the waiting click: no walk starts on its own")
 
-	# A refused Attack does not start the fight; an approach crosses into the crypt through the open seal.
+	# A refused Attack does not start the fight; an approach crosses into the crypt through the open prison gate.
 	sim["hp"] = 60
 	game.combat_engaged = false
-	game.apply_state(state("courtyard", false), false)
-	await teleport(Vector3(10.0, 0.1, -10), "courtyard", shadow.global_position)
+	game.apply_state(state("guardians_hall", false), false)
+	await teleport(Vector3(10.0, -8.9, -10), "guardians_hall", shadow.global_position)
 	await wait_for(func() -> bool: return game.nav_synced(), 200)
 	check(game.attack_npc(shadow) == "unreachable" and not game.combat_engaged and game.npc_disposition(shadow) == "dual",
-		"Attack through the closed seal is refused and does not turn the Shadow hostile")
-	game.apply_state(state("courtyard", true), false)
+		"Attack through the closed prison gate is refused and does not turn the Shadow hostile")
+	game.apply_state(state("guardians_hall", true), false)
 	await wait_for(func() -> bool: return game.nav_synced(), 300)
-	check(game.attack_npc(shadow) == "approach" and game.combat_engaged and p.is_following_path(), "with the seal open, Attack walks into the crypt (%s)" % game.last_attack)
+	check(game.attack_npc(shadow) == "approach" and game.combat_engaged and p.is_following_path(), "with the gate open, Attack walks into the crypt (%s)" % game.last_attack)
 	game.cancel_pending_actions("test")
 	sim["hp"] = 40
 	game.apply_state(state("crypt", true), false)
-	await teleport(Vector3(22.5, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(4.5), "crypt", shadow.global_position)
 	game.region_request = ""
 
 
@@ -949,10 +1235,10 @@ func arcade_and_menu_camera_tests() -> void:
 		body.global_transform = mi.global_transform
 	await frames(2)
 	var space = game.get_world_3d().direct_space_state
+	# The arcades: across the gate hall and along the cloister walks (Level I), along the galleries (Level II).
 	var lines := [[Vector3(-12, 0, 16), Vector3(12, 0, 16), [-6.0, 6.0]],
 		[Vector3(-8, 0, -20), Vector3(-8, 0, 8), [-14.0, -6.0, 2.0]], [Vector3(8, 0, -20), Vector3(8, 0, 8), [-14.0, -6.0, 2.0]],
-		[Vector3(16, 0, -4), Vector3(32, 0, -4), [21.0, 27.0]], [Vector3(16, 0, -16), Vector3(32, 0, -16), [21.0, 27.0]],
-		[Vector3(21, 0, -20), Vector3(21, 0, 0), [-16.0, -4.0]], [Vector3(27, 0, -20), Vector3(27, 0, 0), [-16.0, -4.0]]]
+		[Vector3(-8, 9, -20), Vector3(-8, 9, 8), [-14.0, -6.0, 2.0]], [Vector3(8, 9, -20), Vector3(8, 9, 8), [-14.0, -6.0, 2.0]]]
 	var rays := 0
 	var through := 0
 	var examples: Array = []
@@ -964,7 +1250,7 @@ func arcade_and_menu_camera_tests() -> void:
 			# Beside the shaft (+-0.55) but inside the base and capital (+-0.75), above the arch's soffit there (5.6 m at
 			# most) and below the capital (7.25 m): where the slit was.
 			for off in [-0.68, -0.6, 0.6, 0.68]:
-				for y in [6.0, 6.5, 7.0]:
+				for y in [a.y + 6.0, a.y + 6.5, a.y + 7.0]:
 					var c := Vector3(float(pc) + off, y, a.z) if along_x else Vector3(a.x, y, float(pc) + off)
 					var n := Vector3(0, 0, 1) if along_x else Vector3(1, 0, 0)
 					rays += 1
@@ -974,7 +1260,7 @@ func arcade_and_menu_camera_tests() -> void:
 						through += 1
 						if examples.size() < 3:
 							examples.append(str(c))
-	check(rays >= 150 and through == 0, "no slit beside the arcade pillars: %d rays beside %d pillar sides, %d pass through %s" % [rays, 32, through, str(examples)])
+	check(rays >= 150 and through == 0, "no slit beside the arcade pillars: %d rays beside %d pillar sides, %d pass through %s" % [rays, 26, through, str(examples)])
 	holder.queue_free()
 
 	# The title screen's camera path stays clear of the halls' pillars, arches and walls over a whole cycle.
@@ -1005,7 +1291,7 @@ func new_game_instance() -> void:
 	if game != null:
 		game.queue_free()
 		await process_frame
-	sim = {"hp": 60, "health": 100, "swings": []}
+	sim = {"hp": 60, "health": 100, "swings": [], "knight": 60, "guardians": 40}
 	game = load("res://scripts/game.gd").new()
 	game.test_mode = true
 	root.add_child(game)
@@ -1013,7 +1299,7 @@ func new_game_instance() -> void:
 	game.test_responder = respond
 	game.test_pointer = Vector2(2, 2)
 	game.apply_state(state("crypt", true), false)
-	game.player.global_position = Vector3(22.5, 0.1, -10)
+	game.player.global_position = near_shadow(4.5)
 	game.last_safe_position = game.player.global_position
 	game.current_region = "crypt"
 	game.started = true
@@ -1024,14 +1310,14 @@ func new_game_instance() -> void:
 func ending_closes_menu_test() -> void:
 	var shadow = game.refs["npc_shadow"]
 	var menu = game.choice_menu
-	await teleport(Vector3(22.5, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(4.5), "crypt", shadow.global_position)
 	await click(screen_of(shadow))
 	await frames(1)
 	check(menu.visible and menu.talk_button.has_focus(), "the Talk/Attack menu is open")
 	# A late reply to an earlier conversation ends the game (a peace offer answered after Esc).
 	var s := state("crypt", true)
 	s["ending"] = "peaceful_victory"
-	game._on_dialogue_reply(true, {"line": "", "state": s}, game.dialogue_seq - 1)
+	game._on_dialogue_reply(true, {"ok": true, "line": "", "state": s}, game.dialogue_seq - 1)
 	await frames(2)
 	check(game.ending_shown and not menu.visible and game.choice_npc == null and not menu.talk_button.has_focus(), "the ending closes the menu")
 
@@ -1042,7 +1328,7 @@ func fatal_counter_attack_test() -> void:
 	sim["health"] = 15
 	sim["hp"] = 40
 	game.apply_state(state("crypt", true), false)
-	await teleport(Vector3(24.6, 0.1, -10), "crypt", shadow.global_position)
+	await teleport(near_shadow(2.3), "crypt", shadow.global_position)
 	game.test_responder = func(action: String, args: Dictionary) -> Array:
 		var r: Array = respond(action, args)
 		if action == "fight_shadow" and int(sim["health"]) <= 0:

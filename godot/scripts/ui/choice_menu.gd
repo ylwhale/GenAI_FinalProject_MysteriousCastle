@@ -6,15 +6,24 @@ extends Control
 ## It is a blocking panel: a transparent backdrop over the whole screen takes every click outside the two
 ## buttons (closing the menu), so no click reaches the world while it is open. Talk has the focus, so
 ## Enter or Space never starts a fight by accident; Esc cancels.
+##
+## The same panel asks the other questions of the game (open_choices): which vial to pour, who brought the night
+## upon Morvane (the Seal of Truth), what to do with the Heart of Dawn, and a confirmation a character asks for in
+## a conversation. Each option is a button with an id; the option marked "focus" (the safe one) has the focus.
 
-signal chosen(choice: String)   # talk | attack | cancel
+signal chosen(choice: String)   # talk | attack | cancel, or the id of an open_choices option
 
 var backdrop: Control
 var panel: PanelContainer
 var title: Label
+var text: Label
+var talk_row: HBoxContainer
 var talk_button: Button
 var attack_button: Button
+var options_box: VBoxContainer
+var option_buttons: Dictionary = {}   # option id -> Button (open_choices)
 var hint: Label
+var mode: String = ""                 # npc (Talk/Attack) | options
 
 
 func _init() -> void:
@@ -35,10 +44,18 @@ func _init() -> void:
 	title = UITheme.title_label("", 26, UITheme.VIOLET)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	text = Label.new()
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.custom_minimum_size = Vector2(420, 0)
+	text.add_theme_font_size_override("font_size", 18)
+	text.visible = false
+	col.add_child(text)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(row)
+	talk_row = row
 	talk_button = Button.new()
 	talk_button.text = "Talk"
 	talk_button.tooltip_text = "Speak with them in peace."
@@ -54,6 +71,10 @@ func _init() -> void:
 	attack_button.add_theme_color_override("font_hover_color", UITheme.DANGER.lightened(0.45))
 	attack_button.pressed.connect(func() -> void: _choose("attack"))
 	row.add_child(attack_button)
+	options_box = VBoxContainer.new()
+	options_box.add_theme_constant_override("separation", 8)
+	options_box.visible = false
+	col.add_child(options_box)
 	hint = Label.new()
 	hint.text = "Esc or a click elsewhere to cancel"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -65,14 +86,62 @@ func _init() -> void:
 
 ## Opens next to the clicked character (clamped to the screen).
 func open_for(who: String, screen_pos: Vector2) -> void:
+	mode = "npc"
 	title.text = who
+	text.visible = false
+	talk_row.visible = true
+	options_box.visible = false
+	_show_at(screen_pos)
+	talk_button.grab_focus()
+
+
+## A question with any number of answers: options are {"id", "label", "tooltip"?, "danger"?, "disabled"?,
+## "focus"?}. A disabled option is shown greyed out (with its tooltip saying why). Esc or a click outside
+## answers "cancel". screen_pos (-1, -1) = the middle of the screen.
+func open_choices(heading: String, question: String, options: Array, screen_pos: Vector2 = Vector2(-1, -1)) -> void:
+	mode = "options"
+	title.text = heading
+	text.text = question
+	text.visible = question != ""
+	talk_row.visible = false
+	for c in options_box.get_children():
+		options_box.remove_child(c)
+		c.queue_free()
+	option_buttons.clear()
+	var focus: Button = null
+	for o: Dictionary in options:
+		var b := Button.new()
+		var oid := str(o.get("id", ""))
+		b.name = "Option_" + oid
+		b.text = str(o.get("label", oid))
+		b.tooltip_text = str(o.get("tooltip", ""))
+		b.custom_minimum_size = Vector2(320, 44)
+		b.disabled = bool(o.get("disabled", false))
+		if bool(o.get("danger", false)):
+			b.add_theme_color_override("font_color", UITheme.DANGER.lightened(0.25))
+			b.add_theme_color_override("font_hover_color", UITheme.DANGER.lightened(0.45))
+		b.pressed.connect(func() -> void: _choose(oid))
+		options_box.add_child(b)
+		option_buttons[oid] = b
+		if not b.disabled and (focus == null or bool(o.get("focus", false))):
+			focus = b
+	options_box.visible = true
+	var at := screen_pos
+	if at.x < 0.0:
+		var screen := get_viewport_rect().size
+		at = Vector2(screen.x / 2.0, screen.y * 0.3)
+	_show_at(at)
+	if focus != null:
+		focus.grab_focus()
+
+
+func _show_at(screen_pos: Vector2) -> void:
 	visible = true
 	panel.reset_size()
 	var screen := get_viewport_rect().size
 	var size_now := panel.get_combined_minimum_size()
-	panel.position = Vector2(clampf(screen_pos.x - size_now.x / 2.0, 16, screen.x - size_now.x - 16),
-		clampf(screen_pos.y + 40.0, 16, screen.y - size_now.y - 16))
-	talk_button.grab_focus()
+	panel.position = Vector2(clampf(screen_pos.x - size_now.x / 2.0, 16, maxf(16.0, screen.x - size_now.x - 16)),
+		clampf(screen_pos.y + 40.0, 16, maxf(16.0, screen.y - size_now.y - 16)))
 
 
 func _choose(choice: String) -> void:
