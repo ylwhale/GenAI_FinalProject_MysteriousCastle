@@ -275,18 +275,46 @@ func _autoplay_start() -> void:
 		await get_tree().create_timer(0.5).timeout
 	await get_tree().create_timer(1.5).timeout
 	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(shots.path_join("00_main_menu.png"))
-		print("AUTOPLAY menu: screenshot 00_main_menu")
+		if await _capture(shots.path_join("00_main_menu.png")):
+			print("AUTOPLAY menu: screenshot 00_main_menu")
 	show_name_screen()
 	name_edit.text = _autoplay_name()
 	name_count.text = "%d / 24" % name_edit.text.length()
 	await get_tree().create_timer(0.6).timeout
 	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(shots.path_join("00b_naming_screen.png"))
-		print("AUTOPLAY menu: screenshot 00b_naming_screen")
+		if await _capture(shots.path_join("00b_naming_screen.png")):
+			print("AUTOPLAY menu: screenshot 00b_naming_screen")
 	confirm_name()
+
+
+## A scripted run's capture of the menu. As in autoplay.gd's shot(): a window that something shrank gets the project's
+## size back first, and a window that is not drawn (minimized or covered) is skipped after 5 s instead of waiting
+## forever for a frame. Returns whether the file was written.
+func _capture(file: String) -> bool:
+	var want := Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")),
+			int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	var w := get_window()
+	if w.mode == Window.MODE_WINDOWED and w.size != want:
+		print("AUTOPLAY menu: window was resized to %dx%d; restoring %dx%d before the screenshot" % [w.size.x, w.size.y, want.x, want.y])
+		w.size = want
+		var t1 := Time.get_ticks_msec()
+		while w.size != want and Time.get_ticks_msec() - t1 < 2000:
+			await get_tree().process_frame
+		for i in 3:
+			await get_tree().process_frame
+	var drawn := [false]
+	RenderingServer.frame_post_draw.connect(func() -> void: drawn[0] = true, CONNECT_ONE_SHOT)
+	var t0 := Time.get_ticks_msec()
+	while not drawn[0] and Time.get_ticks_msec() - t0 < 5000:
+		await get_tree().process_frame
+	if not drawn[0]:
+		print("AUTOPLAY menu: window not drawn for 5 s - screenshot %s skipped" % file.get_file())
+		return false
+	var img := get_viewport().get_texture().get_image()
+	if img.get_size() != want:
+		print("AUTOPLAY menu: WARNING: screenshot %s is %dx%d, not the project size" % [file.get_file(), img.get_width(), img.get_height()])
+	img.save_png(file)
+	return true
 
 
 ## Windowed input test (tests/input_test.gd): types the name on the naming screen with key events.
@@ -328,8 +356,7 @@ func _input_test_start() -> void:
 	notes.append([name_edit.text == _autoplay_name(), "typing replaces the refused name (%s)" % name_edit.text])
 	print("INPUT_TEST menu: typed name \"%s\"" % name_edit.text)
 	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(_shots_dir().path_join("input_00_naming_screen.png"))
+		await _capture(_shots_dir().path_join("input_00_naming_screen.png"))
 	Session.set_meta("input_test_menu", notes)
 	_tap_key(KEY_ENTER)
 	# Never wait here forever (found in review): if the name was not accepted, start with the default name so

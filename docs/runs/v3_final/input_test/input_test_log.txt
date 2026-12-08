@@ -1,0 +1,95 @@
+[    5.2s] input test start
+[    5.3s] model: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    7.3s] ok   naming screen: one Esc closes the naming screen
+[    7.3s] ok   naming screen: Tab keeps the focus inside the naming screen
+[    7.3s] ok   naming screen: a reserved name is refused with a message (That name belongs to someone else in this tale. Please choose another.)
+[    7.3s] ok   naming screen: the name box still takes keys after the refusal
+[    7.3s] ok   naming screen: typing replaces the refused name (Élise)
+[    7.3s] ok   name typed on the naming screen reached the game state (Élise)
+[    7.3s] ok   HUD shows the name
+[    7.3s] ok   playing with a visible cursor
+[    7.3s] viewport final transform: [X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)], window size (1600, 900)
+[    9.0s] ok   W walks forward (4.64 m)
+[   10.1s] ok   Shift+S runs backwards (7.60 m/s)
+[   10.9s] ok   Left arrow strafes left (2.73 m)
+[   12.9s] ok   Space jumps and lands (1.09 m)
+[   13.0s] ok   right button captures the mouse for looking around
+[   13.3s] ok   dragging turns the camera (-0.70 rad)
+[   13.3s] ok   releasing the button frees the cursor
+[   13.3s] ok   wheel zooms in (4.6 -> 3.4)
+[   16.1s] ok   the closed portcullis blocks the way (z=8.52)
+[   16.5s] screenshot input_01_blocked_by_portcullis
+[   17.1s] cursor at (798.0, 386.0) (wanted (799.9999, 387.1829))
+[   17.1s] ok   the cursor over Sir Aldric highlights him
+[   17.5s] screenshot input_02_hover_aldric
+[   17.7s] ok   a left click starts the walk to him (walk)
+[   18.1s] screenshot input_03_click_to_walk
+[   18.2s] ok   on arrival the dialogue opens (arrived)
+[   19.6s] screenshot input_04_dialogue_open
+[   20.0s] ok   typed into the dialogue box
+[   20.4s] ok   Enter sends; the thinking indicator shows
+[   27.0s] dialogue: "Hello, Sir Aldric. Do you remember my name?" -> "Aye, my lady Élise. I recall you well enough to know that strangers are not welcome here." (model=true, prompt=npc_dialogue.v4, 6.6s)
+[   27.0s] ok   the character answers
+[   27.0s] ok   the history shows the player's name and words
+[   27.3s] screenshot input_05_dialogue_reply_1
+[   27.7s] ok   typed into the dialogue box
+[   28.1s] ok   Enter sends; the thinking indicator shows
+[   36.6s] dialogue: "Then tell me, what lies beyond the gate?" -> "The Central Courtyard lies beyond the portcullis, marked by cracked flagstones and a broken fountain. The only thing you will find there is an old chest against the wall." (model=true, prompt=npc_dialogue.v4, 8.5s)
+[   36.6s] ok   the character answers
+[   36.6s] ok   the history shows the player's name and words
+[   36.9s] screenshot input_06_dialogue_reply_2
+[   37.6s] ok   typed into the dialogue box
+[   37.9s] ok   Enter sends; the thinking indicator shows
+[   45.2s] dialogue: "Please, Sir Aldric, may I have the iron key? I want to end the curse." -> "By my oath, I give you my iron key. Élise, go forth; the gate awaits you." (model=true, prompt=npc_action_followup.v3, 7.3s)
+[   45.2s] ok   the character answers
+[   45.2s] ok   the history shows the player's name and words
+[   45.2s] ok   Sir Aldric gave the iron key (needed for the walk to the Eastern Staircase)
+[   45.6s] ok   Esc closes the dialogue and gives the controls back
+[   46.4s] ok   the player walks again after the dialogue
+[   47.8s] ok   pressing A cancels the walk
+[   48.3s] ok   Old Tomas behind the closed portcullis cannot be walked to
+[   48.6s] screenshot input_07_unreachable_behind_gate
+[   53.6s] screenshot input_08_stair_seal_open
+[   55.2s] walked to east_stair (region east_stair, at (14.0, 0.000098, 11.07956))
+[   55.2s] ok   W walked the player through the doorway onto the staircase's floor
+[   55.6s] screenshot input_09_east_stair
+[   55.6s] ok   walked through the open sun seal into the Eastern Staircase
+[   59.9s] ok   W climbs the first flight to the south-east landing (y=4.50, z=21.9)
+[   62.8s] ok   W walks the south corridor at 4.5 m (x=14.3, y=4.50)
+[   66.2s] ok   W climbs the second flight to the upper landing at 9 m (y=9.00, z=10.1)
+[   66.6s] screenshot input_10_east_stair_upper_landing
+[   68.2s] ok   W walks through the archway onto Level II: the backend moved the player to the Royal Galleries (royal_gallery)
+[   68.2s] ok   the HUD names the storey (Level II — The Forgotten Truth)
+[   68.5s] screenshot input_11_royal_gallery
+[   72.1s] ok   W walks back into the tower and down the second flight (east_stair, y=4.50)
+[   77.7s] ok   W walks down the first flight to the foot of the tower (y=0.00)
+[   78.1s] screenshot input_12_east_stair_foot
+[   81.5s] screenshot input_13_throne_room
+[   81.7s] ok   the cursor over the Hollow Knight shows Talk-or-fight (choose)
+[   82.1s] screenshot input_14_hover_knight
+[   82.3s] ok   a click on the Hollow Knight opens Talk/Attack, nothing attacked
+[   82.6s] screenshot input_15_talk_or_attack
+[   83.1s] ok   Talk walks to the Hollow Knight and opens a peaceful conversation
+[   83.5s] ok   the player comes to rest once the conversation has locked the controls
+[   84.6s] ok   W, A, S, D, Space, F and E typed in the chat move and attack nothing (moved 0.001 m)
+[   84.6s] ok   the typed letters went into the chat box (wasd f)
+[   84.9s] screenshot input_16_typing_in_chat
+[   85.0s] ok   clicks on the history and on the Hollow Knight during the conversation do nothing (ignored:ui)
+[   85.5s] ok   a click on Send sends
+[   91.3s] dialogue: "Who are you, knight?" -> "I guard the throne. None shall take the decree." (model=true, intent=greeting)
+[   91.3s] ok   the Hollow Knight answers; no fight started
+[   91.6s] screenshot input_17_knight_answers
+[   91.7s] ok   Close closes the chat, and a click right after it does not reach the world (ignored:ui_just_closed)
+[   92.0s] ok   controls are back after the conversation
+[   92.7s] ok   before any blow the menu asks again
+[   92.8s] ok   Attack: approach and swing (approach)
+[   94.0s] ok   the blow lands: Hollow Knight 60 -> 40, damage number shown (fight_hollow_knight)
+[   94.0s] ok   the boss bar shows the Hollow Knight
+[   94.3s] screenshot input_18_attack_hit
+[   96.5s] ok   five quick clicks: one swing, one blow (requests 1, Hollow Knight 20)
+[   96.5s] ok   [E] opens a conversation with the Hollow Knight after the blows
+[   96.9s] screenshot input_19_talk_after_blows
+[   97.3s] ok   Esc closes it
+[   99.2s] ok   the last blow fells the Hollow Knight; he plays his fall and the game goes on (Death_C_Skeletons, health 76.0)
+[   99.5s] screenshot input_20_knight_defeated
+[   99.5s] INPUT_TEST_RESULT passed=65 failed=0

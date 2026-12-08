@@ -1,0 +1,18 @@
+HEAD b88f110; code diff vs HEAD:  5 files changed, 96 insertions(+), 15 deletions(-)
+dafny exit 0 after 21 s
+generated_py changed after verify.sh: 0 files
+pytest exit 0 after 88 s
+godot_check_scripts exit 0 after 0 s
+godot_test_client exit 0 after 9 s
+godot_test_interaction exit 0 after 8 s
+godot_test_levels exit 0 after 6 s
+input_test exit 0 after 100 s
+visual_probe exit 0 after 62 s
+codesign exit 0 after 2 s
+pack matches for res://tests/: 0
+pack matches for test_interaction: 0
+pack matches for visual_probe: 0
+pack matches for input_test: 0
+pack matches for test_levels: 0
+3.0G	build/MysteriousCastle.app
+ALLDONE

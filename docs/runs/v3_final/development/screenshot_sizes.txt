@@ -1,0 +1,2 @@
+first offline run of this phase (window shrank during the run): 1600x900: 34, 312x204: 19, 584x298: 22, 774x494: 39
+small-window test after the fix: editor build, combat route, started at 800x450: 1600x900: 25

@@ -136,9 +136,25 @@ func _fail(text: String) -> void:
 	_log("FAIL: " + text)
 
 
+## The capture is the viewport texture, which follows the window: a window that something shrank during a run
+## (seen in the v3 offline test) gave small screenshots, so the project's size is restored before each capture.
+func _restore_window_size() -> void:
+	var want := Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")),
+			int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	var w := get_window()
+	if w.mode != Window.MODE_WINDOWED or w.size == want:
+		return
+	_log("window was resized to %dx%d; restoring %dx%d before the screenshot" % [w.size.x, w.size.y, want.x, want.y])
+	w.size = want
+	await wait_until(func() -> bool: return w.size == want, 2.0)
+	for i in 3:
+		await get_tree().process_frame
+
+
 func shot(file: String) -> void:
 	if not take_shots:
 		return
+	await _restore_window_size()
 	await get_tree().create_timer(0.25).timeout
 	var drawn := [false]
 	RenderingServer.frame_post_draw.connect(func() -> void: drawn[0] = true, CONNECT_ONE_SHOT)
@@ -146,6 +162,9 @@ func shot(file: String) -> void:
 		_fail("window not drawn for 5 s (minimized/occluded?) - screenshot %s skipped" % file)
 		return
 	var img := get_viewport().get_texture().get_image()
+	if img.get_size() != Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")),
+			int(ProjectSettings.get_setting("display/window/size/viewport_height"))):
+		_log("WARNING: screenshot %s is %dx%d, not the project size" % [file, img.get_width(), img.get_height()])
 	img.save_png(shots_dir.path_join(file + ".png"))
 	shots_taken += 1
 	_log("screenshot " + file)

@@ -130,7 +130,7 @@ for ROUTE in $ROUTES; do
   echo "exit code: $CODE  (0 = expected ending reached with no autoplay failures)"
   echo "duration: $DURATION s"
   LOG="$RUN_DIR/autoplay_log_$ROUTE.txt"
-  grep -h "AUTOPLAY_RESULT\|model status\|conversation summary\|route $ROUTE:" "$LOG" 2>/dev/null | sed 's/^/    /'
+  grep -h "AUTOPLAY_RESULT\|model status\|conversation summary\|route $ROUTE:\|window was resized\|WARNING" "$LOG" 2>/dev/null | sed 's/^/    /'
   RESULT_LINE=$(grep -h "AUTOPLAY_RESULT" "$LOG" 2>/dev/null | tail -n 1)
   ENDING=$(echo "$RESULT_LINE" | sed -n 's/.*ending=\([^ ]*\).*/\1/p')
   N=0
