@@ -96,6 +96,7 @@ DEFAULT_CONFIG = {
     "scripted_social": False,         # True: greeting/farewell turns use the fixed lines (the behaviour measured in E1-E6)
     "prompt_set": "v3",               # v3: prompts for the three-level world; "v2": the prompts the v2 evaluations measured
     "confirm_verdicts": True,         # a verdict on Sir Aldric waits for the player's confirmation (POST /confirm)
+    "retrieval": "bm25",              # bm25 | semantic | hybrid (retrieval.RETRIEVAL_MODES); see EVALUATION.md §6.13 (E12)
 }
 
 
@@ -278,8 +279,12 @@ def build_dialogue_graph(svc: Services):
         if state["intent"] in ("ask_hint", "request_item", "offer_help"):
             from backend.engine.rules import objective
             query += " " + objective(s)
-        hits = svc.retriever.search(query, state["npc"], s, k=svc.cfg("top_k", 3), npc_name=npc_info(state)["name"])
-        return {"retrieved": hits, "trace": _t(state, "retrieve", t, ids=[h["id"] for h in hits])}
+        res = svc.retriever.retrieve(query, state["npc"], s, k=svc.cfg("top_k", 3), npc_name=npc_info(state)["name"],
+                                     mode=svc.cfg("retrieval", "bm25"))
+        info = {"ids": [h["id"] for h in res.hits]}
+        if res.mode != "bm25":  # the BM25 trace stays as it was
+            info.update(mode=res.mode, mode_used=res.mode_used, fallback=res.fallback, retrieval_ms=res.ms)
+        return {"retrieved": res.hits, "trace": _t(state, "retrieve", t, **info)}
 
     def propose_node(state: DialogueState) -> dict:
         t = time.perf_counter()
@@ -343,7 +348,9 @@ def build_dialogue_graph(svc: Services):
         hits = [h for h in state.get("retrieved", []) if h["doc_id"] in visible]
         if not hits:
             return "- (Nothing specific in the archives about this. Rely on your persona; do not invent facts.)"
-        return "\n".join(f"- {h['text']}" for h in hits)
+        # The archive text is data: a tampered knowledge file (MC_CONTENT_DIR) cannot close the player delimiters or open
+        # a chat turn of its own. escape_untrusted leaves the authored documents unchanged (tested).
+        return "\n".join(f"- {escape_untrusted(h['text'])}" for h in hits)
 
     def _history_text(state) -> str:
         turns = svc.engine.state.memory.get(state["npc"], [])[-6:]

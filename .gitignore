@@ -12,6 +12,7 @@ __pycache__/
 build/
 dist/
 models/*.gguf
+models/**/*.gguf
 *.dmg
 *.app/
 # Secrets / local

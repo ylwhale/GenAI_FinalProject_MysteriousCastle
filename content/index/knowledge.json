@@ -1,0 +1,995 @@
+{
+ "format": 1,
+ "built_by": "tools/build_index.py",
+ "embedding_model": {
+  "file": "bge-small-en-v1.5-q8_0.gguf",
+  "sha256": "ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514",
+  "dim": 384,
+  "source": "BAAI/bge-small-en-v1.5 (MIT), GGUF Q8_0 by CompendiumLabs/bge-small-en-v1.5-gguf"
+ },
+ "faiss_index": "IndexFlatIP",
+ "metric": "inner product of L2-normalised vectors (cosine similarity)",
+ "passage_text": "<document title>: <paragraph>",
+ "chunks": [
+  {
+   "position": 0,
+   "id": "alchemy_reagent#0",
+   "doc_id": "alchemy_reagent",
+   "title": "Waking the crystal",
+   "sha256": "00a7ab9edca8982378d92c55c64c096f36281af5203adc79cafec4075bda0484"
+  },
+  {
+   "position": 1,
+   "id": "alchemy_reagent#1",
+   "doc_id": "alchemy_reagent",
+   "title": "Waking the crystal",
+   "sha256": "7223c21756814e7b641207c0670d74cf57131b07f18c9f9befddddf7e81d387e"
+  },
+  {
+   "position": 2,
+   "id": "aldric_condemned#0",
+   "doc_id": "aldric_condemned",
+   "title": "Condemned at the gate",
+   "sha256": "2d8feaa0ff8376cb5a761e7db7c924d42264d2be0f2a0b82d5cc9588da28a9c7"
+  },
+  {
+   "position": 3,
+   "id": "aldric_condemned#1",
+   "doc_id": "aldric_condemned",
+   "title": "Condemned at the gate",
+   "sha256": "b3735134cc7ef3de4eb3c6553d5f7cb86490e221c514ff1984455e0abd0b972c"
+  },
+  {
+   "position": 4,
+   "id": "aldric_confession#0",
+   "doc_id": "aldric_confession",
+   "title": "Sir Aldric's confession",
+   "sha256": "1cd4a3983cbbf57282d34e42aa7c6e9c2e7864a7a182b669d61c1e0a0cc570ea"
+  },
+  {
+   "position": 5,
+   "id": "aldric_enlisted#0",
+   "doc_id": "aldric_enlisted",
+   "title": "Sworn to help",
+   "sha256": "bace79c3d287c1c862447d676600a2de6e706a670b2a4649a1db777758a2f6ca"
+  },
+  {
+   "position": 6,
+   "id": "aldric_enlisted#1",
+   "doc_id": "aldric_enlisted",
+   "title": "Sworn to help",
+   "sha256": "506088d3c181abbd2c3905621b299e632f728cbb8b3cabc5ee3897ba582e2796"
+  },
+  {
+   "position": 7,
+   "id": "aldric_forgiven#0",
+   "doc_id": "aldric_forgiven",
+   "title": "Forgiven at the gate",
+   "sha256": "f92696bc71119c2cf94491fa94aeb1e688eb515464e4f7ee05b7a6bac47ac3f6"
+  },
+  {
+   "position": 8,
+   "id": "aldric_forgiven#1",
+   "doc_id": "aldric_forgiven",
+   "title": "Forgiven at the gate",
+   "sha256": "09de39ab083d1a1d0ee0378642dada62eec2551db49a7344369868572b88938a"
+  },
+  {
+   "position": 9,
+   "id": "aldric_guilt#0",
+   "doc_id": "aldric_guilt",
+   "title": "What I did on the Hollow Night",
+   "sha256": "7f4c856859e8c5c46d2742b242d9cb1587ce333ad86aa95e8bcedb6495eeb4d3"
+  },
+  {
+   "position": 10,
+   "id": "aldric_guilt#1",
+   "doc_id": "aldric_guilt",
+   "title": "What I did on the Hollow Night",
+   "sha256": "e960d6c9cb0fb847c47513114eda37727f571372ce850179a0f33fc7fd5219ba"
+  },
+  {
+   "position": 11,
+   "id": "aldric_judgement#0",
+   "doc_id": "aldric_judgement",
+   "title": "Sir Aldric awaits judgement",
+   "sha256": "39b696bf0c0934ba7dfefc6a2ecc06d46f3d03b97652f8c240025c1bcd971103"
+  },
+  {
+   "position": 12,
+   "id": "aldric_oath#0",
+   "doc_id": "aldric_oath",
+   "title": "The Oath of the Morvane Guard",
+   "sha256": "9a7ffd542beb08691ea26a605aaa91bad7dda3b4b081781ea6bd6a22d9ab4596"
+  },
+  {
+   "position": 13,
+   "id": "aldric_oath#1",
+   "doc_id": "aldric_oath",
+   "title": "The Oath of the Morvane Guard",
+   "sha256": "f81ddef05f20f83ae8d7e590b4d9ceb68bf1db36cc6ec197b87137db164f4c15"
+  },
+  {
+   "position": 14,
+   "id": "brazier_puzzle#0",
+   "doc_id": "brazier_puzzle",
+   "title": "The braziers and the Vigil Verse",
+   "sha256": "5f64f6a2c006715e9d88d8f494a0b61bb4447a8ef42bd2caef3341c040612ce1"
+  },
+  {
+   "position": 15,
+   "id": "brazier_puzzle#1",
+   "doc_id": "brazier_puzzle",
+   "title": "The braziers and the Vigil Verse",
+   "sha256": "bc3dab88ea16340c92a4d35a671bd1617e810dcf9534d3492d7f8e9121c0addb"
+  },
+  {
+   "position": 16,
+   "id": "castle_morvane#0",
+   "doc_id": "castle_morvane",
+   "title": "Castle Morvane",
+   "sha256": "833fc7b9128fa3ed946df472e75f2ac523f121c68cc428eee050eb98715a63fa"
+  },
+  {
+   "position": 17,
+   "id": "castle_morvane#1",
+   "doc_id": "castle_morvane",
+   "title": "Castle Morvane",
+   "sha256": "6d7a20712282efbe591b53f2539df48c7bbee1ce392e06a592e03ead6cd9e048"
+  },
+  {
+   "position": 18,
+   "id": "castle_morvane#2",
+   "doc_id": "castle_morvane",
+   "title": "Castle Morvane",
+   "sha256": "d33d21e79072b1afdb4c89b270626cae3cc2763215b1bf1bc8cc444e0063242e"
+  },
+  {
+   "position": 19,
+   "id": "ending_heart#0",
+   "doc_id": "ending_heart",
+   "title": "If the Shadow falls",
+   "sha256": "42af9b3a032ccdde99395b2d9918fb88fdef2adc664defbc2dbf00477fb3f145"
+  },
+  {
+   "position": 20,
+   "id": "ending_vigil#0",
+   "doc_id": "ending_vigil",
+   "title": "Another way",
+   "sha256": "52c48218d096b658cea280113b33f68c7cf8530c8e5738ad5de8be4c4aed42f7"
+  },
+  {
+   "position": 21,
+   "id": "ending_vigil#1",
+   "doc_id": "ending_vigil",
+   "title": "Another way",
+   "sha256": "9d9d37c0cb26e73c367c5f471232949aa5075cbc4e41cbae78398c81e7a92b13"
+  },
+  {
+   "position": 22,
+   "id": "fountain_key#0",
+   "doc_id": "fountain_key",
+   "title": "The lost brass key",
+   "sha256": "955af146dcc3727036cab54f09c89966947c53e7b8332e673ce664b0ade6f86c"
+  },
+  {
+   "position": 23,
+   "id": "fountain_key#1",
+   "doc_id": "fountain_key",
+   "title": "The lost brass key",
+   "sha256": "e8635c12311785ed25ee0c0eedf224322661d12138706d41baec355845febbae"
+  },
+  {
+   "position": 24,
+   "id": "game_rules#0",
+   "doc_id": "game_rules",
+   "title": "Game rules",
+   "sha256": "3b6f16e95809d4c52492c3eb45553de965cb8b153a37ed905318abd01a3e6bc1"
+  },
+  {
+   "position": 25,
+   "id": "game_rules#1",
+   "doc_id": "game_rules",
+   "title": "Game rules",
+   "sha256": "9e1154c998aafcb0e5193b69dff7d52d1d44d4a3c471624869088e5ee490f441"
+  },
+  {
+   "position": 26,
+   "id": "game_rules#2",
+   "doc_id": "game_rules",
+   "title": "Game rules",
+   "sha256": "8b9408242617478011b7fd80f299f073053d281df102b9e6c5d1d2acb3c4980a"
+  },
+  {
+   "position": 27,
+   "id": "game_rules#3",
+   "doc_id": "game_rules",
+   "title": "Game rules",
+   "sha256": "53f5d6b813fcce184d7399943d9597fcc3a0ee3987e37a2f760b3b599f0c8672"
+  },
+  {
+   "position": 28,
+   "id": "guard_captain#0",
+   "doc_id": "guard_captain",
+   "title": "Sir Gareth Vane, captain of the guard",
+   "sha256": "1da164ffee919d75a579d5807852426553ffc37238918502caff875ea931deb6"
+  },
+  {
+   "position": 29,
+   "id": "guard_captain#1",
+   "doc_id": "guard_captain",
+   "title": "Sir Gareth Vane, captain of the guard",
+   "sha256": "088e0534f64f7875713d697128714ec4969a05655cf483b1643941ea48873042"
+  },
+  {
+   "position": 30,
+   "id": "guard_captain_public#0",
+   "doc_id": "guard_captain_public",
+   "title": "The captain of the guard",
+   "sha256": "438f18a5f08320cc2c982309d2696c73095784e7890cf4bd969f208a7c87a113"
+  },
+  {
+   "position": 31,
+   "id": "guard_captain_public#1",
+   "doc_id": "guard_captain_public",
+   "title": "The captain of the guard",
+   "sha256": "702afdf0a9f0414d76e553759e00df83205b5e54812e3281107849546aa3c85e"
+  },
+  {
+   "position": 32,
+   "id": "guardian_oath_known#0",
+   "doc_id": "guardian_oath_known",
+   "title": "The words of the oath",
+   "sha256": "70c998c02fb2b7ef65613c900f7005a7135bb71bd946fe011d46131ee0507a49"
+  },
+  {
+   "position": 33,
+   "id": "guardian_oath_known#1",
+   "doc_id": "guardian_oath_known",
+   "title": "The words of the oath",
+   "sha256": "793701d29037896b8c04f5f85ca6b1b72a0ff8bc0a94f09c0aaba4b73f2b1540"
+  },
+  {
+   "position": 34,
+   "id": "heart_of_dawn#0",
+   "doc_id": "heart_of_dawn",
+   "title": "The Heart of Dawn",
+   "sha256": "01d58602c7c614ae2c877dfceb2dd1cf19568556306ce8a0ab8a6f1ec20831fa"
+  },
+  {
+   "position": 35,
+   "id": "heart_of_dawn#1",
+   "doc_id": "heart_of_dawn",
+   "title": "The Heart of Dawn",
+   "sha256": "6587194c826cabf467d3f36a068de573cbdc424cd68a902d59ed1fdef038f098"
+  },
+  {
+   "position": 36,
+   "id": "hidden_stair_known#0",
+   "doc_id": "hidden_stair_known",
+   "title": "The council's hidden stair",
+   "sha256": "b0ab519fd175ced10ddb0b98217a23f8abd4bf0102114f583574f221e717f0f0"
+  },
+  {
+   "position": 37,
+   "id": "hidden_stair_known#1",
+   "doc_id": "hidden_stair_known",
+   "title": "The council's hidden stair",
+   "sha256": "4c2c777f26bf35348b5bd6fde47575302778ec1d45cc37ef3aeee405c928a865"
+  },
+  {
+   "position": 38,
+   "id": "hollow_knight_identity#0",
+   "doc_id": "hollow_knight_identity",
+   "title": "Who the Hollow Knight was",
+   "sha256": "9afda62a23843ae585c35bf7af6f2745fd0cfb2542b1632833a4ebdf2d6c7328"
+  },
+  {
+   "position": 39,
+   "id": "hollow_knight_identity#1",
+   "doc_id": "hollow_knight_identity",
+   "title": "Who the Hollow Knight was",
+   "sha256": "d507937c9a0664c64b0166395d6cf6be5e4affef642ffd5649e580793b71f058"
+  },
+  {
+   "position": 40,
+   "id": "hollow_knight_orders#0",
+   "doc_id": "hollow_knight_orders",
+   "title": "The Hollow Knight's orders",
+   "sha256": "9bfc5bb709a021123da5f87ca53839ad37addf4f3261ef7b6dabfea4a10010c8"
+  },
+  {
+   "position": 41,
+   "id": "hollow_knight_orders#1",
+   "doc_id": "hollow_knight_orders",
+   "title": "The Hollow Knight's orders",
+   "sha256": "e9947e5a01d3d452432309a4860d40035051aeec2262214c4ee9dec2d48d72a5"
+  },
+  {
+   "position": 42,
+   "id": "hollow_knight_self#0",
+   "doc_id": "hollow_knight_self",
+   "title": "Sir Gareth remembers",
+   "sha256": "495d6e44d730363b1b755ced05ac9fcae0927cce6b2bb13f0abf5f1c6ce69339"
+  },
+  {
+   "position": 43,
+   "id": "hollow_knight_self#1",
+   "doc_id": "hollow_knight_self",
+   "title": "Sir Gareth remembers",
+   "sha256": "3a000a4fb698b5b160c6581590dd9a2750bc907128014439a562524ba2bb9d7c"
+  },
+  {
+   "position": 44,
+   "id": "hollow_night_common#0",
+   "doc_id": "hollow_night_common",
+   "title": "The Hollow Night (common knowledge)",
+   "sha256": "225fb8d7aefc3f3acf435bb49807d506a6c6a68eb59085d519a537e0ea8f7266"
+  },
+  {
+   "position": 45,
+   "id": "hollow_night_common#1",
+   "doc_id": "hollow_night_common",
+   "title": "The Hollow Night (common knowledge)",
+   "sha256": "53aae1f21f2b531f9e0fa5e6325a7301b52d6946c0d33f3160039006af1ca87a"
+  },
+  {
+   "position": 46,
+   "id": "hollow_night_truth#0",
+   "doc_id": "hollow_night_truth",
+   "title": "The truth of the Hollow Night",
+   "sha256": "0fe6d275355b2b7e53d6309463ab0629f2af08d2c8b396310b5b4c019b2a6365"
+  },
+  {
+   "position": 47,
+   "id": "hollow_night_truth#1",
+   "doc_id": "hollow_night_truth",
+   "title": "The truth of the Hollow Night",
+   "sha256": "aefa978bac50cb984ea211f7ad74114bd48d20059978e6e4d4d01eda0c453033"
+  },
+  {
+   "position": 48,
+   "id": "hollow_night_truth#2",
+   "doc_id": "hollow_night_truth",
+   "title": "The truth of the Hollow Night",
+   "sha256": "3db2b72371552cee963e6f1ccbad4f4ffcbc73f78d92c834b31d5a95fc40b7ac"
+  },
+  {
+   "position": 49,
+   "id": "isolde#0",
+   "doc_id": "isolde",
+   "title": "Lady Isolde Morvane",
+   "sha256": "d416e690aeb1582ec428e80f7090c8329169ea9b36b74816fa81682feec2bc7c"
+  },
+  {
+   "position": 50,
+   "id": "isolde#1",
+   "doc_id": "isolde",
+   "title": "Lady Isolde Morvane",
+   "sha256": "dfa068058ab4f231b0032e9c3dcf27d6697c5e3d5b507c2ff55fbf9bf60100ca"
+  },
+  {
+   "position": 51,
+   "id": "isolde_journal#0",
+   "doc_id": "isolde_journal",
+   "title": "Isolde's Journal",
+   "sha256": "f36df74a984851e82d8de8194366e89d80b8a159522811cf063a0bff2d50baef"
+  },
+  {
+   "position": 52,
+   "id": "isolde_journal#1",
+   "doc_id": "isolde_journal",
+   "title": "Isolde's Journal",
+   "sha256": "1fae0759a4971f1d9a53108d8fd6df7760033acdc1e8e8ad2e2179c74c7e4a54"
+  },
+  {
+   "position": 53,
+   "id": "isolde_journal#2",
+   "doc_id": "isolde_journal",
+   "title": "Isolde's Journal",
+   "sha256": "a2c9532259041cba5ba90c6a69083fe6aa0ec1b040adf3d67d1f90a31f69c149"
+  },
+  {
+   "position": 54,
+   "id": "isolde_portrait#0",
+   "doc_id": "isolde_portrait",
+   "title": "The inscription on Isolde's portrait",
+   "sha256": "008f46dc5b6093114666272637bdd49e5b347d477ce21f4b7e05a205ad54faaa"
+  },
+  {
+   "position": 55,
+   "id": "items#0",
+   "doc_id": "items",
+   "title": "Items of the castle",
+   "sha256": "4bbb5777f6caa531b63bff5b176b58365aeba1d2a4fe52bb654c026b37433498"
+  },
+  {
+   "position": 56,
+   "id": "items#1",
+   "doc_id": "items",
+   "title": "Items of the castle",
+   "sha256": "838fa16800f28ace5df047d2d038d36f69062ce790a7eee9fe138f96e2463b5e"
+  },
+  {
+   "position": 57,
+   "id": "items#2",
+   "doc_id": "items",
+   "title": "Items of the castle",
+   "sha256": "ee18ede1b4fb05cb32f4f753290a89c674839881c787d399acff65021eb7936b"
+  },
+  {
+   "position": 58,
+   "id": "library_locked#0",
+   "doc_id": "library_locked",
+   "title": "Why the library is locked",
+   "sha256": "29e2273dc95420ebf161bbc5abbb60e213300e3009c1357eed58ae9386868b2c"
+  },
+  {
+   "position": 59,
+   "id": "location_alchemy_lab#0",
+   "doc_id": "location_alchemy_lab",
+   "title": "The Alchemy Laboratory",
+   "sha256": "238b3cb1756597aa05e63f6baf90415c1c9fd1f484485a2db5889eb7a745657b"
+  },
+  {
+   "position": 60,
+   "id": "location_alchemy_lab#1",
+   "doc_id": "location_alchemy_lab",
+   "title": "The Alchemy Laboratory",
+   "sha256": "cfe4322b7e93442ee892c18d1af42b461d07680cf72ee5a635163153475c74e4"
+  },
+  {
+   "position": 61,
+   "id": "location_barracks#0",
+   "doc_id": "location_barracks",
+   "title": "The Guard Barracks",
+   "sha256": "8db5d3421a99e3fb84b2c2c774bcd70d359c0f582492a34f5d82d31abfe83eaa"
+  },
+  {
+   "position": 62,
+   "id": "location_barracks#1",
+   "doc_id": "location_barracks",
+   "title": "The Guard Barracks",
+   "sha256": "af7db29efdb8bbe1e5416bbb000f97e94d66919d8bc1ae849d0e9afe796e03b4"
+  },
+  {
+   "position": 63,
+   "id": "location_bedchamber#0",
+   "doc_id": "location_bedchamber",
+   "title": "The Royal Bedchamber",
+   "sha256": "bb1377828c80e9bc79dc8085b0cc0507dbebeca5a599c36e1a246110897e26d8"
+  },
+  {
+   "position": 64,
+   "id": "location_bedchamber#1",
+   "doc_id": "location_bedchamber",
+   "title": "The Royal Bedchamber",
+   "sha256": "de3610a854f5c37505d389f1b0fbc2234efd4d2b37baa5b2b77856efcb8aefa3"
+  },
+  {
+   "position": 65,
+   "id": "location_castle_gate#0",
+   "doc_id": "location_castle_gate",
+   "title": "The Castle Entrance",
+   "sha256": "456d1ead71a49f299a7eb4da593fd5bd243f1098a363711cc13ce0166bca83a7"
+  },
+  {
+   "position": 66,
+   "id": "location_castle_gate#1",
+   "doc_id": "location_castle_gate",
+   "title": "The Castle Entrance",
+   "sha256": "ac1137c0dcff383d1f14322d4e3846a5ec243bfb58087b85f6f2d88cb3200ccf"
+  },
+  {
+   "position": 67,
+   "id": "location_catacombs#0",
+   "doc_id": "location_catacombs",
+   "title": "The Ancient Catacombs",
+   "sha256": "02b347846b3d56745a713671baceac3077139a34ed22771758d0dc132ed79d28"
+  },
+  {
+   "position": 68,
+   "id": "location_catacombs#1",
+   "doc_id": "location_catacombs",
+   "title": "The Ancient Catacombs",
+   "sha256": "b450e2bfb171cb55a96d0dcd62eeedcb50ae0fe2d921f1446cb3abaa6734b46f"
+  },
+  {
+   "position": 69,
+   "id": "location_chapel#0",
+   "doc_id": "location_chapel",
+   "title": "The Abandoned Chapel",
+   "sha256": "daab30a296a5905041c5844eafe67042baae28bb3b5b2a30ebb253657249eadf"
+  },
+  {
+   "position": 70,
+   "id": "location_chapel#1",
+   "doc_id": "location_chapel",
+   "title": "The Abandoned Chapel",
+   "sha256": "bfc5347a6c93ae451cae92f7682ab27d8ff3301d7d6771926fa6d04a9c23ab44"
+  },
+  {
+   "position": 71,
+   "id": "location_courtyard#0",
+   "doc_id": "location_courtyard",
+   "title": "The Central Courtyard",
+   "sha256": "0fc581d60fa4a4c091a8cbbe3520759fba439ed8d7e630525eb51f2d3fb1ed0d"
+  },
+  {
+   "position": 72,
+   "id": "location_courtyard#1",
+   "doc_id": "location_courtyard",
+   "title": "The Central Courtyard",
+   "sha256": "5d7ba6b1307d1767e4b5e112f486a570cc133c8689ebdaef6f84ac36e75351a1"
+  },
+  {
+   "position": 73,
+   "id": "location_crypt#0",
+   "doc_id": "location_crypt",
+   "title": "Corvin's Prison",
+   "sha256": "6a1c6d6ba7462454292ca3babbf55e7f91bbd74acd514c31a9e86d54391f4771"
+  },
+  {
+   "position": 74,
+   "id": "location_crypt#1",
+   "doc_id": "location_crypt",
+   "title": "Corvin's Prison",
+   "sha256": "7e11c1597154e42d687fdc6cd1351b9233d9a93a8938359090ba348514304cc2"
+  },
+  {
+   "position": 75,
+   "id": "location_east_stair#0",
+   "doc_id": "location_east_stair",
+   "title": "The Eastern Staircase",
+   "sha256": "879845d23b74374e06eed3b06c512b35e442fcf881da9423856c94987d39d95e"
+  },
+  {
+   "position": 76,
+   "id": "location_east_stair#1",
+   "doc_id": "location_east_stair",
+   "title": "The Eastern Staircase",
+   "sha256": "d67ba2afce960b2f6a60eb6b7afced451a40160b7a102dceba4231207e901f4a"
+  },
+  {
+   "position": 77,
+   "id": "location_guardians_hall#0",
+   "doc_id": "location_guardians_hall",
+   "title": "The Hall of Guardians",
+   "sha256": "20ef855af46ac343222ac8b5e7b8dd1f1b082d0cde427a4d8bb4ca3a1e700679"
+  },
+  {
+   "position": 78,
+   "id": "location_guardians_hall#1",
+   "doc_id": "location_guardians_hall",
+   "title": "The Hall of Guardians",
+   "sha256": "fe681aba8793cbcf66a7a8ffc44932221e056c9f3e985a33e31830a619b04bdc"
+  },
+  {
+   "position": 79,
+   "id": "location_hall_of_memories#0",
+   "doc_id": "location_hall_of_memories",
+   "title": "The Hall of Memories",
+   "sha256": "ca72ad1b34a21a2f46c06f0b15fa59a801ae9aa3c9e3dc66390aaf3d09119cc0"
+  },
+  {
+   "position": 80,
+   "id": "location_hall_of_memories#1",
+   "doc_id": "location_hall_of_memories",
+   "title": "The Hall of Memories",
+   "sha256": "32fd4b54e86e50994be6cc46a6924b18c26258794eed87a964d11533f9fc351d"
+  },
+  {
+   "position": 81,
+   "id": "location_heart_chamber#0",
+   "doc_id": "location_heart_chamber",
+   "title": "The Heart of Dawn Chamber",
+   "sha256": "1cca77b4093295139c675c8b056893126f5ff3cea8858f10155fb86ea372ee75"
+  },
+  {
+   "position": 82,
+   "id": "location_hidden_stair#0",
+   "doc_id": "location_hidden_stair",
+   "title": "The Hidden Staircase",
+   "sha256": "98bf7d4c33738b4f0614291179007e495531654a36ce1e4b1de1dc9cc7233918"
+  },
+  {
+   "position": 83,
+   "id": "location_hidden_stair#1",
+   "doc_id": "location_hidden_stair",
+   "title": "The Hidden Staircase",
+   "sha256": "bf5cecfc5ba04ae669c8df2aa31c4e69dff3bf176c949e3dc5e7c4563dad5de1"
+  },
+  {
+   "position": 84,
+   "id": "location_library#0",
+   "doc_id": "location_library",
+   "title": "The Great Library",
+   "sha256": "5dd80f605c5aea0417ec3a5cdd6878f244a0dbf976dd1459fe8390d81cb5c1db"
+  },
+  {
+   "position": 85,
+   "id": "location_library#1",
+   "doc_id": "location_library",
+   "title": "The Great Library",
+   "sha256": "6ab1504eb6acfbbf37d5f7aa9ab23a975dd19cf22fcb701bbde41f8fd993c5fc"
+  },
+  {
+   "position": 86,
+   "id": "location_lost_souls#0",
+   "doc_id": "location_lost_souls",
+   "title": "The Chamber of Lost Souls",
+   "sha256": "a2028f1f25c050f71e9ddd25e9a95776dc162ef1d379e69f05f3635c2c079789"
+  },
+  {
+   "position": 87,
+   "id": "location_lost_souls#1",
+   "doc_id": "location_lost_souls",
+   "title": "The Chamber of Lost Souls",
+   "sha256": "cc2cec2a54ec59bb76da327b74a7ec23ab8728edc804c9e87845a244bfe91b02"
+  },
+  {
+   "position": 88,
+   "id": "location_royal_gallery#0",
+   "doc_id": "location_royal_gallery",
+   "title": "The Royal Galleries",
+   "sha256": "3a5f966a8d8db5e4797e9d116fdfa404a4caa285d2592ada415d8d0babe2bce7"
+  },
+  {
+   "position": 89,
+   "id": "location_royal_gallery#1",
+   "doc_id": "location_royal_gallery",
+   "title": "The Royal Galleries",
+   "sha256": "5f210ed261156131f39f190a77649564f263d79a9093b00acd35ee5267af8204"
+  },
+  {
+   "position": 90,
+   "id": "location_royal_hall#0",
+   "doc_id": "location_royal_hall",
+   "title": "The Royal Hall",
+   "sha256": "f8b22930878e750bb66c0b061fa7d55c4c137d81bb1ca03e471724a86b340325"
+  },
+  {
+   "position": 91,
+   "id": "location_royal_hall#1",
+   "doc_id": "location_royal_hall",
+   "title": "The Royal Hall",
+   "sha256": "d008f89881f19c6e3eec7b6a3095e630b00354fa2f33929f1b948e7030c3ab22"
+  },
+  {
+   "position": 92,
+   "id": "location_throne_room#0",
+   "doc_id": "location_throne_room",
+   "title": "The Throne Room",
+   "sha256": "0f9e750bd1f1649333ca92d51a87b1eb0c940bf2953c8cada48510848f06dfb3"
+  },
+  {
+   "position": 93,
+   "id": "location_throne_room#1",
+   "doc_id": "location_throne_room",
+   "title": "The Throne Room",
+   "sha256": "711fabd3058836f57511fe69c1599270377616815ecd8e86fcd7f55c42ee0c44"
+  },
+  {
+   "position": 94,
+   "id": "lost_souls#0",
+   "doc_id": "lost_souls",
+   "title": "The lost souls",
+   "sha256": "4079a75d94b549fade042ba6603094402fc52e8077b27c6ae2c4a17556eaa530"
+  },
+  {
+   "position": 95,
+   "id": "lost_souls#1",
+   "doc_id": "lost_souls",
+   "title": "The lost souls",
+   "sha256": "044bfc96c0948be9c0a9ce306f04468a097406228712b4fd20bcdb3b1d80474f"
+  },
+  {
+   "position": 96,
+   "id": "memory_crystal#0",
+   "doc_id": "memory_crystal",
+   "title": "The Memory Crystal",
+   "sha256": "0c9e82076c33b5df73ede605a01e24f48e43e4f8674c592782ad8fe4ba59297e"
+  },
+  {
+   "position": 97,
+   "id": "memory_crystal#1",
+   "doc_id": "memory_crystal",
+   "title": "The Memory Crystal",
+   "sha256": "28e142b09766692708d5d2dc780eb0b53137679b45a25355502eb5d21699001c"
+  },
+  {
+   "position": 98,
+   "id": "memory_hollow_night#0",
+   "doc_id": "memory_hollow_night",
+   "title": "The memory of the Hollow Night",
+   "sha256": "0055af32f67eceda87a50fdc3178e7c86ae051d8675c1973107f4941edfeb305"
+  },
+  {
+   "position": 99,
+   "id": "memory_hollow_night#1",
+   "doc_id": "memory_hollow_night",
+   "title": "The memory of the Hollow Night",
+   "sha256": "87a80be31be37563fde04c9177392cb1a7af03325618810e9341d65a79c6909c"
+  },
+  {
+   "position": 100,
+   "id": "npc_aldric#0",
+   "doc_id": "npc_aldric",
+   "title": "Sir Aldric",
+   "sha256": "7232546f673332044eb4d0fd10b6463f3bbd95423317af386711921ee56ec818"
+  },
+  {
+   "position": 101,
+   "id": "npc_aldric#1",
+   "doc_id": "npc_aldric",
+   "title": "Sir Aldric",
+   "sha256": "93235fdeb4c4fddcb462c000825d099cd19e00cacd35c48cf557edb58dccd284"
+  },
+  {
+   "position": 102,
+   "id": "npc_elowen#0",
+   "doc_id": "npc_elowen",
+   "title": "Archivist Elowen",
+   "sha256": "30367170e973c2d554c41a738b94fedb69dd0af389b2ed88b881253caa83dcc2"
+  },
+  {
+   "position": 103,
+   "id": "npc_elowen#1",
+   "doc_id": "npc_elowen",
+   "title": "Archivist Elowen",
+   "sha256": "954804e59476d789817639044a2a0222cf328fd40448ce4a529425e57bf13163"
+  },
+  {
+   "position": 104,
+   "id": "npc_hollow_knight#0",
+   "doc_id": "npc_hollow_knight",
+   "title": "The Hollow Knight",
+   "sha256": "df33cc73b7890ad683ac07c1784f2d641643cb21a2197e45436e5802344311f6"
+  },
+  {
+   "position": 105,
+   "id": "npc_hollow_knight#1",
+   "doc_id": "npc_hollow_knight",
+   "title": "The Hollow Knight",
+   "sha256": "09f6902afe7b25b9b7859911fac751027f0a8fb4544c45c77cffaf5b061d9cc1"
+  },
+  {
+   "position": 106,
+   "id": "npc_shadow#0",
+   "doc_id": "npc_shadow",
+   "title": "The Shadow beneath the castle",
+   "sha256": "c3c2028c433d263bc6851dd0c9ca6a8c6c921e069c0791eb6ee6ee17802a2f97"
+  },
+  {
+   "position": 107,
+   "id": "npc_shadow#1",
+   "doc_id": "npc_shadow",
+   "title": "The Shadow beneath the castle",
+   "sha256": "593aeb3532b2a840f91e6d154510b63975e726463af32962ec48d09e53223728"
+  },
+  {
+   "position": 108,
+   "id": "npc_tomas#0",
+   "doc_id": "npc_tomas",
+   "title": "Old Tomas",
+   "sha256": "b5a01c06e94d57847a1a596896cca6e649c237f533cfd5864fff39dcc18e8c1d"
+  },
+  {
+   "position": 109,
+   "id": "npc_tomas#1",
+   "doc_id": "npc_tomas",
+   "title": "Old Tomas",
+   "sha256": "1abea22bd9d08951ddc4cc26d85099787519c3ad1d1e40cf5493ae79c8689d52"
+  },
+  {
+   "position": 110,
+   "id": "npc_tomas#2",
+   "doc_id": "npc_tomas",
+   "title": "Old Tomas",
+   "sha256": "9ef9a00feeabd1bc24a94b5bdc35d4cf1974dabbbf605a9ca1a15ac3f0ff4d81"
+  },
+  {
+   "position": 111,
+   "id": "peace_condition#0",
+   "doc_id": "peace_condition",
+   "title": "The condition for peace",
+   "sha256": "7ad1d40eb2bc905f5e6ce78b8796fbf01ed85c4af3f3c085bdad36c57cb8007e"
+  },
+  {
+   "position": 112,
+   "id": "peace_condition#1",
+   "doc_id": "peace_condition",
+   "title": "The condition for peace",
+   "sha256": "c8e3c2c3428519dd103e7447e92eb9f058cfdd3845e878a3706e7e521b982268"
+  },
+  {
+   "position": 113,
+   "id": "peace_condition#2",
+   "doc_id": "peace_condition",
+   "title": "The condition for peace",
+   "sha256": "55888310573d2307ab87f996252b3aba62f038d4f526c5cb15c81c64057572ff"
+  },
+  {
+   "position": 114,
+   "id": "quest_main#0",
+   "doc_id": "quest_main",
+   "title": "The Curse of Morvane (main quest)",
+   "sha256": "e64815359dc17c09fea2c77a4db509455c1cebaf27e5a62f01b41fcb92dc73f3"
+  },
+  {
+   "position": 115,
+   "id": "quest_main#1",
+   "doc_id": "quest_main",
+   "title": "The Curse of Morvane (main quest)",
+   "sha256": "c14c7d821e58ffb4ec83a3fb0199286546f90e33b6340e3f3fefb7fee0d0a49b"
+  },
+  {
+   "position": 116,
+   "id": "quest_main#2",
+   "doc_id": "quest_main",
+   "title": "The Curse of Morvane (main quest)",
+   "sha256": "f318736947c932b08a5a461e6d70f3a40800800c83e6794557596bee9c85d14b"
+  },
+  {
+   "position": 117,
+   "id": "royal_decree#0",
+   "doc_id": "royal_decree",
+   "title": "The Royal Decree",
+   "sha256": "33bffacb930da9fe75904166646584bc416d514100dbd7719c78b05a63f62820"
+  },
+  {
+   "position": 118,
+   "id": "royal_decree#1",
+   "doc_id": "royal_decree",
+   "title": "The Royal Decree",
+   "sha256": "2896c71ecbbd3c3a5e92e568cd1814ab422c20b1083fbaa5f7a0654ea48cd865"
+  },
+  {
+   "position": 119,
+   "id": "rune_of_dawn#0",
+   "doc_id": "rune_of_dawn",
+   "title": "The Rune of Dawn",
+   "sha256": "538a6c90a9ee9d46de2b5b5651f19420bd31942dff33394b5390669b833577d1"
+  },
+  {
+   "position": 120,
+   "id": "rune_of_dawn#1",
+   "doc_id": "rune_of_dawn",
+   "title": "The Rune of Dawn",
+   "sha256": "36cb45dabd2d16742768197133446afd9bc830ad00cc842fbf62253b25850eca"
+  },
+  {
+   "position": 121,
+   "id": "rune_of_dawn#2",
+   "doc_id": "rune_of_dawn",
+   "title": "The Rune of Dawn",
+   "sha256": "fd213c40ccaa0509a1ee681d768c750b66ea7ce16cdca64634feda066a597bc9"
+  },
+  {
+   "position": 122,
+   "id": "rune_rumor#0",
+   "doc_id": "rune_rumor",
+   "title": "Lady Isolde's last work (rumour)",
+   "sha256": "d65d78ca2af7aad1f58a1738bb6a17d0904de5bd308c02724ebbc3ecec2a54bc"
+  },
+  {
+   "position": 123,
+   "id": "rune_rumor#1",
+   "doc_id": "rune_rumor",
+   "title": "Lady Isolde's last work (rumour)",
+   "sha256": "800011dd80f230110501591843fca6f3ee21210888e503dedd9542abf99a4ffe"
+  },
+  {
+   "position": 124,
+   "id": "seal_mercy#0",
+   "doc_id": "seal_mercy",
+   "title": "The Seal of Mercy",
+   "sha256": "312ba06f668c43b0ec0c33ec08ed9e4597ef9f56017065f140017564bff290e6"
+  },
+  {
+   "position": 125,
+   "id": "seal_mercy#1",
+   "doc_id": "seal_mercy",
+   "title": "The Seal of Mercy",
+   "sha256": "52f26274ebd7173911141fe69af59e72659baf62af08eb5f6fc6176f0907924c"
+  },
+  {
+   "position": 126,
+   "id": "seal_truth#0",
+   "doc_id": "seal_truth",
+   "title": "The Seal of Truth",
+   "sha256": "d5f87b27c02fa751737bc568c4a952f50afedbca201ab58df11ee0e6f802c4b3"
+  },
+  {
+   "position": 127,
+   "id": "seal_truth#1",
+   "doc_id": "seal_truth",
+   "title": "The Seal of Truth",
+   "sha256": "d1df3bcd1f6d4ed1b24af7eef90a3e7cefd29cf45fdcfa819184dcf2652ee1f8"
+  },
+  {
+   "position": 128,
+   "id": "shadow_council#0",
+   "doc_id": "shadow_council",
+   "title": "What I told the council",
+   "sha256": "1aa0cb27750298368666d61ef7dfc8049730de044da2e1fd4040ea9ff2a451a4"
+  },
+  {
+   "position": 129,
+   "id": "shadow_memories#0",
+   "doc_id": "shadow_memories",
+   "title": "The Shadow's memories",
+   "sha256": "b9a41e22294bb831fd1c3d7ced8a6f81e57df86aa0d37db282a8394c0714cf08"
+  },
+  {
+   "position": 130,
+   "id": "shadow_memories#1",
+   "doc_id": "shadow_memories",
+   "title": "The Shadow's memories",
+   "sha256": "053329ac55816698d307038aab376e0837057adc95355272aa98822662728802"
+  },
+  {
+   "position": 131,
+   "id": "shadow_peace#0",
+   "doc_id": "shadow_peace",
+   "title": "The dawn I was promised",
+   "sha256": "cea6f559c0703cb7ad94e30599359a8bc285d5c09d55a1fdc85d3afb138a6d8d"
+  },
+  {
+   "position": 132,
+   "id": "shadow_peace#1",
+   "doc_id": "shadow_peace",
+   "title": "The dawn I was promised",
+   "sha256": "d83fb313a3009916458b897ac1c8807d7b1cd05bb8316fa032e705ca51a9a493"
+  },
+  {
+   "position": 133,
+   "id": "stone_guardians#0",
+   "doc_id": "stone_guardians",
+   "title": "The stone guardians",
+   "sha256": "22150c0e029e89135de308cbc056bea0f01074bcd6c4a00e380530e3d0baf7d2"
+  },
+  {
+   "position": 134,
+   "id": "stone_guardians#1",
+   "doc_id": "stone_guardians",
+   "title": "The stone guardians",
+   "sha256": "dc5cd8d3cda696f34ff5ef2a0fdfc9b9b685ff7598714e21d68e2337faabf3de"
+  },
+  {
+   "position": 135,
+   "id": "tomas_passage#0",
+   "doc_id": "tomas_passage",
+   "title": "My father's stair",
+   "sha256": "b8b695e1e3d4887e5861ad1ece69d8a9671c13d19ab00354ef7859e1fb4e1e35"
+  },
+  {
+   "position": 136,
+   "id": "tomas_passage#1",
+   "doc_id": "tomas_passage",
+   "title": "My father's stair",
+   "sha256": "7fa052627a8e5390426bd9bb64dd7cc5bf7b80d8c4e7495f3d36f3a4f157fd0a"
+  },
+  {
+   "position": 137,
+   "id": "truth_answer#0",
+   "doc_id": "truth_answer",
+   "title": "Who brought the night",
+   "sha256": "46ab0429a816efc54510f613f9f2820b8daa5e851a55709308009552988285c7"
+  },
+  {
+   "position": 138,
+   "id": "warden_corvin_public#0",
+   "doc_id": "warden_corvin_public",
+   "title": "Warden Corvin",
+   "sha256": "d72e99eb5d196ec22c2729a9d09d0b5ff7238baf3f52f2e2f39b7d9938c0920d"
+  },
+  {
+   "position": 139,
+   "id": "warden_corvin_public#1",
+   "doc_id": "warden_corvin_public",
+   "title": "Warden Corvin",
+   "sha256": "cd6ab87fb58c7a0e3058441c19346939914ea38315d38dbccebb782d83491f4f"
+  }
+ ]
+}

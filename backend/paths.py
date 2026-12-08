@@ -41,6 +41,47 @@ def model_search_paths(explicit: str | None = None) -> list[Path]:
     return candidates
 
 
+EMBEDDING_MODEL_NAME = "bge-small-en-v1.5-q8_0.gguf"
+
+
+def index_dir() -> Path:
+    """The precomputed FAISS index of the knowledge base (tools/build_index.py); bundled with the content."""
+    return content_dir() / "index"
+
+
+def embedding_model_search_paths(explicit: str | None = None) -> list[Path]:
+    """Ordered candidate locations of the embedding GGUF (semantic retrieval; ARCHITECTURE.md §16).
+
+    It lives in a `models/embeddings/` subfolder so that `find_model`, which takes the first `*.gguf` of a models
+    folder, can never pick it as the dialogue model."""
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    env = os.environ.get("MC_EMBED_MODEL_PATH")
+    if env:
+        candidates.append(Path(env).expanduser())
+    if getattr(sys, "frozen", False):
+        exe = Path(sys.executable).resolve()
+        candidates.append(exe.parent.parent / "models" / "embeddings")
+    candidates.append(default_data_dir() / "models" / "embeddings")
+    candidates.append(resource_root() / "models" / "embeddings")
+    return candidates
+
+
+def find_embedding_model(explicit: str | None = None) -> Path | None:
+    for candidate in embedding_model_search_paths(explicit):
+        if candidate.is_file() and candidate.suffix == ".gguf":
+            return candidate
+        if candidate.is_dir():
+            preferred = candidate / EMBEDDING_MODEL_NAME
+            if preferred.is_file():
+                return preferred
+            files = sorted(candidate.glob("*.gguf"))
+            if files:
+                return files[0]
+    return None
+
+
 def find_model(explicit: str | None = None, preferred_name: str | None = None) -> Path | None:
     for candidate in model_search_paths(explicit):
         if candidate.is_file() and candidate.suffix == ".gguf":

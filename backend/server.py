@@ -26,7 +26,7 @@ if __package__ in (None, ""):
 from backend.ai import narrator  # noqa: E402
 from backend.ai.llm import LocalLLM  # noqa: E402
 from backend.ai.policy import phase_of  # noqa: E402
-from backend.ai.retrieval import get_retriever  # noqa: E402
+from backend.ai.retrieval import RETRIEVAL_MODES, get_retriever  # noqa: E402
 from backend.ai.validation import guard_input  # noqa: E402
 from backend.ai.workflow import (DEFAULT_CONFIG, Services, build_dialogue_graph, build_turn_graph,  # noqa: E402
                                  greeting_line, load_fallback_lines, player_name_of, resolve_confirmation, run_dialogue)
@@ -136,6 +136,10 @@ class Backend:
 
     def start(self) -> None:
         self.llm.start_loading()
+        if self.svc.cfg("retrieval", "bm25") != "bm25":
+            # Load the embedding model and the FAISS index before the first question (about 0.2 s); a failure only
+            # makes retrieval fall back to BM25 (Retriever.ensure_semantic).
+            threading.Thread(target=self.svc.retriever.ensure_semantic, name="semantic-index", daemon=True).start()
 
     # ------------------------------------------------------------- handlers
     def health(self, _body) -> dict:
@@ -302,7 +306,8 @@ class Backend:
         return {"ok": True, "use_llm": self.svc.cfg("use_llm")}
 
     def diagnostics(self, _body) -> dict:
-        return {"ok": True, "model": self.llm.info(), "config": self.svc.config, "recent": self.traces[-10:]}
+        return {"ok": True, "model": self.llm.info(), "config": self.svc.config, "recent": self.traces[-10:],
+                "retrieval": {"mode": self.svc.cfg("retrieval", "bm25"), **self.svc.retriever.semantic_status()}}
 
     def _record(self, result: dict) -> None:
         entry = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "npc": result["npc"], "line": result["line"],
@@ -417,6 +422,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-model", action="store_true", help="run with deterministic fallback dialogue only")
     parser.add_argument("--parent-pid", type=int, default=0)
     parser.add_argument("--log-level", default="INFO")
+    parser.add_argument("--retrieval", choices=RETRIEVAL_MODES, default=None,
+                        help=f"knowledge retrieval: bm25, semantic or hybrid (default {DEFAULT_CONFIG['retrieval']})")
     args = parser.parse_args(argv)
 
     data_dir = Path(args.data_dir).expanduser() if args.data_dir else default_data_dir()
@@ -427,7 +434,8 @@ def main(argv: list[str] | None = None) -> int:
 
     token = args.token or secrets.token_hex(16)
     model_path = None if args.no_model else find_model(args.model, preferred_name="Qwen_Qwen3.5-4B-Q4_K_M.gguf")
-    backend = Backend(data_dir, model_path, use_model=not args.no_model and model_path is not None)
+    backend = Backend(data_dir, model_path, use_model=not args.no_model and model_path is not None,
+                      config={"retrieval": args.retrieval} if args.retrieval else None)
     if not args.no_model and model_path is None:
         backend.llm.status = "missing"
         log.warning("no GGUF model found; dialogue will use deterministic fallback")

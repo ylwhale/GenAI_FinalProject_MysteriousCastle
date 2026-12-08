@@ -10,11 +10,22 @@ The leak validator uses the inverse set (documents NOT visible) to detect
 secrets in generated text; a pattern shared with a visible document is a secret
 the NPC already knows, so it is not hidden (the same fact may be gated
 differently for different characters).
+
+v4 ("additional GenAI techniques") adds two more ranking modes over the same chunks and the same gate (`mode`):
+  bm25      the keyword ranking above (the game's default; E2, E10)
+  semantic  cosine similarity of bge-small-en-v1.5 embeddings, searched in a FAISS index (embeddings.py, vector_index.py)
+  hybrid    reciprocal rank fusion (RRF, k = 60) of the BM25 and the semantic rankings
+The gate is applied first in every mode: only the visible chunks are ranked, and FAISS is asked to score only their
+positions. When the embedding model, FAISS or the index is unavailable, a semantic or hybrid request is answered by BM25
+and the result says so (`mode_used`, `fallback`); nothing raises.
 """
 from __future__ import annotations
 
+import logging
 import math
 import re
+import threading
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -22,7 +33,15 @@ from pathlib import Path
 
 import yaml
 
-from backend.paths import content_dir
+from backend.paths import content_dir, find_embedding_model, index_dir
+
+log = logging.getLogger("castle.retrieval")
+
+RETRIEVAL_MODES = ("bm25", "semantic", "hybrid")
+RRF_K = 60  # the constant of Cormack, Clarke and Buettcher (2009); not tuned
+# A semantic hit needs at least this cosine similarity, so that small talk ("How are you?") retrieves nothing, as it does
+# with BM25. Chosen on the E12 development split only (EVALUATION.md §6.13).
+MIN_SIMILARITY = 0.0
 
 STOPWORDS = set("""a an the and or but if of to in on at by for with from into over under about as is are was were be been
 being do does did have has had i you he she it we they me him her them my your his its our their this that these those what
@@ -91,9 +110,29 @@ def is_visible(doc: Doc, npc: str, state) -> bool:
             and not any(state.flag(f) for f in doc.forbids))
 
 
+@dataclass
+class RetrievalResult:
+    hits: list[dict]
+    mode: str            # what was asked for
+    mode_used: str       # what ranked the hits ("bm25" when a semantic request fell back)
+    fallback: str | None  # why the request fell back, else None
+    ms: float
+    candidates: int      # visible chunks (the only ones that were ranked)
+
+
 class Retriever:
-    def __init__(self, directory: Path | None = None, k1: float = 1.4, b: float = 0.75):
+    def __init__(self, directory: Path | None = None, k1: float = 1.4, b: float = 0.75, embedder=None,
+                 index_directory: Path | None = None, min_similarity: float | None = None):
+        shipped = directory is None
         directory = directory or content_dir() / "knowledge"
+        # The precomputed index belongs to the shipped knowledge base; another directory is embedded in memory.
+        self.index_directory = Path(index_directory) if index_directory else (index_dir() if shipped else None)
+        self._embedder = embedder          # injected (tests) or loaded on the first semantic request
+        self._vectors = None               # VectorIndex once ready
+        self._semantic_error: str | None = None
+        self._semantic_source = ""         # "loaded" (content/index) or "built in memory"
+        self._semantic_lock = threading.Lock()
+        self.min_similarity = MIN_SIMILARITY if min_similarity is None else min_similarity
         self.docs = [parse_doc(p) for p in sorted(Path(directory).glob("*.md"))]
         self.chunks: list[Chunk] = []
         for doc in self.docs:
@@ -123,20 +162,117 @@ class Retriever:
     def visible_docs(self, npc: str, state) -> list[Doc]:
         return [d for d in self.docs if is_visible(d, npc, state)]
 
-    def search(self, query: str, npc: str, state, k: int = 3, npc_name: str = "") -> list[dict]:
-        terms = tokenize(query)
+    def search(self, query: str, npc: str, state, k: int = 3, npc_name: str = "", mode: str = "bm25") -> list[dict]:
+        return self.retrieve(query, npc, state, k=k, npc_name=npc_name, mode=mode).hits
+
+    # ------------------------------------------------------------------ ranking
+    @staticmethod
+    def _self_reference(query: str, npc_name: str) -> bool:
         # Resolve self-reference ("who are you?") to the speaking NPC's own documents.
-        if npc_name and re.search(r"\b(you|your|yourself)\b", query.lower()):
+        return bool(npc_name and re.search(r"\b(you|your|yourself)\b", query.lower()))
+
+    def _bm25_ranking(self, query: str, positions: list[int], npc_name: str) -> list[tuple[float, int]]:
+        terms = tokenize(query)
+        if self._self_reference(query, npc_name):
             terms += tokenize(npc_name)
-        candidates = [c for c in self.chunks if is_visible(c.doc, npc, state)]
-        scored = sorted(((self._score(terms, c), c) for c in candidates), key=lambda x: (-x[0], x[1].id))
-        results = []
-        for score, chunk in scored[:k]:
-            if score <= 0:
-                break
-            results.append({"id": chunk.id, "doc_id": chunk.doc.id, "title": chunk.doc.title,
-                            "text": chunk.text, "score": round(score, 3), "summary": chunk.doc.summary})
-        return results
+        scored = sorted(((self._score(terms, self.chunks[p]), p) for p in positions),
+                        key=lambda x: (-x[0], self.chunks[x[1]].id))
+        return [(score, p) for score, p in scored if score > 0]
+
+    def _semantic_ranking(self, query: str, positions: list[int], npc_name: str) -> list[tuple[float, int]]:
+        text = f"{query} {npc_name}" if self._self_reference(query, npc_name) else query
+        found = self._vectors.search(self._embedder.embed_query(text), positions, len(positions))
+        ranked = sorted(((score, p) for p, score in found), key=lambda x: (-x[0], self.chunks[x[1]].id))
+        return [(score, p) for score, p in ranked if score >= self.min_similarity]
+
+    def _hit(self, p: int, score: float, **extra) -> dict:
+        chunk = self.chunks[p]
+        hit = {"id": chunk.id, "doc_id": chunk.doc.id, "title": chunk.doc.title,
+               "text": chunk.text, "score": round(score, 4 if extra else 3), "summary": chunk.doc.summary}
+        hit.update(extra)
+        return hit
+
+    def retrieve(self, query: str, npc: str, state, k: int = 3, npc_name: str = "", mode: str = "bm25") -> RetrievalResult:
+        """The top-k visible chunks for `query` ranked by `mode` (bm25 | semantic | hybrid); never raises for a
+        missing embedding model, FAISS or index (BM25 answers and `fallback` says why)."""
+        started = time.perf_counter()
+        if mode not in RETRIEVAL_MODES:
+            raise ValueError(f"unknown retrieval mode {mode!r}")
+        # The gate comes first in every mode: only these chunks are ranked.
+        positions = [i for i, c in enumerate(self.chunks) if is_visible(c.doc, npc, state)]
+        used, fallback = mode, None
+        if mode != "bm25" and not self.ensure_semantic():
+            used, fallback = "bm25", self._semantic_error
+        bm25 = self._bm25_ranking(query, positions, npc_name) if used in ("bm25", "hybrid") else []
+        try:
+            semantic = self._semantic_ranking(query, positions, npc_name) if used in ("semantic", "hybrid") else []
+        except Exception as exc:  # an embedding call that fails mid-game: answer with BM25 instead
+            log.warning("semantic retrieval failed, using BM25: %s", exc)
+            used, fallback = "bm25", f"embedding failed: {exc}"
+            bm25, semantic = self._bm25_ranking(query, positions, npc_name), []
+        if used == "bm25":
+            hits = [self._hit(p, score) for score, p in bm25[:k]]
+        elif used == "semantic":
+            hits = [self._hit(p, score, cosine=round(score, 4)) for score, p in semantic[:k]]
+        else:
+            rank_b = {p: r for r, (_, p) in enumerate(bm25, 1)}
+            rank_s = {p: r for r, (_, p) in enumerate(semantic, 1)}
+            cos = {p: score for score, p in semantic}
+            b_score = {p: score for score, p in bm25}
+            fused = {p: sum(1.0 / (RRF_K + ranks[p]) for ranks in (rank_b, rank_s) if p in ranks)
+                     for p in set(rank_b) | set(rank_s)}
+            order = sorted(fused, key=lambda p: (-fused[p], self.chunks[p].id))[:k]
+            hits = [self._hit(p, fused[p], bm25=round(b_score[p], 3) if p in b_score else None,
+                              cosine=round(cos[p], 4) if p in cos else None,
+                              rank_bm25=rank_b.get(p), rank_semantic=rank_s.get(p)) for p in order]
+        # Defence in depth: whatever ranked them, every hit must pass the gate (it always does; tested).
+        hits = [h for h in hits if is_visible(self.by_id[h["doc_id"]], npc, state)]
+        return RetrievalResult(hits, mode, used, fallback, round((time.perf_counter() - started) * 1000, 2), len(positions))
+
+    # ------------------------------------------------------------------ semantic backend
+    def ensure_semantic(self) -> bool:
+        """Load the embedding model and the FAISS index once; False (with `semantic_status()["error"]`) if unavailable."""
+        if self._vectors is not None:
+            return True
+        if self._semantic_error is not None:
+            return False  # do not retry a failed load on every turn
+        with self._semantic_lock:
+            if self._vectors is not None or self._semantic_error is not None:
+                return self._vectors is not None
+            try:
+                from .vector_index import IndexStale, VectorIndex
+                import faiss  # noqa: F401  (optional dependency: a clear reason when it is missing)
+            except ImportError as exc:
+                self._semantic_error = f"faiss is not installed ({exc})"
+                log.warning("semantic retrieval unavailable: %s", self._semantic_error)
+                return False
+            try:
+                if self._embedder is None:
+                    from .embeddings import Embedder
+                    path = find_embedding_model()
+                    if path is None:
+                        raise FileNotFoundError("no embedding model (models/embeddings/*.gguf); see models/README.md")
+                    self._embedder = Embedder(path)
+                try:
+                    if self.index_directory is None:
+                        raise IndexStale("no precomputed index for this knowledge directory")
+                    self._vectors = VectorIndex.load(self.index_directory, self.chunks, self._embedder)
+                    self._semantic_source = "loaded"
+                except IndexStale as exc:
+                    log.info("embedding the knowledge base in memory (%s)", exc)
+                    self._vectors = VectorIndex.build(self.chunks, self._embedder)
+                    self._semantic_source = f"built in memory ({exc})"
+            except Exception as exc:
+                self._semantic_error = str(exc) or type(exc).__name__
+                log.warning("semantic retrieval unavailable: %s", self._semantic_error)
+                return False
+            return True
+
+    def semantic_status(self) -> dict:
+        info = {"ready": self._vectors is not None, "error": self._semantic_error, "index": self._semantic_source}
+        if self._vectors is not None and hasattr(self._embedder, "info"):
+            info["embedder"] = self._embedder.info()
+        return info
 
     def hidden_secret_patterns(self, npc: str, state) -> list[tuple[str, str]]:
         """(doc_id, regex) for secrets the NPC must not reveal right now."""

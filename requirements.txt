@@ -8,3 +8,6 @@ langchain-core==1.9.1
 pydantic==2.14.4
 PyYAML==6.0.4
 numpy==2.5.5
+# v4: semantic retrieval (FAISS vector index). Optional at run time: without it a semantic or hybrid
+# request falls back to BM25 (backend/ai/retrieval.py).
+faiss-cpu==1.16.1
