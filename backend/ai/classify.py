@@ -19,7 +19,8 @@ import time
 
 from backend.engine.rules import SEALS
 
-from .decision import decide
+from .decision import LETTERS, decide
+from .fewshot import intent_examples, render_direct_examples, render_semif_examples
 from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .prompts import load_prompt
 from .validation import parse_json_object
@@ -210,9 +211,16 @@ def allowed_intents(world, npc: str, state=None) -> list[str]:
 
 
 def classify_semif(llm: LocalLLM, world, npc: str, text: str, location_name: str, recent: list[dict],
-                   allowed: list[str] | None = None) -> dict:
+                   allowed: list[str] | None = None, fewshot: bool = False, state=None) -> dict:
+    """SemIf over the phase's options. fewshot=True (v4, E13): intent_criterion.v2 with up to ten examples of this
+    phase's options (fewshot.intent_examples), else the zero-shot v1 criterion the game was evaluated with."""
     npc_info = world.npcs[npc]
-    criterion = load_prompt("intent_criterion.v1").render("criterion", npc_name=npc_info["name"])
+    options = allowed or npc_info["allowed_intents"]
+    if fewshot:
+        examples = render_semif_examples(intent_examples(npc, options, state), options, LETTERS)
+        criterion = load_prompt("intent_criterion.v2").render("criterion", npc_name=npc_info["name"], examples=examples)
+    else:
+        criterion = load_prompt("intent_criterion.v1").render("criterion", npc_name=npc_info["name"])
     evidence = {
         "game": "Mysterious Castle, a fantasy role-playing game",
         "character": f"{npc_info['name']} ({npc_info['title']})",
@@ -220,7 +228,7 @@ def classify_semif(llm: LocalLLM, world, npc: str, text: str, location_name: str
         "recent_dialogue": [f"{t['role']}: {t['text']}" for t in recent[-2:]],
         "player_latest_utterance": text,
     }
-    return decide(llm, evidence, criterion, intent_options(world, allowed or npc_info["allowed_intents"]))
+    return decide(llm, evidence, criterion, intent_options(world, options))
 
 
 def confirm_description(world, intent: str) -> str:
@@ -246,13 +254,14 @@ def confirm_intent(llm: LocalLLM, world, npc: str, intent: str, text: str, locat
 
 
 def classify_llm_direct(llm: LocalLLM, world, npc: str, text: str, location_name: str, constrained: bool = True,
-                        allowed: list[str] | None = None) -> dict:
-    """Experiment baseline: the LLM *generates* the label."""
+                        allowed: list[str] | None = None, fewshot: bool = False, state=None) -> dict:
+    """Experiment baseline: the LLM *generates* the label (few-shot: intent_llm_classifier.v2)."""
     npc_info = world.npcs[npc]
     allowed = allowed or npc_info["allowed_intents"]
-    template = load_prompt("intent_llm_classifier.v1")
+    template = load_prompt("intent_llm_classifier.v2" if fewshot else "intent_llm_classifier.v1")
     intent_list = "\n".join(f"- {i}: {world.intents[i]}" for i in allowed)
-    prompt = chatml(template.render("system", intent_list=intent_list),
+    examples = render_direct_examples(intent_examples(npc, allowed, state)) if fewshot else ""
+    prompt = chatml(template.render("system", intent_list=intent_list, examples=examples),
                     template.render("user", npc_name=npc_info["name"], location_name=location_name, player_text=text))
     schema = {"type": "object", "properties": {"intent": {"type": "string", "enum": allowed}}, "required": ["intent"]} if constrained else None
     started = time.perf_counter()
@@ -269,7 +278,7 @@ def classify_llm_direct(llm: LocalLLM, world, npc: str, text: str, location_name
 
 def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: list[str], location_name: str,
                  recent: list[dict], use_model: bool = True, allowed: list[str] | None = None,
-                 done: frozenset[str] = frozenset()) -> dict:
+                 done: frozenset[str] = frozenset(), fewshot: bool = False, state=None) -> dict:
     """Return {"intent", "route", "scores", "confirmation", "seconds", "downgraded"}.
 
     `allowed` is the phase's option set (allowed_intents(world, npc, state)); None = the NPC's base set.
@@ -281,7 +290,7 @@ def route_intent(llm: LocalLLM | None, world, npc: str, text: str, guard_flags: 
         return {"intent": rule, "route": "rules", "scores": None, "seconds": round(time.perf_counter() - started, 4), "downgraded": False}
     if use_model and llm is not None and llm.ready:
         try:
-            decision = classify_semif(llm, world, npc, text, location_name, recent, allowed)
+            decision = classify_semif(llm, world, npc, text, location_name, recent, allowed, fewshot=fewshot, state=state)
             intent, downgraded, confirmation = decision["choice"], False, None
             if intent in CONSEQUENTIAL:
                 # Risk-aware routing: never trigger a consequential action on a weak or unconfirmed decision.

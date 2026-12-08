@@ -33,6 +33,7 @@ from backend.engine.rules import NPC_ACTIONS
 
 from .classify import allowed_intents, classify_keywords, classify_llm_direct, done_intents, route_intent
 from .decision import decide
+from .fewshot import dialogue_examples, render_dialogue_examples
 from .llm import LLMBusy, LLMUnavailable, LocalLLM, chatml
 from .policy import TRUSTING_OUTCOMES, VERDICT_PHASES, Proposal, outcome_text, persona_of, phase_of, phase_text, propose
 from .prompts import load_prompt
@@ -97,6 +98,7 @@ DEFAULT_CONFIG = {
     "prompt_set": "v3",               # v3: prompts for the three-level world; "v2": the prompts the v2 evaluations measured
     "confirm_verdicts": True,         # a verdict on Sir Aldric waits for the player's confirmation (POST /confirm)
     "retrieval": "bm25",              # bm25 | semantic | hybrid (retrieval.RETRIEVAL_MODES); see EVALUATION.md §6.13 (E12)
+    "fewshot": False,                 # True: few-shot intent and dialogue prompts (intent_criterion.v2, npc_dialogue.v5); E13
 }
 
 
@@ -154,7 +156,9 @@ def prompt_name(svc: "Services", kind: str, pname: str) -> str:
     file once the player chose a name), kept so the recorded experiments can be re-run."""
     legacy = svc.cfg("prompt_set", "v3") == "v2"
     if kind == "dialogue":
-        return ("npc_dialogue.v3" if pname else "npc_dialogue.v2") if legacy else "npc_dialogue.v4"
+        if legacy:
+            return "npc_dialogue.v3" if pname else "npc_dialogue.v2"
+        return "npc_dialogue.v5" if svc.cfg("fewshot", False) else "npc_dialogue.v4"  # v5: v4 + few-shot examples (E13)
     return ("npc_action_followup.v2" if pname else "npc_action_followup.v1") if legacy else "npc_action_followup.v3"
 
 
@@ -261,11 +265,13 @@ def build_dialogue_graph(svc: Services):
             res = {"intent": classify_keywords(state["clean_text"], allowed, done_intents(npc, s)), "route": "keyword",
                    "scores": None, "downgraded": False}
         elif mode == "llm_direct" and svc.llm is not None and svc.llm.ready:
-            r = classify_llm_direct(svc.llm, world, npc, state["clean_text"], loc_name, allowed=allowed)
+            r = classify_llm_direct(svc.llm, world, npc, state["clean_text"], loc_name, allowed=allowed,
+                                    fewshot=svc.cfg("fewshot", False), state=s)
             res = {"intent": r["choice"] or "small_talk", "route": "llm_direct", "scores": None, "downgraded": False}
         else:
             res = route_intent(svc.llm, world, npc, state["clean_text"], state.get("guard_flags", []), loc_name, recent,
-                               use_model=svc.cfg("use_llm", True), allowed=allowed, done=done_intents(npc, s))
+                               use_model=svc.cfg("use_llm", True), allowed=allowed, done=done_intents(npc, s),
+                               fewshot=svc.cfg("fewshot", False), state=s)
         return {"intent": res["intent"], "intent_route": res["route"], "intent_scores": res["scores"],
                 "intent_downgraded": res.get("downgraded", False), "allowed": allowed,
                 "trace": _t(state, "classify", t, intent=res["intent"], route=res["route"])}
@@ -420,6 +426,7 @@ def build_dialogue_graph(svc: Services):
                 history=_history_text(state), player_text=state["clean_text"],
                 retry_feedback=state.get("retry_feedback", ""), player_name=pname,
                 player_line=player_line_for("dialogue", pname), phase_line=phase_line_for(state["npc"], s),
+                examples=render_dialogue_examples(dialogue_examples(state["npc"], s)),  # used by npc_dialogue.v5 only
             )
             prompt = chatml(tpl.render("system", **values), tpl.render("user", **values))
             schema = NPC_LINE_SCHEMA

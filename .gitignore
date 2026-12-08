@@ -4,6 +4,7 @@ godot/export_presets.cfg.bak
 *.import.tmp
 # Python
 .venv/
+.venv-ft/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -13,6 +14,8 @@ build/
 dist/
 models/*.gguf
 models/**/*.gguf
+# v4 fine-tuning experiment: downloaded base weights and trained checkpoints (tools/finetune/)
+models/finetune/
 *.dmg
 *.app/
 # Secrets / local
