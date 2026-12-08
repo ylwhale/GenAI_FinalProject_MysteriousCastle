@@ -39,9 +39,10 @@ log = logging.getLogger("castle.retrieval")
 
 RETRIEVAL_MODES = ("bm25", "semantic", "hybrid")
 RRF_K = 60  # the constant of Cormack, Clarke and Buettcher (2009); not tuned
-# A semantic hit needs at least this cosine similarity, so that small talk ("How are you?") retrieves nothing, as it does
-# with BM25. Chosen on the E12 development split only (EVALUATION.md §6.13).
-MIN_SIMILARITY = 0.0
+# A semantic hit needs at least this cosine similarity. Chosen once, on the E12 development split only, by the rule fixed
+# in eval/run_eval_v4.py before any data was run (the largest grid value within 0.02 of the semantic Hit@3 with no
+# threshold): dev semantic Hit@3 0.762 at 0.0, 0.5 and 0.55, 0.698 at 0.6 (eval/results/e12_dev.json; EVALUATION.md §6.13).
+MIN_SIMILARITY = 0.55
 
 STOPWORDS = set("""a an the and or but if of to in on at by for with from into over under about as is are was were be been
 being do does did have has had i you he she it we they me him her them my your his its our their this that these those what

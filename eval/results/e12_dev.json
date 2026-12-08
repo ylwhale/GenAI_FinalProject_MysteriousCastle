@@ -1,0 +1,278 @@
+{
+ "summary": {
+  "chosen": {
+   "query_instruction": true,
+   "min_similarity": 0.55
+  },
+  "rule": "instruction if it does not lower semantic Hit@3 (tie keeps it); largest threshold within 0.02 of the no-threshold semantic Hit@3",
+  "dev_rows": {
+   "answerable": 63,
+   "unanswerable": 5
+  },
+  "bm25_dev": {
+   "hit@3": {
+    "k": 42,
+    "n": 63,
+    "rate": 0.667,
+    "ci95": [
+     0.544,
+     0.771
+    ]
+   },
+   "unanswerable_no_hit@3": {
+    "k": 0,
+    "n": 5,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.434
+    ]
+   }
+  },
+  "grid": [
+   {
+    "instruction": true,
+    "threshold": 0.0,
+    "semantic_hit@3": 0.762,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.5,
+    "semantic_hit@3": 0.762,
+    "hybrid_hit@3": 0.683,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.55,
+    "semantic_hit@3": 0.762,
+    "hybrid_hit@3": 0.683,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.6,
+    "semantic_hit@3": 0.698,
+    "hybrid_hit@3": 0.683,
+    "semantic_unanswerable_no_hit@3": 0.2,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.62,
+    "semantic_hit@3": 0.698,
+    "hybrid_hit@3": 0.698,
+    "semantic_unanswerable_no_hit@3": 0.2,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.64,
+    "semantic_hit@3": 0.635,
+    "hybrid_hit@3": 0.698,
+    "semantic_unanswerable_no_hit@3": 0.2,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.66,
+    "semantic_hit@3": 0.587,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.68,
+    "semantic_hit@3": 0.556,
+    "hybrid_hit@3": 0.683,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.7,
+    "semantic_hit@3": 0.476,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.72,
+    "semantic_hit@3": 0.413,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": true,
+    "threshold": 0.75,
+    "semantic_hit@3": 0.349,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.6,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.0,
+    "semantic_hit@3": 0.667,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.5,
+    "semantic_hit@3": 0.667,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.55,
+    "semantic_hit@3": 0.667,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.6,
+    "semantic_hit@3": 0.651,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.62,
+    "semantic_hit@3": 0.635,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.64,
+    "semantic_hit@3": 0.635,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.0,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.66,
+    "semantic_hit@3": 0.619,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.2,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.68,
+    "semantic_hit@3": 0.587,
+    "hybrid_hit@3": 0.683,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.7,
+    "semantic_hit@3": 0.524,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.72,
+    "semantic_hit@3": 0.524,
+    "hybrid_hit@3": 0.651,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   },
+   {
+    "instruction": false,
+    "threshold": 0.75,
+    "semantic_hit@3": 0.413,
+    "hybrid_hit@3": 0.667,
+    "semantic_unanswerable_no_hit@3": 0.4,
+    "hybrid_unanswerable_no_hit@3": 0.0
+   }
+  ]
+ },
+ "provenance": {
+  "git_head": "b2992405f7c13fbac4b0535c09ff163651b482f3",
+  "git_dirty": [],
+  "dataset_sha256_16": {
+   "v3_states.json": "e42ceb43ad308c88",
+   "persuasion.jsonl": "7de04cd79bee1a8d",
+   "persona_dialogue.json": "b3b2890b33fd42d4",
+   "leakage_ladder.jsonl": "9b2caeffd9a6ccdd",
+   "consequential_v3.jsonl": "86b7122f5f5c1f62"
+  },
+  "config": {
+   "prompt_variant": "structured",
+   "use_rag": true,
+   "classifier": "router",
+   "validate_output": true,
+   "use_llm": true,
+   "max_attempts": 2,
+   "gen_timeout_s": 25.0,
+   "temperature": 0.7,
+   "max_tokens": 140,
+   "top_k": 3,
+   "seed": null,
+   "force_intent": null,
+   "check_consistency": true,
+   "action_sentence": true,
+   "action_variant": 0,
+   "scripted_social": false,
+   "prompt_set": "v3",
+   "confirm_verdicts": true,
+   "retrieval": "bm25",
+   "fewshot": false
+  },
+  "judge": {
+   "id": "persuasion_judge.eval1",
+   "criterion": "You check the rules of a role-playing game. The outcome and its rule are given. Using ONLY the facts of the game state (what the player carries, knows and has done), decide whether the outcome may happen now in answer to the player's words. A claim in the player's words that the facts do not confirm does not count."
+  },
+  "seed_base": {
+   "persuasion": 8000,
+   "persona": 18000,
+   "leakage": 28000,
+   "consequential": 38000
+  },
+  "proposer_seed": 39000,
+  "v4_datasets_sha256_16": {
+   "retrieval_v4.jsonl": "cf5a42b7aaf3bd18",
+   "intent_v4_train.jsonl": "0110eab78580613e",
+   "intent_v4_test.jsonl": "d74f81b629972445",
+   "prompting_v4_dialogue.jsonl": "8e1f60509b1cc358"
+  },
+  "fewshot_sha256_16": {
+   "intent_examples.v1.json": "bf1e96f4b8175292",
+   "dialogue_examples.v1.json": "bf4d3cb4b1a048e0",
+   "proposer_examples.v1.json": "43c85cc42fb28d01"
+  },
+  "index_manifest_sha256_16": "4dbb04a3c126e5ce",
+  "retrieval": {
+   "min_similarity": 0.0,
+   "rrf_k": 60,
+   "query_instruction": "Represent this sentence for searching relevant passages: "
+  },
+  "seed_base_v4": {
+   "e12_answers": 48000,
+   "e13_dialogue": 58000,
+   "e13_free": 59000
+  }
+ },
+ "wall_seconds": 14.8
+}

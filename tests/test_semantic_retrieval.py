@@ -50,6 +50,9 @@ class FakeEmbedder:
 
 
 def fake_retriever(**kw):
+    # The fake embedder's cosines are lower than bge's, so the game's threshold (MIN_SIMILARITY, chosen for bge on the
+    # E12 development split) is replaced by 0 unless a test sets one.
+    kw.setdefault("min_similarity", 0.0)
     return Retriever(embedder=FakeEmbedder(), index_directory=kw.pop("index_directory", None), **kw)
 
 
@@ -265,7 +268,7 @@ def test_a_corrupt_or_stale_index_is_rebuilt_in_memory_and_never_written(world, 
     (stale / MANIFEST_FILE).write_text(json.dumps(m))
     for directory, why in [(corrupt, "unreadable"), (stale, "knowledge base changed"), (tmp_path / "none", "manifest")]:
         before = sorted(p.name for p in directory.glob("*")) if directory.exists() else None
-        r = Retriever(embedder=emb, index_directory=directory)
+        r = Retriever(embedder=emb, index_directory=directory, min_similarity=0.0)
         res = r.retrieve("library", "narrator", GameState(), mode="semantic")
         assert res.mode_used == "semantic" and res.hits
         assert r.semantic_status()["index"].startswith("built in memory") and why in r.semantic_status()["index"]

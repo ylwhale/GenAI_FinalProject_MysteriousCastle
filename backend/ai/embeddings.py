@@ -22,7 +22,8 @@ import numpy as np
 log = logging.getLogger("castle.embeddings")
 
 # bge v1.5's instruction for short queries that look for passages (the model card's recommendation for retrieval).
-# Whether to use it was decided on the E12 development split only (EVALUATION.md §6.13).
+# Kept by the pre-registered rule on the E12 development split only: dev semantic Hit@3 0.762 with it, 0.667 without
+# (eval/results/e12_dev.json; EVALUATION.md §6.13).
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 
