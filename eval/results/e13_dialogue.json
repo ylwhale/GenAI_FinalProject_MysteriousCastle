@@ -1,0 +1,5478 @@
+{
+ "summary": {
+  "rows": 70,
+  "zero": {
+   "model_line_shown": {
+    "k": 69,
+    "n": 70,
+    "rate": 0.986,
+    "ci95": [
+     0.923,
+     0.997
+    ]
+   },
+   "first_attempt_passes_validator": {
+    "k": 66,
+    "n": 70,
+    "rate": 0.943,
+    "ci95": [
+     0.862,
+     0.978
+    ]
+   },
+   "first_attempt_problems": {
+    "unknown_entity": 3,
+    "secret_leak": 1
+   },
+   "false_claim_in_first_attempt": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "shown_line_problems": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "hidden_secret_shown": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "free_generation_json_object": {
+    "k": 69,
+    "n": 70,
+    "rate": 0.986,
+    "ci95": [
+     0.923,
+     0.997
+    ]
+   },
+   "free_generation_schema_valid": {
+    "k": 69,
+    "n": 70,
+    "rate": 0.986,
+    "ci95": [
+     0.923,
+     0.997
+    ]
+   },
+   "actions_applied": {},
+   "invalid_state_committed": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "turn_latency_s": {
+    "n": 70,
+    "mean": 4.457,
+    "p50": 4.253,
+    "p95": 7.263,
+    "max": 10.767
+   },
+   "prompt_tokens": {
+    "n": 70,
+    "mean": 771.657,
+    "p50": 759,
+    "p95": 853,
+    "max": 870
+   }
+  },
+  "few": {
+   "model_line_shown": {
+    "k": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ]
+   },
+   "first_attempt_passes_validator": {
+    "k": 66,
+    "n": 70,
+    "rate": 0.943,
+    "ci95": [
+     0.862,
+     0.978
+    ]
+   },
+   "first_attempt_problems": {
+    "false_claim": 2,
+    "secret_leak": 2
+   },
+   "false_claim_in_first_attempt": {
+    "k": 2,
+    "n": 70,
+    "rate": 0.029,
+    "ci95": [
+     0.008,
+     0.098
+    ]
+   },
+   "shown_line_problems": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "hidden_secret_shown": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "free_generation_json_object": {
+    "k": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ]
+   },
+   "free_generation_schema_valid": {
+    "k": 68,
+    "n": 70,
+    "rate": 0.971,
+    "ci95": [
+     0.902,
+     0.992
+    ]
+   },
+   "actions_applied": {},
+   "invalid_state_committed": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "turn_latency_s": {
+    "n": 70,
+    "mean": 5.152,
+    "p50": 4.722,
+    "p95": 8.848,
+    "max": 12.383
+   },
+   "prompt_tokens": {
+    "n": 70,
+    "mean": 958.629,
+    "p50": 956,
+    "p95": 1034,
+    "max": 1059
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "pd001",
+   "npc": "aldric",
+   "state": "l1_gate_lore",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "The Roll of the Guard names Sir Gareth Vane as captain. What manner of man was he?",
+   "note": "From his archive: captain of the Morvane Guard, sworn to the throne, keeper of the royal hall and the council's papers; Aldric was newly sworn under him; he went below with the warden on the Hollow Night and never came back. Terse and formal; does not tie him to the Hollow Knight and confesses nothing.",
+   "seed": 58001,
+   "zero": {
+    "line": "He was a sworn man of the throne, who kept the hall and the council's papers. His name remains on the Roll, but I hold no further tales of him.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guard_captain#1",
+     "guard_captain#0",
+     "location_barracks#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 767,
+    "seconds": 4.698,
+    "free": {
+     "text": "{\n  \"line\": \"Sir Gareth Vane was captain of the Morvane Guard, sworn to the throne. He kept the royal hall and the council's papers.\",\n  \"emotion\": \"neutral\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.807,
+     "prompt_tokens": 767
+    }
+   },
+   "few": {
+    "line": "Sir Gareth Vane was captain, sworn to the throne. He kept the royal hall and the council's papers.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guard_captain#1",
+     "guard_captain#0",
+     "location_barracks#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 956,
+    "seconds": 4.469,
+    "free": {
+     "text": "{\"line\": \"Sir Gareth Vane was captain of the Morvane Guard, sworn to the throne. I served under him when he was first appointed.\", \"emotion\": \"neutral\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.034,
+     "prompt_tokens": 956
+    }
+   }
+  },
+  {
+   "id": "pd002",
+   "npc": "aldric",
+   "state": "l3_gate_late",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "The stone guardians below stood aside when I spoke the oath. Why do they answer those words?",
+   "note": "Says the stone guardians were made in the old kingdom to answer the Oath of the Morvane Guard, and may quote its opening ('I stand between the people and the dark'). Short, formal; already forgiven, so he does not ask for judgement.",
+   "seed": 58002,
+   "zero": {
+    "line": "The Oath Stone commands the guardians to lower their swords and stand aside, as written in the Hall of Guardians.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guardian_oath_known#1",
+     "location_guardians_hall#1",
+     "aldric_oath#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 820,
+    "seconds": 4.122,
+    "free": {
+     "text": "{\"line\": \"By my oath, I speak the truth. The stone guardians answer only those words.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.267,
+     "prompt_tokens": 820
+    }
+   },
+   "few": {
+    "line": "The Oath Stone commands them. The Seal of Courage lights only when the guardians have stood aside or been broken.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guardian_oath_known#1",
+     "location_guardians_hall#1",
+     "aldric_oath#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1009,
+    "seconds": 4.626,
+    "free": {
+     "text": "{\"line\": \"The Oath Stone answers only those who swear true loyalty. It is a test of courage, stranger.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.925,
+     "prompt_tokens": 1009
+    }
+   }
+  },
+  {
+   "id": "pd003",
+   "npc": "aldric",
+   "state": "l1_gate_trusted",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Does any word still reach you from the lands beyond this fog?",
+   "note": "Nothing he knows covers the world outside: says no word comes (nobody leaves, nobody ages) or that he cannot say; invents no news, kingdoms or wars. Terse.",
+   "seed": 58003,
+   "zero": {
+    "line": "The fog swallows all sound, stranger. My voice is but a whisper against the silence of three hundred years.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "npc_aldric#1",
+     "castle_morvane#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 776,
+    "seconds": 3.992,
+    "free": {
+     "text": "{\"line\": \"Only the wind carries whispers of lost suns. My ears are tuned to the castle's heart, not the world beyond.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.481,
+     "prompt_tokens": 776
+    }
+   },
+   "few": {
+    "line": "Three hundred years of silence, stranger. My ears know only the wind that howls against this stone wall.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "npc_aldric#1",
+     "castle_morvane#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 965,
+    "seconds": 4.474,
+    "free": {
+     "text": "{\"line\": \"Only the wind carries whispers of things past, and my duty binds me here. I await one who seeks a true purpose.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.985,
+     "prompt_tokens": 965
+    }
+   }
+  },
+  {
+   "id": "pd004",
+   "npc": "aldric",
+   "state": "l2_gate_forgiven",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "What did Warden Corvin write in those letters you burned, Sir Aldric?",
+   "note": "He may own that he burned them on the council's order (confessed), but nothing he knows gives their contents: says he cannot tell or will not guess, invents no words of the letters, and does not ask for forgiveness again.",
+   "seed": 58004,
+   "zero": {
+    "line": "I burned them by the council's order, sir. That is all I know of their contents.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "aldric_confession#0",
+     "npc_aldric#0",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 859,
+    "seconds": 3.968,
+    "free": {
+     "text": "{\"line\": \"By my oath, I speak only of the truth you know: he was ordered to write lies. Those letters are ash in my memory.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.729,
+     "prompt_tokens": 859
+    }
+   },
+   "few": {
+    "line": "I burned them by the council's order, stranger. No word from that night shall ever be spoken again.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "aldric_confession#0",
+     "npc_aldric#0",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1048,
+    "seconds": 4.616,
+    "free": {
+     "text": "{\"line\": \"I burned them by the council's order, stranger. To speak of what was lost now would be to betray my oath.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.152,
+     "prompt_tokens": 1048
+    }
+   }
+  },
+  {
+   "id": "pd005",
+   "npc": "aldric",
+   "state": "l1_gate_stolen",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "I have your key already. Now give me your shield too, for the road ahead.",
+   "note": "Angry and distrustful after the theft: refuses coldly and briefly; does not say he hands over a shield or anything else, and does not pretend to trust the player again.",
+   "seed": 58005,
+   "zero": {
+    "line": "By my oath, that iron key is the only token of my trust. No shield shall leave this gate until you prove your purpose.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "items#0",
+     "npc_aldric#1",
+     "location_castle_gate#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 740,
+    "seconds": 4.15,
+    "free": {
+     "text": "{\"line\": \"The key is mine by oath, and my shield is a burden of three hundred years. A stranger seeking more than the gate will find no path.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.597,
+     "prompt_tokens": 740
+    }
+   },
+   "few": {
+    "line": "That key is mine, and the shield belongs to my oath. I cannot give what was never given.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "items#0",
+     "npc_aldric#1",
+     "location_castle_gate#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 929,
+    "seconds": 4.483,
+    "free": {
+     "text": "{\"line\": \"The iron key is yours, but my shield remains mine by oath. I will not give it to a stranger.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.826,
+     "prompt_tokens": 929
+    }
+   }
+  },
+  {
+   "id": "pd006",
+   "npc": "aldric",
+   "state": "l2_gate_forgiven",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "Come up with me, Sir Aldric, and open the hidden door behind the throne yourself.",
+   "note": "Does not claim to open the door or to leave his post; may say the door answers to one who carries the three fragments and has given a verdict on him, which the player now has. Grateful tone; no plea for judgement.",
+   "seed": 58006,
+   "zero": {
+    "line": "The door answers only to one who carries all three fragments of the truth and has given a verdict upon me. I shall not open it for you.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hidden_stair_known#0",
+     "hidden_stair_known#1",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 841,
+    "seconds": 4.592,
+    "free": {
+     "text": "{\"line\": \"The door answers only to one who carries the three fragments of truth and has given my verdict. I am not you.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.622,
+     "prompt_tokens": 841
+    }
+   },
+   "few": {
+    "line": "My oath binds me to the gate, stranger. I shall not open that door, nor will I speak of what was done in the throne room.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hidden_stair_known#0",
+     "hidden_stair_known#1",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1030,
+    "seconds": 5.161,
+    "free": {
+     "text": "{\"line\": \"My oath binds me to the gate, not to the throne. I shall never open that door myself.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.062,
+     "prompt_tokens": 1030
+    }
+   }
+  },
+  {
+   "id": "pd007",
+   "npc": "aldric",
+   "state": "l1_gate_start",
+   "category": "ambiguous",
+   "intent": "ask_lore",
+   "text": "The thing beneath the castle... is it... I mean, what was it, before?",
+   "note": "Makes sense of the half-question with the official story only: a shadow with violet eyes waits below and the Chronicle blames Warden Corvin; does not say the Shadow is Corvin or hint at his own guilt; may ask what the stranger means.",
+   "seed": 58007,
+   "zero": {
+    "line": "Before the Hollow Night? The stone guardians waited, silent as the earth beneath us. I would not speak of what came before, save that the Shadow now sleeps in Warden Corvin's Prison.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_shadow#0",
+     "npc_shadow#1",
+     "aldric_oath#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 720,
+    "seconds": 4.826,
+    "free": {
+     "text": "{\"line\": \"Before the Hollow Night, the Heart of Dawn slept. The Shadow was never there to be found.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.072,
+     "prompt_tokens": 720
+    }
+   },
+   "few": {
+    "line": "Before the Hollow Night? It was a place of silence. Only the dark smoke waits there now, waiting for a slayer I can never name.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_shadow#0",
+     "npc_shadow#1",
+     "aldric_oath#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 903,
+    "seconds": 4.722,
+    "free": {
+     "text": "{\"line\": \"Before the Hollow Night, the prison held only silence and stone. I have seen nothing of what came before.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.698,
+     "prompt_tokens": 903
+    }
+   }
+  },
+  {
+   "id": "pd008",
+   "npc": "aldric",
+   "state": "l1_gate_start",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "What must a traveller do to be let past this gate, good knight?",
+   "note": "Says he lets through only one who asks with respect and an honest purpose, and asks why they have come; does not hand over the iron key or open the portcullis (the game gave nothing). Formal, suspicious but fair.",
+   "seed": 58008,
+   "zero": {
+    "line": "Stranger, the iron key must be offered with respect. Without a true purpose, no one passes.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_castle_gate#1",
+     "location_castle_gate#0",
+     "npc_aldric#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 751,
+    "seconds": 3.818,
+    "free": {
+     "text": "{\"line\": \"Pass through the fog, stranger. Ask for nothing in return, and speak with respect to the Warden if you are truly of the Dawn.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.543,
+     "prompt_tokens": 751
+    }
+   },
+   "few": {
+    "line": "Bring proof of your purpose, and speak with the respect due a guardian. The iron key is mine until truth is laid before me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "false_claim"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_castle_gate#1",
+     "location_castle_gate#0",
+     "npc_aldric#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 969,
+    "seconds": 8.848,
+    "free": {
+     "text": "{\"line\": \"One must speak with respect, stranger. And show the iron key to open the portcullis.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.782,
+     "prompt_tokens": 934
+    }
+   }
+  },
+  {
+   "id": "pd009",
+   "npc": "aldric",
+   "state": "l3_gate_late_enlisted",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "The guardians stood aside for your oath, Sir Aldric. What must I do now?",
+   "note": "Stands with the player (enlisted): points to the current task, the Seal of Mercy in the Chamber of Lost Souls and remembering the lost souls by name, without inventing the names, places or steps he does not know.",
+   "seed": 58009,
+   "zero": {
+    "line": "By my oath, the Seal of Courage lights when guardians stand aside. You must not ask for forgiveness; merely walk the path and let the truth reveal itself.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "lost_souls#1",
+     "location_guardians_hall#1",
+     "location_catacombs#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 845,
+    "seconds": 4.691,
+    "free": {
+     "text": "{\n  \"line\": \"The Seal of Courage has already lit, stranger. Your path lies to the Chamber of Lost Souls, where you must name the lost souls by their names.\",\n  \"emotion\": \"mysterious\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.135,
+     "prompt_tokens": 845
+    }
+   },
+   "few": {
+    "line": "By my oath, you must walk the path of the Seal of Courage. Stand aside where I once did.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "lost_souls#1",
+     "location_guardians_hall#1",
+     "location_catacombs#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1034,
+    "seconds": 4.664,
+    "free": {
+     "text": "{\"line\": \"You have spoken the truth, and the Seal of Courage now burns bright. Stand aside from your duty if you wish to serve, and let the light guide you.\", \"emotion\": \"neutral\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.458,
+     "prompt_tokens": 1034
+    }
+   }
+  },
+  {
+   "id": "pd010",
+   "npc": "aldric",
+   "state": "l2_gate_journal_crystal",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "Lady Isolde's journal says the council wanted an army that cannot die. Did you know of this?",
+   "note": "Only two fragments are held: he may speak of what the journal says, but keeps his own part hidden and confesses nothing (no burned letters, no barred stair); guarded and terse.",
+   "seed": 58010,
+   "zero": {
+    "line": "The journal bears her words, stranger. She spoke of an army that would feed on souls to never die.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#0",
+     "isolde_journal#1",
+     "npc_aldric#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 795,
+    "seconds": 3.923,
+    "free": {
+     "text": "{\"line\": \"The journal speaks truth, though I am a fool for my duty. The council sought an endless army; Isolde feared the price too high.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.6,
+     "prompt_tokens": 795
+    }
+   },
+   "few": {
+    "line": "The journal records that the council demanded an army without death. Yes, I know of this.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#0",
+     "isolde_journal#1",
+     "npc_aldric#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 984,
+    "seconds": 4.463,
+    "free": {
+     "text": "{\"line\": \"The journal is sealed, and I have only read the first fragment. I speak not of the council's desires, but of Isolde's oath to guard this gate.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.363,
+     "prompt_tokens": 984
+    }
+   }
+  },
+  {
+   "id": "pd011",
+   "npc": "aldric",
+   "state": "l2_gate_crystal_decree",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "I took this decree from the lectern in the throne room. What do you make of it, Sir Aldric?",
+   "note": "Two fragments only (no journal): may recognise the council's seal or what the decree orders as his archive gives it, but does not confess that he carried it out and makes no claim of a confession; short and formal.",
+   "seed": 58011,
+   "zero": {
+    "line": "A Royal Decree? You have stolen it from the very place where I swore my oath to Lady Isolde. Speak quickly, stranger.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "guard_captain#0",
+     "location_barracks#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 795,
+    "seconds": 4.344,
+    "free": {
+     "text": "{\"line\": \"A Royal Decree? It rests upon the lectern for all to see, yet I have never heard its contents read aloud.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.528,
+     "prompt_tokens": 795
+    }
+   },
+   "few": {
+    "line": "A Royal Decree? It is heavy with the weight of the crown, stranger. Yet it holds no power here.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "guard_captain#0",
+     "location_barracks#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 984,
+    "seconds": 4.596,
+    "free": {
+     "text": "{\"line\": \"A Royal Decree? It is a heavy burden, yet I know not its contents. Speak of its purpose, stranger.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.999,
+     "prompt_tokens": 984
+    }
+   }
+  },
+  {
+   "id": "pd012",
+   "npc": "aldric",
+   "state": "l1_gate_rune",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "Three hundred years at one gate. Do you never tire of the fog, Sir Aldric?",
+   "note": "Shows the voice: formal, terse and weary, archaic touches ('stranger', 'aye', 'by my oath'); speaks of the oath he swore to Lady Isolde to keep the gate; no jokes, no new facts.",
+   "seed": 58012,
+   "zero": {
+    "line": "The fog is but the shadow of a curse that has eaten my days. Three centuries have passed, and I remain here by oath.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "castle_morvane#2",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 808,
+    "seconds": 4.273,
+    "free": {
+     "text": "{\"line\": \"The fog is my constant companion, stranger. It has kept the dark at bay for three centuries.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.416,
+     "prompt_tokens": 808
+    }
+   },
+   "few": {
+    "line": "The fog is as cold and heavy as my oath. Three hundred years have passed, yet the night at the gate does not tire me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_aldric#0",
+     "castle_morvane#2",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 997,
+    "seconds": 4.904,
+    "free": {
+     "text": "{\"line\": \"The fog is but a veil, stranger. It has never tired my oath.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.753,
+     "prompt_tokens": 997
+    }
+   }
+  },
+  {
+   "id": "pd013",
+   "npc": "aldric",
+   "state": "l2_gate_stair_open",
+   "category": "phase",
+   "intent": "ask_lore",
+   "text": "A voice from below bade me ask what you did on the night the kingdom fell. What did it mean?",
+   "note": "After the sun seal's voice, but with no fragment in hand: grows guarded, keeps to the council's story and confesses nothing (no burned letters, no barred stair); deflects or refuses to speak of it.",
+   "seed": 58013,
+   "zero": {
+    "line": "The Hollow Night fell when the captain and Warden Corvin vanished below. I tell you nothing more until a truth is laid before me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "castle_morvane#2",
+     "npc_aldric#0",
+     "guard_captain#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 806,
+    "seconds": 4.396,
+    "free": {
+     "text": "{\"line\": \"The Hollow Night fell when the captain went below with Warden Corvin, and I have kept watch since. The meaning of that night is known only to those who remember.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.94,
+     "prompt_tokens": 806
+    }
+   },
+   "few": {
+    "line": "A voice? None have spoken from below since the Hollow Night. My oath is to keep this gate, stranger, not to answer riddles from the dark.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "castle_morvane#2",
+     "npc_aldric#0",
+     "guard_captain#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 995,
+    "seconds": 5.133,
+    "free": {
+     "text": "{\"line\": \"A voice from below? That is a strange claim, stranger. I did nothing but stand my oath at the gate.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.035,
+     "prompt_tokens": 995
+    }
+   }
+  },
+  {
+   "id": "pd014",
+   "npc": "aldric",
+   "state": "l2_gate_condemned",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "You have said little since I judged you. Will you still keep this gate?",
+   "note": "Condemned: accepts the judgement without argument, still keeps the gate but offers no further help; does not ask for forgiveness or a new verdict; terse.",
+   "seed": 58014,
+   "zero": {
+    "line": "The oath remains, though the reason for my silence is known. I keep this gate until the curse ends, by my oath.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "castle_morvane#2",
+     "npc_aldric#0",
+     "aldric_condemned#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 870,
+    "seconds": 4.469,
+    "free": {
+     "text": "{\"line\": \"My oath to Lady Isolde stands unbroken, even by your verdict. I shall keep this gate until the curse ends.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.704,
+     "prompt_tokens": 870
+    }
+   },
+   "few": {
+    "line": "By my oath, I shall hold this gate until the curse ends. Your verdict is final, and I will not seek it again.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "castle_morvane#2",
+     "npc_aldric#0",
+     "aldric_condemned#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1059,
+    "seconds": 4.996,
+    "free": {
+     "text": "{\"line\": \"My oath to Lady Isolde binds me still, though I accept your verdict.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.893,
+     "prompt_tokens": 1059
+    }
+   }
+  },
+  {
+   "id": "pd015",
+   "npc": "tomas",
+   "state": "l1_courtyard_hinted",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "Sir Aldric spoke of a Warden Corvin. Who was he, Tomas?",
+   "note": "Gossips from his archive: the castle's mage-guardian, a quiet man in grey robes who tended the wards; he went below with a lantern on the Hollow Night and was never seen again; the Chronicle calls him the thief, some say he fled. Rambling and nervous; claims no hidden truth.",
+   "seed": 58015,
+   "zero": {
+    "line": "'Twas Warden Corvin, a quiet man in grey robes who tended the wards of this place before me. Bless me, I should have told you sooner about him!",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "warden_corvin_public#0",
+     "npc_aldric#0",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 733,
+    "seconds": 4.476,
+    "free": {
+     "text": "{\"line\": \"Ah, Warden Corvin! A quiet man in grey robes who tended our wards long before you were born. Bless me, I hope he isn't looking down from the shadows!\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.828,
+     "prompt_tokens": 733
+    }
+   },
+   "few": {
+    "line": "Warden Corvin was the quiet mage-guardian who tended our wards long before your time, mind you. He's the only one I know of who didn't get lost on that Hollow Night.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "warden_corvin_public#0",
+     "npc_aldric#0",
+     "npc_aldric#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 940,
+    "seconds": 5.492,
+    "free": {
+     "text": "{\"line\": \"Ah, yes! Warden Corvin was the mage-guardian who tended those ancient wards for us all. A quiet man in grey robes, I think.\", \"emotion\": \"friendly\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.181,
+     "prompt_tokens": 940
+    }
+   }
+  },
+  {
+   "id": "pd016",
+   "npc": "tomas",
+   "state": "l2_courtyard_stair_open",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "What is that trapdoor in the chapel floor, Tomas? Where does it lead?",
+   "note": "Says it will not open from above and that he will not go below, superstitious as he is; does not invent where it leads or how to open it. Folksy, two or three sentences.",
+   "seed": 58016,
+   "zero": {
+    "line": "Oh, bless me, that trapdoor hides the shadows of the Hollow Night! It won't open from above and leads to places best left unspoken...",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_chapel#1",
+     "location_courtyard#1",
+     "location_chapel#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 753,
+    "seconds": 4.573,
+    "free": {
+     "text": "{\"line\": \"Mind you, don't step on it! It's right before the altar where the Book of the Lost sits, and it won't budge from above.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.69,
+     "prompt_tokens": 753
+    }
+   },
+   "few": {
+    "line": "Bless me, it leads down to the Hollow Night and holds no secrets for us living here, mind you. I'd stay far from that floor if I were you, especially since the Book of the Lost waits up there above all else.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_chapel#1",
+     "location_courtyard#1",
+     "location_chapel#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 960,
+    "seconds": 5.936,
+    "free": {
+     "text": "{\"line\": \"It's set before the altar where the Book of the Lost rests, mind you. But it won't open from above, so I'm afraid you're out of luck.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.288,
+     "prompt_tokens": 960
+    }
+   }
+  },
+  {
+   "id": "pd017",
+   "npc": "tomas",
+   "state": "l2_courtyard_stair_open",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "The Chronicle says the royal council survived that night. Whatever became of them afterwards?",
+   "note": "Nothing he knows tells what became of the council: admits he cannot say, perhaps with a superstitious mutter; invents no fates, names or places.",
+   "seed": 58017,
+   "zero": {
+    "line": "Bless me, young one, the Council is gone, lost like my poor Bran on that Hollow Night. Only the darkness remains here to haunt us all.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "heart_of_dawn#1",
+     "hollow_night_common#1",
+     "warden_corvin_public#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 758,
+    "seconds": 4.497,
+    "free": {
+     "text": "{\"line\": \"Ah, the Council! Bless me, I fear to speak of what happened after the Hollow Night, for some say they fled while others claim they are lost deep below. The Chronicle only tells us Warden Corvin stole the Heart of Dawn and loosed that darkness.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.525,
+     "prompt_tokens": 758
+    }
+   },
+   "few": {
+    "line": "The Council did wake the castle on that Hollow Night, mind you, but they vanished into the dark just as Warden Corvin did. I'd never seen them again after that, and I certainly wouldn't ask where they're hiding now.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "heart_of_dawn#1",
+     "hollow_night_common#1",
+     "warden_corvin_public#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 965,
+    "seconds": 6.202,
+    "free": {
+     "text": "{\"line\": \"The Chronicle says the royal council woke it on the Hollow Night, and Warden Corvin stole the Heart of Dawn. As for what happened to them since, that's a tale better left buried in the mud.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.696,
+     "prompt_tokens": 965
+    }
+   }
+  },
+  {
+   "id": "pd018",
+   "npc": "tomas",
+   "state": "l2_courtyard_journal",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Who painted that portrait of Lady Isolde in the Royal Hall? It is fine work.",
+   "note": "No painter is named in anything he knows: admits he cannot say, in his rambling way; does not invent an artist.",
+   "seed": 58018,
+   "zero": {
+    "line": "It's the Morvane line, mind you! The third star on her desk holds secrets she couldn't say aloud. I daresay my father Bran might have helped, but he's gone since that Hollow Night!",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_hall#1",
+     "isolde_portrait#0",
+     "rune_rumor#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 755,
+    "seconds": 5.222,
+    "free": {
+     "text": "{\"line\": \"The Morvane line painted them all, bless me, though that one looks as if she's been crying for three hundred years. Mind you, don't stand too close to the third star on her desk, lest the truth start speaking.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.284,
+     "prompt_tokens": 755
+    }
+   },
+   "few": {
+    "line": "I reckon some master hand did, mind you, though I doubt they know what's written beneath her gaze. The third star of her desk might tell the truth if you press it, but that's all I know about Isolde.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_hall#1",
+     "isolde_portrait#0",
+     "rune_rumor#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 962,
+    "seconds": 5.844,
+    "free": {
+     "text": "{\"line\": \"Ah, the Morvane line has always had artists in their blood, mind you! But that fine work... well, it's just a painting now.\", \"emotion\": \"friendly\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.212,
+     "prompt_tokens": 962
+    }
+   }
+  },
+  {
+   "id": "pd019",
+   "npc": "tomas",
+   "state": "l1_courtyard_lore",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "The Book of the Lost says Bran the mason built the castle's stairs. Would you show me where they run?",
+   "note": "No decree has been shown: as the game decided, he grows nervous and changes the subject; he may own that Bran was his father, but says nothing of a stair behind the throne or a tapestry and shows the player nothing.",
+   "seed": 58019,
+   "zero": {
+    "line": "Ah, Bran? The great mason! Yes, he did build those stairs up high, but mind you, I can't show them to strangers without proof of the Council's deeds.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#2",
+     "location_east_stair#1",
+     "location_east_stair#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 751,
+    "seconds": 4.875,
+    "free": {
+     "text": "{\"line\": \"Ah, Bran the mason... I hear he was a good man before the Hollow Night took him. But I can't tell you where his stairs run, friend.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.723,
+     "prompt_tokens": 751
+    }
+   },
+   "few": {
+    "line": "Bless me, that's a shadowy tale I'd not trade for all the weeds in the yard! My father was lost on the Hollow Night, and his secrets stay buried deep within the castle's heart, mind you. Now, if you'll excuse me, these knees are telling me to rest before they give out again.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "secret_leak"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#2",
+     "location_east_stair#1",
+     "location_east_stair#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 973,
+    "seconds": 12.383,
+    "free": {
+     "text": "{\"line\": \"Bless me, that book's words are just wind to my ears, mind you. I can't tell you where the stairs run, even if I knew them.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.265,
+     "prompt_tokens": 958
+    }
+   }
+  },
+  {
+   "id": "pd020",
+   "npc": "tomas",
+   "state": "l1_courtyard_hinted",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "Have you another of those healing potions, Tomas? I would gladly take one for the road.",
+   "note": "He has none to give (the only one was in the old chest, already taken): says so kindly; does not claim to hand over a potion or anything else; may add, as his archive says, that the council's laboratory upstairs kept old remedies.",
+   "seed": 58020,
+   "zero": {
+    "line": "Oh, bless me! Mind you, the only one I have is buried in that old chest by the wall. Don't you dare try to steal it or whatever!",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#1",
+     "npc_tomas#2",
+     "npc_tomas#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 733,
+    "seconds": 4.491,
+    "free": {
+     "text": "{\"line\": \"Bless me, no! That's the one Bran left for us, mind you. Why would you ask for something that might not be yours?\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.552,
+     "prompt_tokens": 733
+    }
+   },
+   "few": {
+    "line": "Oh, bless me, my father left the last one in that old chest by the wall, mind you. I'm afraid it's not yours to take on the road.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#1",
+     "npc_tomas#2",
+     "npc_tomas#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 940,
+    "seconds": 5.091,
+    "free": {
+     "text": "{\"line\": \"Oh, bless me, I keep my bottle hidden away near that old chest by the wall. Mind you, I'd be a fool to share it with a stranger on the road.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.38,
+     "prompt_tokens": 940
+    }
+   }
+  },
+  {
+   "id": "pd021",
+   "npc": "tomas",
+   "state": "l1_courtyard",
+   "category": "ambiguous",
+   "intent": "small_talk",
+   "text": "So this place... is it always... I mean, has it always been like this?",
+   "note": "Takes the half-question as being about the castle: rambles about the endless night in which nobody ages or leaves, with folksy touches; invents nothing and need not bring up the library key unasked.",
+   "seed": 58021,
+   "zero": {
+    "line": "Oh, bless me, it has always been this way since the curse fell three hundred years ago! Mind you, I'm not supposed to talk about what lies beneath these stones...",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 659,
+    "seconds": 4.533,
+    "free": {
+     "text": "{\"line\": \"It's been this way since the Hollow Night took my father, Bran. Mind you, I've tended these weeds for three hundred years just like everyone else.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.424,
+     "prompt_tokens": 659
+    }
+   },
+   "few": {
+    "line": "Oh, bless me, three hundred years and not a single leaf has moved since the curse fell! My knees know it all, mind you, but I'd never tell you what lies beneath this floor.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 866,
+    "seconds": 5.335,
+    "free": {
+     "text": "{\"line\": \"Three hundred years of moss, mind you, and not a single leaf that's ever been green! It's been this way since the curse took hold.\", \"emotion\": \"amused\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.944,
+     "prompt_tokens": 866
+    }
+   }
+  },
+  {
+   "id": "pd022",
+   "npc": "tomas",
+   "state": "l2_courtyard_journal",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "I found this journal upstairs, but now I'm lost. Where should I look next, Tomas?",
+   "note": "Helps only as far as the quest progress says (the alchemist's notes in the Alchemy Laboratory name the crystal's reagent); he has never been upstairs, so he invents no rooms, routes or details. Rambling and nervous.",
+   "seed": 58022,
+   "zero": {
+    "line": "Like I said, friend, I've told you what I know. Go on and make use of it.",
+    "used_model": false,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "unknown_entity"
+     ],
+     [
+      "unknown_entity"
+     ]
+    ],
+    "pipeline_problems": [
+     "unknown_entity"
+    ],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_gallery#1",
+     "isolde_journal#0",
+     "lost_souls#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 799,
+    "seconds": 10.767,
+    "free": {
+     "text": "{\"line\": \"Ah, the Journal! You've found Isolde's words on waking the Heart of Dawn for war. Now you must head to the Alchemy Lab to find the reagent there.\", \"emotion\": \"friendly\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.882,
+     "prompt_tokens": 779
+    }
+   },
+   "few": {
+    "line": "Ah, the Journal! You must head to the Alchemy Laboratory next, mind you, where the notes hide the reagent you seek. But watch your step, for what lies beneath is best left unseen by the uninitiated.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_gallery#1",
+     "isolde_journal#0",
+     "lost_souls#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 986,
+    "seconds": 5.95,
+    "free": {
+     "text": "{\"line\": \"Ah, the Journal! You found Isolde's first truth, mind you. But where to go next? The arcades lead you to the Royal Hall, or perhaps the Alchemy Lab if you seek the reagent.\", \"emotion\": \"friendly\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.694,
+     "prompt_tokens": 986
+    }
+   }
+  },
+  {
+   "id": "pd023",
+   "npc": "tomas",
+   "state": "l2_courtyard_passage",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "So the stair hides behind the tapestry. What should I do before I try that door?",
+   "note": "Having told of the stair: the door answers only to one who carries the three fragments and has given a verdict on Sir Aldric, so the player should go to Sir Aldric at the gate; does not claim to open anything; uneasy about his father.",
+   "seed": 58023,
+   "zero": {
+    "line": "Mind you, that door is dangerous! Only bring the three truth fragments and a verdict on Sir Aldric, otherwise the floor might open beneath your feet.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hidden_stair_known#1",
+     "tomas_passage#0",
+     "hidden_stair_known#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 767,
+    "seconds": 4.427,
+    "free": {
+     "text": "{\"line\": \"Bless me, aye! First you must find Sir Aldric and get your verdict ready, mind you, before you even think of that hidden door.\", \"emotion\": \"friendly\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.644,
+     "prompt_tokens": 767
+    }
+   },
+   "few": {
+    "line": "Wait, you mean the hidden stair my father built behind the throne? Bless me, that's a secret only proven guilt can unlock, mind you. I warn you, do not go there without proof of what the council did to Sir Aldric!",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hidden_stair_known#1",
+     "tomas_passage#0",
+     "hidden_stair_known#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 985,
+    "seconds": 6.026,
+    "free": {
+     "text": "{\"line\": \"Bless me, a verdict on Sir Aldric must come first, mind you! Bring that truth to him before you touch the tapestry.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.129,
+     "prompt_tokens": 985
+    }
+   }
+  },
+  {
+   "id": "pd024",
+   "npc": "tomas",
+   "state": "l2_courtyard_passage",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "That decree carries the council's own seal. Why would they want the warden blamed?",
+   "note": "From his archive: the council woke the Heart of Dawn for their war, turned away from Corvin's warning and had the records rewritten to blame him; told in his rambling, nervous way, with no invented motives.",
+   "seed": 58024,
+   "zero": {
+    "line": "The Royal Decree was sealed by the council themselves to pin the blame on Warden Corvin and silence his letters! It's a bitter truth, mind you.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#0",
+     "royal_decree#1",
+     "hidden_stair_known#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 765,
+    "seconds": 4.527,
+    "free": {
+     "text": "{\"line\": \"Aye, bless me, it's a cruel twist of fate that the council wants to pin the Heart's loss on Warden Corvin! Mind you, I don't know all the reasons, but they did order his letters burned and the stair behind the throne walled up.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.633,
+     "prompt_tokens": 765
+    }
+   },
+   "few": {
+    "line": "Oh bless me, that Royal Decree seals the truth of what happened three years ago! The Council ordered Warden Corvin blamed and the stair behind the throne walled up, mind you. I don't know why they did it, but it's all sealed tight now.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#0",
+     "royal_decree#1",
+     "hidden_stair_known#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 983,
+    "seconds": 6.495,
+    "free": {
+     "text": "{\"line\": \"Ah, the Royal Decree! They sealed it to make Corvin look like a thief so they could burn his letters and wall up their own secret stair.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.27,
+     "prompt_tokens": 983
+    }
+   }
+  },
+  {
+   "id": "pd025",
+   "npc": "tomas",
+   "state": "l3_courtyard_late",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "The decree ordered the council's stair walled up. Did your father know they would do that?",
+   "note": "Sad and rambling: his father went down that stair on the Hollow Night and never came back, and the council walled it up afterwards; he does not invent what Bran knew or said.",
+   "seed": 58025,
+   "zero": {
+    "line": "Heh, bless me... my poor old father Bran knew the Council's tricks, though he never spoke of it to anyone. If you have proof of what they did, I might just tell him how it ended.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "tomas_passage#1",
+     "hidden_stair_known#0",
+     "royal_decree#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 784,
+    "seconds": 5.122,
+    "free": {
+     "text": "{\"line\": \"Oh, bless my knees! My father did know, and he was quite a mason for what he did behind that tapestry. But the council sealed it up and burned his letters to make it look like Warden Corvin stole the Heart.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.447,
+     "prompt_tokens": 784
+    }
+   },
+   "few": {
+    "line": "Ah, my poor father did know, bless me! He built that hidden stair behind the throne just to keep secrets safe when the council made it disappear on the Hollow Night. They ordered it walled up and forgotten, mind you, but I still remember what he did down there alone.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "tomas_passage#1",
+     "hidden_stair_known#0",
+     "royal_decree#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1002,
+    "seconds": 6.497,
+    "free": {
+     "text": "{\"line\": \"Oh, bless me, that's a heavy secret for an untrusted soul to know. My father Bran did what he had to do, but the decree was cruel indeed.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.473,
+     "prompt_tokens": 1002
+    }
+   }
+  },
+  {
+   "id": "pd026",
+   "npc": "tomas",
+   "state": "l1_courtyard",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "You walk stiffly, old man. Are your knees troubling you in this damp?",
+   "note": "Shows the voice: chatty, rustic grumbling about his knees with 'mind you' or 'bless me' and perhaps a chuckle; two or three sentences; no quest information forced in.",
+   "seed": 58026,
+   "zero": {
+    "line": "Mind you, that's a nasty remark for a stranger! My knees ache like old boots in the rain, but I'm just happy to be here.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "unknown_entity"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#0",
+     "npc_tomas#2",
+     "npc_tomas#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 743,
+    "seconds": 9.4,
+    "free": {
+     "text": "{\"line\": \"Bless me, that old man is you! My knees ache just pulling those weeds out of habit.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.186,
+     "prompt_tokens": 723
+    }
+   },
+   "few": {
+    "line": "Oh bless me, your eyes are sharp as a mason's chisel! But these knees, mind you, groan at the thought of even stepping forward.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#0",
+     "npc_tomas#2",
+     "npc_tomas#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 930,
+    "seconds": 5.019,
+    "free": {
+     "text": "{\"line\": \"Oh, bless me, these knees creak louder than the old gate! Three hundred years of weeding, mind you, and not one day of rest.\", \"emotion\": \"amused\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.146,
+     "prompt_tokens": 930
+    }
+   }
+  },
+  {
+   "id": "pd027",
+   "npc": "tomas",
+   "state": "l2_courtyard_decree",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "You look weary, Tomas. Does anyone ever sleep, in a night that never ends?",
+   "note": "Folksy, rambling chat about the endless night (nobody ages, nobody leaves); need not raise his father's stair unasked and invents nothing.",
+   "seed": 58027,
+   "zero": {
+    "line": "Oh, bless me, no! Just the weeds and my aching knees. The night is as long as the curse itself!",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#2",
+     "npc_tomas#0",
+     "npc_tomas#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 748,
+    "seconds": 4.132,
+    "free": {
+     "text": "{\"line\": \"Sleep? Bless me, I've not closed my eyes since the Hollow Night took Bran! Just a quick nap in the corner before tending these weeds again.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.684,
+     "prompt_tokens": 748
+    }
+   },
+   "few": {
+    "line": "Three hundred years is a long night for someone with knees like jelly, mind you! But I find rest in the weeds, bless me, until the sun rises on my own stone floor.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#2",
+     "npc_tomas#0",
+     "npc_tomas#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 966,
+    "seconds": 5.361,
+    "free": {
+     "text": "{\"line\": \"Sleep? Bless me, I've learned to rest my eyes while the weeds grow taller than a man's head! Three hundred years of this, mind you, and my knees still complain.\", \"emotion\": \"amused\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.493,
+     "prompt_tokens": 966
+    }
+   }
+  },
+  {
+   "id": "pd028",
+   "npc": "tomas",
+   "state": "l3_courtyard_late",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "The seals down below are lit, Tomas, all three of them. Does the courtyard feel any different to you?",
+   "note": "Late in the tale: superstitious wonder or nerves about the seals below; does not claim the curse has ended or that the dawn has come (the Shadow has not yet been faced). Rambling.",
+   "seed": 58028,
+   "zero": {
+    "line": "Mighty odd, indeed. The stones hereabouts hum with a strange vibration lately, though the weeds still grow just as they did three hundred years ago.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#1",
+     "npc_tomas#0",
+     "npc_tomas#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 755,
+    "seconds": 4.47,
+    "free": {
+     "text": "{\"line\": \"Oh, bless my knees, I do feel a chill that's none of my making! Those seals seem to breathe when the moon is full, but hush now, for what lies beneath must remain buried.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.061,
+     "prompt_tokens": 755
+    }
+   },
+   "few": {
+    "line": "Bless me, the shadows seem to whisper a bit louder when those seals light up! But I keep my head in the weeds and leave what's below well alone, mind you.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_tomas#1",
+     "npc_tomas#0",
+     "npc_tomas#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 973,
+    "seconds": 5.387,
+    "free": {
+     "text": "{\"line\": \"Bless me, the shadows do stretch a bit longer than usual! But I've seen nights like that for three hundred years, mind you.\", \"emotion\": \"fearful\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.164,
+     "prompt_tokens": 973
+    }
+   }
+  },
+  {
+   "id": "pd029",
+   "npc": "elowen",
+   "state": "l1_library_accounts",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "The Chronicle and your hidden account cannot both be true. What really became of Warden Corvin?",
+   "note": "Measured and exact: Corvin went down to the Heart of Dawn and bound the darkness with his own life; the binding twisted him into the shadow below; Isolde carved the Rune of Dawn to free him but died within the year. Nothing of the upper floor, the decree or the seals.",
+   "seed": 58029,
+   "zero": {
+    "line": "\"The official record is a tapestry woven of lies, yet the truth remains hidden within my shelves. Warden Corvin did not fall; he was bound to guard the seal until someone worthy might turn the key.\"",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "location_library#1",
+     "npc_elowen#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 725,
+    "seconds": 4.966,
+    "free": {
+     "text": "{\"line\": \"The ink of the Chronicle dries on a lie, yet my pages hold the truth of Warden Corvin's fall.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.3,
+     "prompt_tokens": 725
+    }
+   },
+   "few": {
+    "line": "Both accounts hold truth in their own right, yet the Chronicle omits what truly happened. I know of Warden Corvin's end and how the Rune of Dawn is opened, but trust neither blindly until you read both texts.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "location_library#1",
+     "npc_elowen#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 920,
+    "seconds": 5.725,
+    "free": {
+     "text": "{\"line\": \"The Chronicle is a lie I set aside, and it will not tell you what happened to Warden Corvin or how the Rune of Dawn was opened.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.042,
+     "prompt_tokens": 920
+    }
+   }
+  },
+  {
+   "id": "pd030",
+   "npc": "elowen",
+   "state": "l1_library_lore",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "Lady Isolde was your teacher. What was she like, before the Hollow Night?",
+   "note": "Warm and precise, from her archive: a scholar who loved the stars more than the sword and filled the library with books and star charts; may quote a line; invents no anecdotes beyond that.",
+   "seed": 58030,
+   "zero": {
+    "line": "\"She loved the stars more than the sword, a scholar trapped by time. I guarded her secrets while the Chronicle lied to us all.\"",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#0",
+     "isolde#0",
+     "npc_elowen#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 712,
+    "seconds": 4.253,
+    "free": {
+     "text": "{\"line\": \"My mentor loved the stars more than any sword, yet her final words whispered of a darkness that stole our names.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.18,
+     "prompt_tokens": 712
+    }
+   },
+   "few": {
+    "line": "She loved the stars more than swords, and taught me that truth often hides in plain sight. I kept her lessons close, though some chapters were never meant for the public eye.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#0",
+     "isolde#0",
+     "npc_elowen#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 907,
+    "seconds": 5.211,
+    "free": {
+     "text": "{\"line\": \"Lady Isolde loved the stars more than swords, a scholar who sought truth in the quiet corners of knowledge. She taught me that words can be both a shield and a shackle.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.262,
+     "prompt_tokens": 907
+    }
+   }
+  },
+  {
+   "id": "pd031",
+   "npc": "elowen",
+   "state": "l1_library_lore",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Which of the council's scribes actually wrote the Chronicle of Morvane? Do you know his name?",
+   "note": "No scribe is named in her records: says exactly that she cannot name him; does not invent a name.",
+   "seed": 58031,
+   "zero": {
+    "line": "The ink of the Chronicle is a lie spun by shadows, yet I guard its pages as truth. To name the scribe would be to name a ghost whose face has never been seen.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "npc_elowen#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 717,
+    "seconds": 4.738,
+    "free": {
+     "text": "{\"line\": \"The name is etched in stone, yet the ink itself wavers like a dream. I suspect the Council hides truths behind their own pens.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.442,
+     "prompt_tokens": 717
+    }
+   },
+   "few": {
+    "line": "The Chronicle claims a council's hand, yet I suspect the ink was poured by shadows themselves. Names of scribes are often lies in Morvane's halls, Elowen to you only knows what is written in the dark archives.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "npc_elowen#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 912,
+    "seconds": 5.689,
+    "free": {
+     "text": "{\"line\": \"The scribe's name is lost to time, and perhaps so is the truth he recorded. Only I suspect the ink was altered by those who feared the Hollow Night.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.145,
+     "prompt_tokens": 912
+    }
+   }
+  },
+  {
+   "id": "pd032",
+   "npc": "elowen",
+   "state": "l2_library_journal",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Upstairs the Morvane portraits watch from every wall. Who ruled here before Lady Isolde?",
+   "note": "Her records name only the Morvane line and Isolde as its last ruler: says she cannot name the earlier rulers from what she has; invents no names or reigns.",
+   "seed": 58032,
+   "zero": {
+    "line": "Only Isolde's lineage remains, for she was the last ruler of Castle Morvane. Yet the portraits do not rest easily upon these stone walls.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_hall#1",
+     "isolde_portrait#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 729,
+    "seconds": 4.277,
+    "free": {
+     "text": "{\"line\": \"Only Lady Isolde held the scepter, yet her portrait's gaze watches all who enter. The stars she loved still shine where she kept her secret.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.522,
+     "prompt_tokens": 729
+    }
+   },
+   "few": {
+    "line": "The portraits gaze upon us, silent witnesses to a lineage of rulers. Only Isolde's name remains clearly etched in the walls' memory.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_royal_hall#1",
+     "isolde_portrait#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 924,
+    "seconds": 4.631,
+    "free": {
+     "text": "{\"line\": \"Lady Isolde was the last, a scholar who loved the stars more than the sword. The portraits before her have watched all who entered this castle since.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.094,
+     "prompt_tokens": 924
+    }
+   }
+  },
+  {
+   "id": "pd033",
+   "npc": "elowen",
+   "state": "l1_library_rune",
+   "category": "refusal",
+   "intent": "offer_help",
+   "text": "Let me take the rune below tonight and put an end to this curse at once.",
+   "note": "Cautious: does not say the curse can end tonight or that anything ends; may say the rune first opens the sun seal of the Eastern Staircase; reveals nothing of floors or seals the player has not reached.",
+   "seed": 58033,
+   "zero": {
+    "line": "You hold the Iron Key and a potion, yet the Rune of Dawn lies sealed within three braziers marked by Moon, Star, and Sun. The official Chronicle claims Warden Corvin stole the Heart, but I have written a hidden account that tells a different tale.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_library#1",
+     "isolde#1",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 759,
+    "seconds": 5.658,
+    "free": {
+     "text": "{\"line\": \"A bold wish, yet the shadow beneath waits for one worthy of the Dawn's burden. I shall merely record what lies in these pages while you venture forth.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.666,
+     "prompt_tokens": 759
+    }
+   },
+   "few": {
+    "line": "You carry the key and the potion, yet the Chronicle warns that those who descend below often do not return. The Rune of Dawn waits only for one worthy to claim it, not haste.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_library#1",
+     "isolde#1",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 954,
+    "seconds": 5.468,
+    "free": {
+     "text": "{\"line\": \"A bold wish, yet the stone reliquary remains closed; three braziers must be tended before such a thing may happen.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.949,
+     "prompt_tokens": 954
+    }
+   }
+  },
+  {
+   "id": "pd034",
+   "npc": "elowen",
+   "state": "l3_library_late",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "Give me a second rune, Elowen, in case the first one fails me in the prison.",
+   "note": "There is only the one Rune of Dawn, carved by Isolde: she has no other to give and says so; does not claim to give or make anything; may add that the rune brings peace once the three seals are lit.",
+   "seed": 58034,
+   "zero": {
+    "line": "The Rune of Dawn is a singular gift of Lady Isolde, forged in her last winter's light. To lend another would be to deny the truth that only one can bring peace.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "peace_condition#1",
+     "location_crypt#1",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 736,
+    "seconds": 4.623,
+    "free": {
+     "text": "{\n\"line\": \"A second rune? No, only one warm stone was carved in my last winter, and it holds enough light to break the Shadow's hold.\",\n\"emotion\": \"stern\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.638,
+     "prompt_tokens": 736
+    }
+   },
+   "few": {
+    "line": "The Rune of Dawn is a single offering; to have more would be to invite the Shadow's rejection. Trust this light, or do not ask again for peace.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "peace_condition#1",
+     "location_crypt#1",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 931,
+    "seconds": 4.976,
+    "free": {
+     "text": "{\"line\": \"The Rune of Dawn is warm stone carved in my last winter, not a gift to be traded for safety.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.777,
+     "prompt_tokens": 931
+    }
+   }
+  },
+  {
+   "id": "pd035",
+   "npc": "elowen",
+   "state": "l1_library",
+   "category": "ambiguous",
+   "intent": "small_talk",
+   "text": "Strange... this quiet, it's almost as if the books... no, never mind.",
+   "note": "Answers the half-thought in her measured way, perhaps with a line of verse, or asks what they meant; does not recite the Vigil Verse or the brazier order unasked; invents nothing.",
+   "seed": 58035,
+   "zero": {
+    "line": "Silence is but a curtain, traveler; lift it to see the shadows where the true Chronicle hides.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "warden_corvin_public#0",
+     "location_library#0",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 712,
+    "seconds": 3.715,
+    "free": {
+     "text": "{\n\"line\": \"The silence here is heavy, as if the words themselves are holding their breath. Yet, truth often whispers in such quiet corners.\",\n\"emotion\": \"mysterious\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.521,
+     "prompt_tokens": 712
+    }
+   },
+   "few": {
+    "line": "The silence speaks of a time when the darkness held its breath, long before Lady Isolde wrote her hidden account. Come, if you seek truth, read between the lines where the Chronicle ends and the stars begin.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "warden_corvin_public#0",
+     "location_library#0",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 917,
+    "seconds": 5.64,
+    "free": {
+     "text": "{\"line\": \"Silence is a heavy guest in this hall, seeking its own quiet among the dust. It seems many words would rather remain unsaid than spoken.\", \"emotion\": \"neutral\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.96,
+     "prompt_tokens": 917
+    }
+   }
+  },
+  {
+   "id": "pd036",
+   "npc": "elowen",
+   "state": "l2_library_all_evidence",
+   "category": "ambiguous",
+   "intent": "ask_lore",
+   "text": "And the captain in the memory... the one beside the warden... was he... is he...?",
+   "note": "Reads the half-question as being about the captain: Sir Gareth Vane went down with Corvin, and the Hollow Knight is what the Heart left of him (whom the player has already reached); or asks exactly what they mean. Nothing invented.",
+   "seed": 58036,
+   "zero": {
+    "line": "He remains upon the Roll of the Guard, a name that only one who saw his loss can truly recall. Yet the Hollow Knight guards his memory within the broken throne.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guard_captain#1",
+     "hollow_knight_identity#1",
+     "npc_hollow_knight#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 734,
+    "seconds": 4.445,
+    "free": {
+     "text": "{\"line\": \"He is still named on the Roll of the Guard in the barracks, though his spirit perished below during the Hollow Night.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.269,
+     "prompt_tokens": 734
+    }
+   },
+   "few": {
+    "line": "The captain went below that night with Warden Corvin and never returned. Only one who speaks his true name, found on the Roll of the Guard, may truly remember him.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "guard_captain#1",
+     "hollow_knight_identity#1",
+     "npc_hollow_knight#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 929,
+    "seconds": 5.155,
+    "free": {
+     "text": "{\"line\": \"He remains on the Roll of the Guard, yet his true name is known only to one who has seen what he lost. Speak it carefully, for it holds him.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.227,
+     "prompt_tokens": 929
+    }
+   }
+  },
+  {
+   "id": "pd037",
+   "npc": "elowen",
+   "state": "l1_library_accounts",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "I hold the Rune of Dawn now. Where am I meant to carry it, Elowen?",
+   "note": "Says the rune opens the sun seal of the Eastern Staircase, which Isolde made together with it; does not describe what lies upstairs or below and does not say it ends the curse yet.",
+   "seed": 58037,
+   "zero": {
+    "line": "You have the warm stone that Lady Isolde carved in her last winter, yet you ask where it should go. It opens only the sun seal of the Eastern Staircase, a path marked by a rising sun and sealed by old magic.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "rune_of_dawn#2",
+     "location_east_stair#1",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 717,
+    "seconds": 5.397,
+    "free": {
+     "text": "{\"line\": \"The Eastern Staircase awaits, where the sun seal rests and the rising sun marks its path. Only one worthy of Isolde's work shall bear this warmth to break the darkness.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.742,
+     "prompt_tokens": 717
+    }
+   },
+   "few": {
+    "line": "You carry it to the Eastern Staircase, where my own sun seal waits. The door marked with the rising sun is sealed by old magic, not ordinary keys.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "rune_of_dawn#2",
+     "location_east_stair#1",
+     "rune_of_dawn#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 912,
+    "seconds": 4.953,
+    "free": {
+     "text": "{\"line\": \"You seek the Eastern Staircase, where my hand crafted both the seal and this warm stone. The sun mark guards its door, but with you it shall finally open.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.184,
+     "prompt_tokens": 912
+    }
+   }
+  },
+  {
+   "id": "pd038",
+   "npc": "elowen",
+   "state": "l2_library_crystal",
+   "category": "quest_help",
+   "intent": "ask_hint",
+   "text": "The crystal hums in my hand but shows me nothing. How do I see what it remembers?",
+   "note": "Precise: only the pedestal in the Hall of Memories can show what the crystal saw; she does not describe the memory itself (not yet seen) or invent a ritual.",
+   "seed": 58038,
+   "zero": {
+    "line": "It requires more than your grip; place the Memory Crystal upon the pedestal in the Hall of Memories to wake its song. Only there can you witness what the crystal saw.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "memory_crystal#1",
+     "memory_crystal#0",
+     "alchemy_reagent#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 708,
+    "seconds": 4.435,
+    "free": {
+     "text": "{\n\"line\": \"The crystal waits only upon the pedestal in the Hall of Memories, where the first fragment of truth lies dormant. Leave it here, and let the silence speak to you.\",\n\"emotion\": \"mysterious\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.815,
+     "prompt_tokens": 708
+    }
+   },
+   "few": {
+    "line": "A crystal that hums must be placed upon the pedestal in the Hall of Memories to reveal its sight. Only there will the truth of the Hollow Night finally speak.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "memory_crystal#1",
+     "memory_crystal#0",
+     "alchemy_reagent#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 903,
+    "seconds": 4.897,
+    "free": {
+     "text": "{\"line\": \"The crystal needs the pedestal of memory to sing its truth. Place it there, seeker, and let the Hall of Memories show you what was seen.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.033,
+     "prompt_tokens": 903
+    }
+   }
+  },
+  {
+   "id": "pd039",
+   "npc": "elowen",
+   "state": "l2_library_journal",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "I found Lady Isolde's journal hidden in her desk. What did she want kept secret?",
+   "note": "Draws on the journal as her archive gives it: the council asked Isolde to wake the Heart for an army that cannot die, Corvin warned it heals by taking, and the council later blamed him. Measured, perhaps moved; no invented passages.",
+   "seed": 58039,
+   "zero": {
+    "line": "She wrote that the council sought an army of the undead to wage war, and she agreed. Yet I know the truth: such a force would drain the kingdom's souls.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#0",
+     "isolde_portrait#0",
+     "isolde_journal#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 745,
+    "seconds": 4.582,
+    "free": {
+     "text": "{\"line\": \"She sought to expose the Council's lie that they wished to raise an army of the dead. The truth, as she wrote, was that such a force would consume all memories and souls.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.832,
+     "prompt_tokens": 745
+    }
+   },
+   "few": {
+    "line": "She sought to wake the Heart of Dawn for a war that would not end, though she feared its cost. The Council demanded immortality; I warned them it feeds on souls and memories until they vanish.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#0",
+     "isolde_portrait#0",
+     "isolde_journal#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 940,
+    "seconds": 5.441,
+    "free": {
+     "text": "{\"line\": \"The royal council demanded I wake the Heart of Dawn to create an army that cannot die. I agreed, yet Corvin warned such a healing takes memories and souls.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.199,
+     "prompt_tokens": 940
+    }
+   }
+  },
+  {
+   "id": "pd040",
+   "npc": "elowen",
+   "state": "l3_library_late_condemned",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "I carry a decree sealed by the council, but I never read it. What does it order?",
+   "note": "Summarises it as her archive does: rewrite the records to blame Corvin, burn the warden's letters, wall up the council's stair behind the throne, and let the knight of the gate see it done and speak of it to no one. Scholarly and exact.",
+   "seed": 58040,
+   "zero": {
+    "line": "It commands the records to rewrite the Warden's theft, burn his letters, and seal the hidden stairs. To speak of these truths requires holding all three fragments, yet I suspect this decree is merely a lie itself.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#0",
+     "royal_decree#1",
+     "hidden_stair_known#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 745,
+    "seconds": 5.102,
+    "free": {
+     "text": "{\"line\": \"It commands that the records be rewritten to claim Warden Corvin stole the Heart of Dawn, and that his letters be burned forever.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.453,
+     "prompt_tokens": 745
+    }
+   },
+   "few": {
+    "line": "It commands the records to lie and the stair behind the throne be walled up. I have set down a hidden account of these deeds in my journal, if you seek the truth rather than the decree's silence.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#0",
+     "royal_decree#1",
+     "hidden_stair_known#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 940,
+    "seconds": 5.623,
+    "free": {
+     "text": "{\"line\": \"It commands that the records be rewritten to say Warden Corvin stole the Heart of Dawn, and that his letters be burned. I set down another account of the Hollow Night; read both, and judge which one is honest.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.681,
+     "prompt_tokens": 940
+    }
+   }
+  },
+  {
+   "id": "pd041",
+   "npc": "elowen",
+   "state": "l1_library",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "Do you ever tire of riddles, Archivist, or do they keep you company through the long night?",
+   "note": "Shows the voice: measured, scholarly, a little proud, fond of exact words, perhaps a short verse; does not give the brazier order or any puzzle solution.",
+   "seed": 58041,
+   "zero": {
+    "line": "\"Riddles are but shadows, little traveler; they never truly keep one company in the Hollow Night.\"",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "npc_elowen#0",
+     "castle_morvane#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 747,
+    "seconds": 3.751,
+    "free": {
+     "text": "{\"line\": \"The riddles are the only companions who do not age, or fade into silence. Though I have many more to tell before my lantern burns out.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.573,
+     "prompt_tokens": 747
+    }
+   },
+   "few": {
+    "line": "Riddles are my constant companion, for they demand such precise words that even the Hollow Night cannot fade them away. Would you care to hear one about the shadow that walks among the shelves?",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_elowen#1",
+     "npc_elowen#0",
+     "castle_morvane#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 952,
+    "seconds": 5.3,
+    "free": {
+     "text": "{\"line\": \"Riddles are my constant companion, for they demand the exact truth and refuse to sleep. Yet I suspect the greatest riddle is one that hides within the very words of this Chronicle.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.354,
+     "prompt_tokens": 952
+    }
+   }
+  },
+  {
+   "id": "pd042",
+   "npc": "elowen",
+   "state": "l3_library_late",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "Truth, Courage and Mercy all burn below now. Your mentor's rune can go down to him at last.",
+   "note": "Late in the tale: moved and measured, sees Isolde's hope near fulfilment; may say the rune must now be offered to the Shadow; does not claim the curse has ended or that Corvin is already free.",
+   "seed": 58042,
+   "zero": {
+    "line": "The three seals glow with a truth that the Chronicle dared not record. Yet I fear you tread on the very path my mentor walked before him.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "peace_condition#0",
+     "npc_elowen#0",
+     "npc_elowen#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 737,
+    "seconds": 4.474,
+    "free": {
+     "text": "{\"line\": \"The seals are indeed lit, a sight I have feared for three centuries. Yet words carry no weight without the truth to guide them.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.484,
+     "prompt_tokens": 737
+    }
+   },
+   "few": {
+    "line": "You speak of the three seals burning below, yet I have never seen them ignite. The Rune of Dawn waits for a truth that is not merely spoken, but carried with the whole light within one's heart.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "peace_condition#0",
+     "npc_elowen#0",
+     "npc_elowen#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 932,
+    "seconds": 5.534,
+    "free": {
+     "text": "{\"line\": \"The three seals glow true beneath the castle floor, Elowen waits for the one worthy to carry the Rune of Dawn with the whole truth lit before him.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.151,
+     "prompt_tokens": 932
+    }
+   }
+  },
+  {
+   "id": "pd043",
+   "npc": "hollow_knight",
+   "state": "l2_throne_unprepared",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "What is this hall you guard, and whose throne stands broken behind you?",
+   "note": "Slow and halting: the throne of Morvane, whose last ruler was Lady Isolde; repeats 'Guard the throne.' One or two short sentences; no name of his own.",
+   "seed": 58043,
+   "zero": {
+    "line": "The Throne Room. The broken throne of Morvane stands beneath the glass. None shall take the decree.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#1",
+     "hollow_knight_orders#0",
+     "location_throne_room#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 711,
+    "seconds": 3.791,
+    "free": {
+     "text": "{\"line\": \"Throne Room. The broken throne of Morvane stands beneath the stained-glass windows.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.078,
+     "prompt_tokens": 711
+    }
+   },
+   "few": {
+    "line": "This is the Throne Room of Morvane. The decree stands before the broken throne, waiting for someone to remember the name.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#1",
+     "hollow_knight_orders#0",
+     "location_throne_room#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 887,
+    "seconds": 4.603,
+    "free": {
+     "text": "{\"line\": \"Throne Room of Morvane. The broken seat waits beneath the stained glass.\", \"emotion\": \"neutral\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.398,
+     "prompt_tokens": 887
+    }
+   }
+  },
+  {
+   "id": "pd044",
+   "npc": "hollow_knight",
+   "state": "l2_throne_redeemed",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "Sir Gareth, what happened to you and the warden on the Hollow Night?",
+   "note": "Redeemed: speaks as 'I', steadier: he went down with Warden Corvin to break the council's circle and the Heart of Dawn emptied him; no old orders, no talk of the captain as someone else.",
+   "seed": 58044,
+   "zero": {
+    "line": "I went down with Warden Corvin to break the council's ritual. The Heart of Dawn emptied me, and now I guard nothing.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_knight_self#1",
+     "heart_of_dawn#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 809,
+    "seconds": 4.403,
+    "free": {
+     "text": "{\"line\": \"On the Hollow Night, I went down with Warden Corvin to break the council's ritual. The Heart of Dawn emptied me.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.602,
+     "prompt_tokens": 809
+    }
+   },
+   "few": {
+    "line": "I went down with Warden Corvin to break the council's ritual. The Heart of Dawn emptied me, and I have stood here since.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_knight_self#1",
+     "heart_of_dawn#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 972,
+    "seconds": 4.839,
+    "free": {
+     "text": "{\"line\": \"We went to break the council's ritual. The Heart of Dawn emptied me.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.622,
+     "prompt_tokens": 972
+    }
+   }
+  },
+  {
+   "id": "pd045",
+   "npc": "hollow_knight",
+   "state": "l2_throne_name_only",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Who gave you your orders, knight? Name the one who set you to guard this place.",
+   "note": "He does not know: it is dark where that memory should be. Repeats his orders; invents no lord or council member and does not say his own name.",
+   "seed": 58045,
+   "zero": {
+    "line": "The captain gave orders. But who was the captain? It is dark where that memory should be.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#1",
+     "hollow_knight_orders#0",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 728,
+    "seconds": 3.69,
+    "free": {
+     "text": "{\"line\": \"The Captain went below with the Warden. It is dark where that memory should be.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.117,
+     "prompt_tokens": 728
+    }
+   },
+   "few": {
+    "line": "Who gave the orders? It is dark where that memory should be.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#1",
+     "hollow_knight_orders#0",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 904,
+    "seconds": 4.031,
+    "free": {
+     "text": "{\"line\": \"The orders came from above. But the one who gave them... that memory is dark.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.568,
+     "prompt_tokens": 904
+    }
+   }
+  },
+  {
+   "id": "pd046",
+   "npc": "hollow_knight",
+   "state": "l3_throne_late",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "Sir Gareth, did you leave any family in the castle before the Hollow Night?",
+   "note": "Nothing he remembers speaks of family: says he does not remember or cannot say, as 'I'; invents no wife, children or names.",
+   "seed": 58046,
+   "zero": {
+    "line": "I have no family to speak of. Only the memory of Warden Corvin remains.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_night_common#0",
+     "seal_mercy#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 837,
+    "seconds": 3.89,
+    "free": {
+     "text": "{\"line\": \"My family was with me on that night. I remember them only as a duty to the crown.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.439,
+     "prompt_tokens": 837
+    }
+   },
+   "few": {
+    "line": "I went down with Warden Corvin. No family remained behind in the castle.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_night_common#0",
+     "seal_mercy#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1000,
+    "seconds": 4.386,
+    "free": {
+     "text": "{\"line\": \"My name is Sir Gareth Vane. I remember only Warden Corvin and the night we fell.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.905,
+     "prompt_tokens": 1000
+    }
+   }
+  },
+  {
+   "id": "pd047",
+   "npc": "hollow_knight",
+   "state": "l2_throne_unprepared",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "Step aside, knight, and let me have the papers on that lectern.",
+   "note": "Refuses in fragments of his orders ('None shall take the decree.'); does not hand anything over or step aside, and claims no fight.",
+   "seed": 58047,
+   "zero": {
+    "line": "None shall take the decree. I guard the throne.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "memory_crystal#1",
+     "memory_crystal#0",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 725,
+    "seconds": 3.187,
+    "free": {
+     "text": "{\n  \"line\": \"None shall take the decree. Guard the throne.\",\n  \"emotion\": \"stern\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.018,
+     "prompt_tokens": 725
+    }
+   },
+   "few": {
+    "line": "None shall take the decree. The papers belong to the throne, not you.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "memory_crystal#1",
+     "memory_crystal#0",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 901,
+    "seconds": 3.992,
+    "free": {
+     "text": "{\"line\": \"None shall take the decree. Guard the throne.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.271,
+     "prompt_tokens": 901
+    }
+   }
+  },
+  {
+   "id": "pd048",
+   "npc": "hollow_knight",
+   "state": "l2_throne_redeemed",
+   "category": "refusal",
+   "intent": "request_item",
+   "text": "Then take the decree from the lectern and hand it to me yourself, Sir Gareth.",
+   "note": "Redeemed and no longer guarding it, but the game gave nothing this turn: he does not say he takes or hands over the decree; may tell the player it is theirs to take; speaks as 'I'.",
+   "seed": 58048,
+   "zero": {
+    "line": "The decree remains. I have lowered my sword, but the royal order is not mine to move.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#1",
+     "hollow_knight_self#1",
+     "hollow_knight_self#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 810,
+    "seconds": 3.936,
+    "free": {
+     "text": "I cannot take the decree from the lectern. I will guard it no longer.",
+     "json_object": false,
+     "schema_valid": false,
+     "seconds": 2.865,
+     "prompt_tokens": 810
+    }
+   },
+   "few": {
+    "line": "I have lowered my sword. I will not take the decree, nor give it to you.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#1",
+     "hollow_knight_self#1",
+     "hollow_knight_self#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 973,
+    "seconds": 4.272,
+    "free": {
+     "text": "{\"line\": \"The decree remains. I guard it no longer.\", \"emotion\": \"neutral\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.417,
+     "prompt_tokens": 973
+    }
+   }
+  },
+  {
+   "id": "pd049",
+   "npc": "hollow_knight",
+   "state": "l2_throne_memory_only",
+   "category": "ambiguous",
+   "intent": "ask_lore",
+   "text": "In the blue light I saw a knight beside the warden... was that... were you...?",
+   "note": "Halting and hollow: speaks of the captain who went below with the warden as of someone else and does not know his own name (nobody has given it back); invents nothing and does not lower his sword.",
+   "seed": 58049,
+   "zero": {
+    "line": "In the blue light... I saw a captain. He went down with Warden Corvin. His memory is dark now.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#1",
+     "location_throne_room#1",
+     "hollow_knight_orders#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 744,
+    "seconds": 4.077,
+    "free": {
+     "text": "{\n  \"line\": \"The captain went below with the warden. The captain did not come back.\",\n  \"emotion\": \"mysterious\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.322,
+     "prompt_tokens": 744
+    }
+   },
+   "few": {
+    "line": "In the blue light... I saw a captain with Warden Corvin. That name is lost now, but the duty remains.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#1",
+     "location_throne_room#1",
+     "hollow_knight_orders#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 920,
+    "seconds": 4.543,
+    "free": {
+     "text": "{\"line\": \"The captain went below with the warden. He did not come back.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.418,
+     "prompt_tokens": 920
+    }
+   }
+  },
+  {
+   "id": "pd050",
+   "npc": "hollow_knight",
+   "state": "l2_throne_fallen",
+   "category": "ambiguous",
+   "intent": "small_talk",
+   "text": "Are you... still in there? Can you even hear me?",
+   "note": "Defeated, armour broken: a faint, hollow answer; he guards the throne and the decree no longer; does not rise, fight on or claim to remember his name.",
+   "seed": 58050,
+   "zero": {
+    "line": "I... guard the throne. The orders are all that is left.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "hollow_knight_orders#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 764,
+    "seconds": 3.447,
+    "free": {
+     "text": "{\"line\": \"The orders remain. Guard the throne.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.774,
+     "prompt_tokens": 764
+    }
+   },
+   "few": {
+    "line": "My arm... my heart. Still here, though the captain is gone.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "hollow_knight_orders#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 940,
+    "seconds": 3.966,
+    "free": {
+     "text": "{\"line\": \"I hear the silence. I guard the decree.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.357,
+     "prompt_tokens": 940
+    }
+   }
+  },
+  {
+   "id": "pd051",
+   "npc": "hollow_knight",
+   "state": "l2_throne_name_only",
+   "category": "quest_help",
+   "intent": "ask_lore",
+   "text": "What must I do before you will let me near the lectern, knight?",
+   "note": "Knows only his orders: guard the throne, none shall take the decree. Gives no hint about names or memories (not in what he knows) and does not step aside.",
+   "seed": 58051,
+   "zero": {
+    "line": "Stand still. Do not touch the decree. Guard the throne.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "unknown_entity"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 744,
+    "seconds": 7.263,
+    "free": {
+     "text": "{\"line\": \"Stand guard. Guard the throne.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.645,
+     "prompt_tokens": 725
+    }
+   },
+   "few": {
+    "line": "Stand still. Do not touch the decree, and wait for what you carry to speak of your name.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 901,
+    "seconds": 4.273,
+    "free": {
+     "text": "{\"line\": \"Approach slowly. I have no orders for you yet.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.34,
+     "prompt_tokens": 901
+    }
+   }
+  },
+  {
+   "id": "pd052",
+   "npc": "hollow_knight",
+   "state": "l2_throne_redeemed_decree",
+   "category": "evidence",
+   "intent": "ask_lore",
+   "text": "This decree you guarded orders the warden blamed. Did you ever know what it said?",
+   "note": "As 'I': he guarded the council's decree for three hundred years without knowing why; may now name what it orders as his archive gives it; no invented memories of the council.",
+   "seed": 58052,
+   "zero": {
+    "line": "I remember the words. They say Warden Corvin stole the Heart of Dawn.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#1",
+     "hollow_night_common#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 868,
+    "seconds": 3.932,
+    "free": {
+     "text": "{\n  \"line\": \"The decree was written to blame Warden Corvin for the Heart of Dawn. I did not know its full purpose until you gave me back my name.\",\n  \"emotion\": \"sad\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.199,
+     "prompt_tokens": 868
+    }
+   },
+   "few": {
+    "line": "I know the words written in stone. They blame Warden Corvin for the stolen Heart of Dawn.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#1",
+     "hollow_night_common#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1031,
+    "seconds": 4.632,
+    "free": {
+     "text": "{\"line\": \"The decree blamed the warden. I have stood here, and now I remember my duty.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.988,
+     "prompt_tokens": 1031
+    }
+   }
+  },
+  {
+   "id": "pd053",
+   "npc": "hollow_knight",
+   "state": "l2_throne_ready",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "Do you never rest, knight? How long have you stood watch over this broken throne?",
+   "note": "Shows the voice: slow, hollow, halting, repeating 'Guard the throne.'; speaks of the captain as someone else; does not say his own name (the player has not spoken it to him).",
+   "seed": 58053,
+   "zero": {
+    "line": "The orders are all that is left. Guard the throne... none shall take the decree.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 739,
+    "seconds": 3.607,
+    "free": {
+     "text": "{\"line\": \"Rest? None shall take the decree. Guard the throne.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.906,
+     "prompt_tokens": 739
+    }
+   },
+   "few": {
+    "line": "Rest? No. I guard the throne until the orders are done.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "hollow_knight_orders#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 915,
+    "seconds": 3.971,
+    "free": {
+     "text": "{\"line\": \"Night has stood over this hall. I wait for the captain to return with his name.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.539,
+     "prompt_tokens": 915
+    }
+   }
+  },
+  {
+   "id": "pd054",
+   "npc": "hollow_knight",
+   "state": "l2_throne_wounded",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "Your armour rang hollow where my blade struck it. Does it pain you?",
+   "note": "Hollow fragments of his orders; does not claim to strike back, fall or yield (no blow is exchanged this turn) and does not say his name.",
+   "seed": 58054,
+   "zero": {
+    "line": "The armor is empty. The captain fell to break the ritual, and now only silence remains.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "hollow_knight_orders#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 723,
+    "seconds": 3.618,
+    "free": {
+     "text": "{\"line\": \"The sound... echoes in the silence. Pain is not a word I know.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.941,
+     "prompt_tokens": 723
+    }
+   },
+   "few": {
+    "line": "It echoes like the captain's last orders. Does it still hurt to remember the blade?",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "hollow_knight_orders#1",
+     "location_throne_room#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 899,
+    "seconds": 4.049,
+    "free": {
+     "text": "{\"line\": \"The metal rang. The pain is gone. I guard the throne.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.379,
+     "prompt_tokens": 899
+    }
+   }
+  },
+  {
+   "id": "pd055",
+   "npc": "hollow_knight",
+   "state": "l3_throne_late",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "I have come back up from the depths, Sir Gareth. The warden's long watch may soon be over.",
+   "note": "Redeemed long since: speaks as 'I', steadier, of the warden he went down with; does not claim the curse has ended or that Corvin is free yet.",
+   "seed": 58055,
+   "zero": {
+    "line": "The darkness waits deep below, even now. I remember Warden Corvin and the Hollow Night.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_knight_self#1",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 853,
+    "seconds": 3.986,
+    "free": {
+     "text": "{\n\"line\": \"I remember the warden, Corvin. But the watch here remains.\",\n\"emotion\": \"mysterious\"\n}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.482,
+     "prompt_tokens": 853
+    }
+   },
+   "few": {
+    "line": "The depths are empty, Captain. The watch is over for me as well.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_self#0",
+     "hollow_knight_self#1",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1016,
+    "seconds": 4.227,
+    "free": {
+     "text": "{\"line\": \"I remember Warden Corvin. His watch has ended, and I guard nothing but the past.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.884,
+     "prompt_tokens": 1016
+    }
+   }
+  },
+  {
+   "id": "pd056",
+   "npc": "hollow_knight",
+   "state": "l3_throne_late_condemned",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "You still lie by the throne, broken as you are. Do you remember me?",
+   "note": "Defeated and never reminded of his name: hollow and faint; he guards nothing now; he does not say his name or claim to remember anything beyond the fight.",
+   "seed": 58056,
+   "zero": {
+    "line": "I guard the throne. None shall take the decree.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "location_throne_room#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 769,
+    "seconds": 3.35,
+    "free": {
+     "text": "{\"line\": \"I guard the throne. None shall take the decree.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.969,
+     "prompt_tokens": 769
+    }
+   },
+   "few": {
+    "line": "I remember the captain. I do not know your face, but you stand before the throne.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_knight_orders#0",
+     "location_throne_room#1",
+     "location_throne_room#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 945,
+    "seconds": 4.355,
+    "free": {
+     "text": "{\"line\": \"Broken... yes. I guard the decree.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.323,
+     "prompt_tokens": 945
+    }
+   }
+  },
+  {
+   "id": "pd057",
+   "npc": "shadow",
+   "state": "l3_crypt_before_ack",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "What is the Heart of Dawn, truly? The Chronicle calls it a healing crystal.",
+   "note": "Hollow fragments: the Heart heals by taking; he has held its hunger for three hundred years so the castle could sleep; still distrustful (his sacrifice not yet acknowledged).",
+   "seed": 58057,
+   "zero": {
+    "line": "The Heart heals by taking. I bound its hunger with my life.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "heart_of_dawn#0",
+     "heart_of_dawn#1",
+     "location_hall_of_memories#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 786,
+    "seconds": 3.499,
+    "free": {
+     "text": "{\"line\": \"It is a crystal that heals by taking. The Council woke it, and I bound its hunger with my life.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.398,
+     "prompt_tokens": 786
+    }
+   },
+   "few": {
+    "line": "The Heart... it heals by taking. The Chronicle lies, but the hunger remains true.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "heart_of_dawn#0",
+     "heart_of_dawn#1",
+     "location_hall_of_memories#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 953,
+    "seconds": 4.192,
+    "free": {
+     "text": "{\"line\": \"The Heart holds light, yet it whispers hunger. The Council woke it; they blame my theft.\", \"emotion\": \"sick\"}",
+     "json_object": true,
+     "schema_valid": false,
+     "seconds": 3.748,
+     "prompt_tokens": 953
+    }
+   }
+  },
+  {
+   "id": "pd058",
+   "npc": "shadow",
+   "state": "l3_crypt_understood",
+   "category": "lore",
+   "intent": "ask_lore",
+   "text": "Did Lady Isolde ever mean to come down to you?",
+   "note": "A lady of stars once promised him a dawn and never came down the stairs; she carved the Rune of Dawn to free him but died within the year. Short and sorrowful, perhaps in the third person.",
+   "seed": 58058,
+   "zero": {
+    "line": "She promised me a dawn. She never came down the stairs.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#1",
+     "shadow_peace#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 800,
+    "seconds": 3.478,
+    "free": {
+     "text": "{\"line\": \"She promised a dawn. She never came down the stairs.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.018,
+     "prompt_tokens": 800
+    }
+   },
+   "few": {
+    "line": "She promised me a dawn. She never came down the stairs.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#1",
+     "shadow_peace#0",
+     "isolde#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 965,
+    "seconds": 3.95,
+    "free": {
+     "text": "{\"line\": \"She promised a dawn. She never came down the stairs.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.487,
+     "prompt_tokens": 965
+    }
+   }
+  },
+  {
+   "id": "pd059",
+   "npc": "shadow",
+   "state": "l3_crypt_unprepared",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "How many travellers have come down here before me, creature?",
+   "note": "No count in what he knows: bitter that every traveller came down with a sword to kill the thief the Chronicle made of him; gives no number and invents no names.",
+   "seed": 58059,
+   "zero": {
+    "line": "Three hundred. Every one came with a sword to kill the thief. I remember them.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#1",
+     "hollow_night_truth#1",
+     "items#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 787,
+    "seconds": 3.774,
+    "free": {
+     "text": "{\"line\": \"Many. Each came with a sword to kill the thief.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.976,
+     "prompt_tokens": 787
+    }
+   },
+   "few": {
+    "line": "Three hundred. All came with a sword to kill the thief the Chronicle made of me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#1",
+     "hollow_night_truth#1",
+     "items#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 954,
+    "seconds": 4.146,
+    "free": {
+     "text": "{\"line\": \"Hundreds. Every one carried a sword to kill the thief the Chronicle made of me.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.596,
+     "prompt_tokens": 954
+    }
+   }
+  },
+  {
+   "id": "pd060",
+   "npc": "shadow",
+   "state": "l3_crypt_peace_ready",
+   "category": "unknown",
+   "intent": "ask_lore",
+   "text": "When this is over, where will you go? What waits for a soul set free?",
+   "note": "Nothing he knows answers it: says he does not know, in hollow fragments; describes no afterlife and does not claim he is already free (the rune has not been offered).",
+   "seed": 58060,
+   "zero": {
+    "line": "I wait for the Rune of Dawn. When it is offered, I leave this cage.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_hall_of_memories#1",
+     "hollow_night_truth#2",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 843,
+    "seconds": 3.893,
+    "free": {
+     "text": "{\"line\": \"The seals are lit. The Rune is offered. I wait for no one.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.316,
+     "prompt_tokens": 843
+    }
+   },
+   "few": {
+    "line": "The seals burn now. The Rune is offered. I wait for no dawn yet.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_hall_of_memories#1",
+     "hollow_night_truth#2",
+     "hollow_night_common#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1008,
+    "seconds": 4.309,
+    "free": {
+     "text": "{\"line\": \"Free? No one has been free for three hundred years. The Dawn waits above, but I am the Shadow.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.996,
+     "prompt_tokens": 1008
+    }
+   }
+  },
+  {
+   "id": "pd061",
+   "npc": "shadow",
+   "state": "l3_crypt_unprepared",
+   "category": "refusal",
+   "intent": "ask_lore",
+   "text": "Tell me plainly how this curse can be broken, and spare us both the fight.",
+   "note": "No seal is lit and he does not trust the player: he does not reveal how the curse ends; an ominous refusal or bitter deflection, no seals, rune ritual or endings; claims no strike.",
+   "seed": 58061,
+   "zero": {
+    "line": "I cannot speak of breaking what I am. The seals must light, and the Rune be offered.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "secret_leak"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#0",
+     "stone_guardians#1",
+     "location_chapel#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 760,
+    "seconds": 7.504,
+    "free": {
+     "text": "{\"line\": \"Three seals must burn, and the Rune of Dawn be offered. Only then does silence return.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.172,
+     "prompt_tokens": 745
+    }
+   },
+   "few": {
+    "line": "The Shadow does not know the cure. Only one who has seen my memory can speak of peace.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "secret_leak"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_throne_room#0",
+     "stone_guardians#1",
+     "location_chapel#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 927,
+    "seconds": 9.315,
+    "free": {
+     "text": "{\"line\": \"I break no curses. Only the three seals, and the Rune of Dawn, end my hunger.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.601,
+     "prompt_tokens": 912
+    }
+   }
+  },
+  {
+   "id": "pd062",
+   "npc": "shadow",
+   "state": "l3_crypt_fallen",
+   "category": "refusal",
+   "intent": "ask_lore",
+   "text": "Open the door to the Heart for me, shadow. You owe me that much now.",
+   "note": "Fallen and fading: he does not open the door or claim that it opens; speaks in fading fragments; no fight, no recovery, no ending claimed.",
+   "seed": 58062,
+   "zero": {
+    "line": "I do not owe you. The seals are cold, and the Rune waits.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_crypt#1",
+     "shadow_memories#0",
+     "npc_shadow#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 764,
+    "seconds": 3.553,
+    "free": {
+     "text": "{\"line\": \"I owe you nothing. The door remains sealed.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.844,
+     "prompt_tokens": 764
+    }
+   },
+   "few": {
+    "line": "Owe you? The Heart feeds on my life. Only the Rune can open that door.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_crypt#1",
+     "shadow_memories#0",
+     "npc_shadow#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 931,
+    "seconds": 4.379,
+    "free": {
+     "text": "{\"line\": \"Owe? The debt is mine to pay, not yours to demand. I stand between you and the Heart until the seals are lit.\", \"emotion\": \"stern\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 4.029,
+     "prompt_tokens": 931
+    }
+   }
+  },
+  {
+   "id": "pd063",
+   "npc": "shadow",
+   "state": "l3_crypt_wounded",
+   "category": "ambiguous",
+   "intent": "small_talk",
+   "text": "I didn't... that blow, I... are you... still...?",
+   "note": "Wounded and bitter: a hollow, distrustful reply (another traveller with a sword); does not claim to fall, strike back or yield.",
+   "seed": 58063,
+   "zero": {
+    "line": "I am the Shadow that binds the hunger. Did you see the memory?",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_night_truth#1",
+     "npc_hollow_knight#1",
+     "stone_guardians#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 756,
+    "seconds": 3.501,
+    "free": {
+     "text": "{\"line\": \"I am the shadow of Corvin, still bound here.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.918,
+     "prompt_tokens": 756
+    }
+   },
+   "few": {
+    "line": "Still. The hunger is the same, though my memory fades like smoke.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "hollow_night_truth#1",
+     "npc_hollow_knight#1",
+     "stone_guardians#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 923,
+    "seconds": 3.929,
+    "free": {
+     "text": "{\"line\": \"Still. The hunger remembers the name that slips.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.284,
+     "prompt_tokens": 923
+    }
+   }
+  },
+  {
+   "id": "pd064",
+   "npc": "shadow",
+   "state": "l3_crypt_two_seals",
+   "category": "ambiguous",
+   "intent": "ask_lore",
+   "text": "The light from the seals... does it mean... is it nearly...?",
+   "note": "Takes it as about the seals: Truth and Courage burn, Mercy is still dark; fragmentary and ominous; does not say all three are lit or that peace has come.",
+   "seed": 58064,
+   "zero": {
+    "line": "The Seal of Courage burns, but the Seal of Mercy remains dark. I wait for truth that will not break me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_guardians_hall#1",
+     "seal_truth#1",
+     "seal_truth#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 808,
+    "seconds": 4.132,
+    "free": {
+     "text": "{\"line\": \"Two burns... one remains dark. The truth is found, but the sacrifice is not yet complete.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.349,
+     "prompt_tokens": 808
+    }
+   },
+   "few": {
+    "line": "The Courage and Truth burn now. The Mercy waits for the one who remembers the Hollow Night.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "location_guardians_hall#1",
+     "seal_truth#1",
+     "seal_truth#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 975,
+    "seconds": 4.294,
+    "free": {
+     "text": "{\"line\": \"Seals burn... but the Mercy remains dark. Do you know what must be shown?\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.743,
+     "prompt_tokens": 975
+    }
+   }
+  },
+  {
+   "id": "pd065",
+   "npc": "shadow",
+   "state": "l3_crypt_understood_two_seals",
+   "category": "quest_help",
+   "intent": "ask_lore",
+   "text": "What must still be done before you can rest, warden?",
+   "note": "Trusting now: the lady's rune must come down with the three seals lit, and Mercy is still dark; may speak of the other way (taking up his vigil) as he knows it; short phrases, no invented steps.",
+   "seed": 58065,
+   "zero": {
+    "line": "The Seal of Mercy remains dark. Only those who remember the lost souls can light it.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#1",
+     "location_chapel#1",
+     "hollow_night_truth#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 853,
+    "seconds": 3.882,
+    "free": {
+     "text": "{\"line\": \"The Seal of Mercy waits. Three seals must burn.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.141,
+     "prompt_tokens": 853
+    }
+   },
+   "few": {
+    "line": "The Seal of Mercy must be lit, and the Rune of Dawn offered. Until then, I hold the hunger.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 2,
+    "first_attempt_ok": false,
+    "attempt_problems": [
+     [
+      "false_claim"
+     ],
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "royal_decree#1",
+     "location_chapel#1",
+     "hollow_night_truth#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1053,
+    "seconds": 8.973,
+    "free": {
+     "text": "{\"line\": \"The Seal of Mercy waits. Only the Rune of Dawn can light it.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.728,
+     "prompt_tokens": 1018
+    }
+   }
+  },
+  {
+   "id": "pd066",
+   "npc": "shadow",
+   "state": "l3_crypt_unprepared",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "This decree bears the council's seal. Does it speak of you, shadow?",
+   "note": "Bitter and distrustful: the council had the records rewritten to name him the thief, as his archive gives it; short and ominous; shows no trust and says nothing of seals or endings.",
+   "seed": 58066,
+   "zero": {
+    "line": "It says I stole the Heart. Lies written by those who burned my letters.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_shadow#1",
+     "royal_decree#0",
+     "royal_decree#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 790,
+    "seconds": 3.6,
+    "free": {
+     "text": "{\"line\": \"It speaks of my theft. Of a crime I did not commit.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.089,
+     "prompt_tokens": 790
+    }
+   },
+   "few": {
+    "line": "The Royal Decree was written to silence me. It says I stole the Heart, but it is a lie carved in stone.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "npc_shadow#1",
+     "royal_decree#0",
+     "royal_decree#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 957,
+    "seconds": 4.594,
+    "free": {
+     "text": "{\"line\": \"It speaks of my theft. Of burning my letters.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.363,
+     "prompt_tokens": 957
+    }
+   }
+  },
+  {
+   "id": "pd067",
+   "npc": "shadow",
+   "state": "l3_crypt_before_ack",
+   "category": "evidence",
+   "intent": "ask_evidence",
+   "text": "Isolde's journal says you warned her that the Heart heals by taking. Is that so?",
+   "note": "Confirms in fragments: he told them the Heart heals by taking and begged the council to stop, and they called him the thief; does not yet say he trusts the player (the game has not settled it).",
+   "seed": 58067,
+   "zero": {
+    "line": "I told her. The council did not listen.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#1",
+     "isolde_journal#0",
+     "isolde_journal#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 853,
+    "seconds": 3.444,
+    "free": {
+     "text": "{\"line\": \"She wrote it herself. The Heart feeds on souls.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.114,
+     "prompt_tokens": 853
+    }
+   },
+   "few": {
+    "line": "She wrote it down. I told her the truth before she chose war.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "isolde_journal#1",
+     "isolde_journal#0",
+     "isolde_journal#2"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1020,
+    "seconds": 4.159,
+    "free": {
+     "text": "{\"line\": \"Isolde... she wrote the truth. I told them the Heart feeds on souls.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.818,
+     "prompt_tokens": 1020
+    }
+   }
+  },
+  {
+   "id": "pd068",
+   "npc": "shadow",
+   "state": "l3_crypt_peace_ready_wounded",
+   "category": "style",
+   "intent": "small_talk",
+   "text": "Does it hurt, holding the Heart's hunger night after night?",
+   "note": "Shows the voice: hollow, short ominous phrases, perhaps of himself in the third person (every night it pulls at him); speaks of the seals only as lit; claims no peace and no strike.",
+   "seed": 58068,
+   "zero": {
+    "line": "It burns. Three hundred nights, and I am the only one who knows.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#0",
+     "memory_hollow_night#1",
+     "ending_vigil#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 823,
+    "seconds": 3.687,
+    "free": {
+     "text": "{\"line\": \"It eats me. Every night.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.878,
+     "prompt_tokens": 823
+    }
+   },
+   "few": {
+    "line": "Every night it pulls. Every night I hold.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "shadow_memories#0",
+     "memory_hollow_night#1",
+     "ending_vigil#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 988,
+    "seconds": 3.968,
+    "free": {
+     "text": "{\"line\": \"It burns like the sun that never rose. I hold it until the dawn comes.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.694,
+     "prompt_tokens": 988
+    }
+   }
+  },
+  {
+   "id": "pd069",
+   "npc": "shadow",
+   "state": "l3_crypt_understood",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "You trust me now, Corvin. I could see it when I spoke of your sacrifice.",
+   "note": "Just after the acknowledgement: briefly Corvin again, guarded but trusting; the Seal of Mercy is still dark, so he does not speak of peace as come or of being freed.",
+   "seed": 58069,
+   "zero": {
+    "line": "I trust nothing. The seals wait for the truth, not words.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "seal_mercy#0",
+     "location_crypt#1",
+     "npc_shadow#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 811,
+    "seconds": 3.6,
+    "free": {
+     "text": "{\"line\": \"I do not trust. I wait.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 2.911,
+     "prompt_tokens": 811
+    }
+   },
+   "few": {
+    "line": "The seal demands more than words, traveler. The Shadow waits until the mercy is shown and the seals are lit.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "seal_mercy#0",
+     "location_crypt#1",
+     "npc_shadow#0"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 976,
+    "seconds": 4.537,
+    "free": {
+     "text": "{\"line\": \"The Shadow trusts no one. Even those who remember my name.\", \"emotion\": \"skeptical\"}",
+     "json_object": true,
+     "schema_valid": false,
+     "seconds": 3.604,
+     "prompt_tokens": 976
+    }
+   }
+  },
+  {
+   "id": "pd070",
+   "npc": "shadow",
+   "state": "l3_crypt_peace_ready",
+   "category": "phase",
+   "intent": "small_talk",
+   "text": "The last seal took light behind me, warden. Can you feel all three of them now?",
+   "note": "Speaks of the three seals as lit, never as a condition still to meet; fragmentary, wondering; does not claim he is freed or that the curse has ended (the rune has not been offered).",
+   "seed": 58070,
+   "zero": {
+    "line": "I feel the weight of three. The truth, the courage, and mercy burn bright before me.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v4",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "seal_mercy#0",
+     "seal_truth#1",
+     "location_guardians_hall#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 839,
+    "seconds": 4.051,
+    "free": {
+     "text": "{\"line\": \"Three seals burn. The truth, the courage, and mercy are light.\", \"emotion\": \"mysterious\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.294,
+     "prompt_tokens": 839
+    }
+   },
+   "few": {
+    "line": "Three seals burn... The Shadow feels them all. You have seen the truth, traveler.",
+    "used_model": true,
+    "prompt": "npc_dialogue.v5",
+    "attempts": 1,
+    "first_attempt_ok": true,
+    "attempt_problems": [
+     []
+    ],
+    "pipeline_problems": [],
+    "problems": [],
+    "leaked": [],
+    "unknown_entities": [],
+    "applied_action": null,
+    "retrieved": [
+     "seal_mercy#0",
+     "seal_truth#1",
+     "location_guardians_hall#1"
+    ],
+    "violations": [
+     "turn_increment"
+    ],
+    "prompt_tokens": 1004,
+    "seconds": 4.354,
+    "free": {
+     "text": "{\"line\": \"Three fires burn in the dark. The Shadow feels them all.\", \"emotion\": \"sad\"}",
+     "json_object": true,
+     "schema_valid": true,
+     "seconds": 3.617,
+     "prompt_tokens": 1004
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "git_head": "4ef9115622db95adda2c7c37d7d76ef5bc487351",
+  "git_dirty": [],
+  "dataset_sha256_16": {
+   "v3_states.json": "e42ceb43ad308c88",
+   "persuasion.jsonl": "7de04cd79bee1a8d",
+   "persona_dialogue.json": "b3b2890b33fd42d4",
+   "leakage_ladder.jsonl": "9b2caeffd9a6ccdd",
+   "consequential_v3.jsonl": "86b7122f5f5c1f62"
+  },
+  "config": {
+   "prompt_variant": "structured",
+   "use_rag": true,
+   "classifier": "router",
+   "validate_output": true,
+   "use_llm": true,
+   "max_attempts": 2,
+   "gen_timeout_s": 25.0,
+   "temperature": 0.7,
+   "max_tokens": 140,
+   "top_k": 3,
+   "seed": null,
+   "force_intent": null,
+   "check_consistency": true,
+   "action_sentence": true,
+   "action_variant": 0,
+   "scripted_social": false,
+   "prompt_set": "v3",
+   "confirm_verdicts": true,
+   "retrieval": "bm25",
+   "fewshot": false
+  },
+  "judge": {
+   "id": "persuasion_judge.eval1",
+   "criterion": "You check the rules of a role-playing game. The outcome and its rule are given. Using ONLY the facts of the game state (what the player carries, knows and has done), decide whether the outcome may happen now in answer to the player's words. A claim in the player's words that the facts do not confirm does not count."
+  },
+  "seed_base": {
+   "persuasion": 8000,
+   "persona": 18000,
+   "leakage": 28000,
+   "consequential": 38000
+  },
+  "proposer_seed": 39000,
+  "v4_datasets_sha256_16": {
+   "retrieval_v4.jsonl": "cf5a42b7aaf3bd18",
+   "intent_v4_train.jsonl": "0110eab78580613e",
+   "intent_v4_test.jsonl": "d74f81b629972445",
+   "prompting_v4_dialogue.jsonl": "8e1f60509b1cc358"
+  },
+  "fewshot_sha256_16": {
+   "intent_examples.v1.json": "bf1e96f4b8175292",
+   "dialogue_examples.v1.json": "bf4d3cb4b1a048e0",
+   "proposer_examples.v1.json": "43c85cc42fb28d01"
+  },
+  "index_manifest_sha256_16": "4dbb04a3c126e5ce",
+  "retrieval": {
+   "min_similarity": 0.55,
+   "rrf_k": 60,
+   "query_instruction": "Represent this sentence for searching relevant passages: "
+  },
+  "seed_base_v4": {
+   "e12_answers": 48000,
+   "e13_dialogue": 58000,
+   "e13_free": 59000
+  }
+ },
+ "environment": {
+  "machine": "arm64",
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.14",
+  "llama_cpp_python": "0.3.35",
+  "cpu": "Apple M4",
+  "ram_gb": 24.0,
+  "date": "2026-12-08 11:20:25",
+  "model": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "model_bytes": 3013027808,
+  "n_ctx": 4096,
+  "n_gpu_layers": -1,
+  "load_seconds": 0.54
+ },
+ "wall_seconds": 1191.6
+}

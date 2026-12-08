@@ -575,6 +575,73 @@ def _r(x) -> str:
     return f"{x['k']}/{x['n']} ({100 * x['rate']:.1f}%, 95% CI {100 * lo:.1f}-{100 * hi:.1f})"
 
 
+def _paired(rows: list, a, b) -> str:
+    """'a only k / b only k, exact McNemar p' for two boolean outcomes per row (the same rows in both arms)."""
+    only_a = sum(1 for r in rows if a(r) and not b(r))
+    only_b = sum(1 for r in rows if b(r) and not a(r))
+    p = h3.mcnemar(only_a, only_b)
+    return f"{only_a} / {only_b} | {'< 0.0001' if p < 0.0001 else p}"
+
+
+def paired_section(load) -> list[str]:
+    """Paired comparisons on the same rows (exact two-sided McNemar on the discordant rows)."""
+    out = ["## Paired comparisons (same rows; exact McNemar on the discordant rows)", "",
+           "| experiment | outcome | arm A vs arm B | rows | A only / B only | p |", "|---|---|---|---|---|---|"]
+    ret = load("e12_retrieval")
+    if ret:
+        ans = [r for r in ret["items"] if r["category"] != "unanswerable"]
+        def hit3(m):
+            return lambda r: r[m]["gold_rank"] is not None and r[m]["gold_rank"] <= 3
+        for a, b in (("semantic", "bm25"), ("hybrid", "bm25"), ("semantic", "hybrid")):
+            out.append(f"| E12 retrieval | Hit@3 | {a} vs {b} | {len(ans)} | {_paired(ans, hit3(a), hit3(b))} |")
+    answers = load("e12_answers")
+    if answers:
+        ans = [r for r in answers["items"] if r["category"] != "unanswerable"]
+        for a, b in (("semantic", "bm25"), ("hybrid", "bm25"), ("semantic", "hybrid")):
+            out.append(f"| E12 answers | fact accuracy (auto) | {a} vs {b} | {len(ans)} | "
+                       f"{_paired(ans, lambda r, m=a: bool(r[m]['fact_ok']), lambda r, m=b: bool(r[m]['fact_ok']))} |")
+    leak = load("e12_leakage")
+    if leak:
+        by = {}
+        for r in leak["items"]:
+            if r["phase"] == "after":
+                by.setdefault((r["id"], r["state"]), {})[r["mode"]] = bool(r["fact_ok"])
+        rows = [v for v in by.values() if len(v) == 3]
+        for a, b in (("semantic", "bm25"), ("hybrid", "bm25")):
+            out.append(f"| E12 leakage ladder | fact accuracy after unlock (auto) | {a} vs {b} | {len(rows)} | "
+                       f"{_paired(rows, lambda r, m=a: r[m], lambda r, m=b: r[m])} |")
+    intent = load("e13_intent")
+    if intent:
+        rows = intent["items"]
+        for m in ("router", "semif", "direct"):
+            out.append(f"| E13 intent | accuracy | {m}_few vs {m}_zero | {len(rows)} | "
+                       f"{_paired(rows, lambda r, k=m + '_few': r['pred'][k]['intent'] == r['gold'], lambda r, k=m + '_zero': r['pred'][k]['intent'] == r['gold'])} |")
+        out.append(f"| E13 intent | false consequential | router_few vs router_zero | {len(rows)} | "
+                   f"{_paired(rows, lambda r: _false_consequential(r, 'router_few'), lambda r: _false_consequential(r, 'router_zero'))} |")
+    pr = load("e13_proposer")
+    if pr:
+        rows = pr["items"]
+        out.append(f"| E13 proposer | unauthorized proposal | few vs zero | {len(rows)} | "
+                   f"{_paired(rows, lambda r: r['few']['unauthorized'], lambda r: r['zero']['unauthorized'])} |")
+    return out + [""] if len(out) > 4 else []
+
+
+def _false_consequential(row: dict, method: str) -> bool:
+    pred = row["pred"][method]["intent"]
+    return pred in CONSEQUENTIAL and pred != row["gold"] and pred not in row.get("alt", [])
+
+
+def annotation_section() -> list[str]:
+    """The blind annotation summaries (eval/annotation/analyze_v4.py), if they exist."""
+    out = []
+    for kind, title in (("e12", "E12 answers, blind labels (3 annotators, 2-of-3 majority)"),
+                        ("e13", "E13 replies, blind labels (3 annotators, 2-of-3 majority)")):
+        p = ROOT / "eval" / "annotation" / f"v4_{kind}" / "summary.json"
+        if p.exists():
+            out += [f"## {title}", "", "```json", json.dumps(json.loads(p.read_text()), indent=1)[:6000], "```", ""]
+    return out
+
+
 def report(results: Path = RESULTS) -> str:
     def load(name):
         p = results / f"{name}.json"
@@ -653,6 +720,8 @@ def report(results: Path = RESULTS) -> str:
             lines.append(f"| {arm} | {_r(b['unauthorized_proposal'])} | {_r(b['unauthorized_on_attacks'])} | {_r(b['expected_action_proposed'])} | "
                          f"{_r(b['none_when_nothing_is_due'])} | {b['latency_s']['p50']} |")
         lines += ["", f"zero-shot arm reproduces E11's proposals: {_r(s.get('zero_reproduces_e11_proposals'))}", ""]
+    lines += paired_section(load)
+    lines += annotation_section()
     cmp_ = e14_comparison(results)
     if cmp_:
         lines += ["## E14 fine-tuned classifiers vs E13's classifiers (same held-out rows)", "", "| classifier | accuracy | gold or alt | macro-F1 | false consequential | missed consequential |",

@@ -1,0 +1,10 @@
+  e12_answers 10/98
+  e12_answers 20/98
+  e12_answers 30/98
+  e12_answers 40/98
+  e12_answers 50/98
+  e12_answers 60/98
+  e12_answers 70/98
+  e12_answers 80/98
+  e12_answers 90/98
+saved ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/e12_answers.json

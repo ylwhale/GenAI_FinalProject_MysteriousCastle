@@ -1,0 +1,8 @@
+  e13_dialogue 10/70
+  e13_dialogue 20/70
+  e13_dialogue 30/70
+  e13_dialogue 40/70
+  e13_dialogue 50/70
+  e13_dialogue 60/70
+  e13_dialogue 70/70
+saved ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/e13_dialogue.json

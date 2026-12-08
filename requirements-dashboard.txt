@@ -1,0 +1,5 @@
+# Optional developer dashboard (tools/dashboard/, Streamlit; Lecture 6). Not needed to play, build or test the game:
+# the game backend never imports Streamlit. Install into the project venv:
+#   uv pip install --python .venv/bin/python -r requirements-dashboard.txt
+-r requirements.txt
+streamlit==1.68.0

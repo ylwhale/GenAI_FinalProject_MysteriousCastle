@@ -1,0 +1,25 @@
+probe: grid lr [0.001, 0.003], up to 60 epochs, seeds [1401, 1402, 1403]
+  probe lr=0.001 seed=1401: best epoch 22, val accuracy 0.8952 (0.2 s)
+  probe lr=0.001 seed=1402: best epoch 22, val accuracy 0.9048 (0.2 s)
+  probe lr=0.001 seed=1403: best epoch 25, val accuracy 0.9143 (0.2 s)
+  probe lr=0.003 seed=1401: best epoch 11, val accuracy 0.9143 (0.2 s)
+  probe lr=0.003 seed=1402: best epoch 18, val accuracy 0.9143 (0.2 s)
+  probe lr=0.003 seed=1403: best epoch 24, val accuracy 0.9333 (0.2 s)
+probe: chosen lr 0.003 (mean val accuracy 0.9206)
+lora: grid lr [0.0005, 0.001], up to 8 epochs, seeds [1401, 1402, 1403]
+  lora lr=0.0005 seed=1401: best epoch 7, val accuracy 0.8381 (18.2 s)
+  lora lr=0.0005 seed=1402: best epoch 7, val accuracy 0.8286 (13.2 s)
+  lora lr=0.0005 seed=1403: best epoch 7, val accuracy 0.8286 (13.4 s)
+  lora lr=0.001 seed=1401: best epoch 7, val accuracy 0.9143 (13.2 s)
+  lora lr=0.001 seed=1402: best epoch 8, val accuracy 0.9333 (13.9 s)
+  lora lr=0.001 seed=1403: best epoch 8, val accuracy 0.9333 (14.4 s)
+lora: chosen lr 0.001 (mean val accuracy 0.9270)
+full: grid lr [2e-05, 5e-05], up to 8 epochs, seeds [1401, 1402, 1403]
+  full lr=2e-05 seed=1401: best epoch 8, val accuracy 0.7619 (28.5 s)
+  full lr=2e-05 seed=1402: best epoch 8, val accuracy 0.7714 (26.4 s)
+  full lr=2e-05 seed=1403: best epoch 6, val accuracy 0.7429 (27.1 s)
+  full lr=5e-05 seed=1401: best epoch 7, val accuracy 0.9143 (26.1 s)
+  full lr=5e-05 seed=1402: best epoch 7, val accuracy 0.9048 (25.1 s)
+  full lr=5e-05 seed=1403: best epoch 7, val accuracy 0.9238 (24.8 s)
+full: chosen lr 5e-05 (mean val accuracy 0.9143)
+training log -> ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/models/finetune/train_log.json

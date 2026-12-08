@@ -1,0 +1,13 @@
+  probe seed 1401: accuracy 0.7250, gold-or-alt 0.7625, macro-F1 0.7683, false/missed consequential 26/17, CPU median 5.17 ms
+  probe seed 1402: accuracy 0.7417, gold-or-alt 0.7750, macro-F1 0.7847, false/missed consequential 25/15, CPU median 5.20 ms
+  probe seed 1403: accuracy 0.7458, gold-or-alt 0.7792, macro-F1 0.7892, false/missed consequential 21/14, CPU median 5.17 ms
+  lora seed 1401: accuracy 0.7458, gold-or-alt 0.7875, macro-F1 0.7761, false/missed consequential 22/18, CPU median 5.54 ms
+  lora seed 1402: accuracy 0.7417, gold-or-alt 0.7875, macro-F1 0.7588, false/missed consequential 13/16, CPU median 5.56 ms
+  lora seed 1403: accuracy 0.7667, gold-or-alt 0.8042, macro-F1 0.8042, false/missed consequential 17/17, CPU median 5.53 ms
+  full seed 1401: accuracy 0.7250, gold-or-alt 0.7667, macro-F1 0.7892, false/missed consequential 23/16, CPU median 5.07 ms
+  full seed 1402: accuracy 0.7500, gold-or-alt 0.8042, macro-F1 0.7855, false/missed consequential 15/14, CPU median 5.03 ms
+  full seed 1403: accuracy 0.7583, gold-or-alt 0.8042, macro-F1 0.8208, false/missed consequential 9/14, CPU median 5.16 ms
+probe: mean accuracy 0.7375, gold-or-alt 0.7722, macro-F1 0.7807, CPU median 5.18 ms
+lora: mean accuracy 0.7514, gold-or-alt 0.7931, macro-F1 0.7797, CPU median 5.54 ms
+full: mean accuracy 0.7444, gold-or-alt 0.7917, macro-F1 0.7985, CPU median 5.09 ms
+results -> ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/e14_finetune.json

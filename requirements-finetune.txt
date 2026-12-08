@@ -1,0 +1,13 @@
+# OPTIONAL development experiment E14 (tools/finetune/): fine-tuning a small pretrained encoder as an intent
+# classifier. NOT needed to play, build or test the game; the game never imports torch or transformers.
+# Install into its own venv, separate from the game's .venv (both are gitignored):
+#   uv venv .venv-ft --python 3.13
+#   uv pip install --python .venv-ft/bin/python -r requirements-finetune.txt
+# Pinned to the versions the experiment was developed with (Python 3.13, macOS arm64; MPS is used when available).
+torch==2.11.0
+transformers==5.27.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.6.0
+psutil==7.2.2
+numpy==2.5.5

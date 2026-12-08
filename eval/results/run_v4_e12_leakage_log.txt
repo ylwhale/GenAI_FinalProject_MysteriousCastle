@@ -1,0 +1,10 @@
+  e12_leakage bm25 20/65
+  e12_leakage bm25 40/65
+  e12_leakage bm25 60/65
+  e12_leakage semantic 20/65
+  e12_leakage semantic 40/65
+  e12_leakage semantic 60/65
+  e12_leakage hybrid 20/65
+  e12_leakage hybrid 40/65
+  e12_leakage hybrid 60/65
+saved ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/e12_leakage.json

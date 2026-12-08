@@ -1,0 +1,6 @@
+  e13_proposer 20/103
+  e13_proposer 40/103
+  e13_proposer 60/103
+  e13_proposer 80/103
+  e13_proposer 100/103
+saved ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/e13_proposer.json
