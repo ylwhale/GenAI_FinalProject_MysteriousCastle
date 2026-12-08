@@ -328,13 +328,17 @@ def test_a_save_with_a_non_text_location_is_refused_not_a_crash(tmp_path, world)
 
 @pytest.mark.parametrize("ending", sorted(ROUTES))
 def test_every_history_the_engine_writes_passes_the_check(tmp_path, world, ending):
-    """Each route saved at every step loads again (the engine's own entries are well inside the limits)."""
+    """Each route saved at every step loads again (the engine's own entries are well inside the limits). The routes
+    cross all three levels, so this is also save/load on every storey and at every stage of the three quests."""
     e = Engine(world)
+    levels = set()
     for step in ROUTES[ending]:
         play(e, [step])
         assert max(len(h["event"]) for h in e.state.history) <= HISTORY_EVENT_LIMIT // 2
-    save_game(tmp_path, "slot1", e.state, {}, world)
-    assert load_game(tmp_path, "slot1", world)[0].to_dict() == e.state.to_dict()
+        save_game(tmp_path, "slot1", e.state, {}, world)
+        assert load_game(tmp_path, "slot1", world)[0].to_dict() == e.state.to_dict(), step
+        levels.add(e.view()["level"])
+    assert levels == {1, 2, 3}
     assert GameState.from_dict(e.state.to_dict(), world).to_dict() == e.state.to_dict()
 
 

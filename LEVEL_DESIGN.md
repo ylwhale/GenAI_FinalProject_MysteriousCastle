@@ -127,14 +127,32 @@ Oath Stone.
 
 | Level | Quest | Steps |
 |---|---|---|
-| I | The Sealed Staircase | meet Sir Aldric → explore → Tomas and Elowen → the brass key → the Great Library → the two accounts of the Hollow Night → the braziers → the Rune of Dawn → the sun seal of the Eastern Staircase (the voice speaks) |
+| I | The Sealed Staircase | meet Sir Aldric → explore → the brass key → the Great Library → the two accounts of the Hollow Night → the braziers → the Rune of Dawn → the sun seal of the Eastern Staircase (the voice speaks). Talking to Tomas and Elowen is encouraged by the hints and the objective text, but it is not a tracked or required step (see below). |
 | II | The Three Fragments of Truth | Isolde's portrait and desk → the journal; the notes and the vials → the crystal → the memory; the Hollow Knight → the decree; back to Sir Aldric: confession and verdict → the hidden door |
 | III | Breaking the Eternal Curse | the Seal of Truth; the guardians and the Seal of Courage; the Shadow; the souls and the Seal of Mercy; the ending at the Heart of Dawn |
 
 Optional: the barracks' and chapel's books (needed for the peaceful Hollow Knight, the oath
 and the souls), the second potion, Tomas's account of the hidden stair, the chapel shortcut.
 
+Tomas and Elowen on Level I: the request's step 3 is "Speak with Elowen and Tomas". In the game,
+the objective text points to them ("perhaps the groundskeeper knows something" while the player
+looks for the library key, "ask Elowen or read the library books" at the braziers), and they give hints:
+Tomas tells where the brass key lies, Elowen recites the Vigil Verse. But talking to them is not
+a tracked step (`QUESTS` in `backend/engine/rules.py`), and no step needs it. The fountain can be
+searched without Tomas's hint, and the Vigil Verse can be read in the library. The combat and
+vigil autoplay routes never talk to Tomas, and no route talks to Elowen. SPEC.md lists this as a
+deviation (§2.3, after Q1-Q5).
+
 ## 6. Visual design
+
+The request came with three concept images, one per level, as the visual reference. Its text
+also names each level's palette: Level I cool moonlight, blue stone and warm torchlight; Level II
+royal red and gold, stained glass and ghostly blue memories; Level III dark underground stone,
+violet magic and glowing supernatural effects. The images and this text guided the lighting and
+materials of each level: the ambient light and fog per storey in
+`godot/scripts/world/level_atmosphere.gd`, and the lights, materials and props in the builders
+(`castle_builder.gd`, `level_two.gd`, `level_three.gd`). The images are not stored in the
+repository. No human visual review compared the built levels with them.
 
 | Level | Light | Materials and props | Effects |
 |---|---|---|---|
@@ -147,3 +165,95 @@ The endings change the scene before the ending screen:
 * **B:** the Heart shatters in red and violet sparks, and the crypt goes grey.
 * **C:** a violet aura binds the traveller to the Heart; then the camera cuts to the castle
   gate, where a new traveller arrives.
+
+## 7. As built
+
+The builder (`godot/scripts/world/castle_builder.gd` for Level I and the shared helpers,
+`level_two.gd`, `level_three.gd`, `castle_stairs.gd`, `level_atmosphere.gd`) follows the plan
+above; `godot/scripts/game.gd` handles the player's lighting and the navigation mesh at run
+time. These are the values in the code (`CastleBuilder.REGION_TABLE`, `NPC_TABLE`); they are
+checked by `godot/tests/test_levels.gd`.
+
+Regions: rect x, z, width, depth; floor y; height. A point belongs to a region when its y is
+in [floor − 0.5, floor + height − 0.5) and it lies inside the rect shrunk by 0.6 m (the band
+at walls and doorways belongs to no region).
+
+| Region | Level | Rect (x, z, w, d) | Floor | Height |
+|---|---|---|---|---|
+| castle_gate | I | (−12, 8, 24, 16) | 0 | 9 |
+| barracks | I | (−28, 8, 16, 16) | 0 | 9 |
+| courtyard | I | (−16, −20, 32, 28); open to the sky for \|x\| < 8 | 0 | 9 |
+| library | I | (−32, −20, 16, 20) | 0 | 9 |
+| chapel | I | (−12, −36, 24, 16) | 0 | 9 |
+| east_stair | I | (12, 8, 16, 16) | 0 | 18 (both flights) |
+| royal_gallery | II | (−16, −20, 8, 28) and (8, −20, 8, 28) | 9 | 9 |
+| royal_hall | II | (−12, 8, 24, 16) | 9 | 9 |
+| bedchamber | II | (−28, 8, 16, 16) | 9 | 9 |
+| alchemy_lab | II | (−32, −20, 16, 20) | 9 | 9 |
+| hall_of_memories | II | (16, −20, 16, 20) | 9 | 9 |
+| throne_room | II | (−12, −36, 24, 16) | 9 | 9 |
+| hidden_stair | II | (12, −36, 8, 16) | −9 | 27 (the whole shaft) |
+| catacombs | III | (−12, −36, 24, 16) | −9 | 9 |
+| lost_souls | III | (−16, −20, 16, 16) | −9 | 9 |
+| guardians_hall | III | (0, −20, 16, 16) | −9 | 9 |
+| crypt | III | (−8, −4, 16, 16) | −9 | 9 |
+| heart_chamber | III | (−8, 12, 16, 12) | −9 | 9 |
+
+Doors (centre, style): `courtyard_gate` (0, 0, 8) portcullis; `library_door` (−16, 0, −10)
+hinged; `stair_seal` (14, 0, 8) slab with the sun sigil; `chapel_trapdoor` (6, 0, −33.75), a
+hatch in the chapel floor, with its lever on the catacombs' north wall at (−10, −9, −35.45)
+(interaction point (−10, −7.8, −34.8)); `hidden_door` (12, 9, −34) hinged, behind a tapestry
+that rolls up; `prison_gate` (6, −9, −4) portcullis; `heart_door` (0, −9, 12) slab with the
+heart sigil. Open archways join the other neighbours: 20 crossings in all cover the 18
+neighbour pairs of `content/world.json` (some pairs have two openings, e.g. both galleries
+into the royal hall and the throne room).
+
+Stairs (seven flights, each one convex ramp collider of at most 29.4°, drawn with the stairs
+pieces): the Eastern Staircase climbs 0 → 4.5 → 9 in two flights around a solid core; the
+Hidden Staircase descends 9 → −9 in four flights in two lanes; the chapel stair rises from the
+catacombs (−9) to the trapdoor (0) along the catacombs' north wall, with a railing.
+
+Characters: Sir Aldric (3.2, 0, 10.6), Old Tomas (5, 0, −2.5), Archivist Elowen (−19.6, 0, −6),
+the Hollow Knight (0, 9, −28.5; KayKit Skeleton_Warrior with a blade), the Shadow
+(0, −8.7, 4.5; Skeleton_Mage, translucent and violet), the two stone guardians (4.3, −9, −5.8)
+and (7.7, −9, −5.8), one combat target (`guardians`).
+
+Lights: 38 on Level I, 20 on Level II, 24 on Level III, 9 in the stair towers (3 in the
+Eastern Staircase, 4 in the Hidden Staircase, 2 on the chapel stair) and the moon; three cast
+shadows (the moon and the two torches beside the portcullis).
+
+* Render layers: each storey's meshes are on its own layer (bit values 1, 4 and 8); a stair
+  tower's meshes are on the layers of every storey it spans (the Hidden Staircase, whose shaft
+  runs from −9 to 18, is on all three). The player's meshes are on layer value 2.
+* Each storey light lights the meshes of its own storey (a tower's lights, those of the storeys
+  it spans). The three soft key lights over Sir Aldric, Tomas and Elowen are added after their
+  storey's layers are set, so they keep Godot's default mask (all layers); their range is 4.5 m.
+* A light lights the player only while the player is on that light's storey. `game.gd`
+  (`_light_player_storey`) changes the cull masks whenever the storey of the player's chest
+  changes. This replaced the first build, where every light also lit the player through the
+  floor slabs (review GEO-3: the Heart chamber's violet light reached the player at the castle
+  gate). A stair tower's lights light the player on every storey the tower spans, so the
+  switch shows as a small change of light on a stair.
+* The moon is not one of these lights: its cull mask holds Levels I and II and the player on
+  every storey, and it casts shadows.
+* The player carries a fill light that lights only the player, without a shadow (energy 0.3 on
+  Levels I and II, 0.6 on Level III, set when the storey changes).
+* The fog and ambient light follow the camera's storey (`level_atmosphere.gd`).
+
+Navigation: one navigation mesh covers the whole castle. It is rebuilt whenever a door
+finishes moving and when the stone guardians are overcome. The colliders are read on the main
+thread and the bake runs on a worker thread (review GEO-4: before, each rebuild stalled a
+frame); the game waits for it after at most 4 physics frames, and until the new mesh is in use
+a click waits for it. In the final run (`docs/runs/v3_final/logs/godot_test_levels.txt`), the
+game's navigation bake of the three storeys took 25.8 ms, and the full bake on one thread took
+47.2 ms.
+
+Known limitations of the build:
+
+* Level III is dark by design: violet ambient light, candles, and violet and cold blue point
+  lights. The player's fill light keeps the player readable there.
+* The three storeys raised the draw calls. In the final visual probe
+  (`docs/runs/v3_final/logs/visual_probe.txt`, 39 poses), a pose needs up to 2279 draw calls,
+  and the GPU frame time is 5.34-8.09 ms.
+* In windowed debug runs, Godot prints "BUG, indexing did not unpair geometries from light"
+  when the game closes. The exported release app does not print it.

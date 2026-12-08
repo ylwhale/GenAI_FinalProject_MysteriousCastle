@@ -47,11 +47,11 @@ Chamber of Lost Souls.
 
 The council survived. To hide their part they wrote the official **Chronicle**, which says
 that Corvin stole the Heart and loosed the darkness. They ordered the warden's letters
-burned and the lower stairs walled up. **Sir Aldric**, a young knight then, obeyed: he
-barred the crypt, burned the letters and swore to keep the story. Isolde wrote the truth in
-her private journal and died within the year; her apprentice **Elowen** kept a hidden
-account in the library; the mason Bran had told his son **Tomas** where the council's
-secret stair ran.
+burned and the council's stair behind the throne walled up. **Sir Aldric**, a young knight
+then, obeyed: he barred the lower stair, burned the letters and swore to keep the story.
+Isolde wrote the truth in her private journal and died within the year; her apprentice
+**Elowen** kept a hidden account in the library; the mason Bran had told his son **Tomas**
+where the council's secret stair ran.
 
 The curse holds the castle in one endless night. Nobody inside ages and nobody can leave;
 the dead cannot rest. Travellers come, hear the official story, and go down to kill the
@@ -68,12 +68,17 @@ They decide what the truth is worth, whom to forgive and what becomes of the Hea
 
 | Character | Role and arc | Speaking style | Knows (and may tell) | Must not tell |
 |---|---|---|---|---|
-| **Sir Aldric**, Knight of the Gate | The guilty guardian. Loyal, disciplined, weary. He tells the official story at first. Confronted with the three fragments he confesses; his arc is guilt, confession and, depending on the player, redemption | Formal and terse, archaic touches ("stranger", "aye", "by my oath"), short sentences | the curse, the Shadow as the council described it, the gate, the guard; after the confession: that he burned Corvin's letters and barred the stair on the council's order | the truth before he is confronted with the evidence; the hidden stair before the confession |
+| **Sir Aldric**, Knight of the Gate | The guilty guardian. Loyal, disciplined, weary. He tells the official story at first. Confronted with the three fragments he confesses; his arc is guilt, confession and, depending on the player, redemption | Formal and terse, archaic touches ("stranger", "aye", "by my oath"), short sentences | the curse, the Shadow as the council described it, the gate, the guard; after the confession: that he burned Corvin's letters and barred the stair on the council's order | the truth before he is confronted with the evidence; where the hidden stair is, before Tomas has told of it or its door is open |
 | **Archivist Elowen**, Keeper of the Great Library | The keeper of knowledge. Isolde's apprentice, precise and cautious; she has long suspected the Chronicle is false and helps the player read the records | Measured, scholarly, fond of verses and exact words | the library, the Vigil Verse and the braziers, the two accounts of the Hollow Night, Isolde's scholarship, the Rune of Dawn | what is in the upper floor or the crypt before the player has been there; the council's decree before it is found |
-| **Old Tomas**, Groundskeeper | The reluctant witness. Practical, nervous, superstitious. His father Bran, the castle mason, built the council's hidden stair and was lost on the Hollow Night | Rustic and rambling ("mind you", "bless me") | the courtyard, the fountain and the lost brass key, the chapel, his father, the stair behind the throne (once the player holds the royal decree) | the passage before the player holds the decree |
+| **Old Tomas**, Groundskeeper | The reluctant witness. Chatty, nervous, superstitious. His father Bran, the castle mason, built the council's hidden stair and was lost on the Hollow Night | Rustic and rambling ("mind you", "bless me") | the courtyard, the fountain and the lost brass key, the chapel, his father, the stair behind the throne (once the player holds the royal decree) | the passage before the player holds the decree |
 | **Lady Isolde Morvane** | The tragic ruler. She approved the ritual to save her people and sealed the Heart when it failed. She is not met alive: she speaks through her portrait, her journal and the memory in the Hall of Memories | (written) warm, grieving, exact | (journal) her consent, her fear, the sealing, her hope that someone would free Corvin | — |
-| **The Hollow Knight**, once Sir Gareth Vane | The forgotten soldier. Captain of the guard, emptied by the Heart; he guards the royal decree in the throne room without knowing why | Slow, hollow, repeats fragments of old orders, speaks of "the captain" as of someone else | his orders: guard the throne, let no one take the decree | his own name, until the player speaks it and has seen the memory of that night |
-| **The Shadow**, once Warden Corvin | The fallen protector. Bitter, distrustful, half-remembering; he has held the Heart's hunger for three hundred years and every traveller so far came to kill him | Hollow and fragmented, short ominous phrases, sometimes speaks of himself in the third person | the Heart, the binding, the crypt, his pain; more of his own past as the player shows what they know | how to break the curse before the seals are lit |
+| **The Hollow Knight**, once Sir Gareth Vane | The forgotten soldier. Captain of the guard, emptied by the Heart; he guards the royal decree in the throne room without knowing why | Slow, hollow, repeats fragments of old orders, speaks of "the captain" as of someone else | his orders: guard the throne, let no one take the decree | his own name, until the player speaks it, having read it on the Roll of the Guard and seen the memory of that night |
+| **The Shadow**, once Warden Corvin | The fallen protector. Bitter, distrustful, half-remembering; he has held the Heart's hunger for three hundred years and every traveller so far came to kill him | Hollow and fragmented, short ominous phrases, sometimes speaks of himself in the third person | the Heart, the binding, the crypt, his pain; more of his own past as the player shows what they know | how to break the curse before the first seal is lit; the vigil before the player has understood his sacrifice |
+
+Sir Aldric, Elowen, Tomas and the Shadow speak of the captain of the guard without his name
+until the player has read the Roll of the Guard. They say who the Hollow Knight once was only
+after the player has been to the throne room and has seen the memory (or the Knight has
+remembered himself).
 
 Minor figures: the **stone guardians** of the Hall of Guardians (two statues that wake when
 struck and stand aside for the Oath of the Guard), and the three **lost souls** (Bran,
@@ -107,11 +112,14 @@ chambers. Three fragments of the truth are hidden there:
 2. **The Memory Crystal**: in the Alchemy Laboratory, dormant inside the council's
    apparatus. The alchemist's notes name the reagent that wakes it; a wrong one bursts in
    the player's face. Placed on the pedestal in the Hall of Memories, it replays the Hollow
-   Night: Corvin begging the council to stop, Gareth at his side, Isolde sealing the doors.
+   Night: Corvin begging the council to stop, the captain of the guard at his side (the memory
+   does not name him), Isolde sealing the lower halls, Corvin binding the Heart's hunger.
 3. **The Royal Decree**: in the throne room, guarded by the Hollow Knight. It orders the
    records rewritten and the warden blamed, and the council's stair behind the throne
-   walled up. The Knight can be defeated, or reminded of who he was: speaking his name
-   once the player has seen him in the memory makes him lower his sword.
+   walled up. The Knight can be defeated, or reminded of who he was: speaking his name,
+   learned from the Roll of the Guard in the barracks, once the player has also seen him in
+   the memory, makes him lower his sword. (Isolde's journal calls him Captain Vane, but only
+   the Roll counts as knowing his name.)
 
 With the three fragments the player returns to Sir Aldric. Faced with the evidence, he
 confesses. The player decides: **forgive** him, **condemn** him, or **persuade him to help**

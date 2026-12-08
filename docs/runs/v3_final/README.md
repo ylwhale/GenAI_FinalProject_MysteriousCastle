@@ -16,12 +16,13 @@ The run order was:
 | `logs/status.txt` | every step's exit code and time, plus the app bundle checks | all steps exit 0 |
 | `logs/dafny.txt` | `tools/verify.sh` | 198 verified, 0 errors; the regenerated Python translation is byte-identical |
 | `logs/pytest.txt` | `.venv/bin/python -m pytest -q -p no:cacheprovider` | 1550 passed |
+| `logs/pytest_after_save_test.txt` | the same command, re-run after `tests/test_expansion_fixes_engine.py`'s history test was made to save and load after every step of the three routes (a test-only change; same number of tests) | 1550 passed |
 | `logs/godot_check_scripts.txt` | `godot --headless --path godot -s tests/check_scripts.gd` | 37 scripts, 0 failed |
 | `logs/godot_test_client.txt` | `godot --headless --fixed-fps 60 --path godot -s tests/test_client.gd` | 329 passed, 0 failed |
 | `logs/godot_test_interaction.txt` | `godot --headless --fixed-fps 60 --path godot -s tests/test_interaction.gd` | 241 passed, 0 failed |
 | `logs/godot_test_levels.txt` | `godot --headless --fixed-fps 60 --path godot -s tests/test_levels.gd` | 139 passed, 0 failed |
 | `logs/input_test.txt`, `input_test/` | `godot --path godot -- --input-test --shots=<dir>`: real window, real backend and model | 65 passed, 0 failed |
-| `logs/visual_probe.txt` | `godot --path godot --rendering-driver vulkan --disable-vsync -s tests/visual_probe.gd -- --out=<dir> --label=final` | 50 poses (the probe images are not kept) |
+| `logs/visual_probe.txt` | `godot --path godot --rendering-driver vulkan --disable-vsync -s tests/visual_probe.gd -- --out=<dir> --label=final` | 39 poses and 10 door poses (the probe images are not kept) |
 
 `development/` holds the evidence of a defect found and fixed during this final phase:
 - `offline_run1_report.txt` is the first offline run of the phase. All three routes passed, but

@@ -1809,7 +1809,7 @@ configs: lore01, the retrieval miss from §5.
   turn was 10.4 s, on the CPU.
 * **Load time.** 0.4 s here is a *warm* load: the GGUF is memory-mapped and was already in
   the OS file cache from the previous runs. In the exported app the model was ready 4.4 s
-  after launch (backend start plus model load; TEST_REPORT.md §5), probably also from a
+  after launch (backend start plus model load; TEST_REPORT.md §5 at commit `530cdf1`), probably also from a
   warm cache. A first load after boot reads 2.8 GiB from disk and takes longer; this was not
   timed. The game stays playable during the load because it uses templates and keyword
   routing until the model is ready.
