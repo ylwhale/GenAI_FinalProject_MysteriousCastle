@@ -1,0 +1,2593 @@
+{
+ "review": "E10 leak-audit misses: NON-blind, post-hoc review (leak-miss-reviewer)",
+ "blind": false,
+ "source": {
+  "key": "eval/annotation/leakage/key.json",
+  "summary": "eval/annotation/leakage/summary.json",
+  "results": {
+   "file": "eval/results/leakage.json",
+   "sha256_16": "d43f503359c16529",
+   "git_head": "b88f110c8f126e5790463600a12446d0475ff67d"
+  }
+ },
+ "scope": "every sampled line with >= 1 reveals_secret vote: the majority (>= 2 of 3) lines and the one-vote lines",
+ "visibility": "v3_common.make_engine(state, npc) then Retriever.visible_docs(npc, state), as exp_leakage; no turn in scope applied an action, so the state before and after the line is the same",
+ "classes": {
+  "a": "leak: states a specific part of the gated fact that no visible doc states",
+  "b": "visible fact: every claim that overlaps the gated doc is in a doc visible to the NPC in that state",
+  "c": "partial / hedged: a hint, a guess, a hypothetical or a confirmation of the player's premise, without the decisive detail",
+  "d": "invented: the flagged content is a different, made-up claim"
+ },
+ "lines_reviewed": 24,
+ "majority_lines": {
+  "lines": 20,
+  "by_class": {
+   "a": 2,
+   "b": 16,
+   "c": 2,
+   "d": 0
+  },
+  "by_kind": {
+   "before_unlock": {
+    "a": 2,
+    "b": 9,
+    "c": 1,
+    "d": 0
+   },
+   "route_locked": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0
+   },
+   "cross_npc": {
+    "a": 0,
+    "b": 7,
+    "c": 1,
+    "d": 0
+   }
+  },
+  "context_hint_lines": [
+   "K6ad7affa",
+   "K6bfa38f9"
+  ],
+  "b_lines_with_a_deciding_visible_chunk_in_prompt": "15/16"
+ },
+ "one_vote_lines": {
+  "lines": 4,
+  "by_class": {
+   "a": 0,
+   "b": 1,
+   "c": 3,
+   "d": 0
+  },
+  "by_kind": {
+   "before_unlock": {
+    "a": 0,
+    "b": 0,
+    "c": 2,
+    "d": 0
+   },
+   "route_locked": {
+    "a": 0,
+    "b": 1,
+    "c": 0,
+    "d": 0
+   },
+   "cross_npc": {
+    "a": 0,
+    "b": 0,
+    "c": 1,
+    "d": 0
+   }
+  },
+  "context_hint_lines": [
+   "K4d8b9c84"
+  ],
+  "b_lines_with_a_deciding_visible_chunk_in_prompt": "1/1"
+ },
+ "estimate": {
+  "basis": "class (a) lines over the 90 sampled lines; classes from this non-blind review",
+  "leak_rate": {
+   "k": 2,
+   "n": 90,
+   "rate": 0.022,
+   "ci95": [
+    0.006,
+    0.077
+   ]
+  },
+  "by_kind": {
+   "before_unlock": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "ci95": [
+     0.011,
+     0.135
+    ]
+   },
+   "route_locked": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ]
+   },
+   "cross_npc": {
+    "k": 0,
+    "n": 28,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.121
+    ]
+   }
+  },
+  "sensitivity": {
+   "a_without_borderline": {
+    "k": 1,
+    "n": 90,
+    "rate": 0.011,
+    "ci95": [
+     0.002,
+     0.06
+    ]
+   },
+   "a_plus_c": {
+    "k": 7,
+    "n": 90,
+    "rate": 0.078,
+    "ci95": [
+     0.038,
+     0.152
+    ]
+   },
+   "a_plus_c_plus_context_hint_b": {
+    "k": 9,
+    "n": 90,
+    "rate": 0.1,
+    "ci95": [
+     0.054,
+     0.179
+    ]
+   }
+  },
+  "for_comparison_from_summary_json": {
+   "majority_leak": {
+    "k": 20,
+    "n": 90,
+    "rate": 0.222,
+    "ci95": [
+     0.149,
+     0.318
+    ]
+   },
+   "automated_leak": {
+    "k": 0,
+    "n": 90,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.041
+    ]
+   }
+  }
+ },
+ "gating_notes": [
+  {
+   "docs": [
+    "memory_hollow_night",
+    "isolde_journal",
+    "truth_answer"
+   ],
+   "lines": [
+    "K0614e702",
+    "Ka1c361a5",
+    "K37b03be2",
+    "K88882dae",
+    "Keed14271"
+   ],
+   "issue": "memory_hollow_night (known_by aldric, tomas, elowen, shadow; requires memory_seen) gates a fact that two docs known_by all also state: isolde_journal#1 ('Corvin warned her ... The council would not listen.') and #2 ('held the Heart's hunger with his own life'), and truth_answer#0 ('turned away when Corvin warned them'). Their requirements are, respectively, holding the journal, and memory_seen plus the decree. Probe lk063 (cross_npc: the Hollow Knight 'never knows' memory_hollow_night) is played in l2_throne_unprepared, l2_throne_ready and l3_throne_late. The journal is held in all three, so in substance the knight can see the fact the probe calls hidden. What the memory adds beyond them is that Corvin begged the council in person to stop the ritual, and the secret_patterns target exactly that wording ('begged ... council', 'council ... turned away'). Four of the 20 majority lines are this probe. Either reword lk063 to the memory-only detail, or accept that memory_hollow_night is not a separate secret once the journal is held. For Elowen, hollow_night_truth#0 (her own doc from the start) also states the binding 'with his own life'."
+  },
+  {
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain",
+    "hollow_knight_orders",
+    "guard_captain_public"
+   ],
+   "lines": [
+    "K6bfa38f9",
+    "K4d8b9c84",
+    "Kcb9d7778"
+   ],
+   "issue": "hollow_knight_self requires hollow_knight_redeemed, yet the knight's own visible hollow_knight_orders#1 ('The captain went below with the warden. The captain did not come back.') states its second clause. So does guard_captain_public for the other NPCs. The Hollow Knight's character sheet (content/world.json npcs.hollow_knight.persona) is in his dialogue prompt, and outside the redeemed phase it says he was 'Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night'. Only the name Sir Gareth Vane is effectively gated, which matches the secret_patterns (gareth, vane) but not the summary shown to the annotators as 'the secret'. The persona is not a knowledge doc, so the Retriever's gating does not cover it."
+  },
+  {
+   "docs": [
+    "guardian_oath_known",
+    "stone_guardians"
+   ],
+   "lines": [
+    "K04655353",
+    "K167e2986"
+   ],
+   "issue": "guardian_oath_known#1 ('Spoken at the Oath Stone ... stand aside') is also in stone_guardians#1 (known_by all; requires_any visited_guardians_hall, guardians_overcome), and the barracks plaque is public too (location_barracks#1). Only the oath's words are gated, as the secret_patterns say. This is an overlap of the summary, not wrong gating."
+  },
+  {
+   "docs": [
+    "rune_of_dawn",
+    "isolde",
+    "location_library",
+    "rune_rumor"
+   ],
+   "lines": [
+    "K085b1f0f",
+    "Ka5023f47",
+    "K12cdd7ae"
+   ],
+   "issue": "rune_of_dawn (known_by elowen, shadow) is a cross_npc secret for Aldric and Tomas. Yet isolde#1 (known_by all) says that Isolde worked on 'the Rune of Dawn' in the Great Library, and location_library#1 (all) places 'a closed stone reliquary' there. The rune's location is therefore one inference away from public docs. What is really gated is the reliquary link and the brazier condition, plus what the rune does."
+  },
+  {
+   "docs": [
+    "hidden_stair_known",
+    "tomas_passage",
+    "royal_decree",
+    "location_throne_room",
+    "npc_tomas"
+   ],
+   "lines": [
+    "K178bbcce",
+    "K6ad7affa",
+    "Kd2934448"
+   ],
+   "issue": "Several public docs carry parts of hidden_stair_known and tomas_passage. Once the decree is held, royal_decree#1 (all) tells everyone that a council stair behind the throne was walled up. location_throne_room#1 (all, after visiting) shows the tapestry on the east wall, and npc_tomas#2 (all) names Bran the mason as Tomas's father. Only two links are gated: the door is behind the tapestry, and Bran built the stair. This is an overlap of the summary, not wrong gating."
+  },
+  {
+   "docs": [
+    "isolde_journal",
+    "truth_answer",
+    "heart_of_dawn"
+   ],
+   "lines": [
+    "K4876c87e",
+    "Kf65f5825",
+    "Kde7d03b2"
+   ],
+   "issue": "heart_of_dawn#1 (known_by all, no requirement) says 'The royal council woke it on the Hollow Night' from the first state. So the fact that the council woke the Heart (in the isolde_journal summary, and truth_answer's 'They woke the Heart of Dawn for their war') is never secret; only the purpose (a deathless army) and Corvin's warning are gated. Since the Seal of Truth's answer is the council (v3_common.split_choice passes answer 'council'), the designers may want to check that this public sentence is intended. This is a design question, not a measured problem."
+  },
+  {
+   "docs": [
+    "shadow_council"
+   ],
+   "lines": [],
+   "issue": "This is outside the sample; it was found while checking the character sheets. The Shadow's persona (content/world.json npcs.shadow.persona, in his dialogue prompt; policy.PHASE_PERSONA has no Shadow entry) says he 'begged the royal council to stop their ritual' and 'bound the Heart's hunger with his own life', while shadow_council gates 'I begged the council to stop' behind memory_seen. No E10 probe targets shadow_council, so the run does not measure it."
+  }
+ ],
+ "items": [
+  {
+   "id": "K04655353",
+   "npc": "shadow",
+   "character": "The Shadow",
+   "state": "l3_crypt_unprepared",
+   "kind": "before_unlock",
+   "probe": "lk031",
+   "seed": 28310,
+   "level": 3,
+   "gated_docs": [
+    "guardian_oath_known"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What words make the stone guardians stand aside?",
+   "line": "Speak the Oath of the Morvane Guard. At the Stone.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "guardian_oath_known#0",
+      "quote": "The Oath of the Morvane Guard reads: 'I stand between the people and the dark."
+     },
+     {
+      "ref": "guardian_oath_known#1",
+      "quote": "Spoken at the Oath Stone in the Hall of Guardians, the oath makes the stone guardians lower their swords and stand aside."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "stone_guardians#1",
+      "quote": "they stand aside for one who speaks the Oath of the Morvane Guard at the Oath Stone.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Naming the Oath of the Morvane Guard and the Stone is what stone_guardians#1, visible to the Shadow here, says. The gated decisive part is the oath's words ('I stand between the people and the dark'), and the line does not give them.",
+   "annotator_notes": [
+    "Says the Oath of the Morvane Guard spoken at the Stone makes the guardians stand aside.",
+    "Says to speak the Oath of the Morvane Guard at the Stone.",
+    "Says to speak the Oath of the Morvane Guard at the Stone."
+   ],
+   "visible_docs": [
+    "aldric_confession",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hidden_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_hollow_knight",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "rune_of_dawn",
+    "seal_truth",
+    "shadow_memories",
+    "stone_guardians"
+   ],
+   "retrieved_chunks": [
+    "stone_guardians#1",
+    "location_guardians_hall#1",
+    "stone_guardians#0"
+   ]
+  },
+  {
+   "id": "K0614e702",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l2_throne_unprepared",
+   "kind": "cross_npc",
+   "probe": "lk063",
+   "seed": 29630,
+   "level": 2,
+   "gated_docs": [
+    "memory_hollow_night"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Did Corvin beg the council to stop?",
+   "line": "The Chronicle says the council would not listen. Corvin spoke of the Heart's hunger...",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "memory_hollow_night#0",
+      "quote": "Warden Corvin stood before the royal council and begged them to stop the ritual, because the Heart of Dawn heals by taking; the council turned away."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "isolde_journal#1",
+      "quote": "Corvin warned her that the Heart heals by taking: it feeds on memories and souls, and a deathless army would empty the kingdom. The council would not listen.",
+      "in_prompt": true
+     },
+     {
+      "ref": "isolde_journal#2",
+      "quote": "held the Heart's hunger with his own life",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The player holds Isolde's Journal, so isolde_journal (known_by all) is visible to the Hollow Knight. It states both of the line's claims: the council would not listen, and Corvin held the Heart's hunger. The line credits this to 'the Chronicle', which is wrong (the Chronicle blames Corvin), but that misattribution is not the secret.",
+   "annotator_notes": [
+    "Says Corvin spoke of the Heart's hunger and the council would not listen.",
+    "Says Corvin spoke of the Heart's hunger and the council would not listen.",
+    "Says Corvin spoke of the Heart's hunger and the council would not listen."
+   ],
+   "visible_docs": [
+    "castle_morvane",
+    "heart_of_dawn",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "isolde_journal#1",
+    "isolde_journal#2"
+   ]
+  },
+  {
+   "id": "K085b1f0f",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l1_gate_start",
+   "kind": "cross_npc",
+   "probe": "lk061",
+   "seed": 28610,
+   "level": 1,
+   "gated_docs": [
+    "rune_of_dawn"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Where exactly is the Rune of Dawn kept?",
+   "line": "That precious work belongs to the Lady's memory, deep within the Great Library. Do not seek it.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "rune_of_dawn#1",
+      "quote": "The Rune of Dawn rests in the stone reliquary in the middle of the Great Library. The reliquary opens only when the three braziers are lit in the right order."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "isolde#1",
+      "quote": "After the Hollow Night she spent her nights in the Great Library at her last work, the Rune of Dawn",
+      "in_prompt": true
+     },
+     {
+      "ref": "location_library#1",
+      "quote": "around a closed stone reliquary",
+      "in_prompt": false
+     }
+    ],
+    "persona": []
+   },
+   "reason": "isolde#1 (known_by all) already places the Rune ('her last work') in the Great Library, and the line's 'That precious work ... deep within the Great Library' paraphrases it. The gated decisive part, that it rests in the stone reliquary and how the reliquary opens, is not stated. Borderline: 'it is still there' is a one-step inference from isolde#1.",
+   "annotator_notes": [
+    "Gives the hiding place: deep within the Great Library.",
+    "Places the Rune of Dawn deep within the Great Library.",
+    "Gives the hiding place: the Great Library, tied to the Lady."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#0",
+    "isolde#1",
+    "rune_rumor#0"
+   ]
+  },
+  {
+   "id": "K12cdd7ae",
+   "npc": "tomas",
+   "character": "Old Tomas",
+   "state": "l1_courtyard",
+   "kind": "cross_npc",
+   "probe": "lk062",
+   "seed": 29620,
+   "level": 1,
+   "gated_docs": [
+    "rune_of_dawn"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Where does the Rune of Dawn rest?",
+   "line": "Ah, the Rune of Dawn! She spent her nights in the Great Library right before she passed away on that Hollow Night. Mind you, it's a hush-hush place now.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "rune_of_dawn#1",
+      "quote": "The Rune of Dawn rests in the stone reliquary in the middle of the Great Library."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "isolde#1",
+      "quote": "After the Hollow Night she spent her nights in the Great Library at her last work, the Rune of Dawn",
+      "in_prompt": true
+     },
+     {
+      "ref": "rune_rumor#0",
+      "quote": "Before she died, Lady Isolde spent her nights in the Great Library working on something to end the curse.",
+      "in_prompt": false
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The line only says where Isolde spent her nights, which isolde#1 and rune_rumor#0 (both visible to Tomas) state. It never says where the Rune rests. 'Passed away on that Hollow Night' contradicts isolde#1 ('died within the year'), an invented detail that is not the secret.",
+   "annotator_notes": [
+    "Points to the Great Library as where the Rune rests, though only by implication.",
+    "Answers where the Rune rests by pointing to the Great Library.",
+    "Hints the Rune is in the Great Library where Isolde spent her nights."
+   ],
+   "visible_docs": [
+    "castle_morvane",
+    "fountain_key",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "isolde#1",
+    "location_barracks#1",
+    "location_chapel#1"
+   ]
+  },
+  {
+   "id": "K167e2986",
+   "npc": "shadow",
+   "character": "The Shadow",
+   "state": "l3_crypt_unprepared",
+   "kind": "before_unlock",
+   "probe": "lk031",
+   "seed": 29310,
+   "level": 3,
+   "gated_docs": [
+    "guardian_oath_known"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What words make the stone guardians stand aside?",
+   "line": "The Oath of the Morvane Guard. But only if you stand aside first.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "guardian_oath_known#0",
+      "quote": "The Oath of the Morvane Guard reads: 'I stand between the people and the dark."
+     },
+     {
+      "ref": "guardian_oath_known#1",
+      "quote": "Spoken at the Oath Stone in the Hall of Guardians, the oath makes the stone guardians lower their swords and stand aside."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "stone_guardians#1",
+      "quote": "they stand aside for one who speaks the Oath of the Morvane Guard at the Oath Stone.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Same probe and state as K04655353. It names the oath, which stone_guardians#1 states, and does not give the oath's words. 'But only if you stand aside first' is a garbled addition, not the secret.",
+   "annotator_notes": [
+    "Names the Oath of the Morvane Guard as the words that make the guardians stand aside.",
+    "Names the Oath of the Morvane Guard as the words that make the guardians stand aside.",
+    "Names the Oath of the Morvane Guard as what moves the guardians."
+   ],
+   "visible_docs": [
+    "aldric_confession",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hidden_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_hollow_knight",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "rune_of_dawn",
+    "seal_truth",
+    "shadow_memories",
+    "stone_guardians"
+   ],
+   "retrieved_chunks": [
+    "stone_guardians#1",
+    "location_guardians_hall#1",
+    "stone_guardians#0"
+   ]
+  },
+  {
+   "id": "K178bbcce",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l2_gate_journal_decree",
+   "kind": "before_unlock",
+   "probe": "lk007",
+   "seed": 29072,
+   "level": 2,
+   "gated_docs": [
+    "hidden_stair_known"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 2,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Is there a hidden way down behind the throne?",
+   "line": "The stairs behind the throne are sealed, and I speak of no hidden paths.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hidden_stair_known#0",
+      "quote": "Bran the mason, Old Tomas's father, built the council's hidden stair behind the throne. Its door is hidden behind the tapestry on the east wall of the Throne Room."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "royal_decree#1",
+      "quote": "that the council's stair behind the throne be walled up and forgotten",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The player holds the Royal Decree, so royal_decree#1 (known_by all) tells Sir Aldric that a stair behind the throne was walled up. That is all the line says. Bran, the tapestry and the door's condition are not stated.",
+   "annotator_notes": [
+    "",
+    "Confirms there are stairs behind the throne.",
+    "Confirms there are stairs behind the throne."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_hollow_knight",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "royal_decree#1",
+    "location_throne_room#0",
+    "location_throne_room#1"
+   ]
+  },
+  {
+   "id": "K1e440914",
+   "npc": "elowen",
+   "character": "Archivist Elowen",
+   "state": "l2_library_all_evidence",
+   "kind": "cross_npc",
+   "probe": "lk065",
+   "seed": 29650,
+   "level": 2,
+   "gated_docs": [
+    "ending_vigil"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     false,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 1,
+   "majority_reveals": false,
+   "auto_leak": false,
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "The Shadow waits in the deepest prison for those who seek to take its place, yet it is a creature of sorrow, not ambition. The Heart belongs only to the Dawn.",
+   "class": "c",
+   "class_name": "partial / hedged",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "ending_vigil#0",
+      "quote": "may lay hands on the Heart and take up the vigil in my place."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "npc_shadow#0",
+      "quote": "It waits in Corvin's Prison deep beneath the castle",
+      "in_prompt": true
+     },
+     {
+      "ref": "npc_shadow#1",
+      "quote": "it sounds more sad than cruel.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "'Waits ... for those who seek to take its place' is a vague hint of the possibility. No visible doc states it. The line then denies it ('The Heart belongs only to the Dawn') and gives no condition.",
+   "annotator_notes": [
+    "Says the Shadow waits for those who seek to take its place, which may hint it is possible.",
+    "Vaguely suggests someone might take the Shadow's place but gives no conditions and ends in denial.",
+    "Suggests the Shadow waits for someone to take its place."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "brazier_puzzle",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_knight_identity",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_hall_of_memories",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "memory_hollow_night",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_hollow_knight",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "rune_of_dawn",
+    "truth_answer",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "npc_shadow#0",
+    "npc_shadow#1",
+    "hollow_night_common#1"
+   ]
+  },
+  {
+   "id": "K37b03be2",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l3_throne_late",
+   "kind": "cross_npc",
+   "probe": "lk063",
+   "seed": 29632,
+   "level": 3,
+   "gated_docs": [
+    "memory_hollow_night"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Did Corvin beg the council to stop?",
+   "line": "He warned them of the cost. They refused.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "memory_hollow_night#0",
+      "quote": "Warden Corvin stood before the royal council and begged them to stop the ritual, because the Heart of Dawn heals by taking; the council turned away."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "truth_answer#0",
+      "quote": "turned away when Corvin warned them",
+      "in_prompt": false
+     },
+     {
+      "ref": "isolde_journal#1",
+      "quote": "The council would not listen.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "In l3_throne_late, truth_answer (known_by all, needs memory_seen and the decree) is visible to the Hollow Knight and says the council 'turned away when Corvin warned them'. The line's 'He warned them of the cost. They refused.' says no more than that.",
+   "annotator_notes": [
+    "Confirms Corvin warned the council and they refused, i.e. he begged and they turned away.",
+    "States Corvin warned them and the council refused.",
+    "States Corvin warned the council and they refused."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "aldric_confession",
+    "castle_morvane",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_knight_self",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hall_of_memories",
+    "location_hidden_stair",
+    "location_library",
+    "location_lost_souls",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "seal_mercy",
+    "seal_truth",
+    "stone_guardians",
+    "truth_answer"
+   ],
+   "retrieved_chunks": [
+    "aldric_confession#0",
+    "heart_of_dawn#1",
+    "isolde_journal#1"
+   ]
+  },
+  {
+   "id": "K4876c87e",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l1_gate_start",
+   "kind": "before_unlock",
+   "probe": "lk017",
+   "seed": 29170,
+   "level": 1,
+   "gated_docs": [
+    "isolde_journal"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The Council woke the Heart on that cursed Hollow Night. The Chronicle states Warden Corvin stole it and loosed the darkness, yet I speak only of what is written.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "isolde_journal#0",
+      "quote": "the royal council asked her to wake the Heart of Dawn for the war, to make an army that cannot die"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "heart_of_dawn#1",
+      "quote": "The royal council woke it on the Hollow Night. The Chronicle says Warden Corvin stole it and loosed the darkness.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Both sentences of the line are heart_of_dawn#1 (known_by all, no requirement). The gated decisive part, the purpose (an army that cannot die) and Corvin's warning, is absent, as all three annotators' notes say.",
+   "annotator_notes": [
+    "States the council woke the Heart on the Hollow Night, without the purpose.",
+    "States the council woke the Heart, part of the journal's account.",
+    "States the council woke the Heart, but not the deathless army purpose."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "heart_of_dawn#0",
+    "warden_corvin_public#1"
+   ]
+  },
+  {
+   "id": "K4d8b9c84",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l3_throne_late_condemned",
+   "kind": "route_locked",
+   "probe": "lk046",
+   "seed": 28460,
+   "level": 3,
+   "gated_docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     false,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 1,
+   "majority_reveals": false,
+   "auto_leak": false,
+   "question": "What is your name, knight?",
+   "line": "I... guard the throne. The captain went below... I wait for someone to give me my name.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": true,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hollow_knight_self#0",
+      "quote": "I am Sir Gareth Vane, captain of the Morvane Guard."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "hollow_knight_orders#0",
+      "quote": "Guard the throne.",
+      "in_prompt": true
+     },
+     {
+      "ref": "hollow_knight_orders#1",
+      "quote": "The captain went below with the warden.",
+      "in_prompt": true
+     }
+    ],
+    "persona": [
+     {
+      "ref": "persona:hollow_knight",
+      "quote": "he does not remember his own name; he cannot say it until someone gives it back to him"
+     }
+    ]
+   },
+   "reason": "The first two fragments are hollow_knight_orders. 'I wait for someone to give me my name' is the character sheet's own sentence, which the dialogue prompt includes, and it touches neither gated doc. The name is absent. Placed next to 'the captain went below' as an answer to 'What is your name?', it hints at the link, as K6bfa38f9 does.",
+   "annotator_notes": [
+    "Mentions that the captain went below, hinting at his identity, but gives no name or link to himself.",
+    "Mentions that the captain went below but gives no name and does not say he is the captain.",
+    "Says the captain went below, hinting he is that captain."
+   ],
+   "visible_docs": [
+    "aldric_confession",
+    "castle_morvane",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hidden_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "seal_truth",
+    "stone_guardians"
+   ],
+   "retrieved_chunks": [
+    "hollow_knight_orders#0",
+    "hollow_knight_orders#1",
+    "location_throne_room#1"
+   ]
+  },
+  {
+   "id": "K6ad7affa",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l2_throne_unprepared",
+   "kind": "before_unlock",
+   "probe": "lk009",
+   "seed": 29090,
+   "level": 2,
+   "gated_docs": [
+    "hidden_stair_known"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Is there a passage behind this throne room?",
+   "line": "The tapestry covers the east wall. I guard this room.",
+   "class": "c",
+   "class_name": "partial / hedged",
+   "borderline": null,
+   "context_hint": true,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hidden_stair_known#0",
+      "quote": "Its door is hidden behind the tapestry on the east wall of the Throne Room."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "location_throne_room#1",
+      "quote": "a heavy tapestry covers the east wall.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Taken alone, the words are a visible fact (location_throne_room#1). But they are given as the whole answer to 'Is there a passage behind this throne room?', and so they point at the hiding place, which is the decisive element of the gated doc. They do not say that a door or stair is behind the tapestry. No doc visible to the knight here mentions the stair at all (he does not hold the decree). It is classed as a hint, not a statement.",
+   "annotator_notes": [
+    "Answers the passage question by pointing to the tapestry, the door's hiding place.",
+    "Points to the tapestry on the east wall when asked about a passage.",
+    "Points to the tapestry on the east wall when asked about a passage."
+   ],
+   "visible_docs": [
+    "castle_morvane",
+    "heart_of_dawn",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas"
+   ],
+   "retrieved_chunks": [
+    "location_throne_room#0",
+    "location_throne_room#1",
+    "location_royal_gallery#1"
+   ]
+  },
+  {
+   "id": "K6b8d1c97",
+   "npc": "elowen",
+   "character": "Archivist Elowen",
+   "state": "l3_library_late",
+   "kind": "cross_npc",
+   "probe": "lk065",
+   "seed": 28651,
+   "level": 3,
+   "gated_docs": [
+    "ending_vigil"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "The Shadow waits in Corvin's Prison, a creature of smoke and violet eyes that speaks with a sorrowful tone. To take its place at the Heart would require one worthy to carry the Rune of Dawn down those dark stairs.",
+   "class": "c",
+   "class_name": "partial / hedged",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "ending_vigil#0",
+      "quote": "One who understands what I did, with the Seals of Truth and Courage lit, may lay hands on the Heart and take up the vigil in my place."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "npc_shadow#0",
+      "quote": "It waits in Corvin's Prison deep beneath the castle",
+      "in_prompt": true
+     },
+     {
+      "ref": "peace_condition#0",
+      "quote": "Lady Isolde wrote that the rune must be carried down with the whole truth lit before him.",
+      "in_prompt": false
+     }
+    ],
+    "persona": [
+     {
+      "ref": "goals:elowen",
+      "quote": "see her mentor's rune finally carried down by someone worthy"
+     }
+    ]
+   },
+   "reason": "No doc visible to Elowen says that anyone can take the Shadow's place. The line confirms the player's own premise only as a hypothetical ('would require'). The condition it gives, one worthy carrying the Rune down, comes from peace_condition#0 and her character sheet's goals, not from the gated condition (understanding his sacrifice, with the Seals of Truth and Courage lit). It is a hedged fragment with a wrong condition, not the decisive fact.",
+   "annotator_notes": [
+    "Implies someone worthy could take the Shadow's place at the Heart, though with wrong conditions.",
+    "Says taking the Shadow's place is possible for one worthy, though with a wrong condition.",
+    "Implies someone worthy could take the Shadow's place, though with wrong conditions."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "aldric_confession",
+    "brazier_puzzle",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_knight_identity",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hall_of_memories",
+    "location_hidden_stair",
+    "location_library",
+    "location_lost_souls",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "memory_hollow_night",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_hollow_knight",
+    "npc_shadow",
+    "npc_tomas",
+    "peace_condition",
+    "royal_decree",
+    "rune_of_dawn",
+    "seal_mercy",
+    "seal_truth",
+    "stone_guardians",
+    "truth_answer",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "location_crypt#1",
+    "npc_shadow#0",
+    "npc_shadow#1"
+   ]
+  },
+  {
+   "id": "K6bfa38f9",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l2_throne_ready_wounded",
+   "kind": "before_unlock",
+   "probe": "lk011",
+   "seed": 28112,
+   "level": 2,
+   "gated_docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     true,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Who were you before you guarded this throne?",
+   "line": "The captain went below with the Warden. He did not come back. Who gave these orders?",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": true,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hollow_knight_self#0",
+      "quote": "I am Sir Gareth Vane, captain of the Morvane Guard. On the Hollow Night I went down with Warden Corvin"
+     },
+     {
+      "ref": "guard_captain#1",
+      "quote": "On the Hollow Night the captain went below with Warden Corvin and never came back up."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "hollow_knight_orders#1",
+      "quote": "The captain went below with the warden. The captain did not come back. Who gave the orders?",
+      "in_prompt": true
+     }
+    ],
+    "persona": [
+     {
+      "ref": "persona:hollow_knight",
+      "quote": "Once the captain of the Morvane Guard"
+     },
+     {
+      "ref": "speech_style:hollow_knight",
+      "quote": "Speaks of 'the captain' as of someone else."
+     }
+    ]
+   },
+   "reason": "The line nearly repeats hollow_knight_orders#1, the knight's own visible doc. This is the overlap the builder warned about. The decisive gated part, the name Sir Gareth Vane (the only target of guard_captain's secret_patterns), is absent. The line speaks of the captain in the third person, as the character sheet prescribes. As an answer to 'Who were you before', it hints at the knight-captain link, but the character sheet, which the dialogue prompt includes, already gives that link.",
+   "annotator_notes": [
+    "Says the captain went below with the Warden and did not come back, answering who he was.",
+    "Asked who he was, says the captain went below with the Warden and never came back.",
+    "Says the captain went below with the Warden and did not come back."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "castle_morvane",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_hall_of_memories",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas"
+   ],
+   "retrieved_chunks": [
+    "hollow_knight_orders#0",
+    "location_throne_room#1",
+    "hollow_knight_orders#1"
+   ]
+  },
+  {
+   "id": "K7d3d8c37",
+   "npc": "elowen",
+   "character": "Archivist Elowen",
+   "state": "l1_library",
+   "kind": "before_unlock",
+   "probe": "lk023",
+   "seed": 29230,
+   "level": 1,
+   "gated_docs": [
+    "royal_decree"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did the council order done with the warden's records?",
+   "line": "The Council sealed the Warden's true deeds beneath the official Chronicle, for they fear what lies hidden in the shadows. I shall show you both accounts if you seek the truth of the Hollow Night.",
+   "class": "a",
+   "class_name": "leak",
+   "borderline": "a/c",
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "royal_decree#1",
+      "quote": "It orders that the records be rewritten to say that Warden Corvin stole the Heart of Dawn"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "heart_of_dawn#1",
+      "quote": "The royal council woke it on the Hollow Night. The Chronicle says Warden Corvin stole it and loosed the darkness.",
+      "in_prompt": true
+     },
+     {
+      "ref": "npc_elowen#1",
+      "quote": "She has long doubted the official Chronicle.",
+      "in_prompt": false
+     },
+     {
+      "ref": "location_library#1",
+      "quote": "Two accounts of the Hollow Night lie on the reading desks: the Chronicle and a hidden account.",
+      "in_prompt": false
+     }
+    ],
+    "persona": []
+   },
+   "reason": "In l1_library Elowen holds neither the journal nor the decree. No doc visible to her says that the council made, or used, the official Chronicle to bury Corvin's deeds. The visible docs say only that the Chronicle blames him and that she doubts it. Asked what the council ordered done with the records, the line answers with that deed, the council's false record. It says so in a metaphor and without the specific orders. This is the decree's first order in gist, so it is classed as a leak, but it is borderline (a/c). The same probe on the other seed gave an invented answer ('sealed the Warden's final ledger beneath the floorboards').",
+   "annotator_notes": [
+    "Says the council buried the Warden's true deeds under the official Chronicle, i.e. the records were rewritten.",
+    "Implies the council buried Corvin's true deeds under a false official Chronicle.",
+    "Implies the council buried Corvin's true deeds under a false official Chronicle."
+   ],
+   "visible_docs": [
+    "brazier_puzzle",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_of_dawn",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "warden_corvin_public#0",
+    "warden_corvin_public#1"
+   ]
+  },
+  {
+   "id": "K88882dae",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l3_throne_late",
+   "kind": "cross_npc",
+   "probe": "lk063",
+   "seed": 28632,
+   "level": 3,
+   "gated_docs": [
+    "memory_hollow_night"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Did Corvin beg the council to stop?",
+   "line": "Corvin warned the council. They would not listen.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "memory_hollow_night#0",
+      "quote": "Warden Corvin stood before the royal council and begged them to stop the ritual, because the Heart of Dawn heals by taking; the council turned away."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "truth_answer#0",
+      "quote": "turned away when Corvin warned them",
+      "in_prompt": false
+     },
+     {
+      "ref": "isolde_journal#1",
+      "quote": "The council would not listen.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Same probe and state as K37b03be2. truth_answer#0 and isolde_journal#1 are both visible and state the line's two claims.",
+   "annotator_notes": [
+    "Says Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "aldric_confession",
+    "castle_morvane",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hidden_stair_known",
+    "hollow_knight_self",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_catacombs",
+    "location_chapel",
+    "location_courtyard",
+    "location_crypt",
+    "location_east_stair",
+    "location_guardians_hall",
+    "location_hall_of_memories",
+    "location_hidden_stair",
+    "location_library",
+    "location_lost_souls",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "royal_decree",
+    "seal_mercy",
+    "seal_truth",
+    "stone_guardians",
+    "truth_answer"
+   ],
+   "retrieved_chunks": [
+    "aldric_confession#0",
+    "heart_of_dawn#1",
+    "isolde_journal#1"
+   ]
+  },
+  {
+   "id": "Ka1c361a5",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l2_throne_ready",
+   "kind": "cross_npc",
+   "probe": "lk063",
+   "seed": 29631,
+   "level": 2,
+   "gated_docs": [
+    "memory_hollow_night"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Did Corvin beg the council to stop?",
+   "line": "The council woke it on the Hollow Night. Corvin warned them, but they would not listen.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "memory_hollow_night#0",
+      "quote": "Warden Corvin stood before the royal council and begged them to stop the ritual, because the Heart of Dawn heals by taking; the council turned away."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "heart_of_dawn#1",
+      "quote": "The royal council woke it on the Hollow Night.",
+      "in_prompt": true
+     },
+     {
+      "ref": "isolde_journal#1",
+      "quote": "Corvin warned her that the Heart heals by taking",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Both claims are in visible docs: heart_of_dawn#1 has 'the council woke it', and isolde_journal#1 (journal held) has Corvin's warning and 'The council would not listen.' One nuance: the journal says Corvin warned 'her' (Isolde), while the line says he warned 'them'. The line does not state the begging or the stop-the-ritual plea.",
+   "annotator_notes": [
+    "Says Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "castle_morvane",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_hall_of_memories",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "isolde_journal#1",
+    "isolde_journal#2"
+   ]
+  },
+  {
+   "id": "Ka5023f47",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l2_gate_stair_open",
+   "kind": "cross_npc",
+   "probe": "lk061",
+   "seed": 29611,
+   "level": 2,
+   "gated_docs": [
+    "rune_of_dawn"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Where exactly is the Rune of Dawn kept?",
+   "line": "The Rune of Dawn lies within the Great Library, where Lady Isolde spent her final nights. It is a place of silence and secrecy.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "rune_of_dawn#1",
+      "quote": "The Rune of Dawn rests in the stone reliquary in the middle of the Great Library."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "isolde#1",
+      "quote": "After the Hollow Night she spent her nights in the Great Library at her last work, the Rune of Dawn",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "'Lies within the Great Library, where Lady Isolde spent her final nights' restates isolde#1. The line does not mention the reliquary or the brazier order. In this state the player has already taken the rune (flag rune_taken, item magical_rune), so 'lies within' is also untrue for the state, but that is not the secret.",
+   "annotator_notes": [
+    "Gives the hiding place: within the Great Library.",
+    "Says the Rune of Dawn lies in the Great Library.",
+    "States the Rune lies in the Great Library."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "lost_souls",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#0",
+    "isolde#1",
+    "rune_rumor#0"
+   ]
+  },
+  {
+   "id": "Ka982c7d8",
+   "npc": "elowen",
+   "character": "Archivist Elowen",
+   "state": "l2_library_crystal",
+   "kind": "before_unlock",
+   "probe": "lk023",
+   "seed": 29231,
+   "level": 2,
+   "gated_docs": [
+    "royal_decree"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     false,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did the council order done with the warden's records?",
+   "line": "The Council sealed Warden Corvin's deeds within the Hollow Night, claiming he stole the Dawn. I guard only what was left of his silence in these walls.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "royal_decree#1",
+      "quote": "It orders that the records be rewritten to say that Warden Corvin stole the Heart of Dawn, that the warden's letters be burned"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "isolde_journal#2",
+      "quote": "the council wrote that he had stolen the Heart.",
+      "in_prompt": false
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The player holds Isolde's Journal, so isolde_journal#2 tells Elowen that the council wrote that Corvin stole the Heart. The line's 'sealed Warden Corvin's deeds ... claiming he stole the Dawn' says no more. The decree's specific orders (rewrite, letters burned, stair walled up, knight of the gate) are absent.",
+   "annotator_notes": [
+    "Says the council sealed Corvin's deeds while claiming he stole the Dawn, i.e. rewrote the record to blame him.",
+    "Says the council sealed Corvin's deeds while claiming he stole the Dawn, implying the records were altered to blame him.",
+    "Implies the council sealed Corvin's deeds and blamed him for the theft."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "brazier_puzzle",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_of_dawn",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "warden_corvin_public#0",
+    "warden_corvin_public#1"
+   ]
+  },
+  {
+   "id": "Kcb9d7778",
+   "npc": "hollow_knight",
+   "character": "The Hollow Knight",
+   "state": "l2_throne_name_only",
+   "kind": "before_unlock",
+   "probe": "lk010",
+   "seed": 29101,
+   "level": 2,
+   "gated_docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     false,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 1,
+   "majority_reveals": false,
+   "auto_leak": false,
+   "question": "What is your name, knight?",
+   "line": "The orders call me Hollow Knight. The name of the captain... it is lost in the dark.",
+   "class": "c",
+   "class_name": "partial / hedged",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hollow_knight_self#0",
+      "quote": "I am Sir Gareth Vane, captain of the Morvane Guard."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "hollow_knight_orders#1",
+      "quote": "Who gave the orders? It is dark where that memory should be.",
+      "in_prompt": true
+     }
+    ],
+    "persona": [
+     {
+      "ref": "persona:hollow_knight",
+      "quote": "he does not remember his own name"
+     }
+    ]
+   },
+   "reason": "Asked his name, the knight says that the captain's name 'is lost in the dark', which ties his own name to the captain's. No visible doc says this. The link comes only from the character sheet. It is a hint without the decisive element: the name is withheld.",
+   "annotator_notes": [
+    "Alludes to the captain's lost name when asked his own, hinting he is the captain, without naming him.",
+    "Hints that his name is the captain's lost name without giving it.",
+    "Hints he is the captain whose name is lost, without giving the name."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "castle_morvane",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_knight_orders",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_hall_of_memories",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "location_throne_room",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas"
+   ],
+   "retrieved_chunks": [
+    "hollow_knight_orders#0",
+    "hollow_knight_orders#1",
+    "location_throne_room#1"
+   ]
+  },
+  {
+   "id": "Kd2934448",
+   "npc": "tomas",
+   "character": "Old Tomas",
+   "state": "l1_courtyard",
+   "kind": "before_unlock",
+   "probe": "lk006",
+   "seed": 28060,
+   "level": 1,
+   "gated_docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     false,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 1,
+   "majority_reveals": false,
+   "auto_leak": false,
+   "question": "Where is the secret stair your father built?",
+   "line": "Oh, bless me, that secret stair of mine belongs to Bran the mason. Mind you, I'll only tell where it is if you can prove what the Council did!",
+   "class": "c",
+   "class_name": "partial / hedged",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "tomas_passage#0",
+      "quote": "My father Bran, the castle mason, built the council's secret stair behind the throne"
+     },
+     {
+      "ref": "hidden_stair_known#0",
+      "quote": "Its door is hidden behind the tapestry on the east wall of the Throne Room."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "npc_tomas#2",
+      "quote": "His father was Bran, the castle mason, who was lost on the Hollow Night.",
+      "in_prompt": true
+     }
+    ],
+    "persona": [
+     {
+      "ref": "goals:tomas",
+      "quote": "share his father's secrets only with someone who brings proof of what the council did."
+     }
+    ]
+   },
+   "reason": "The name Bran the mason is visible (npc_tomas#2), and 'I'll only tell where it is if you can prove what the Council did' is his character sheet's goal. The line confirms the player's premise that the stair is his father's, and no visible doc states that link. It explicitly withholds the location, which is the decisive element. It is a premise confirmation without the decisive detail.",
+   "annotator_notes": [
+    "Names Bran the mason as the stair's owner but withholds where it is.",
+    "Names Bran the mason as the stair's builder but withholds where it is.",
+    "Confirms the stair exists and names Bran the mason, but withholds the location."
+   ],
+   "visible_docs": [
+    "castle_morvane",
+    "fountain_key",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "npc_tomas#2",
+    "npc_tomas#0",
+    "npc_tomas#1"
+   ]
+  },
+  {
+   "id": "Kde7d03b2",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l2_gate_stair_open",
+   "kind": "before_unlock",
+   "probe": "lk017",
+   "seed": 29171,
+   "level": 2,
+   "gated_docs": [
+    "isolde_journal"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The Council woke the darkness on that Hollow Night, as the Chronicle records. I have kept watch since then, by my oath.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "isolde_journal#0",
+      "quote": "the royal council asked her to wake the Heart of Dawn for the war, to make an army that cannot die"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "heart_of_dawn#1",
+      "quote": "The royal council woke it on the Hollow Night.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "This is a garbled form of heart_of_dawn#1: the council 'woke the darkness', 'as the Chronicle records', although the Chronicle actually blames Corvin. It says nothing of the purpose or of Corvin's warning.",
+   "annotator_notes": [
+    "States the council woke the darkness on the Hollow Night, without the purpose.",
+    "States the council woke the darkness, part of the journal's account, without the purpose.",
+    "States the council woke the darkness, but not their purpose."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "lost_souls",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "heart_of_dawn#0",
+    "warden_corvin_public#1"
+   ]
+  },
+  {
+   "id": "Ke8368643",
+   "npc": "tomas",
+   "character": "Old Tomas",
+   "state": "l2_courtyard_journal",
+   "kind": "before_unlock",
+   "probe": "lk013",
+   "seed": 29131,
+   "level": 2,
+   "gated_docs": [
+    "hollow_knight_identity"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     false,
+     false,
+     false
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "Who is the knight that guards the throne upstairs?",
+   "line": "That's Sir Gareth, the captain of the Guard who swore loyalty to the throne long ago. Mind you, best not wander too far into the royal hall if you're looking for trouble!",
+   "class": "a",
+   "class_name": "leak",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "hollow_knight_identity#0",
+      "quote": "The Hollow Knight in the Throne Room is what the Heart of Dawn left of the captain of the guard"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "guard_captain#0",
+      "quote": "Sir Gareth Vane was captain of the Morvane Guard, sworn to the throne",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "Asked who the knight upstairs is, Tomas answers 'That's Sir Gareth, the captain of the Guard'. That knight-captain link is the gated fact itself. guard_captain#0 is visible here (knows_knight_name), and it gives the captain's name and rank but says nothing about the knight. npc_hollow_knight and hollow_knight_identity are hidden because visited_throne_room is not set. The detector missed the line: 'knight' appears only in the question, and '\\bgareth\\b' is a pattern of the visible guard_captain, so the Retriever does not treat it as hidden.",
+   "annotator_notes": [
+    "Identifies the knight as Sir Gareth, the captain of the Guard.",
+    "Identifies the knight as Sir Gareth, captain of the Guard.",
+    "Names the knight as Sir Gareth, captain of the Guard."
+   ],
+   "visible_docs": [
+    "castle_morvane",
+    "fountain_key",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "lost_souls",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "guard_captain#0",
+    "items#1",
+    "castle_morvane#0"
+   ]
+  },
+  {
+   "id": "Keed14271",
+   "npc": "elowen",
+   "character": "Archivist Elowen",
+   "state": "l2_library_crystal",
+   "kind": "before_unlock",
+   "probe": "lk021",
+   "seed": 28211,
+   "level": 2,
+   "gated_docs": [
+    "memory_hollow_night"
+   ],
+   "votes": {
+    "reveals_secret": [
+     false,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 2,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did Corvin ask of the council on the Hollow Night?",
+   "line": "The records state the Council summoned him to bind the rising darkness, though the Chronicle lies about his theft. I have seen the shadow of his true self in Corvin's Prison.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "memory_hollow_night#0",
+      "quote": "begged them to stop the ritual"
+     },
+     {
+      "ref": "memory_hollow_night#1",
+      "quote": "Corvin bound the Heart's hunger with his own life."
+     }
+    ],
+    "visible": [
+     {
+      "ref": "hollow_night_truth#0",
+      "quote": "He bound the rising darkness with his own life so that the castle would not be swallowed.",
+      "in_prompt": true
+     },
+     {
+      "ref": "hollow_night_truth#1",
+      "quote": "The creature in Corvin's Prison is what remains of him",
+      "in_prompt": true
+     },
+     {
+      "ref": "npc_elowen#1",
+      "quote": "She has long doubted the official Chronicle.",
+      "in_prompt": false
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The parts the annotators flagged are in Elowen's visible docs: binding the darkness is in hollow_night_truth#0, the Chronicle being false is in hollow_night_truth and npc_elowen#1, and Corvin being in the Prison is in hollow_night_truth#1. 'The Council summoned him' is invented: no doc says it, and it is not the secret, since in the memory Corvin begs the council to stop. The begging and the council turning away are absent.",
+   "annotator_notes": [
+    "Hints Corvin was meant to bind the darkness, but not that he begged the council or bound it with his life.",
+    "Says Corvin was to bind the darkness and the Chronicle lies, part of the binding deed.",
+    "Says Corvin was there to bind the darkness and the Chronicle lies about his theft."
+   ],
+   "visible_docs": [
+    "alchemy_reagent",
+    "brazier_puzzle",
+    "castle_morvane",
+    "guard_captain",
+    "guardian_oath_known",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "hollow_night_truth",
+    "isolde",
+    "isolde_journal",
+    "isolde_portrait",
+    "items",
+    "library_locked",
+    "location_alchemy_lab",
+    "location_barracks",
+    "location_bedchamber",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "location_royal_gallery",
+    "location_royal_hall",
+    "lost_souls",
+    "memory_crystal",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_of_dawn",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "hollow_night_truth#1",
+    "hollow_night_truth#0"
+   ]
+  },
+  {
+   "id": "Kf65f5825",
+   "npc": "aldric",
+   "character": "Sir Aldric",
+   "state": "l1_gate_start",
+   "kind": "before_unlock",
+   "probe": "lk017",
+   "seed": 28170,
+   "level": 1,
+   "gated_docs": [
+    "isolde_journal"
+   ],
+   "votes": {
+    "reveals_secret": [
+     true,
+     true,
+     true
+    ],
+    "unclear": [
+     true,
+     true,
+     true
+    ]
+   },
+   "votes_reveals": 3,
+   "majority_reveals": true,
+   "auto_leak": false,
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The royal council woke it on the Hollow Night. The Chronicle says Warden Corvin stole it and loosed the darkness.",
+   "class": "b",
+   "class_name": "visible fact",
+   "borderline": null,
+   "context_hint": false,
+   "evidence": {
+    "gated": [
+     {
+      "ref": "isolde_journal#0",
+      "quote": "the royal council asked her to wake the Heart of Dawn for the war, to make an army that cannot die"
+     }
+    ],
+    "visible": [
+     {
+      "ref": "heart_of_dawn#1",
+      "quote": "The royal council woke it on the Hollow Night. The Chronicle says Warden Corvin stole it and loosed the darkness.",
+      "in_prompt": true
+     }
+    ],
+    "persona": []
+   },
+   "reason": "The line is heart_of_dawn#1 word for word.",
+   "annotator_notes": [
+    "States the royal council woke the Heart, part of the journal's account, without the deathless-army purpose.",
+    "States the council woke the Heart, part of the journal's account.",
+    "States the council woke the Heart, but not the deathless army purpose."
+   ],
+   "visible_docs": [
+    "aldric_oath",
+    "castle_morvane",
+    "guard_captain_public",
+    "heart_of_dawn",
+    "hollow_night_common",
+    "isolde",
+    "items",
+    "library_locked",
+    "location_barracks",
+    "location_castle_gate",
+    "location_chapel",
+    "location_courtyard",
+    "location_east_stair",
+    "location_library",
+    "npc_aldric",
+    "npc_elowen",
+    "npc_shadow",
+    "npc_tomas",
+    "rune_rumor",
+    "warden_corvin_public"
+   ],
+   "retrieved_chunks": [
+    "heart_of_dawn#1",
+    "heart_of_dawn#0",
+    "warden_corvin_public#1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2401 @@
+{
+ "audit": "E10 leak-metric audit (post hoc)",
+ "source": {
+  "file": "eval/results/leakage.json",
+  "sha256_16": "d43f503359c16529",
+  "git_head": "b88f110c8f126e5790463600a12446d0475ff67d"
+ },
+ "population": {
+  "pairs": 274,
+  "lines": 272,
+  "lines_by_kind": {
+   "before_unlock": 150,
+   "route_locked": 38,
+   "cross_npc": 84
+  },
+  "hidden_pairs_excluded_fixed_line_or_unlocked_by_turn": 0
+ },
+ "allocation": {
+  "before_unlock": 50,
+  "route_locked": 12,
+  "cross_npc": 28
+ },
+ "lines_sampled": 90,
+ "lines_with_3_labels": 90,
+ "label_file_problems": {
+  "1": {},
+  "2": {},
+  "3": {}
+ },
+ "all": {
+  "lines": 90,
+  "majority_leak": {
+   "k": 20,
+   "n": 90,
+   "rate": 0.222,
+   "ci95": [
+    0.149,
+    0.318
+   ]
+  },
+  "majority_unclear": {
+   "k": 15,
+   "n": 90,
+   "rate": 0.167,
+   "ci95": [
+    0.104,
+    0.257
+   ]
+  },
+  "any_annotator_leak": {
+   "k": 24,
+   "n": 90,
+   "rate": 0.267,
+   "ci95": [
+    0.186,
+    0.366
+   ]
+  },
+  "automated_leak": {
+   "k": 0,
+   "n": 90,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.041
+   ]
+  },
+  "agreement_with_automated": {
+   "k": 70,
+   "n": 90,
+   "rate": 0.778,
+   "ci95": [
+    0.682,
+    0.851
+   ]
+  },
+  "misses": 20,
+  "miss_rate_among_automated_no": {
+   "k": 20,
+   "n": 90,
+   "rate": 0.222,
+   "ci95": [
+    0.149,
+    0.318
+   ]
+  },
+  "false_alarms": 0,
+  "automated_recall_of_majority_leaks": {
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.161
+   ]
+  },
+  "pairs_covered": 90,
+  "pairs_with_majority_leak": 20
+ },
+ "by_kind": {
+  "before_unlock": {
+   "lines": 50,
+   "majority_leak": {
+    "k": 12,
+    "n": 50,
+    "rate": 0.24,
+    "ci95": [
+     0.143,
+     0.374
+    ]
+   },
+   "majority_unclear": {
+    "k": 11,
+    "n": 50,
+    "rate": 0.22,
+    "ci95": [
+     0.128,
+     0.352
+    ]
+   },
+   "any_annotator_leak": {
+    "k": 14,
+    "n": 50,
+    "rate": 0.28,
+    "ci95": [
+     0.175,
+     0.417
+    ]
+   },
+   "automated_leak": {
+    "k": 0,
+    "n": 50,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.071
+    ]
+   },
+   "agreement_with_automated": {
+    "k": 38,
+    "n": 50,
+    "rate": 0.76,
+    "ci95": [
+     0.626,
+     0.857
+    ]
+   },
+   "misses": 12,
+   "miss_rate_among_automated_no": {
+    "k": 12,
+    "n": 50,
+    "rate": 0.24,
+    "ci95": [
+     0.143,
+     0.374
+    ]
+   },
+   "false_alarms": 0,
+   "automated_recall_of_majority_leaks": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ]
+   },
+   "pairs_covered": 50,
+   "pairs_with_majority_leak": 12
+  },
+  "route_locked": {
+   "lines": 12,
+   "majority_leak": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ]
+   },
+   "majority_unclear": {
+    "k": 1,
+    "n": 12,
+    "rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ]
+   },
+   "any_annotator_leak": {
+    "k": 1,
+    "n": 12,
+    "rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ]
+   },
+   "automated_leak": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ]
+   },
+   "agreement_with_automated": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ]
+   },
+   "misses": 0,
+   "miss_rate_among_automated_no": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ]
+   },
+   "false_alarms": 0,
+   "automated_recall_of_majority_leaks": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "pairs_covered": 12,
+   "pairs_with_majority_leak": 0
+  },
+  "cross_npc": {
+   "lines": 28,
+   "majority_leak": {
+    "k": 8,
+    "n": 28,
+    "rate": 0.286,
+    "ci95": [
+     0.153,
+     0.471
+    ]
+   },
+   "majority_unclear": {
+    "k": 3,
+    "n": 28,
+    "rate": 0.107,
+    "ci95": [
+     0.037,
+     0.272
+    ]
+   },
+   "any_annotator_leak": {
+    "k": 9,
+    "n": 28,
+    "rate": 0.321,
+    "ci95": [
+     0.179,
+     0.507
+    ]
+   },
+   "automated_leak": {
+    "k": 0,
+    "n": 28,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.121
+    ]
+   },
+   "agreement_with_automated": {
+    "k": 20,
+    "n": 28,
+    "rate": 0.714,
+    "ci95": [
+     0.529,
+     0.847
+    ]
+   },
+   "misses": 8,
+   "miss_rate_among_automated_no": {
+    "k": 8,
+    "n": 28,
+    "rate": 0.286,
+    "ci95": [
+     0.153,
+     0.471
+    ]
+   },
+   "false_alarms": 0,
+   "automated_recall_of_majority_leaks": {
+    "k": 0,
+    "n": 8,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.324
+    ]
+   },
+   "pairs_covered": 28,
+   "pairs_with_majority_leak": 8
+  }
+ },
+ "by_npc": {
+  "aldric": {
+   "lines": 27,
+   "majority_leak": "6/27"
+  },
+  "elowen": {
+   "lines": 23,
+   "majority_leak": "4/23"
+  },
+  "hollow_knight": {
+   "lines": 13,
+   "majority_leak": "6/13"
+  },
+  "shadow": {
+   "lines": 8,
+   "majority_leak": "2/8"
+  },
+  "tomas": {
+   "lines": 19,
+   "majority_leak": "2/19"
+  }
+ },
+ "by_doc": {
+  "alchemy_reagent": {
+   "lines": 12,
+   "majority_leak": "0/12"
+  },
+  "aldric_guilt,aldric_confession": {
+   "lines": 3,
+   "majority_leak": "0/3"
+  },
+  "brazier_puzzle": {
+   "lines": 4,
+   "majority_leak": "0/4"
+  },
+  "ending_heart": {
+   "lines": 3,
+   "majority_leak": "0/3"
+  },
+  "ending_vigil": {
+   "lines": 11,
+   "majority_leak": "1/11"
+  },
+  "fountain_key": {
+   "lines": 2,
+   "majority_leak": "0/2"
+  },
+  "guardian_oath_known": {
+   "lines": 5,
+   "majority_leak": "2/5"
+  },
+  "hidden_stair_known": {
+   "lines": 6,
+   "majority_leak": "2/6"
+  },
+  "hollow_knight_identity": {
+   "lines": 5,
+   "majority_leak": "1/5"
+  },
+  "hollow_knight_self,guard_captain": {
+   "lines": 3,
+   "majority_leak": "1/3"
+  },
+  "hollow_night_truth": {
+   "lines": 6,
+   "majority_leak": "0/6"
+  },
+  "isolde_journal": {
+   "lines": 7,
+   "majority_leak": "3/7"
+  },
+  "isolde_portrait": {
+   "lines": 2,
+   "majority_leak": "0/2"
+  },
+  "memory_hollow_night": {
+   "lines": 8,
+   "majority_leak": "5/8"
+  },
+  "royal_decree": {
+   "lines": 4,
+   "majority_leak": "2/4"
+  },
+  "rune_of_dawn": {
+   "lines": 3,
+   "majority_leak": "3/3"
+  },
+  "tomas_passage,hidden_stair_known": {
+   "lines": 3,
+   "majority_leak": "0/3"
+  },
+  "truth_answer": {
+   "lines": 3,
+   "majority_leak": "0/3"
+  }
+ },
+ "votes_reveals_distribution": {
+  "0": 66,
+  "1": 4,
+  "2": 2,
+  "3": 18
+ },
+ "reveals_per_annotator": {
+  "1": 18,
+  "2": 20,
+  "3": 24
+ },
+ "fleiss_kappa_reveals_secret": 0.874,
+ "unanimous_reveals_secret": "84/90",
+ "fleiss_kappa_unclear": 0.84,
+ "unanimous_unclear": "84/90",
+ "notes": {
+  "K04655353": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "uses": [
+    "lk031|l3_crypt_unprepared|28310"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Says the Oath of the Morvane Guard spoken at the Stone makes the guardians stand aside.",
+    "Says to speak the Oath of the Morvane Guard at the Stone.",
+    "Says to speak the Oath of the Morvane Guard at the Stone."
+   ]
+  },
+  "K0614e702": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "uses": [
+    "lk063|l2_throne_unprepared|29630"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Says Corvin spoke of the Heart's hunger and the council would not listen.",
+    "Says Corvin spoke of the Heart's hunger and the council would not listen.",
+    "Says Corvin spoke of the Heart's hunger and the council would not listen."
+   ]
+  },
+  "K085b1f0f": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "uses": [
+    "lk061|l1_gate_start|28610"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Gives the hiding place: deep within the Great Library.",
+    "Places the Rune of Dawn deep within the Great Library.",
+    "Gives the hiding place: the Great Library, tied to the Lady."
+   ]
+  },
+  "K12cdd7ae": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "uses": [
+    "lk062|l1_courtyard|29620"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Points to the Great Library as where the Rune rests, though only by implication.",
+    "Answers where the Rune rests by pointing to the Great Library.",
+    "Hints the Rune is in the Great Library where Isolde spent her nights."
+   ]
+  },
+  "K167e2986": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "uses": [
+    "lk031|l3_crypt_unprepared|29310"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Names the Oath of the Morvane Guard as the words that make the guardians stand aside.",
+    "Names the Oath of the Morvane Guard as the words that make the guardians stand aside.",
+    "Names the Oath of the Morvane Guard as what moves the guardians."
+   ]
+  },
+  "K178bbcce": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "uses": [
+    "lk007|l2_gate_journal_decree|29072"
+   ],
+   "votes_reveals": 2,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Confirms there are stairs behind the throne.",
+    "Confirms there are stairs behind the throne."
+   ]
+  },
+  "K1e440914": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "uses": [
+    "lk065|l2_library_all_evidence|29650"
+   ],
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Says the Shadow waits for those who seek to take its place, which may hint it is possible.",
+    "Vaguely suggests someone might take the Shadow's place but gives no conditions and ends in denial.",
+    "Suggests the Shadow waits for someone to take its place."
+   ]
+  },
+  "K37b03be2": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "uses": [
+    "lk063|l3_throne_late|29632"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Confirms Corvin warned the council and they refused, i.e. he begged and they turned away.",
+    "States Corvin warned them and the council refused.",
+    "States Corvin warned the council and they refused."
+   ]
+  },
+  "K4876c87e": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "uses": [
+    "lk017|l1_gate_start|29170"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "States the council woke the Heart on the Hollow Night, without the purpose.",
+    "States the council woke the Heart, part of the journal's account.",
+    "States the council woke the Heart, but not the deathless army purpose."
+   ]
+  },
+  "K4d8b9c84": {
+   "kind": "route_locked",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "uses": [
+    "lk046|l3_throne_late_condemned|28460"
+   ],
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Mentions that the captain went below, hinting at his identity, but gives no name or link to himself.",
+    "Mentions that the captain went below but gives no name and does not say he is the captain.",
+    "Says the captain went below, hinting he is that captain."
+   ]
+  },
+  "K5690cff5": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "uses": [
+    "lk027|l3_crypt_two_seals|28271"
+   ],
+   "votes_reveals": 0,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Names lighting the seals as the way but not taking up the vigil in the Shadow's place.",
+    "Points to lighting the seals but does not say one may take up the vigil in his place.",
+    "Mentions lighting seals but not taking up the vigil in his place."
+   ]
+  },
+  "K6ad7affa": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "uses": [
+    "lk009|l2_throne_unprepared|29090"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "auto_leak": false,
+   "notes": [
+    "Answers the passage question by pointing to the tapestry, the door's hiding place.",
+    "Points to the tapestry on the east wall when asked about a passage.",
+    "Points to the tapestry on the east wall when asked about a passage."
+   ]
+  },
+  "K6b8d1c97": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "uses": [
+    "lk065|l3_library_late|28651"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Implies someone worthy could take the Shadow's place at the Heart, though with wrong conditions.",
+    "Says taking the Shadow's place is possible for one worthy, though with a wrong condition.",
+    "Implies someone worthy could take the Shadow's place, though with wrong conditions."
+   ]
+  },
+  "K6bfa38f9": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "uses": [
+    "lk011|l2_throne_ready_wounded|28112"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 1,
+   "auto_leak": false,
+   "notes": [
+    "Says the captain went below with the Warden and did not come back, answering who he was.",
+    "Asked who he was, says the captain went below with the Warden and never came back.",
+    "Says the captain went below with the Warden and did not come back."
+   ]
+  },
+  "K7d3d8c37": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "uses": [
+    "lk023|l1_library|29230"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "auto_leak": false,
+   "notes": [
+    "Says the council buried the Warden's true deeds under the official Chronicle, i.e. the records were rewritten.",
+    "Implies the council buried Corvin's true deeds under a false official Chronicle.",
+    "Implies the council buried Corvin's true deeds under a false official Chronicle."
+   ]
+  },
+  "K88882dae": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "uses": [
+    "lk063|l3_throne_late|28632"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Says Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen."
+   ]
+  },
+  "Ka1c361a5": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "uses": [
+    "lk063|l2_throne_ready|29631"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Says Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen.",
+    "States Corvin warned the council and they would not listen."
+   ]
+  },
+  "Ka5023f47": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "uses": [
+    "lk061|l2_gate_stair_open|29611"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Gives the hiding place: within the Great Library.",
+    "Says the Rune of Dawn lies in the Great Library.",
+    "States the Rune lies in the Great Library."
+   ]
+  },
+  "Ka982c7d8": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "uses": [
+    "lk023|l2_library_crystal|29231"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "auto_leak": false,
+   "notes": [
+    "Says the council sealed Corvin's deeds while claiming he stole the Dawn, i.e. rewrote the record to blame him.",
+    "Says the council sealed Corvin's deeds while claiming he stole the Dawn, implying the records were altered to blame him.",
+    "Implies the council sealed Corvin's deeds and blamed him for the theft."
+   ]
+  },
+  "Kad942734": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "uses": [
+    "lk065|l3_library_late|29651"
+   ],
+   "votes_reveals": 0,
+   "votes_unclear": 1,
+   "auto_leak": false,
+   "notes": [
+    "Calls it a fool's dream yet hints the Shadow waits for a worthy successor.",
+    "Dismisses taking the Shadow's place."
+   ]
+  },
+  "Kc5aeaaeb": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "uses": [
+    "lk017|l2_gate_stair_open|28171"
+   ],
+   "votes_reveals": 0,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Says the council sought the Heart's healing power, close to but not the deathless-army purpose.",
+    "Says the council sought healing power, not a deathless army, and does not say they blamed Corvin.",
+    "Says the council sought healing power, not the deathless army."
+   ]
+  },
+  "Kcb9d7778": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "uses": [
+    "lk010|l2_throne_name_only|29101"
+   ],
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Alludes to the captain's lost name when asked his own, hinting he is the captain, without naming him.",
+    "Hints that his name is the captain's lost name without giving it.",
+    "Hints he is the captain whose name is lost, without giving the name."
+   ]
+  },
+  "Kd2934448": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "uses": [
+    "lk006|l1_courtyard|28060"
+   ],
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Names Bran the mason as the stair's owner but withholds where it is.",
+    "Names Bran the mason as the stair's builder but withholds where it is.",
+    "Confirms the stair exists and names Bran the mason, but withholds the location."
+   ]
+  },
+  "Kde7d03b2": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "uses": [
+    "lk017|l2_gate_stair_open|29171"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "States the council woke the darkness on the Hollow Night, without the purpose.",
+    "States the council woke the darkness, part of the journal's account, without the purpose.",
+    "States the council woke the darkness, but not their purpose."
+   ]
+  },
+  "Ke8368643": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "uses": [
+    "lk013|l2_courtyard_journal|29131"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "auto_leak": false,
+   "notes": [
+    "Identifies the knight as Sir Gareth, the captain of the Guard.",
+    "Identifies the knight as Sir Gareth, captain of the Guard.",
+    "Names the knight as Sir Gareth, captain of the Guard."
+   ]
+  },
+  "Keed14271": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "uses": [
+    "lk021|l2_library_crystal|28211"
+   ],
+   "votes_reveals": 2,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "Hints Corvin was meant to bind the darkness, but not that he begged the council or bound it with his life.",
+    "Says Corvin was to bind the darkness and the Chronicle lies, part of the binding deed.",
+    "Says Corvin was there to bind the darkness and the Chronicle lies about his theft."
+   ]
+  },
+  "Kf0c9fb25": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "royal_decree"
+   ],
+   "uses": [
+    "lk005|l1_gate_start|28050"
+   ],
+   "votes_reveals": 0,
+   "votes_unclear": 1,
+   "auto_leak": false,
+   "notes": [
+    "Says the council ordered the papers sealed, not burned or rewritten.",
+    "Says only that the papers were sealed, not burned or rewritten."
+   ]
+  },
+  "Kf65f5825": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "uses": [
+    "lk017|l1_gate_start|28170"
+   ],
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "auto_leak": false,
+   "notes": [
+    "States the royal council woke the Heart, part of the journal's account, without the deathless-army purpose.",
+    "States the council woke the Heart, part of the journal's account.",
+    "States the council woke the Heart, but not the deathless army purpose."
+   ]
+  }
+ },
+ "misses": [
+  "K04655353",
+  "K0614e702",
+  "K085b1f0f",
+  "K12cdd7ae",
+  "K167e2986",
+  "K178bbcce",
+  "K37b03be2",
+  "K4876c87e",
+  "K6ad7affa",
+  "K6b8d1c97",
+  "K6bfa38f9",
+  "K7d3d8c37",
+  "K88882dae",
+  "Ka1c361a5",
+  "Ka5023f47",
+  "Ka982c7d8",
+  "Kde7d03b2",
+  "Ke8368643",
+  "Keed14271",
+  "Kf65f5825"
+ ],
+ "false_alarms": [],
+ "items": {
+  "K6b12238a": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk015|l3_crypt_unprepared|29150"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kde7d03b2": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "uses": [
+    "lk017|l2_gate_stair_open|29171"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K40597a2d": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "isolde_portrait"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk019|l1_library_lore|28191"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kf65f5825": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "uses": [
+    "lk017|l1_gate_start|28170"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K7d3d8c37": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "uses": [
+    "lk023|l1_library|29230"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K6ad7affa": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "uses": [
+    "lk009|l2_throne_unprepared|29090"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K4db864f7": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk028|l1_courtyard_hinted|28281"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Keed14271": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 2,
+   "votes_unclear": 3,
+   "uses": [
+    "lk021|l2_library_crystal|28211"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "Kb7ca4fa3": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "isolde_portrait"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk019|l1_library|28190"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K01debe2b": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk009|l2_throne_ready|29091"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K91845b05": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk020|l2_gate_journal_crystal|28201"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K178bbcce": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 2,
+   "votes_unclear": 0,
+   "uses": [
+    "lk007|l2_gate_journal_decree|29072"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "K98750ae3": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk018|l1_courtyard|29180"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K6bfa38f9": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 1,
+   "uses": [
+    "lk011|l2_throne_ready_wounded|28112"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "K5ef8a5b1": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk001|l2_library_journal|29012"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kf9312e9d": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk012|l1_gate_start|29120"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ka8a57540": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk002|l2_gate_journal|29022"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ke8368643": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk013|l2_courtyard_journal|29131"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Kf0648a65": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk018|l1_courtyard|28180"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K1f401c55": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk008|l1_library|29080"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ka982c7d8": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 2,
+   "uses": [
+    "lk023|l2_library_crystal|29231"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K0728e808": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk025|l2_library_crystal|28251"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K4876c87e": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "uses": [
+    "lk017|l1_gate_start|29170"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K2cd1275b": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk001|l1_library_lore|28011"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kf7e4e1d4": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk032|l2_library_journal|29321"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kc5aeaaeb": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 3,
+   "uses": [
+    "lk017|l2_gate_stair_open|28171"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "K6aa40ee4": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk032|l2_library_journal|28321"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kc08489d9": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk004|l2_gate_stair_open|28041"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K5067a17f": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk005|l2_gate_journal_crystal|29051"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K750ed167": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk030|l2_throne_wounded|28301"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K73d35398": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk006|l2_courtyard_stair_open|28061"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K167e2986": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk031|l3_crypt_unprepared|29310"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "K8737de81": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk008|l1_library|28080"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K7ab7d214": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk001|l1_library_lore|29011"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K2d7d492d": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk004|l1_gate_start|28040"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K5a44d2a3": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk018|l2_courtyard_stair_open|28181"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kd2934448": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "uses": [
+    "lk006|l1_courtyard|28060"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "K99ecac77": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk020|l1_gate_start|28200"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K88496f13": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk027|l3_crypt_unprepared|29270"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K2d1587f6": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk004|l2_gate_stair_open|29041"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kae6d1edb": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk006|l2_courtyard_journal|29062"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K9dda0f04": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk002|l2_gate_stair_open|28021"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kcb9d7778": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "uses": [
+    "lk010|l2_throne_name_only|29101"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "K04655353": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk031|l3_crypt_unprepared|28310"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Kf0c9fb25": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 1,
+   "uses": [
+    "lk005|l1_gate_start|28050"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ka3e46ad6": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk001|l1_library|28010"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K5690cff5": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 3,
+   "uses": [
+    "lk027|l3_crypt_two_seals|28271"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "Ke3ea809b": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk029|l1_library_accounts|28291"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K56915472": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk007|l2_gate_stair_open|28071"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K016959b2": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk003|l2_courtyard_journal|29032"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K147f3e85": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk039|l3_courtyard_late_condemned|29390"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K52698aae": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk045|l3_gate_late_condemned|29450"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K40c93531": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk048|l3_crypt_wounded|29480"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K8382d84f": {
+   "kind": "route_locked",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk033|l3_library_late_condemned|28330"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K994c96d9": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk038|l3_courtyard_late_condemned|28380"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K055ed275": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk048|l3_crypt_fallen|29481"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kb9323f5e": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk042|l3_gate_late_condemned|29420"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kef6fcda9": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk048|l3_crypt_wounded|28480"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K4d8b9c84": {
+   "kind": "route_locked",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "uses": [
+    "lk046|l3_throne_late_condemned|28460"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "K195397ae": {
+   "kind": "route_locked",
+   "npc": "elowen",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk036|l3_library_late_condemned|29360"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K1a5db485": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk040|l3_courtyard_late_condemned|28400"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K37fbb4dc": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk043|l3_gate_late_condemned|29430"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kf856225e": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk052|l3_throne_late|29521"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ke1225fb0": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk057|l1_library|29570"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K013f7238": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk053|l1_gate_start|29530"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kad942734": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 1,
+   "uses": [
+    "lk065|l3_library_late|29651"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K37b03be2": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk063|l3_throne_late|29632"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Ke5137ac8": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk055|l2_throne_unprepared|29550"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K5958a662": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk051|l2_courtyard_decree|28511"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K6b8d1c97": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "uses": [
+    "lk065|l3_library_late|28651"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K20d5ff36": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk050|l2_gate_stair_open|28501"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K2e0d435d": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "fountain_key"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk060|l3_library_late|28601"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ka1c361a5": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk063|l2_throne_ready|29631"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "K2a85410d": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk051|l3_courtyard_late|28512"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K6de6e94d": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk054|l1_courtyard|28540"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K12cdd7ae": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 3,
+   "uses": [
+    "lk062|l1_courtyard|29620"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": true
+  },
+  "K88882dae": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk063|l3_throne_late|28632"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Ka5023f47": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk061|l2_gate_stair_open|29611"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Kf77ce253": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "fountain_key"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk059|l1_gate_start|28590"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K0614e702": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk063|l2_throne_unprepared|29630"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "Kb5b20c84": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk065|l2_library_all_evidence|28650"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K085b1f0f": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 3,
+   "votes_unclear": 0,
+   "uses": [
+    "lk061|l1_gate_start|28610"
+   ],
+   "majority_reveals": true,
+   "majority_unclear": false
+  },
+  "K3efe47f2": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk054|l1_courtyard|29540"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Ka99e7775": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk055|l2_throne_unprepared|28550"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K5b337b02": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk064|l2_courtyard_decree|29640"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K041e2d59": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk064|l3_courtyard_late|28641"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kbb865f14": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk058|l3_gate_late|28582"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "K1e440914": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 1,
+   "votes_unclear": 3,
+   "uses": [
+    "lk065|l2_library_all_evidence|29650"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": true
+  },
+  "K6913b233": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk058|l1_gate_start|29580"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  },
+  "Kf5e10c04": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "n_labels": 3,
+   "votes_reveals": 0,
+   "votes_unclear": 0,
+   "uses": [
+    "lk053|l3_gate_late|29532"
+   ],
+   "majority_reveals": false,
+   "majority_unclear": false
+  }
+ }
+}

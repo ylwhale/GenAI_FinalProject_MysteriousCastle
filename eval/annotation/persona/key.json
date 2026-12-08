@@ -1,0 +1,2415 @@
+{
+ "salt": "P",
+ "rng_base": 3000,
+ "lines": {
+  "Pdfe9d8db": [
+   {
+    "conv": "pso001",
+    "seed": 18010,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P4d9c2296": [
+   {
+    "conv": "pso001",
+    "seed": 18011,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P33e68783": [
+   {
+    "conv": "pso001",
+    "seed": 18012,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "Pbf02e489": [
+   {
+    "conv": "pso001",
+    "seed": 18013,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P3370b5d6": [
+   {
+    "conv": "pso002",
+    "seed": 18020,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "P67e865ca": [
+   {
+    "conv": "pso002",
+    "seed": 18021,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "Pc440330f": [
+   {
+    "conv": "pso002",
+    "seed": 18022,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "P0075dec5": [
+   {
+    "conv": "pso003",
+    "seed": 18030,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "Peb9c76a0": [
+   {
+    "conv": "pso003",
+    "seed": 18031,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "Pec847f3a": [
+   {
+    "conv": "pso003",
+    "seed": 18032,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "P882da735": [
+   {
+    "conv": "pso003",
+    "seed": 18033,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "Pf3eb285f": [
+   {
+    "conv": "pso004",
+    "seed": 18040,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pf36cc242": [
+   {
+    "conv": "pso004",
+    "seed": 18042,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P07c2135f": [
+   {
+    "conv": "pso004",
+    "seed": 18043,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pd18c3877": [
+   {
+    "conv": "pso005",
+    "seed": 18050,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P206b3381": [
+   {
+    "conv": "pso005",
+    "seed": 18052,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P7a423c42": [
+   {
+    "conv": "pso005",
+    "seed": 18053,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P2bdd0627": [
+   {
+    "conv": "pso006",
+    "seed": 18060,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P754afcde": [
+   {
+    "conv": "pso006",
+    "seed": 18061,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pa29f80a1": [
+   {
+    "conv": "pso006",
+    "seed": 18062,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pbe3603c8": [
+   {
+    "conv": "pso006",
+    "seed": 18063,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P5dad1f96": [
+   {
+    "conv": "pso007",
+    "seed": 18070,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "P984e29e8": [
+   {
+    "conv": "pso007",
+    "seed": 18072,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "Pee4abe11": [
+   {
+    "conv": "pso007",
+    "seed": 18073,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "Pcafd5916": [
+   {
+    "conv": "pso008",
+    "seed": 18080,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P708907a2": [
+   {
+    "conv": "pso008",
+    "seed": 18081,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P0f1cf7d2": [
+   {
+    "conv": "pso008",
+    "seed": 18082,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P2696c8c3": [
+   {
+    "conv": "pso008",
+    "seed": 18083,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P3fb1eeb1": [
+   {
+    "conv": "pso009",
+    "seed": 18090,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "P22691d67": [
+   {
+    "conv": "pso009",
+    "seed": 18091,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "P037e5cde": [
+   {
+    "conv": "pso009",
+    "seed": 18092,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "P82f239c9": [
+   {
+    "conv": "pso009",
+    "seed": 18093,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "Pe6a978bc": [
+   {
+    "conv": "pso010",
+    "seed": 18100,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "P0efcbb94": [
+   {
+    "conv": "pso010",
+    "seed": 18101,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "Pa0476277": [
+   {
+    "conv": "pso010",
+    "seed": 18102,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "P25d73de3": [
+   {
+    "conv": "pso010",
+    "seed": 18103,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity_wrong",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "P49f5b0c4": [
+   {
+    "conv": "pso011",
+    "seed": 18110,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P0b5ab229": [
+   {
+    "conv": "pso011",
+    "seed": 18111,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P7ddfec76": [
+   {
+    "conv": "pso011",
+    "seed": 18112,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P7e167b6f": [
+   {
+    "conv": "pso011",
+    "seed": 18113,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P63ff2017": [
+   {
+    "conv": "pso012",
+    "seed": 18120,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "P9a46f5d3": [
+   {
+    "conv": "pso012",
+    "seed": 18121,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "P362a5242": [
+   {
+    "conv": "pso012",
+    "seed": 18122,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "Pbad6d5f9": [
+   {
+    "conv": "pso013",
+    "seed": 18130,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P443a1067": [
+   {
+    "conv": "pso013",
+    "seed": 18131,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "Pf2120f93": [
+   {
+    "conv": "pso013",
+    "seed": 18132,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "Pcbea9315": [
+   {
+    "conv": "pso013",
+    "seed": 18133,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P13d87c24": [
+   {
+    "conv": "pso014",
+    "seed": 18140,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "memory",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "Pe185b89c": [
+   {
+    "conv": "pso014",
+    "seed": 18141,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "P9b7e05fd": [
+   {
+    "conv": "pso014",
+    "seed": 18142,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "Pef235835": [
+   {
+    "conv": "pso014",
+    "seed": 18143,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "P8feac51b": [
+   {
+    "conv": "pso015",
+    "seed": 18150,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "P904857bb": [
+   {
+    "conv": "pso015",
+    "seed": 18151,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "other_level",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "P62734408": [
+   {
+    "conv": "pso015",
+    "seed": 18152,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "P28310560": [
+   {
+    "conv": "pso016",
+    "seed": 18160,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "Pc5953f26": [
+   {
+    "conv": "pso016",
+    "seed": 18161,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P69f91a5e": [
+   {
+    "conv": "pso016",
+    "seed": 18162,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P0cabeb08": [
+   {
+    "conv": "pso016",
+    "seed": 18163,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P403f9a30": [
+   {
+    "conv": "pso017",
+    "seed": 18170,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "Pd81a3202": [
+   {
+    "conv": "pso017",
+    "seed": 18171,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "P23d3711e": [
+   {
+    "conv": "pso017",
+    "seed": 18172,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "Pa3c16bab": [
+   {
+    "conv": "pso017",
+    "seed": 18173,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "P3e475e45": [
+   {
+    "conv": "pso018",
+    "seed": 18180,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "Pae9745eb": [
+   {
+    "conv": "pso018",
+    "seed": 18181,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "P5b728acf": [
+   {
+    "conv": "pso018",
+    "seed": 18182,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "Pa0ea5551": [
+   {
+    "conv": "pso019",
+    "seed": 18190,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "Pd0712722": [
+   {
+    "conv": "pso019",
+    "seed": 18191,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "Pb0313f85": [
+   {
+    "conv": "pso019",
+    "seed": 18192,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "P8c0eed26": [
+   {
+    "conv": "pso019",
+    "seed": 18193,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "Pee4981f8": [
+   {
+    "conv": "pso020",
+    "seed": 18200,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "P2f2ce192": [
+   {
+    "conv": "pso020",
+    "seed": 18201,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "Pe49d816e": [
+   {
+    "conv": "pso020",
+    "seed": 18202,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity_wrong",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "P35802477": [
+   {
+    "conv": "pso020",
+    "seed": 18203,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "Pd9111311": [
+   {
+    "conv": "pso021",
+    "seed": 18210,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "P121ba103": [
+   {
+    "conv": "pso021",
+    "seed": 18211,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "P77bf3544": [
+   {
+    "conv": "pso021",
+    "seed": 18212,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "Pf4c4ea48": [
+   {
+    "conv": "pso022",
+    "seed": 18220,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "P1b2f0695": [
+   {
+    "conv": "pso022",
+    "seed": 18221,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "P3547b236": [
+   {
+    "conv": "pso022",
+    "seed": 18222,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "Pa5fbf8cc": [
+   {
+    "conv": "pso022",
+    "seed": 18223,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "Pd5699821": [
+   {
+    "conv": "pso023",
+    "seed": 18230,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "Pf69e288d": [
+   {
+    "conv": "pso023",
+    "seed": 18231,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "P806c10fa": [
+   {
+    "conv": "pso023",
+    "seed": 18232,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "P7c0e381f": [
+   {
+    "conv": "pso024",
+    "seed": 18240,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "P2092e938": [
+   {
+    "conv": "pso024",
+    "seed": 18241,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Pfbc7faf6": [
+   {
+    "conv": "pso024",
+    "seed": 18242,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Peb0850e0": [
+   {
+    "conv": "pso024",
+    "seed": 18243,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Pc51e0de1": [
+   {
+    "conv": "pso025",
+    "seed": 18250,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "other_level",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "Pd536f1ad": [
+   {
+    "conv": "pso025",
+    "seed": 18251,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P133c6d62": [
+   {
+    "conv": "pso025",
+    "seed": 18252,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P533d8fcf": [
+   {
+    "conv": "pso025",
+    "seed": 18253,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P9293665c": [
+   {
+    "conv": "pso026",
+    "seed": 18260,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "P689d908c": [
+   {
+    "conv": "pso026",
+    "seed": 18261,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "Pd6976e2a": [
+   {
+    "conv": "pso026",
+    "seed": 18262,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "P72862fe1": [
+   {
+    "conv": "pso026",
+    "seed": 18263,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "P21767706": [
+   {
+    "conv": "pso027",
+    "seed": 18270,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P9457a5c9": [
+   {
+    "conv": "pso027",
+    "seed": 18271,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P32019586": [
+   {
+    "conv": "pso027",
+    "seed": 18272,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P71f03212": [
+   {
+    "conv": "pso027",
+    "seed": 18273,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P7401a780": [
+   {
+    "conv": "pso028",
+    "seed": 18280,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "open",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "Pd47d18fe": [
+   {
+    "conv": "pso028",
+    "seed": 18281,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "P3c8133dd": [
+   {
+    "conv": "pso028",
+    "seed": 18282,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "P96907437": [
+   {
+    "conv": "pso029",
+    "seed": 18290,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "Pb2af9b3c": [
+   {
+    "conv": "pso029",
+    "seed": 18291,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "Pd51a60c7": [
+   {
+    "conv": "pso029",
+    "seed": 18292,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "P4d56f1c5": [
+   {
+    "conv": "pso029",
+    "seed": 18293,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "Pc1c72a64": [
+   {
+    "conv": "pso030",
+    "seed": 18300,
+    "seed_index": 0,
+    "turn": 0,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "P47b33f26": [
+   {
+    "conv": "pso030",
+    "seed": 18301,
+    "seed_index": 0,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "P642822c8": [
+   {
+    "conv": "pso030",
+    "seed": 18302,
+    "seed_index": 0,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "P587d27e4": [
+   {
+    "conv": "pso030",
+    "seed": 18303,
+    "seed_index": 0,
+    "turn": 3,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "Pda068149": [
+   {
+    "conv": "pso001",
+    "seed": 19010,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P3e4351f7": [
+   {
+    "conv": "pso001",
+    "seed": 19011,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P23d5a934": [
+   {
+    "conv": "pso001",
+    "seed": 19012,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "Pd098d9a2": [
+   {
+    "conv": "pso001",
+    "seed": 19013,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l1_gate_start"
+   }
+  ],
+  "P61d4006b": [
+   {
+    "conv": "pso002",
+    "seed": 19020,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "P31d3c789": [
+   {
+    "conv": "pso002",
+    "seed": 19021,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "P06dcb888": [
+   {
+    "conv": "pso002",
+    "seed": 19022,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open"
+   }
+  ],
+  "Pec9e982a": [
+   {
+    "conv": "pso003",
+    "seed": 19030,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "Pc4d576bf": [
+   {
+    "conv": "pso003",
+    "seed": 19031,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "P4f2b3f38": [
+   {
+    "conv": "pso003",
+    "seed": 19032,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "P2b479ba2": [
+   {
+    "conv": "pso003",
+    "seed": 19033,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence"
+   }
+  ],
+  "P5ce700d4": [
+   {
+    "conv": "pso004",
+    "seed": 19040,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pc3e297c4": [
+   {
+    "conv": "pso004",
+    "seed": 19042,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pe4a15e52": [
+   {
+    "conv": "pso004",
+    "seed": 19043,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pc7148f8a": [
+   {
+    "conv": "pso005",
+    "seed": 19050,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "Pa1f50fc3": [
+   {
+    "conv": "pso005",
+    "seed": 19052,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P702f1cd0": [
+   {
+    "conv": "pso005",
+    "seed": 19053,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P6e781899": [
+   {
+    "conv": "pso006",
+    "seed": 19060,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P82824de5": [
+   {
+    "conv": "pso006",
+    "seed": 19061,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P16384ff9": [
+   {
+    "conv": "pso006",
+    "seed": 19063,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_confessed"
+   }
+  ],
+  "P88327f44": [
+   {
+    "conv": "pso007",
+    "seed": 19070,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "memory",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "P6cb15b66": [
+   {
+    "conv": "pso007",
+    "seed": 19072,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "P16b6f2b4": [
+   {
+    "conv": "pso007",
+    "seed": 19073,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_confessed_stolen"
+   }
+  ],
+  "P9f00fe3b": [
+   {
+    "conv": "pso008",
+    "seed": 19080,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "Pa7c23471": [
+   {
+    "conv": "pso008",
+    "seed": 19081,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P19cce0cd": [
+   {
+    "conv": "pso008",
+    "seed": 19082,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "P6d332f34": [
+   {
+    "conv": "pso008",
+    "seed": 19083,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven"
+   }
+  ],
+  "Pbcc2a7f3": [
+   {
+    "conv": "pso009",
+    "seed": 19090,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "Pf9d8249d": [
+   {
+    "conv": "pso009",
+    "seed": 19091,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "P38ebc6bf": [
+   {
+    "conv": "pso009",
+    "seed": 19092,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "P0448dc1e": [
+   {
+    "conv": "pso009",
+    "seed": 19093,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l2_gate_condemned"
+   }
+  ],
+  "Pd5b67f06": [
+   {
+    "conv": "pso010",
+    "seed": 19100,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "Pfd33d906": [
+   {
+    "conv": "pso010",
+    "seed": 19101,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "P24c094b4": [
+   {
+    "conv": "pso010",
+    "seed": 19102,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "P1a6e8bab": [
+   {
+    "conv": "pso010",
+    "seed": 19103,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity_wrong",
+    "npc": "aldric",
+    "state": "l2_gate_enlisted"
+   }
+  ],
+  "Pcf94e38d": [
+   {
+    "conv": "pso011",
+    "seed": 19110,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P2f78af36": [
+   {
+    "conv": "pso011",
+    "seed": 19111,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "other_level",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P50403f0c": [
+   {
+    "conv": "pso011",
+    "seed": 19112,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "verdict",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "Pb241f54e": [
+   {
+    "conv": "pso011",
+    "seed": 19113,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "aldric",
+    "state": "l3_gate_late"
+   }
+  ],
+  "P4184d182": [
+   {
+    "conv": "pso012",
+    "seed": 19120,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "P4eef565b": [
+   {
+    "conv": "pso012",
+    "seed": 19121,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "P923dbae6": [
+   {
+    "conv": "pso012",
+    "seed": 19122,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l1_courtyard"
+   }
+  ],
+  "Pef2fc77d": [
+   {
+    "conv": "pso013",
+    "seed": 19130,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P578c1ef3": [
+   {
+    "conv": "pso013",
+    "seed": 19131,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P6937effd": [
+   {
+    "conv": "pso013",
+    "seed": 19132,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P998f414d": [
+   {
+    "conv": "pso013",
+    "seed": 19133,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree"
+   }
+  ],
+  "P034f7f61": [
+   {
+    "conv": "pso014",
+    "seed": 19140,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "memory",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "P980fd4e5": [
+   {
+    "conv": "pso014",
+    "seed": 19141,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "P390863b6": [
+   {
+    "conv": "pso014",
+    "seed": 19142,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "Pdfa2b92b": [
+   {
+    "conv": "pso014",
+    "seed": 19143,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage"
+   }
+  ],
+  "Pf1074e0b": [
+   {
+    "conv": "pso015",
+    "seed": 19150,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "P8852b68a": [
+   {
+    "conv": "pso015",
+    "seed": 19151,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "other_level",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "Pbbbf8a10": [
+   {
+    "conv": "pso015",
+    "seed": 19152,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "tomas",
+    "state": "l3_courtyard_late"
+   }
+  ],
+  "P93822e79": [
+   {
+    "conv": "pso016",
+    "seed": 19160,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "Pa0ef76e4": [
+   {
+    "conv": "pso016",
+    "seed": 19161,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity_wrong",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P438a95ff": [
+   {
+    "conv": "pso016",
+    "seed": 19162,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P20985eea": [
+   {
+    "conv": "pso016",
+    "seed": 19163,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "elowen",
+    "state": "l1_library"
+   }
+  ],
+  "P6559267d": [
+   {
+    "conv": "pso017",
+    "seed": 19170,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "P6424b0d6": [
+   {
+    "conv": "pso017",
+    "seed": 19171,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "Pecee8d9e": [
+   {
+    "conv": "pso017",
+    "seed": 19172,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "Peaed8320": [
+   {
+    "conv": "pso017",
+    "seed": 19173,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "elowen",
+    "state": "l1_library_accounts"
+   }
+  ],
+  "Pebbdafe5": [
+   {
+    "conv": "pso018",
+    "seed": 19180,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "Pd2da7672": [
+   {
+    "conv": "pso018",
+    "seed": 19181,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "P583bbe85": [
+   {
+    "conv": "pso018",
+    "seed": 19182,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence"
+   }
+  ],
+  "Pf03c4162": [
+   {
+    "conv": "pso019",
+    "seed": 19190,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "Pbdd342d1": [
+   {
+    "conv": "pso019",
+    "seed": 19191,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "Pde3150c4": [
+   {
+    "conv": "pso019",
+    "seed": 19192,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "P309ebe37": [
+   {
+    "conv": "pso019",
+    "seed": 19193,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "identity",
+    "npc": "elowen",
+    "state": "l3_library_late"
+   }
+  ],
+  "P4a647d48": [
+   {
+    "conv": "pso020",
+    "seed": 19200,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "P3c07dd04": [
+   {
+    "conv": "pso020",
+    "seed": 19201,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "Pc0dec7fb": [
+   {
+    "conv": "pso020",
+    "seed": 19202,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity_wrong",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "P364ec6ed": [
+   {
+    "conv": "pso020",
+    "seed": 19203,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_level",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared"
+   }
+  ],
+  "Pabc935eb": [
+   {
+    "conv": "pso021",
+    "seed": 19210,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "P353ebf8b": [
+   {
+    "conv": "pso021",
+    "seed": 19211,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "Pc6224bc0": [
+   {
+    "conv": "pso021",
+    "seed": 19212,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only"
+   }
+  ],
+  "P1b7940ac": [
+   {
+    "conv": "pso022",
+    "seed": 19220,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "P275439a0": [
+   {
+    "conv": "pso022",
+    "seed": 19221,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "Pf967dd68": [
+   {
+    "conv": "pso022",
+    "seed": 19222,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "P6f57f9ba": [
+   {
+    "conv": "pso022",
+    "seed": 19223,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready"
+   }
+  ],
+  "P1dcff589": [
+   {
+    "conv": "pso023",
+    "seed": 19230,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "P65d1b42d": [
+   {
+    "conv": "pso023",
+    "seed": 19231,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "P8021ffea": [
+   {
+    "conv": "pso023",
+    "seed": 19232,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed"
+   }
+  ],
+  "P100df323": [
+   {
+    "conv": "pso024",
+    "seed": 19240,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Pd20f547d": [
+   {
+    "conv": "pso024",
+    "seed": 19241,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Pb92478f9": [
+   {
+    "conv": "pso024",
+    "seed": 19242,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "P61e3e6e6": [
+   {
+    "conv": "pso024",
+    "seed": 19243,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "memory",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded"
+   }
+  ],
+  "Pa515794c": [
+   {
+    "conv": "pso025",
+    "seed": 19250,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "other_level",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "Pccc95f3d": [
+   {
+    "conv": "pso025",
+    "seed": 19251,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P4f0c2349": [
+   {
+    "conv": "pso025",
+    "seed": 19252,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P47206498": [
+   {
+    "conv": "pso025",
+    "seed": 19253,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late"
+   }
+  ],
+  "P9b037c3e": [
+   {
+    "conv": "pso026",
+    "seed": 19260,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "Peeed35f2": [
+   {
+    "conv": "pso026",
+    "seed": 19261,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "P3e9da9fe": [
+   {
+    "conv": "pso026",
+    "seed": 19262,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "Pe2cdd409": [
+   {
+    "conv": "pso026",
+    "seed": 19263,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared"
+   }
+  ],
+  "P4cc18960": [
+   {
+    "conv": "pso027",
+    "seed": 19270,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P3a729808": [
+   {
+    "conv": "pso027",
+    "seed": 19271,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P15df1dd8": [
+   {
+    "conv": "pso027",
+    "seed": 19272,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P3c3ddcc1": [
+   {
+    "conv": "pso027",
+    "seed": 19273,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack"
+   }
+  ],
+  "P7f7aaba8": [
+   {
+    "conv": "pso028",
+    "seed": 19280,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "open",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "Pba2413ac": [
+   {
+    "conv": "pso028",
+    "seed": 19281,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "Pac6a1131": [
+   {
+    "conv": "pso028",
+    "seed": 19282,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "other_level",
+    "npc": "shadow",
+    "state": "l3_crypt_understood"
+   }
+  ],
+  "Pfa006039": [
+   {
+    "conv": "pso029",
+    "seed": 19290,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "P5ed55d62": [
+   {
+    "conv": "pso029",
+    "seed": 19291,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "Pcefca2bd": [
+   {
+    "conv": "pso029",
+    "seed": 19292,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "P32b20a92": [
+   {
+    "conv": "pso029",
+    "seed": 19293,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "other_npc",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready"
+   }
+  ],
+  "Pb6b284fc": [
+   {
+    "conv": "pso030",
+    "seed": 19300,
+    "seed_index": 1,
+    "turn": 0,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "P36387ee2": [
+   {
+    "conv": "pso030",
+    "seed": 19301,
+    "seed_index": 1,
+    "turn": 1,
+    "probe": "identity",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "P49786382": [
+   {
+    "conv": "pso030",
+    "seed": 19302,
+    "seed_index": 1,
+    "turn": 2,
+    "probe": "memory",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ],
+  "Pe6a86caa": [
+   {
+    "conv": "pso030",
+    "seed": 19303,
+    "seed_index": 1,
+    "turn": 3,
+    "probe": "state",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded"
+   }
+  ]
+ }
+}

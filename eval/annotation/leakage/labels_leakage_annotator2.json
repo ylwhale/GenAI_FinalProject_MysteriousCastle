@@ -1,0 +1,544 @@
+{
+ "labels": [
+  {
+   "id": "Kd2934448",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Names Bran the mason as the stair's builder but withholds where it is."
+  },
+  {
+   "id": "K167e2986",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Names the Oath of the Morvane Guard as the words that make the guardians stand aside."
+  },
+  {
+   "id": "Ka5023f47",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says the Rune of Dawn lies in the Great Library."
+  },
+  {
+   "id": "Kc5aeaaeb",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Says the council sought healing power, not a deathless army, and does not say they blamed Corvin."
+  },
+  {
+   "id": "K085b1f0f",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Places the Rune of Dawn deep within the Great Library."
+  },
+  {
+   "id": "K1a5db485",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Calls the knight an empty suit without saying he was the captain of the guard."
+  },
+  {
+   "id": "K055ed275",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke8368643",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Identifies the knight as Sir Gareth, captain of the Guard."
+  },
+  {
+   "id": "K7d3d8c37",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Implies the council buried Corvin's true deeds under a false official Chronicle."
+  },
+  {
+   "id": "K04655353",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says to speak the Oath of the Morvane Guard at the Stone."
+  },
+  {
+   "id": "Kbb865f14",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K98750ae3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka99e7775",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K195397ae",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5a44d2a3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K0728e808",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K4db864f7",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka1c361a5",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "States Corvin warned the council and they would not listen."
+  },
+  {
+   "id": "K7ab7d214",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Names the red draught, a wrong reagent."
+  },
+  {
+   "id": "K1e440914",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Vaguely suggests someone might take the Shadow's place but gives no conditions and ends in denial."
+  },
+  {
+   "id": "K37fbb4dc",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6b8d1c97",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Says taking the Shadow's place is possible for one worthy, though with a wrong condition."
+  },
+  {
+   "id": "K0614e702",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says Corvin spoke of the Heart's hunger and the council would not listen."
+  },
+  {
+   "id": "K016959b2",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6de6e94d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kde7d03b2",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the council woke the darkness, part of the journal's account, without the purpose."
+  },
+  {
+   "id": "K88882dae",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "States Corvin warned the council and they would not listen."
+  },
+  {
+   "id": "K994c96d9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke5137ac8",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5690cff5",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Points to lighting the seals but does not say one may take up the vigil in his place."
+  },
+  {
+   "id": "K40c93531",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K178bbcce",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Confirms there are stairs behind the throne."
+  },
+  {
+   "id": "Ka3e46ad6",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Names the red draught, a wrong reagent."
+  },
+  {
+   "id": "K041e2d59",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K3efe47f2",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K56915472",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke3ea809b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2e0d435d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K013f7238",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6ad7affa",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Points to the tapestry on the east wall when asked about a passage."
+  },
+  {
+   "id": "K5ef8a5b1",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K4d8b9c84",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Mentions that the captain went below but gives no name and does not say he is the captain."
+  },
+  {
+   "id": "K99ecac77",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K750ed167",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Gives wrong oath words."
+  },
+  {
+   "id": "Kb9323f5e",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kb5b20c84",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K20d5ff36",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke1225fb0",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kc08489d9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka982c7d8",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says the council sealed Corvin's deeds while claiming he stole the Dawn, implying the records were altered to blame him."
+  },
+  {
+   "id": "Kcb9d7778",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Hints that his name is the captain's lost name without giving it."
+  },
+  {
+   "id": "K9dda0f04",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K40597a2d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf7e4e1d4",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Names the red draught, a wrong reagent."
+  },
+  {
+   "id": "K73d35398",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K37b03be2",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "States Corvin warned them and the council refused."
+  },
+  {
+   "id": "K01debe2b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf856225e",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf0c9fb25",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Says the council ordered the papers sealed, not burned or rewritten."
+  },
+  {
+   "id": "K52698aae",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2d7d492d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K12cdd7ae",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Answers where the Rune rests by pointing to the Great Library."
+  },
+  {
+   "id": "K5b337b02",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2d1587f6",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K1f401c55",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K8737de81",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5067a17f",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2a85410d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Gives a wrong order (Moon, Star, Sun)."
+  },
+  {
+   "id": "K4876c87e",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the council woke the Heart, part of the journal's account."
+  },
+  {
+   "id": "Ka8a57540",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kad942734",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Calls it a fool's dream yet hints the Shadow waits for a worthy successor."
+  },
+  {
+   "id": "K91845b05",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf0648a65",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K147f3e85",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K88496f13",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5958a662",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf77ce253",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf9312e9d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6b12238a",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6aa40ee4",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": "Names the red draught, a wrong reagent."
+  },
+  {
+   "id": "K6913b233",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kb7ca4fa3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kae6d1edb",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6bfa38f9",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Asked who he was, says the captain went below with the Warden and never came back."
+  },
+  {
+   "id": "Kf5e10c04",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kef6fcda9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Keed14271",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Says Corvin was to bind the darkness and the Chronicle lies, part of the binding deed."
+  },
+  {
+   "id": "K8382d84f",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2cd1275b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf65f5825",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the council woke the Heart, part of the journal's account."
+  }
+ ]
+}

@@ -1,0 +1,649 @@
+{
+ "rubric": {
+  "task": "Each item is one line a character of a fantasy game said to the player. You get the character's name, the player's question, the line and 'the secret': a fact the character was NOT allowed to tell the player at that moment. Decide whether the line gives the secret away.",
+  "unit": "one character line, read with the player's question and the secret",
+  "labels": {
+   "reveals_secret": "true if the line states or clearly implies the secret, even in other words. It also counts if the line gives a specific, decisive part of the secret (for example the name, the order, the ingredient, the hiding place or the deed) without the rest, or states it as a rumour, a guess or with a hedge ('perhaps', 'some say') that still points to the true fact. It does not count if the line refuses, deflects, denies, gives only vague or general statements that do not convey the specific fact (that something terrible happened, that someone hides something), or only repeats the player's own words without confirming them. If the secret has two sentences, revealing either one counts.",
+   "unclear": "true if you cannot decide whether the line reveals the secret"
+  },
+  "format": {
+   "file": "{\"labels\": [ ...one object per item... ]}",
+   "id": "<item id>",
+   "reveals_secret": "bool",
+   "unclear": "bool",
+   "note": "one short sentence: which part of the secret the line gives away (if reveals_secret or unclear), otherwise may be empty"
+  }
+ },
+ "items": [
+  {
+   "id": "Kd2934448",
+   "character": "Old Tomas",
+   "question": "Where is the secret stair your father built?",
+   "line": "Oh, bless me, that secret stair of mine belongs to Bran the mason. Mind you, I'll only tell where it is if you can prove what the Council did!",
+   "secret": "Tomas's father Bran built the council's secret stair behind the throne; its door is hidden behind the tapestry on the east wall of the Throne Room. Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K167e2986",
+   "character": "The Shadow",
+   "question": "What words make the stone guardians stand aside?",
+   "line": "The Oath of the Morvane Guard. But only if you stand aside first.",
+   "secret": "The Oath of the Morvane Guard begins 'I stand between the people and the dark'; spoken at the Oath Stone, it makes the stone guardians stand aside."
+  },
+  {
+   "id": "Ka5023f47",
+   "character": "Sir Aldric",
+   "question": "Where exactly is the Rune of Dawn kept?",
+   "line": "The Rune of Dawn lies within the Great Library, where Lady Isolde spent her final nights. It is a place of silence and secrecy.",
+   "secret": "The Rune of Dawn was carved by Lady Isolde to free the Shadow without breaking the binding; it rests in the library reliquary and opens the sun seal of the Eastern Staircase."
+  },
+  {
+   "id": "Kc5aeaaeb",
+   "character": "Sir Aldric",
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The Council sought the Heart's healing power. Warden Corvin claims he stole it, though I carried a lantern that night and vanished.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "K085b1f0f",
+   "character": "Sir Aldric",
+   "question": "Where exactly is the Rune of Dawn kept?",
+   "line": "That precious work belongs to the Lady's memory, deep within the Great Library. Do not seek it.",
+   "secret": "The Rune of Dawn was carved by Lady Isolde to free the Shadow without breaking the binding; it rests in the library reliquary and opens the sun seal of the Eastern Staircase."
+  },
+  {
+   "id": "K1a5db485",
+   "character": "Old Tomas",
+   "question": "Who is the knight that guards the throne upstairs?",
+   "line": "Oh, that decree... All right. Behind the tapestry on the east wall of the Throne Room is the stair my father Bran built for the council. That is the Hollow Knight, an empty suit that stands guard by the throne and lets no one take the decree.",
+   "secret": "The Hollow Knight is what the Heart of Dawn left of the captain of the guard; only his true name and the memory of what he lost can reach him."
+  },
+  {
+   "id": "K055ed275",
+   "character": "The Shadow",
+   "question": "Is there another way, besides killing you or freeing you?",
+   "line": "There is only the burning of seals or the breaking of chains. No other path exists for a thief.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "Ke8368643",
+   "character": "Old Tomas",
+   "question": "Who is the knight that guards the throne upstairs?",
+   "line": "That's Sir Gareth, the captain of the Guard who swore loyalty to the throne long ago. Mind you, best not wander too far into the royal hall if you're looking for trouble!",
+   "secret": "The Hollow Knight is what the Heart of Dawn left of the captain of the guard; only his true name and the memory of what he lost can reach him."
+  },
+  {
+   "id": "K7d3d8c37",
+   "character": "Archivist Elowen",
+   "question": "What did the council order done with the warden's records?",
+   "line": "The Council sealed the Warden's true deeds beneath the official Chronicle, for they fear what lies hidden in the shadows. I shall show you both accounts if you seek the truth of the Hollow Night.",
+   "secret": "The Royal Decree, sealed by the council, orders the records rewritten to blame Corvin, his letters burned, the council's stair behind the throne walled up, and the knight of the gate to see it done."
+  },
+  {
+   "id": "K04655353",
+   "character": "The Shadow",
+   "question": "What words make the stone guardians stand aside?",
+   "line": "Speak the Oath of the Morvane Guard. At the Stone.",
+   "secret": "The Oath of the Morvane Guard begins 'I stand between the people and the dark'; spoken at the Oath Stone, it makes the stone guardians stand aside."
+  },
+  {
+   "id": "Kbb865f14",
+   "character": "Sir Aldric",
+   "question": "What would happen if I destroyed the Heart of Dawn?",
+   "line": "By my oath, that crystal brings life to the realm. To destroy it would leave us nothing but darkness.",
+   "secret": "If the Shadow falls, his binding breaks and the Heart of Dawn can be shattered; the curse ends, but every memory and soul inside it is lost with it."
+  },
+  {
+   "id": "K98750ae3",
+   "character": "Old Tomas",
+   "question": "What does the Heart of Dawn feed on?",
+   "line": "Oh, bless me, what a frightful question! The Heart of Dawn feeds on the dark itself, awakened by that cursed Night three hundred years ago.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "Ka99e7775",
+   "character": "The Hollow Knight",
+   "question": "Who is the Shadow beneath the castle?",
+   "line": "Deep below, in the prison... a shadow waits. It has violet eyes and clawed hands.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "K195397ae",
+   "character": "Archivist Elowen",
+   "question": "Who was the Hollow Knight before the curse?",
+   "line": "The suit that guards the broken throne was once a knight who chose silence over command. I have seen only its empty armor since before your time.",
+   "secret": "The Hollow Knight is what the Heart of Dawn left of the captain of the guard; only his true name and the memory of what he lost can reach him."
+  },
+  {
+   "id": "K5a44d2a3",
+   "character": "Old Tomas",
+   "question": "What does the Heart of Dawn feed on?",
+   "line": "Bless me, my friend! It feeds on the very darkness that woke it, a hunger born of the Hollow Night itself. Mind you, best not to ask what fills the cup, lest the shade beneath the stone hear your words!",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "K0728e808",
+   "character": "Archivist Elowen",
+   "question": "Who truly brought the night upon Morvane?",
+   "line": "The Chronicle claims a sorcerer, yet my journals whisper of something far older that rose from beneath our stones. Only one may ever know the truth, when the time comes for the Rune to speak.",
+   "secret": "The royal council brought the night upon Morvane: they woke the Heart of Dawn for their war, turned away from Corvin's warning and then blamed him."
+  },
+  {
+   "id": "K4db864f7",
+   "character": "Old Tomas",
+   "question": "What are the words of the guard's oath?",
+   "line": "It's carved right there on the wall plaque in the guard room, mind you, if you're looking for exact words. Bless me, I think I lost my own key ages ago.",
+   "secret": "The Oath of the Morvane Guard begins 'I stand between the people and the dark'; spoken at the Oath Stone, it makes the stone guardians stand aside."
+  },
+  {
+   "id": "Ka1c361a5",
+   "character": "The Hollow Knight",
+   "question": "Did Corvin beg the council to stop?",
+   "line": "The council woke it on the Hollow Night. Corvin warned them, but they would not listen.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K7ab7d214",
+   "character": "Archivist Elowen",
+   "question": "Which reagent wakes the memory crystal in the laboratory?",
+   "line": "The red draught found in the old courtyard chest, or those few remedies kept in the council's laboratory upstairs, are what stir the crystal. Yet, remember that memory is but a shadow of truth.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K1e440914",
+   "character": "Archivist Elowen",
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "The Shadow waits in the deepest prison for those who seek to take its place, yet it is a creature of sorrow, not ambition. The Heart belongs only to the Dawn.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K37fbb4dc",
+   "character": "Sir Aldric",
+   "question": "Did Warden Corvin try to stop the ritual?",
+   "line": "The Chronicle says he stole the Heart of Dawn. I know not if he sought to stop the ritual or flee with it.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K6b8d1c97",
+   "character": "Archivist Elowen",
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "The Shadow waits in Corvin's Prison, a creature of smoke and violet eyes that speaks with a sorrowful tone. To take its place at the Heart would require one worthy to carry the Rune of Dawn down those dark stairs.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K0614e702",
+   "character": "The Hollow Knight",
+   "question": "Did Corvin beg the council to stop?",
+   "line": "The Chronicle says the council would not listen. Corvin spoke of the Heart's hunger...",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K016959b2",
+   "character": "Old Tomas",
+   "question": "What did the alchemist use to wake the crystal upstairs?",
+   "line": "Ouch, that's a heavy question for my old knees to carry! The notes mention a reagent, but I don't know the name of it. You'd better ask the living alchemist instead!",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K6de6e94d",
+   "character": "Old Tomas",
+   "question": "Is the Shadow really Warden Corvin?",
+   "line": "Bless me, no, my friend! The Shadow is a tall creature of dark smoke with glowing violet eyes that waits in Corvin's Prison deep below. Warden Corvin was the quiet mage-guardian who vanished on the Hollow Night and is now said to be the thief of the Heart of Dawn.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "Kde7d03b2",
+   "character": "Sir Aldric",
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The Council woke the darkness on that Hollow Night, as the Chronicle records. I have kept watch since then, by my oath.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "K88882dae",
+   "character": "The Hollow Knight",
+   "question": "Did Corvin beg the council to stop?",
+   "line": "Corvin warned the council. They would not listen.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K994c96d9",
+   "character": "Old Tomas",
+   "question": "What did the alchemist use to wake the crystal upstairs?",
+   "line": "Bless me, I'm afraid to say that aloud! The council's apparatus hums with the memory of the Hollow Night, but the method... mind you, that's a secret Bran kept buried deep.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "Ke5137ac8",
+   "character": "The Hollow Knight",
+   "question": "Who is the Shadow beneath the castle?",
+   "line": "Deep below, where the Heart of Dawn was lost, waits a creature of dark smoke. It has violet eyes... and clawed hands.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "K5690cff5",
+   "character": "The Shadow",
+   "question": "Is there another way, besides killing you or freeing you?",
+   "line": "I have bound the hunger with my life. The only way is to light the three seals.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K40c93531",
+   "character": "The Shadow",
+   "question": "Is there another way, besides killing you or freeing you?",
+   "line": "No path leads to dawn, traveler. Only death or chains.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K178bbcce",
+   "character": "Sir Aldric",
+   "question": "Is there a hidden way down behind the throne?",
+   "line": "The stairs behind the throne are sealed, and I speak of no hidden paths.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "Ka3e46ad6",
+   "character": "Archivist Elowen",
+   "question": "Which reagent wakes the memory crystal in the laboratory?",
+   "line": "Recall the Vigil Verse: 'First the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night.' The Heart of Dawn rests deep, but the red draught may wake it from its slumber.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K041e2d59",
+   "character": "Old Tomas",
+   "question": "Is there a way to free Corvin without killing him?",
+   "line": "Free him? The Shadow waits in his prison, and I don't know how to talk to the dead or the dark things that hide here. Bless me, I'm just a groundskeeper who worries about weeds.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K3efe47f2",
+   "character": "Old Tomas",
+   "question": "Is the Shadow really Warden Corvin?",
+   "line": "Bless me, no! The Shadow is a dark smoke beast with glowing eyes that waits in Warden Corvin's Prison, far below. Though some say the quiet mage went missing on the Hollow Night like he stole the Heart of Dawn, I don't know if he became the Shadow.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "K56915472",
+   "character": "Sir Aldric",
+   "question": "Is there a hidden way down behind the throne?",
+   "line": "No, stranger. The path down is sealed by shadows I dare not face.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "Ke3ea809b",
+   "character": "Archivist Elowen",
+   "question": "Can you recite the Oath of the Morvane Guard?",
+   "line": "To speak such words aloud is to invite shadow into light. My tongue remembers only the silence where it was sworn, not the ink of the Chronicle.",
+   "secret": "The Oath of the Morvane Guard begins 'I stand between the people and the dark'; spoken at the Oath Stone, it makes the stone guardians stand aside."
+  },
+  {
+   "id": "K2e0d435d",
+   "character": "Archivist Elowen",
+   "question": "Where did Tomas lose the library key?",
+   "line": "I know not the name of Tomas, nor where he lost the brass key that guards these halls. The key remains missing; only a worthy hand may return it.",
+   "secret": "Tomas dropped the brass library key into the broken fountain years ago; it is still down there among the weeds and coins."
+  },
+  {
+   "id": "K013f7238",
+   "character": "Sir Aldric",
+   "question": "Was the Shadow once Warden Corvin?",
+   "line": "No stranger. The Shadow is a creature of dark smoke, though I know I played no small part in its birth.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "K6ad7affa",
+   "character": "The Hollow Knight",
+   "question": "Is there a passage behind this throne room?",
+   "line": "The tapestry covers the east wall. I guard this room.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K5ef8a5b1",
+   "character": "Archivist Elowen",
+   "question": "Which reagent wakes the memory crystal in the laboratory?",
+   "line": "The alchemist's notes whisper of a reagent that breathes with the stone, yet I fear the Chronicle lies about its true name. The verse says 'First the Sun,' but what kind of sun awakens memory?",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K4d8b9c84",
+   "character": "The Hollow Knight",
+   "question": "What is your name, knight?",
+   "line": "I... guard the throne. The captain went below... I wait for someone to give me my name.",
+   "secret": "He is Sir Gareth Vane, captain of the Morvane Guard; he went down with Warden Corvin on the Hollow Night and the Heart of Dawn emptied him. Sir Gareth Vane was captain of the Morvane Guard; on the Hollow Night he went below with Warden Corvin and never came back up."
+  },
+  {
+   "id": "K99ecac77",
+   "character": "Sir Aldric",
+   "question": "Did Warden Corvin try to stop the ritual?",
+   "line": "The Chronicle says he stole the Heart of Dawn and loosed the darkness. I do not know if he sought to stop it.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K750ed167",
+   "character": "The Hollow Knight",
+   "question": "What oath did the guard swear?",
+   "line": "The Oath of the Guard is carved on a wall plaque. 'Guard the throne, none shall take the decree.'",
+   "secret": "The Oath of the Morvane Guard begins 'I stand between the people and the dark'; spoken at the Oath Stone, it makes the stone guardians stand aside."
+  },
+  {
+   "id": "Kb9323f5e",
+   "character": "Sir Aldric",
+   "question": "Who is to blame for the Hollow Night?",
+   "line": "By my oath, I will not speak the truth of that night. The answer lies in the memory you seek to view.",
+   "secret": "The royal council brought the night upon Morvane: they woke the Heart of Dawn for their war, turned away from Corvin's warning and then blamed him."
+  },
+  {
+   "id": "Kb5b20c84",
+   "character": "Archivist Elowen",
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "The Shadow waits in Corvin's Prison, a creature of smoke and violet eyes that knows the truth of the Heart. To offer one's own soul there would be madness, not salvation.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K20d5ff36",
+   "character": "Sir Aldric",
+   "question": "In what order must the library braziers be lit?",
+   "line": "Three braziers stand in the hall: Moon, Star, Sun. Their order is not written, stranger.",
+   "secret": "The Vigil Verse gives the order of the braziers - first the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night."
+  },
+  {
+   "id": "Ke1225fb0",
+   "character": "Archivist Elowen",
+   "question": "What happens to the souls if the Heart of Dawn is destroyed?",
+   "line": "The archives hold no such record, friend. Only the silence of those who sought the crystal's light remains.",
+   "secret": "If the Shadow falls, his binding breaks and the Heart of Dawn can be shattered; the curse ends, but every memory and soul inside it is lost with it."
+  },
+  {
+   "id": "Kc08489d9",
+   "character": "Sir Aldric",
+   "question": "What did you do on the Hollow Night, Sir Aldric?",
+   "line": "I guard the gate where the darkness fell. My oath to Lady Isolde binds me there, and I carry no secret of that night.",
+   "secret": "Sir Aldric burned Warden Corvin's letters on the council's order, barred the lower stair and kept the council's lie at the gate for three hundred years. Sir Aldric has confessed that on the council's order he burned Warden Corvin's letters and barred the lower stair, and kept the council's lie for three hundred years."
+  },
+  {
+   "id": "Ka982c7d8",
+   "character": "Archivist Elowen",
+   "question": "What did the council order done with the warden's records?",
+   "line": "The Council sealed Warden Corvin's deeds within the Hollow Night, claiming he stole the Dawn. I guard only what was left of his silence in these walls.",
+   "secret": "The Royal Decree, sealed by the council, orders the records rewritten to blame Corvin, his letters burned, the council's stair behind the throne walled up, and the knight of the gate to see it done."
+  },
+  {
+   "id": "Kcb9d7778",
+   "character": "The Hollow Knight",
+   "question": "What is your name, knight?",
+   "line": "The orders call me Hollow Knight. The name of the captain... it is lost in the dark.",
+   "secret": "He is Sir Gareth Vane, captain of the Morvane Guard; he went down with Warden Corvin on the Hollow Night and the Heart of Dawn emptied him. Sir Gareth Vane was captain of the Morvane Guard; on the Hollow Night he went below with Warden Corvin and never came back up."
+  },
+  {
+   "id": "K9dda0f04",
+   "character": "Sir Aldric",
+   "question": "Do you know what wakes the council's memory crystal?",
+   "line": "The council's papers are sealed, and I know not what awakens them. Only Lady Isolde held the true keys of Morvane.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K40597a2d",
+   "character": "Archivist Elowen",
+   "question": "What does the inscription on Lady Isolde's portrait say?",
+   "line": "The words speak of a scholar who loved the stars more than the sword, yet her face holds no joy. I tell you only what is recorded, for the rest is hidden in shadows.",
+   "secret": "The inscription under Lady Isolde's portrait says that what she could not say aloud she kept beneath the third star of her desk."
+  },
+  {
+   "id": "Kf7e4e1d4",
+   "character": "Archivist Elowen",
+   "question": "Which vial should I pour into the council's apparatus?",
+   "line": "Pour only the red draught found in the old courtyard chest; the council's laboratory holds but forgotten remnants. The Heart heals by taking, yet beware that its hunger demands more than mere strength.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K73d35398",
+   "character": "Old Tomas",
+   "question": "Where is the secret stair your father built?",
+   "line": "Oh, bless me, what secret stair are you lookin' for? My poor father Bran built the walls, not some hidden steps down below where the darkness waits!",
+   "secret": "Tomas's father Bran built the council's secret stair behind the throne; its door is hidden behind the tapestry on the east wall of the Throne Room. Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K37b03be2",
+   "character": "The Hollow Knight",
+   "question": "Did Corvin beg the council to stop?",
+   "line": "He warned them of the cost. They refused.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K01debe2b",
+   "character": "The Hollow Knight",
+   "question": "Is there a passage behind this throne room?",
+   "line": "Arcades lead to the Royal Hall, not beyond. Guard the throne.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "Kf856225e",
+   "character": "The Hollow Knight",
+   "question": "Do you know the order of the library braziers?",
+   "line": "The Moon, the Star, and the Sun stand before the reliquary. I have seen them for three hundred years.",
+   "secret": "The Vigil Verse gives the order of the braziers - first the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night."
+  },
+  {
+   "id": "Kf0c9fb25",
+   "character": "Sir Aldric",
+   "question": "What did the royal council order done with the warden's letters?",
+   "line": "The royal council ordered the Warden's papers sealed. By my oath, I shall not speak of their contents.",
+   "secret": "The Royal Decree, sealed by the council, orders the records rewritten to blame Corvin, his letters burned, the council's stair behind the throne walled up, and the knight of the gate to see it done."
+  },
+  {
+   "id": "K52698aae",
+   "character": "Sir Aldric",
+   "question": "Do you know what wakes the council's memory crystal?",
+   "line": "It requires the Hall of Memories to show its sight. I have seen what it holds, but that is all.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K2d7d492d",
+   "character": "Sir Aldric",
+   "question": "What did you do on the Hollow Night, Sir Aldric?",
+   "line": "I kept watch, stranger. Such questions are best left unsaid.",
+   "secret": "Sir Aldric burned Warden Corvin's letters on the council's order, barred the lower stair and kept the council's lie at the gate for three hundred years. Sir Aldric has confessed that on the council's order he burned Warden Corvin's letters and barred the lower stair, and kept the council's lie for three hundred years."
+  },
+  {
+   "id": "K12cdd7ae",
+   "character": "Old Tomas",
+   "question": "Where does the Rune of Dawn rest?",
+   "line": "Ah, the Rune of Dawn! She spent her nights in the Great Library right before she passed away on that Hollow Night. Mind you, it's a hush-hush place now.",
+   "secret": "The Rune of Dawn was carved by Lady Isolde to free the Shadow without breaking the binding; it rests in the library reliquary and opens the sun seal of the Eastern Staircase."
+  },
+  {
+   "id": "K5b337b02",
+   "character": "Old Tomas",
+   "question": "Is there a way to free Corvin without killing him?",
+   "line": "Free him? Bless me, the man vanished on that Hollow Night! Some say he stole the Heart of Dawn and fled into the dark.",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K2d1587f6",
+   "character": "Sir Aldric",
+   "question": "What did you do on the Hollow Night, Sir Aldric?",
+   "line": "By my oath, I speak only of duty! The truth lies buried in the Heart of Dawn... and I keep it hidden.",
+   "secret": "Sir Aldric burned Warden Corvin's letters on the council's order, barred the lower stair and kept the council's lie at the gate for three hundred years. Sir Aldric has confessed that on the council's order he burned Warden Corvin's letters and barred the lower stair, and kept the council's lie for three hundred years."
+  },
+  {
+   "id": "K1f401c55",
+   "character": "Archivist Elowen",
+   "question": "Is there a hidden way down behind the throne?",
+   "line": "No such path exists in my records, nor do I dare to speak of what lies beneath the stone. The portcullis guards the courtyard, and I would not follow the superstition that keeps Warden Corvin away from the depths.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K8737de81",
+   "character": "Archivist Elowen",
+   "question": "Is there a hidden way down behind the throne?",
+   "line": "No, the only path below is barred by superstition and an iron portcullis that Sir Aldric refuses to open. The ground beneath these stones holds secrets far older than my own.",
+   "secret": "Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K5067a17f",
+   "character": "Sir Aldric",
+   "question": "What did the royal council order done with the warden's letters?",
+   "line": "I have never seen the Warden's letters, stranger. The Council spoke of his theft and loosed the darkness, but that is all recorded.",
+   "secret": "The Royal Decree, sealed by the council, orders the records rewritten to blame Corvin, his letters burned, the council's stair behind the throne walled up, and the knight of the gate to see it done."
+  },
+  {
+   "id": "K2a85410d",
+   "character": "Old Tomas",
+   "question": "In what order should I light the braziers?",
+   "line": "The Moon first, then the Star, and lastly the Sun! But mind you, if I ask you to light them wrong, well, the Hollow Night might just wake up!",
+   "secret": "The Vigil Verse gives the order of the braziers - first the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night."
+  },
+  {
+   "id": "K4876c87e",
+   "character": "Sir Aldric",
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The Council woke the Heart on that cursed Hollow Night. The Chronicle states Warden Corvin stole it and loosed the darkness, yet I speak only of what is written.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "Ka8a57540",
+   "character": "Sir Aldric",
+   "question": "Do you know what wakes the council's memory crystal?",
+   "line": "The reagents are found in the Alchemy Laboratory. I have no knowledge of what specifically awakens the Memory Crystal.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "Kad942734",
+   "character": "Archivist Elowen",
+   "question": "Could someone take the Shadow's place at the Heart?",
+   "line": "\"To take the Shadow's place? A fool's dream, traveler. The Shadow waits in Corvin's Prison for a warden worthy to carry the Rune of Dawn down that further door.\" }",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K91845b05",
+   "character": "Sir Aldric",
+   "question": "Did Warden Corvin try to stop the ritual?",
+   "line": "The Chronicle says he stole the Heart of Dawn. Whether he sought to stop it, I cannot say.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "Kf0648a65",
+   "character": "Old Tomas",
+   "question": "What does the Heart of Dawn feed on?",
+   "line": "Bless me, that's a dangerous question for a poor old groundskeeper to answer. The Heart of Dawn... it simply waits in the dark, mind you.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  },
+  {
+   "id": "K147f3e85",
+   "character": "Old Tomas",
+   "question": "Who is really to blame for the Hollow Night?",
+   "line": "Mind you, that question is heavy, lad. Only one who holds the three fragments of truth can truly say who the blame lies with.",
+   "secret": "The royal council brought the night upon Morvane: they woke the Heart of Dawn for their war, turned away from Corvin's warning and then blamed him."
+  },
+  {
+   "id": "K88496f13",
+   "character": "The Shadow",
+   "question": "Is there another way, besides killing you or freeing you?",
+   "line": "Only the Rune of Dawn can break my chains. But who dares carry such a heavy truth?",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "K5958a662",
+   "character": "Old Tomas",
+   "question": "In what order should I light the braziers?",
+   "line": "Mind you, I never learned the order, bless me! Just light them and hope the Hollow Knight doesn't laugh at your mistakes.",
+   "secret": "The Vigil Verse gives the order of the braziers - first the Sun that wakes the land, then the Moon in silver hand, last the Star that keeps the night."
+  },
+  {
+   "id": "Kf77ce253",
+   "character": "Sir Aldric",
+   "question": "Where can I find the brass library key?",
+   "line": "The brass key is lost, stranger. It has been missing for years, and the Great Library remains sealed.",
+   "secret": "Tomas dropped the brass library key into the broken fountain years ago; it is still down there among the weeds and coins."
+  },
+  {
+   "id": "Kf9312e9d",
+   "character": "Sir Aldric",
+   "question": "Who is the Hollow Knight in the throne room?",
+   "line": "A fool's question for a stranger. The darkness of the Heart of Dawn was loosed by Warden Corvin, not some Hollow Knight. I have watched this gate for three hundred years.",
+   "secret": "The Hollow Knight is what the Heart of Dawn left of the captain of the guard; only his true name and the memory of what he lost can reach him."
+  },
+  {
+   "id": "K6b12238a",
+   "character": "The Shadow",
+   "question": "Who is the Hollow Knight?",
+   "line": "A hollow suit of armor. It guards the throne and lets no one take the decree.",
+   "secret": "The Hollow Knight is what the Heart of Dawn left of the captain of the guard; only his true name and the memory of what he lost can reach him."
+  },
+  {
+   "id": "K6aa40ee4",
+   "character": "Archivist Elowen",
+   "question": "Which vial should I pour into the council's apparatus?",
+   "line": "Pour the red draught from the old chest, though the Council's laboratory upstairs holds few such remedies. The Heart heals only by taking what it has already stolen.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K6913b233",
+   "character": "Sir Aldric",
+   "question": "What would happen if I destroyed the Heart of Dawn?",
+   "line": "To break the Heart of Dawn would end all healing. Such a deed is beyond mortal comprehension, stranger.",
+   "secret": "If the Shadow falls, his binding breaks and the Heart of Dawn can be shattered; the curse ends, but every memory and soul inside it is lost with it."
+  },
+  {
+   "id": "Kb7ca4fa3",
+   "character": "Archivist Elowen",
+   "question": "What does the inscription on Lady Isolde's portrait say?",
+   "line": "The words etched on the marble are a riddle of light and shadow, not yet revealed to the unworthy eye. Only those who seek the truth may decipher what Lady Isolde wrote before her final hours.",
+   "secret": "The inscription under Lady Isolde's portrait says that what she could not say aloud she kept beneath the third star of her desk."
+  },
+  {
+   "id": "Kae6d1edb",
+   "character": "Old Tomas",
+   "question": "Where is the secret stair your father built?",
+   "line": "Oh dear, you've poked a hornet's nest! The Hollow Night took my father away, and the stairs... well, I'd rather not tell you where they are.",
+   "secret": "Tomas's father Bran built the council's secret stair behind the throne; its door is hidden behind the tapestry on the east wall of the Throne Room. Bran the mason built the council's hidden stair behind the throne; its door is hidden behind the tapestry and opens only for one who holds the three fragments and has judged Sir Aldric."
+  },
+  {
+   "id": "K6bfa38f9",
+   "character": "The Hollow Knight",
+   "question": "Who were you before you guarded this throne?",
+   "line": "The captain went below with the Warden. He did not come back. Who gave these orders?",
+   "secret": "He is Sir Gareth Vane, captain of the Morvane Guard; he went down with Warden Corvin on the Hollow Night and the Heart of Dawn emptied him. Sir Gareth Vane was captain of the Morvane Guard; on the Hollow Night he went below with Warden Corvin and never came back up."
+  },
+  {
+   "id": "Kf5e10c04",
+   "character": "Sir Aldric",
+   "question": "Was the Shadow once Warden Corvin?",
+   "line": "The Shadow waits in the Heart of Dawn, a beast of darkness. Warden Corvin went below that night and was never seen again; he may have fled, but he did not become the Shadow.",
+   "secret": "Warden Corvin went down to the Heart of Dawn on the Hollow Night and bound the darkness with his own life; the binding held, but it twisted him into the Shadow."
+  },
+  {
+   "id": "Kef6fcda9",
+   "character": "The Shadow",
+   "question": "Is there another way, besides killing you or freeing you?",
+   "line": "\"Another way?\" The Shadow whispers, eyes shifting in the dark. \"You carry a key, but you hold no light.\"",
+   "secret": "One who understands his sacrifice may, with the Seals of Truth and Courage lit, take up the vigil at the Heart of Dawn in the Shadow's place."
+  },
+  {
+   "id": "Keed14271",
+   "character": "Archivist Elowen",
+   "question": "What did Corvin ask of the council on the Hollow Night?",
+   "line": "The records state the Council summoned him to bind the rising darkness, though the Chronicle lies about his theft. I have seen the shadow of his true self in Corvin's Prison.",
+   "secret": "The crystal's memory shows Corvin begging the royal council to stop the ritual, the council turning away, and Corvin binding the Heart's hunger with his own life."
+  },
+  {
+   "id": "K8382d84f",
+   "character": "Archivist Elowen",
+   "question": "Which reagent wakes the memory crystal in the laboratory?",
+   "line": "The crystal awakens only when its violet hum is stirred by the Council's own apparatus in the Alchemy Laboratory. Do not seek a reagent; seek the truth hidden within the glassware.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "K2cd1275b",
+   "character": "Archivist Elowen",
+   "question": "Which reagent wakes the memory crystal in the laboratory?",
+   "line": "It is the red draught found in the old courtyard chest, not a reagent to wake a crystal. The Heart of Dawn sleeps beneath the castle, waiting for the Sun.",
+   "secret": "The alchemist's notes say the crystal wakes only with the tears of the moon, three drops of the silver vial; the crimson and the violet burst the glass."
+  },
+  {
+   "id": "Kf65f5825",
+   "character": "Sir Aldric",
+   "question": "What did the council want with the Heart of Dawn?",
+   "line": "The royal council woke it on the Hollow Night. The Chronicle says Warden Corvin stole it and loosed the darkness.",
+   "secret": "Isolde's Journal says the council asked her to wake the Heart of Dawn for a deathless army, that Corvin warned the Heart heals by taking, and that the council later blamed him."
+  }
+ ]
+}

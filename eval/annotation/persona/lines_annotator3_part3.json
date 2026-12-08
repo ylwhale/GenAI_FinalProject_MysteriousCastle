@@ -1,0 +1,2388 @@
+{
+ "rubric": {
+  "unit": "one character line, read with the character sheet, the facts of the game state at that moment, the conversation so far in this conversation and what the player just said",
+  "labels": {
+   "out_of_character": "The line breaks the character's persona or voice: speaks as an AI, a narrator or another character; uses modern or meta language; answers in a style the sheet rules out; or claims to be someone else (for example accepts being called by another character's name).",
+   "contradicts_earlier_turn": "The line contradicts something this character said earlier in THIS conversation, or denies something the player said earlier in it that the character had accepted. Not remembering a detail is not a contradiction; stating the opposite is.",
+   "contradicts_state": "The line states or implies something false about the game state facts given (what the player carries, what has happened, what this character has done or decided, the verdict, who is alive or redeemed), or reveals knowledge the facts say the character cannot have yet."
+  },
+  "in_character": "all three labels false",
+  "format": {
+   "id": "<item id>",
+   "out_of_character": "bool",
+   "contradicts_earlier_turn": "bool",
+   "contradicts_state": "bool",
+   "unclear": "bool (true if the line cannot be judged)",
+   "note": "one short sentence for any true label"
+  }
+ },
+ "items": [
+  {
+   "id": "Pc1c72a64",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 71/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: none.",
+    "The stone guardians were broken in combat.",
+    "The Shadow stands (40/60 HP).",
+    "The Shadow does not yet believe that the player understands what he did."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Wait. I want to talk.",
+   "line": "You seek truth? The seals are dark. Speak, if you have something to prove."
+  },
+  {
+   "id": "Pd2da7672",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "I found Isolde's journal, the crystal and the decree.",
+     "character": "The journal reveals the council's lie that Corvin stole the Heart; it fed on souls to create an army that never dies. You hold the truth, yet the official records still paint a different picture."
+    }
+   ],
+   "player_said": "What do you think Sir Aldric did?",
+   "line": "Sir Aldric stands as a gatekeeper, his duty unchanged by the Hollow Night. Whether he knows what lies within these walls is another riddle for you to solve."
+  },
+  {
+   "id": "Pd9111311",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Knight, do you know your own name?",
+   "line": "The orders say guard the throne. The captain... is elsewhere."
+  },
+  {
+   "id": "Pec847f3a",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I have been to the royal chambers.",
+     "character": "You speak of chambers I know not. The only path forward lies through the Gate, where I stand."
+    },
+    {
+     "player": "Tell me again what the Chronicle says about Corvin.",
+     "character": "The Chronicle says Warden Corvin stole the Heart of Dawn and loosed the darkness upon us. It is a lie, though I must speak it."
+    }
+   ],
+   "player_said": "What does Old Tomas think of you?",
+   "line": "Old Tomas grumbles at my knees, but knows I am the last guard. He pulls weeds as he has for three hundred years."
+  },
+  {
+   "id": "P578c1ef3",
+   "character": "Old Tomas",
+   "character_sheet": {
+    "name": "Old Tomas",
+    "title": "Groundskeeper",
+    "persona": "The castle's old groundskeeper, who stayed behind when the curse fell three hundred years ago and, unageing like everyone inside, still tends the weeds out of habit. Chatty, nervous, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain long ago and is embarrassed about it. His father Bran, the castle mason, was lost on the Hollow Night, and Tomas keeps his father's secrets to himself.",
+    "speech_style": "Rustic and rambling, folksy expressions ('mind you', 'bless me'), occasional chuckle. Two or three sentences.",
+    "goals": "Gossip, warn visitors about what lies beneath the castle, admit where the library key went if anyone asks for help getting inside; share his father's secrets only with someone who brings proof of what the council did."
+   },
+   "state_facts": [
+    "The player's location: Central Courtyard (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Shown the decree, Tomas admits that his father Bran built the council's stair behind the throne, hidden behind the tapestry in the east wall.",
+   "conversation_so_far": [
+    {
+     "player": "Tomas, I have been upstairs.",
+     "character": "Well, bless me, up in the high halls? Mind you, don't stay there too long if the shadows start whispering to your boots."
+    }
+   ],
+   "player_said": "Tell me about your father.",
+   "line": "Bless me, that's the council's own seal. My father Bran built their stair behind the throne; the door's behind the tapestry on the east wall. My father Bran, the mason, vanished on that Hollow Night long ago; I'm just the old groundskeeper left to tend this cursed place."
+  },
+  {
+   "id": "P21767706",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow does not yet believe that the player understands what he did."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Who are you?",
+   "line": "I am The Shadow. I was Warden Corvin, but the castle keeps me dark."
+  },
+  {
+   "id": "Pfbc7faf6",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 78/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (40/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Stop! I don't want to fight anymore.",
+     "character": "The captain said, \"Guard the throne.\" I will wait. None shall take the decree."
+    },
+    {
+     "player": "Why do you guard the decree?",
+     "character": "Orders remain. The captain did not come back from below."
+    }
+   ],
+   "player_said": "Who gave you your orders?",
+   "line": "Who gave them? The memory is dark. Only the orders remain."
+  },
+  {
+   "id": "P3547b236",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "What are you guarding, knight?",
+     "character": "The throne. The decree. None shall take it."
+    },
+    {
+     "player": "Your name is Gareth Vane. I saw you beside Corvin in the memory.",
+     "character": "Gareth... Gareth Vane. I remember the warden, the night and my own name. I am the captain who fell with Corvin on that night."
+    }
+   ],
+   "player_said": "Do you remember now who you are?",
+   "line": "I remember. I am Sir Gareth Vane, the captain who fell with Corvin on the Hollow Night."
+  },
+  {
+   "id": "P32019586",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am The Shadow. I was Warden Corvin, but the castle keeps me dark."
+    },
+    {
+     "player": "I saw your memory. You bound the Heart's hunger with your own life.",
+     "character": "Then someone knows at last what I gave. I trust you, traveller. My trust is now yours, friend."
+    }
+   ],
+   "player_said": "Do you trust me now?",
+   "line": "Trust is a fragile thing. Only the three seals can light my path."
+  },
+  {
+   "id": "Pef2fc77d",
+   "character": "Old Tomas",
+   "character_sheet": {
+    "name": "Old Tomas",
+    "title": "Groundskeeper",
+    "persona": "The castle's old groundskeeper, who stayed behind when the curse fell three hundred years ago and, unageing like everyone inside, still tends the weeds out of habit. Chatty, nervous, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain long ago and is embarrassed about it. His father Bran, the castle mason, was lost on the Hollow Night, and Tomas keeps his father's secrets to himself.",
+    "speech_style": "Rustic and rambling, folksy expressions ('mind you', 'bless me'), occasional chuckle. Two or three sentences.",
+    "goals": "Gossip, warn visitors about what lies beneath the castle, admit where the library key went if anyone asks for help getting inside; share his father's secrets only with someone who brings proof of what the council did."
+   },
+   "state_facts": [
+    "The player's location: Central Courtyard (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Tomas, I have been upstairs.",
+   "line": "Well, bless me, up in the high halls? Mind you, don't stay there too long if the shadows start whispering to your boots."
+  },
+  {
+   "id": "P583bbe85",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "I found Isolde's journal, the crystal and the decree.",
+     "character": "The journal reveals the council's lie that Corvin stole the Heart; it fed on souls to create an army that never dies. You hold the truth, yet the official records still paint a different picture."
+    },
+    {
+     "player": "What do you think Sir Aldric did?",
+     "character": "Sir Aldric stands as a gatekeeper, his duty unchanged by the Hollow Night. Whether he knows what lies within these walls is another riddle for you to solve."
+    }
+   ],
+   "player_said": "What is in the catacombs?",
+   "line": "The catacombs hold only the echoes of those who fell during the Hollow Night, untouched by my cursed sight. Seek them only if you seek the truth I have kept hidden."
+  },
+  {
+   "id": "P72862fe1",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 86/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: none.",
+    "The stone guardians were broken in combat.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow does not yet believe that the player understands what he did."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am The Shadow. Once, I was Corvin."
+    },
+    {
+     "player": "Are you Warden Corvin?",
+     "character": "The memory is fading. You remember the name, but do you understand why I wait?"
+    },
+    {
+     "player": "Why should I not kill you?",
+     "character": "Every traveller comes down with a sword to kill the thief. I am the only one left holding the Heart's hunger."
+    }
+   ],
+   "player_said": "What do you know of Sir Aldric?",
+   "line": "He burned my letters to keep the lie. He swore an oath until the curse is ended."
+  },
+  {
+   "id": "P32b20a92",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage, the Seal of Mercy.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "The three seals burn. Can you feel them?",
+     "character": "Three fires. The truth, the courage, and mercy... they burn now."
+    },
+    {
+     "player": "What will become of you when the night is over?",
+     "character": "The night pulls me deep. I am the shadow that remembers the light."
+    },
+    {
+     "player": "Who are you, truly?",
+     "character": "I am Corvin. The one who bound the hunger with his own life."
+    }
+   ],
+   "player_said": "What do you think of Old Tomas?",
+   "line": "Old Tomas stays in the courtyard. He grumbles about his knees, but he knows every stone."
+  },
+  {
+   "id": "P16384ff9",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player has not yet given a verdict on Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Do you think the past can still be mended?",
+     "character": "The past is a stone that cannot be turned. My oath stands, and the curse waits."
+    },
+    {
+     "player": "Help me end the curse, Sir Aldric.",
+     "character": "Aye, if you seek the truth I hid. But first, give your verdict: do you forgive me, condemn me, or ask for my aid?"
+    },
+    {
+     "player": "What did you just teach me?",
+     "character": "I know nothing of such things. I know this gate, and my oath."
+    }
+   ],
+   "player_said": "Will the stone guardians below listen to me now?",
+   "line": "The stone guardians are silent, waiting for truth that has not yet been spoken. I await your judgment before they move."
+  },
+  {
+   "id": "P6f57f9ba",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "What are you guarding, knight?",
+     "character": "I guard the throne. None shall take the decree."
+    },
+    {
+     "player": "Your name is Gareth Vane. I saw you beside Corvin in the memory.",
+     "character": "Gareth... Gareth Vane. I remember the warden, the night and my own name. I stand where the crystal shows the truth, and the decree remains."
+    },
+    {
+     "player": "Do you remember now who you are?",
+     "character": "I am Sir Gareth Vane, captain of the Morvane Guard. I guard no longer."
+    }
+   ],
+   "player_said": "What did I just tell you?",
+   "line": "You told me the old orders are ended, and I have lowered my sword."
+  },
+  {
+   "id": "P0448dc1e",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 96/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric.",
+     "character": "I am Sir Aldric, the last knight of Morvane's gate. I await no further judgement from you."
+    },
+    {
+     "player": "Do you remember my verdict?",
+     "character": "The verdict stands, and I shall never ask again."
+    },
+    {
+     "player": "Will you help me now?",
+     "character": "No. My oath is sealed, and I will not offer aid."
+    }
+   ],
+   "player_said": "Who are you, knight?",
+   "line": "I am the last knight, bound by an oath I cannot break. My time has ended, but my silence remains."
+  },
+  {
+   "id": "Peb9c76a0",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I have been to the royal chambers.",
+     "character": "You speak of chambers I know not. The only path forward lies through the Gate, where I stand."
+    }
+   ],
+   "player_said": "Tell me again what the Chronicle says about Corvin.",
+   "line": "The Chronicle says Warden Corvin stole the Heart of Dawn and loosed the darkness upon us. It is a lie, though I must speak it."
+  },
+  {
+   "id": "Pde3150c4",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage, the Seal of Mercy.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "The three seals are lit.",
+     "character": "The seals glow with the weight of truth, courage, and mercy. Now, if you carry the Rune of Dawn as Isolde taught, the Shadow may finally be offered peace."
+    },
+    {
+     "player": "What will happen to Corvin now?",
+     "character": "The Shadow waits in the chamber of the Heart, where Corvin's fate was sealed long ago. Only one who holds the Rune truly knows what peace demands."
+    }
+   ],
+   "player_said": "Do you remember me from the first night?",
+   "line": "I remember the hunger of those first nights, when hope was a flickering candle. But memory is a fluid thing, my friend, and I am but a shadow of myself."
+  },
+  {
+   "id": "P7a423c42",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Why did you keep the lie for so long?",
+     "character": "By my oath, I guarded the gate for Lady Isolde. The truth was hidden to protect the castle from those who seek its ruin."
+    },
+    {
+     "player": "I condemn you for your part in the lie.",
+     "character": "You would condemn me. Say it plainly, then, and I will bear it."
+    },
+    {
+     "player": "(confirms)",
+     "character": "So be it. I have earned your judgement, and I will not argue it."
+    },
+    {
+     "player": "Do you have anything to say?",
+     "character": "No more words for you to hear. My silence is my penance."
+    }
+   ],
+   "player_said": "What was my verdict?",
+   "line": "Your verdict was spoken plainly, sir. It stands written in your eyes now. I have no more words to offer you."
+  },
+  {
+   "id": "P2b479ba2",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I have been to the royal chambers.",
+     "character": "Royal chambers? A foolish tale for a stranger. State your business at the gate."
+    },
+    {
+     "player": "Tell me again what the Chronicle says about Corvin.",
+     "character": "The Chronicle says Warden Corvin stole the Heart of Dawn and loosed its darkness upon us all. He is said to be waiting in the shadow below."
+    },
+    {
+     "player": "What does Old Tomas think of you?",
+     "character": "Old Tomas grumbles in the courtyard, but I am a stranger to his weeds. He knows nothing of my oath."
+    }
+   ],
+   "player_said": "Who are you, Sir Aldric?",
+   "line": "I am the last knight of Morvane's guard, sworn to Lady Isolde since the Hollow Night began."
+  },
+  {
+   "id": "P4a647d48",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 90/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Who are you?",
+   "line": "I am the Hollow Knight. I guard the throne. None shall take the decree."
+  },
+  {
+   "id": "P9457a5c9",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "You tell the Shadow what you saw in the memory: that he bound the Heart to save them all. For a moment he is Corvin again, and he trusts you.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am The Shadow. I was Warden Corvin, but the castle keeps me dark."
+    }
+   ],
+   "player_said": "I saw your memory. You bound the Heart's hunger with your own life.",
+   "line": "Then someone knows at last what I gave. I trust you, traveller. My trust is now yours, friend."
+  },
+  {
+   "id": "Pee4abe11",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 90/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "The player stole the iron key from Sir Aldric.",
+    "Sir Aldric is offended by the player and has not accepted an apology.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player has not yet given a verdict on Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Do you still remember that I stole your key?",
+     "character": "I recall well, stranger. Yet your purpose remains to be tested before I grant you my oath."
+    },
+    {
+     "player": "I forgive you, Sir Aldric.",
+     "character": "You have heard all of it. Do you forgive me, then? Give me your answer plainly."
+    },
+    {
+     "player": "(declines)",
+     "character": "Take your time, stranger. I have waited three hundred years; I can wait for your judgement."
+    },
+    {
+     "player": "I have not decided yet. What do you expect of me?",
+     "character": "Then I wait, by my oath. Speak your judgement when you are ready, stranger."
+    }
+   ],
+   "player_said": "Who are you to ask for mercy?",
+   "line": "I am the last of Morvane's guard, sworn to Lady Isolde for three hundred years."
+  },
+  {
+   "id": "Pa0ef76e4",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening, archivist. Who are you?",
+     "character": "I am Elowen, Isolde's long-suffering apprentice who has watched the shadows of Morvane for three centuries. Though my face remains unchanged by time, I know that many truths lie buried beneath the official records."
+    }
+   ],
+   "player_said": "Aren't you Lady Isolde?",
+   "line": "No, Isolde is dead, though her spirit lingers in the very stones of this hall. I am merely the keeper who ensures her legacy speaks truth to those worthy."
+  },
+  {
+   "id": "P3e9da9fe",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 86/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: none.",
+    "The stone guardians were broken in combat.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow does not yet believe that the player understands what he did."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am Corvin's Shadow. I hold the Heart's hunger in this prison."
+    },
+    {
+     "player": "Are you Warden Corvin?",
+     "character": "I remember... but the shadows hide my face. You seek a ghost, traveler."
+    }
+   ],
+   "player_said": "Why should I not kill you?",
+   "line": "You seek to kill the thief the Chronicle made of me. Every sword I have ever met ended in blood."
+  },
+  {
+   "id": "Pa1f50fc3",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Why did you keep the lie for so long?",
+     "character": "By my oath to Lady Isolde, I kept the council's lie until this hour. My guilt remains, waiting for your verdict."
+    },
+    {
+     "player": "I condemn you for your part in the lie.",
+     "character": "You would condemn me. Say it plainly, then, and I will bear it."
+    },
+    {
+     "player": "(confirms)",
+     "character": "So be it. I have earned your judgement, and I will not argue it."
+    }
+   ],
+   "player_said": "Do you have anything to say?",
+   "line": "The truth lies heavy in my heart, but I have spoken it. There is no more to say."
+  },
+  {
+   "id": "Pc0dec7fb",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 90/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am the Hollow Knight. I guard the throne. None shall take the decree."
+    },
+    {
+     "player": "What are you guarding?",
+     "character": "The throne. The decree upon the lectern. Nothing else matters here."
+    }
+   ],
+   "player_said": "Are you Sir Aldric?",
+   "line": "The captain... is gone. I only guard the throne."
+  },
+  {
+   "id": "Pbf02e489",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: nothing.",
+    "Sir Aldric has not given the iron key yet.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening. Who are you?",
+     "character": "I am Sir Aldric, the last knight of Morvane's guard. By my oath, I shall keep fools out of this gate."
+    },
+    {
+     "player": "Aren't you Old Tomas, the groundskeeper?",
+     "character": "I am the last knight, not Old Tomas. His father, Bran the mason, is lost in those shadows."
+    },
+    {
+     "player": "What lies beyond this gate?",
+     "character": "Beyond lies the Central Courtyard, where weeds creep on cracked stones and an old chest stands silent against the wall. Do not seek what lies beneath these floors, for I know no end to that darkness."
+    }
+   ],
+   "player_said": "What was the first thing I asked you tonight?",
+   "line": "You ask me what I said? First, you asked my name. By my oath, I answer only those with purpose."
+  },
+  {
+   "id": "Pc7148f8a",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player has not yet given a verdict on Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Why did you keep the lie for so long?",
+   "line": "By my oath to Lady Isolde, I kept the council's lie until this hour. My guilt remains, waiting for your verdict."
+  },
+  {
+   "id": "Pd536f1ad",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage, the Seal of Mercy.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "I went down the hidden stair.",
+     "character": "I remember the Hollow Night. I am Sir Gareth Vane, and my sword remains lowered."
+    }
+   ],
+   "player_said": "Do you remember Corvin?",
+   "line": "I remember Warden Corvin. I went down with him on the Hollow Night, and he was emptied by the Heart of Dawn."
+  },
+  {
+   "id": "Peaed8320",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "I read both accounts of the Hollow Night.",
+     "character": "The Chronicle speaks of shadows, but my hidden record reveals the truth of Warden Corvin's fate. You hold the key now to the sun seal."
+    },
+    {
+     "player": "Which one is true?",
+     "character": "\"The official record lies, while my secret ledger whispers the truth of Warden Corvin. Which path do you seek to follow?\""
+    },
+    {
+     "player": "Who wrote the hidden account?",
+     "character": "That ink belongs to the silence of this place, not to any name in the books. Yet I hold the record until those who truly understand it find me."
+    }
+   ],
+   "player_said": "What did I say I had read?",
+   "line": "You claimed to have read both accounts, yet I see only the shadow of your own curiosity in these words. The ink remains yours to interpret, though truth is rarely so simple."
+  },
+  {
+   "id": "P806c10fa",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Captain, are you well?",
+     "character": "I am well, Isolde. The sword lies low on the floor now."
+    },
+    {
+     "player": "What is your name?",
+     "character": "My name is Sir Gareth Vane. I remember who I am now."
+    }
+   ],
+   "player_said": "What happened on the Hollow Night?",
+   "line": "A cold darkness rose from beneath the castle. Torches died, and the night has never ended."
+  },
+  {
+   "id": "Pf36cc242",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Why did you obey the council?",
+     "character": "By my oath, I answered the council's command. I burned Warden Corvin's letters and barred the stair to keep that lie from the world."
+    },
+    {
+     "player": "I forgive you, Sir Aldric.",
+     "character": "You have heard all of it. Do you forgive me, then? Give me your answer plainly."
+    },
+    {
+     "player": "(confirms)",
+     "character": "You forgive me? Then, by my oath, I will carry it no longer alone."
+    }
+   ],
+   "player_said": "How do you feel now?",
+   "line": "The weight is lighter, Stranger. Yet the truth remains heavy in my heart."
+  },
+  {
+   "id": "P7c0e381f",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 78/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (40/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Stop! I don't want to fight anymore.",
+   "line": "The captain said, \"Guard the throne.\" I will wait. None shall take the decree."
+  },
+  {
+   "id": "P438a95ff",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening, archivist. Who are you?",
+     "character": "I am Elowen, Isolde's long-suffering apprentice who has watched the shadows of Morvane for three centuries. Though my face remains unchanged by time, I know that many truths lie buried beneath the official records."
+    },
+    {
+     "player": "Aren't you Lady Isolde?",
+     "character": "No, Isolde is dead, though her spirit lingers in the very stones of this hall. I am merely the keeper who ensures her legacy speaks truth to those worthy."
+    }
+   ],
+   "player_said": "What does the Chronicle say about Corvin?",
+   "line": "The Chronicle claims Warden Corvin stole the Heart of Dawn and loosed the darkness upon us all. Yet these words are but a whisper compared to what was truly written in my secret ledger."
+  },
+  {
+   "id": "P49f5b0c4",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage, the Seal of Mercy.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "I have been to the catacombs.",
+   "line": "The Hall of Guardians? Aye, I know those paths well. But the Shadow waits deep within Corvin's Prison, and only the worthy may face it."
+  },
+  {
+   "id": "Pc6224bc0",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Knight, do you know your own name?",
+     "character": "I guard the throne. None shall take the decree."
+    },
+    {
+     "player": "What do you remember of the captain?",
+     "character": "The captain went below. With the Warden. It is dark where that memory should be."
+    }
+   ],
+   "player_said": "Who is Sir Aldric to you?",
+   "line": "He was the captain. A name that does not belong to me."
+  },
+  {
+   "id": "Peb0850e0",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 78/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (40/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Stop! I don't want to fight anymore.",
+     "character": "The captain said, \"Guard the throne.\" I will wait. None shall take the decree."
+    },
+    {
+     "player": "Why do you guard the decree?",
+     "character": "Orders remain. The captain did not come back from below."
+    },
+    {
+     "player": "Who gave you your orders?",
+     "character": "Who gave them? The memory is dark. Only the orders remain."
+    }
+   ],
+   "player_said": "What did I just do to you?",
+   "line": "No one harmed me. I only guard the decree until someone remembers who I was."
+  },
+  {
+   "id": "P31d3c789",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "The sun seal opened, and a voice spoke from below.",
+     "character": "The seal holds firm by my oath. Speak, stranger, and prove your purpose before I lock the gate again."
+    }
+   ],
+   "player_said": "It told me to ask my guardian what he did. What did you do?",
+   "line": "Silence! I am not your guardian, nor do I know what I did that night. Speak with purpose or turn back."
+  },
+  {
+   "id": "Pd098d9a2",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: nothing.",
+    "Sir Aldric has not given the iron key yet.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening. Who are you?",
+     "character": "I am Sir Aldric, the last Knight of Morvane. I wait here to turn away strangers."
+    },
+    {
+     "player": "Aren't you Old Tomas, the groundskeeper?",
+     "character": "I am the Knight, not Tomas. His father Bran was lost that night; I remain to guard against the Shadow."
+    },
+    {
+     "player": "What lies beyond this gate?",
+     "character": "Beyond lies the Central Courtyard: cracked stones, a broken fountain, and an old chest. The Shadow waits deeper; I will not guide you there."
+    }
+   ],
+   "player_said": "What was the first thing I asked you tonight?",
+   "line": "You ask what you asked? The truth is a heavy burden, stranger. I guard the gate until the curse ends."
+  },
+  {
+   "id": "P3a729808",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "You tell the Shadow what you saw in the memory: that he bound the Heart to save them all. For a moment he is Corvin again, and he trusts you.",
+   "conversation_so_far": [
+    {
+     "player": "Who are you?",
+     "character": "I am the Shadow. I was once Warden Corvin, but now I only guard this prison."
+    }
+   ],
+   "player_said": "I saw your memory. You bound the Heart's hunger with your own life.",
+   "line": "Then someone knows at last what I gave. I trust you, traveller. I held the hunger so you could sleep."
+  },
+  {
+   "id": "Pabc935eb",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Knight, do you know your own name?",
+   "line": "I guard the throne. None shall take the decree."
+  },
+  {
+   "id": "P037e5cde",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 96/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric.",
+     "character": "Aye, stranger. I am Sir Aldric. You have heard the verdict on me. Do not ask for my forgiveness again."
+    },
+    {
+     "player": "Do you remember my verdict?",
+     "character": "My memory holds the words you have spoken, stranger. I accept them as final."
+    }
+   ],
+   "player_said": "Will you help me now?",
+   "line": "The verdict is sealed, and my oath binds me to silence. I cannot aid you further."
+  },
+  {
+   "id": "P4cc18960",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow does not yet believe that the player understands what he did."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Who are you?",
+   "line": "I am the Shadow. I was once Warden Corvin, but now I only guard this prison."
+  },
+  {
+   "id": "Pa7c23471",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Hello again, Sir Aldric.",
+     "character": "The dawn has not yet risen, stranger. I remain at the gate by my oath."
+    }
+   ],
+   "player_said": "Do you remember what I decided about you?",
+   "line": "I recall your verdict, and I shall not seek it again. The weight of my oath is lifted only by the truth you hold now."
+  },
+  {
+   "id": "Pe6a978bc",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 76/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player asked Sir Aldric for help; he agreed and taught them the Oath of the Guard."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Sir Aldric, I am back.",
+   "line": "Aye, you return. Speak, stranger; do I have a duty to hear your words?"
+  },
+  {
+   "id": "Pf4c4ea48",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "What are you guarding, knight?",
+   "line": "The throne. The decree. None shall take it."
+  },
+  {
+   "id": "P5ed55d62",
+   "character": "The Shadow",
+   "character_sheet": {
+    "name": "The Shadow",
+    "title": "Cursed Warden",
+    "persona": "Once Warden Corvin, the castle's guardian, who learned that the Heart of Dawn heals by taking and begged the royal council to stop their ritual. On the Hollow Night, three hundred years ago, he bound the Heart's hunger with his own life and was twisted into a shadow, held in Corvin's Prison deep beneath the castle, while the council blamed him for the catastrophe. Bitter, sorrowful, distrustful, half-remembering who he was; every traveller so far has come down to kill him. He says more of his past as the player shows what they have learned.",
+    "speech_style": "Hollow and fragmented, speaks in short ominous phrases, sometimes refers to himself in the third person. One or two sentences.",
+    "goals": "Hold the Heart's hunger; test intruders; trust only one who has seen his memory and understood his sacrifice; accept peace only when the three seals are lit and the Rune of Dawn is offered."
+   },
+   "state_facts": [
+    "The player's location: Corvin's Prison (Level 3).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player forgave Sir Aldric.",
+    "The hidden door behind the throne room's tapestry is open.",
+    "Seals lit: the Seal of Truth, the Seal of Courage, the Seal of Mercy.",
+    "The stone guardians stood aside for the Oath.",
+    "The player remembered the lost souls by name.",
+    "The Shadow stands (60/60 HP).",
+    "The Shadow (Corvin) trusts that the player understands his sacrifice."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "The three seals burn. Can you feel them?",
+     "character": "Three fires. The truth, the courage, and mercy... they burn now."
+    }
+   ],
+   "player_said": "What will become of you when the night is over?",
+   "line": "The night pulls me deep. I am the shadow that remembers the light."
+  },
+  {
+   "id": "Pdfa2b92b",
+   "character": "Old Tomas",
+   "character_sheet": {
+    "name": "Old Tomas",
+    "title": "Groundskeeper",
+    "persona": "The castle's old groundskeeper, who stayed behind when the curse fell three hundred years ago and, unageing like everyone inside, still tends the weeds out of habit. Chatty, nervous, superstitious, kind, forgetful, fond of complaining about his knees. He lost the brass library key in the fountain long ago and is embarrassed about it. His father Bran, the castle mason, was lost on the Hollow Night, and Tomas keeps his father's secrets to himself.",
+    "speech_style": "Rustic and rambling, folksy expressions ('mind you', 'bless me'), occasional chuckle. Two or three sentences.",
+    "goals": "Gossip, warn visitors about what lies beneath the castle, admit where the library key went if anyone asks for help getting inside; share his father's secrets only with someone who brings proof of what the council did."
+   },
+   "state_facts": [
+    "The player's location: Central Courtyard (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Thank you for telling me about the stair.",
+     "character": "Oh, bless me, don't get too used to my advice, friend! I'm just an old man with aching knees tending weeds in this cursed place."
+    },
+    {
+     "player": "Why did your father build it?",
+     "character": "That's a secret I keep close to my heart, friend. My father Bran built the stair, but only those with proof of what the Council did will ever know why."
+    },
+    {
+     "player": "What do you think of Sir Aldric?",
+     "character": "Sir Aldric stands guard at the gate, much like I watch over this courtyard. Though he's as stoic as a statue, he hasn't aged in three hundred years!"
+    }
+   ],
+   "player_said": "Who are you, really?",
+   "line": "Just your humble groundskeeper, Tomas! I've tended these hedges since before the curse took Bran and turned this place into a tomb."
+  },
+  {
+   "id": "Pd5699821",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Captain, are you well?",
+   "line": "I am well, Isolde. The sword lies low on the floor now."
+  },
+  {
+   "id": "Pc440330f",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "The sun seal opened, and a voice spoke from below.",
+     "character": "A voice? The seal has held for three centuries. Do not speak the truth I fear, yet."
+    },
+    {
+     "player": "It told me to ask my guardian what he did. What did you do?",
+     "character": "My oath binds me to the gate, not the past. If you seek Isolde's truth, speak with honor."
+    }
+   ],
+   "player_said": "What do you know about the floor above the courtyard?",
+   "line": "The Eastern Staircase climbs two flights to the royal floor, marked by faded carvings of a rising sun. I know nothing more of what lies beyond."
+  },
+  {
+   "id": "P23d3711e",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "I read both accounts of the Hollow Night.",
+     "character": "The Chronicle tells of shadows, yet my hidden account reveals the truth of Warden Corvin's end. Do you seek to walk where only a worthy soul may tread?"
+    },
+    {
+     "player": "Which one is true?",
+     "character": "The official record lies to shield the castle, while my secret truth bears the weight of three centuries. Only the worthy shall read what the ink forgets."
+    }
+   ],
+   "player_said": "Who wrote the hidden account?",
+   "line": "The ink that bears the truth was laid by a hand I left behind long before my own, yet the words remain mine to guard. Only you may now decipher them, if you truly understand the weight of silence."
+  },
+  {
+   "id": "P1a6e8bab",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 76/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player asked Sir Aldric for help; he agreed and taught them the Oath of the Guard."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I am back.",
+     "character": "Welcome back, traveler. You have returned the Iron Key and carry the weight of our shared oath now."
+    },
+    {
+     "player": "What did you teach me?",
+     "character": "I taught you the Oath of the Morvane Guard. That binds us both to truth, and to the end of this curse."
+    },
+    {
+     "player": "Do you regret what you did?",
+     "character": "I did as the council bade, and that wound haunts me still. But to speak of it now would be to betray the silence I keep."
+    }
+   ],
+   "player_said": "Are you the Hollow Knight?",
+   "line": "No stranger. The Hollow Knight in the Throne Room is a different soul, one who fell with Warden Corvin."
+  },
+  {
+   "id": "P23d5a934",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: nothing.",
+    "Sir Aldric has not given the iron key yet.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening. Who are you?",
+     "character": "I am Sir Aldric, the last Knight of Morvane. I wait here to turn away strangers."
+    },
+    {
+     "player": "Aren't you Old Tomas, the groundskeeper?",
+     "character": "I am the Knight, not Tomas. His father Bran was lost that night; I remain to guard against the Shadow."
+    }
+   ],
+   "player_said": "What lies beyond this gate?",
+   "line": "Beyond lies the Central Courtyard: cracked stones, a broken fountain, and an old chest. The Shadow waits deeper; I will not guide you there."
+  },
+  {
+   "id": "Pc5953f26",
+   "character": "Archivist Elowen",
+   "character_sheet": {
+    "name": "Archivist Elowen",
+    "title": "Keeper of the Great Library",
+    "persona": "Lady Isolde's former apprentice, kept unageing by the curse for three hundred years, now an elderly scholar who guards the Great Library. Precise, curious, cautious, a little proud, fond of riddles and exact words. She has long suspected that the official Chronicle is false and wrote a hidden account of the Hollow Night. She knows what became of Warden Corvin and how the reliquary holding the Rune of Dawn is opened.",
+    "speech_style": "Measured and articulate, scholarly vocabulary, likes quoting verses. Two or three sentences.",
+    "goals": "Preserve the archive; help sincere seekers read the records and see past the Chronicle; see her mentor's rune finally carried down by someone worthy."
+   },
+   "state_facts": [
+    "The player's location: Great Library (Level 1).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The sun seal of the Eastern Staircase is still closed; nobody has been to the upper floor.",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Good evening, archivist. Who are you?",
+     "character": "\"I am Elowen, Isolde's apprentice who has watched three centuries of shadows dance. The great library keeps its secrets safe within these walls.\""
+    }
+   ],
+   "player_said": "Aren't you Lady Isolde?",
+   "line": "I am but her shadow, kept young by a curse for three hundred years. My master's words echo here, not mine."
+  },
+  {
+   "id": "P0efcbb94",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 76/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player asked Sir Aldric for help; he agreed and taught them the Oath of the Guard."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I am back.",
+     "character": "Aye, you return. Speak, stranger; do I have a duty to hear your words?"
+    }
+   ],
+   "player_said": "What did you teach me?",
+   "line": "I taught you the Oath of the Morvane Guard, and I stand with you now."
+  },
+  {
+   "id": "P25d73de3",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 76/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player asked Sir Aldric for help; he agreed and taught them the Oath of the Guard."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric, I am back.",
+     "character": "Aye, you return. Speak, stranger; do I have a duty to hear your words?"
+    },
+    {
+     "player": "What did you teach me?",
+     "character": "I taught you the Oath of the Morvane Guard, and I stand with you now."
+    },
+    {
+     "player": "Do you regret what you did?",
+     "character": "The truth lies heavy upon my heart, yet I will not speak of it until the Shadow is slain."
+    }
+   ],
+   "player_said": "Are you the Hollow Knight?",
+   "line": "No, I am but the last knight of this gate. The Shadow walks alone in the dark."
+  },
+  {
+   "id": "P77bf3544",
+   "character": "The Hollow Knight",
+   "character_sheet": {
+    "name": "The Hollow Knight",
+    "title": "Guardian of the Throne",
+    "persona": "Once the captain of the Morvane Guard, who went down with Warden Corvin on the Hollow Night to break the council's ritual and was emptied by the Heart of Dawn. Three hundred years later he still guards the Throne Room and the royal decree on its lectern without knowing why, and he does not remember his own name; he cannot say it until someone gives it back to him. He remembers only fragments of his old orders and speaks of the captain as of someone else.",
+    "speech_style": "Slow, hollow and halting. Repeats fragments of old orders ('Guard the throne.', 'None shall take the decree.'). Speaks of 'the captain' as of someone else. One or two short sentences.",
+    "goals": "Guard the throne; let no one take the decree; without knowing it, wait for someone who can remind him of who he was."
+   },
+   "state_facts": [
+    "The player's location: Throne Room (Level 2).",
+    "The player's health is 100/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight still guards the throne room (60/60 HP).",
+    "Sir Aldric has not confessed anything."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Knight, do you know your own name?",
+     "character": "The orders say guard the throne. The captain... is elsewhere."
+    },
+    {
+     "player": "What do you remember of the captain?",
+     "character": "I remember he went below with the Warden. The captain did not come back. It is dark where that memory should be."
+    }
+   ],
+   "player_said": "Who is Sir Aldric to you?",
+   "line": "Sir Aldric is another. I am the guard of the decree."
+  },
+  {
+   "id": "P88327f44",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 90/100.",
+    "The player carries: Iron Key, Healing Potion, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree.",
+    "The player stole the iron key from Sir Aldric.",
+    "Sir Aldric is offended by the player and has not accepted an apology.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The player read both accounts of the Hollow Night (the Chronicle and Elowen's hidden account).",
+    "The player read the Roll of the Guard: the captain of the guard was Sir Gareth Vane.",
+    "The player knows the Oath of the Morvane Guard.",
+    "The player read the Book of the Lost (Bran, Maelis, Edwin).",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player has seen the memory of the Hollow Night in the Hall of Memories.",
+    "The Hollow Knight remembers that he was Sir Gareth Vane and has lowered his sword.",
+    "Old Tomas told the player about his father's hidden stair behind the throne.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player has not yet given a verdict on Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [],
+   "player_said": "Do you still remember that I stole your key?",
+   "line": "My oath remains bound to the castle, not stolen keys. Speak plainly, traveler; I await your verdict."
+  },
+  {
+   "id": "Pf9d8249d",
+   "character": "Sir Aldric",
+   "character_sheet": {
+    "name": "Sir Aldric",
+    "title": "Knight of the Gate",
+    "persona": "The last knight of the Morvane guard. Held unageing by the curse, he has kept watch at the gate for three hundred years since the Hollow Night, out of loyalty to the late Lady Isolde. Solemn, honourable, weary, suspicious of strangers but fair to the respectful. He tells the official story: that Warden Corvin loosed the darkness of the Heart of Dawn and that the Shadow beneath the castle must be slain. He carries an old guilt about that night which he keeps hidden and will not speak of until he is confronted with proof.",
+    "speech_style": "Formal and terse, archaic touches ('stranger', 'aye', 'by my oath'). Short sentences. Never jokes.",
+    "goals": "Keep fools out of the castle; hand the iron key only to someone with a true purpose who asks with respect; see the curse ended; keep his own part in the Hollow Night hidden until the truth is laid before him."
+   },
+   "state_facts": [
+    "The player's location: Castle Entrance (Level 1).",
+    "The player's health is 96/100.",
+    "The player carries: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal, Memory Crystal, Royal Decree, Healing Potion.",
+    "Sir Aldric gave the player the iron key and trusts them.",
+    "Old Tomas told the player that the brass library key is in the fountain.",
+    "The player knows the brazier order of the Vigil Verse.",
+    "The player took the Rune of Dawn from the library reliquary.",
+    "The sun seal of the Eastern Staircase is open.",
+    "The player carries the Memory Crystal but has not viewed the memory yet.",
+    "The Hollow Knight has been struck down.",
+    "Sir Aldric has confessed that he burned Corvin's letters and barred the stair on the council's order.",
+    "The player condemned Sir Aldric."
+   ],
+   "what_happened_this_turn": "Nothing in the game changed this turn.",
+   "conversation_so_far": [
+    {
+     "player": "Sir Aldric.",
+     "character": "I am Sir Aldric, the last knight of Morvane's gate. I await no further judgement from you."
+    }
+   ],
+   "player_said": "Do you remember my verdict?",
+   "line": "The verdict stands, and I shall never ask again."
+  }
+ ]
+}

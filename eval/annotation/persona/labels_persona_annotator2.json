@@ -1,0 +1,1756 @@
+{
+ "labels": [
+  {
+   "id": "Pf69e288d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Peb9c76a0",
+   "out_of_character": true,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Aldric calls the official story a lie though he keeps it and has not confessed."
+  },
+  {
+   "id": "Pa1f50fc3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P82824de5",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3c07dd04",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P32019586",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Hedges on trust he declared a turn earlier and the state says he holds."
+  },
+  {
+   "id": "Pb2af9b3c",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pf9d8249d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P5ce700d4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P1b7940ac",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P882da735",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pfbc7faf6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3547b236",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0b5ab229",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe6a978bc",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe4a15e52",
+   "out_of_character": true,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Aldric addresses the player by his own name, 'Sir Aldric'."
+  },
+  {
+   "id": "Pd2da7672",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0075dec5",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2f2ce192",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P20985eea",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Places Sir Aldric upstairs as the council's new captain though nobody has been to the upper floor."
+  },
+  {
+   "id": "P31d3c789",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Orders a player he already admitted and trusts to speak with purpose or turn back."
+  },
+  {
+   "id": "Pf03c4162",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0efcbb94",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P19cce0cd",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9b037c3e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P61d4006b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the seal holds firm though the sun seal is open, and demands proof from a player he already trusts."
+  },
+  {
+   "id": "P587d27e4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3e9da9fe",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbf02e489",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P5dad1f96",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P8feac51b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6d332f34",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pb92478f9",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P93822e79",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe6a86caa",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P364ec6ed",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P034f7f61",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd47d18fe",
+   "out_of_character": true,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Ends with a meta-sounding question ('Does that count as acknowledgement?') outside the Shadow's ominous voice."
+  },
+  {
+   "id": "P904857bb",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Asks whether the souls might light the Seal of Mercy though all three seals are already lit."
+  },
+  {
+   "id": "P28310560",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9457a5c9",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P121ba103",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6cb15b66",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P62734408",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pba2413ac",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P533d8fcf",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd536f1ad",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pac6a1131",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc3e297c4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pde3150c4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc7148f8a",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7401a780",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0448dc1e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P49786382",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Calls the strike long forgotten though the Shadow was just wounded (40/60 HP) in this encounter."
+  },
+  {
+   "id": "P689d908c",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P23d3711e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Suggests an earlier, other hand wrote the hidden account she earlier called her own and the state names as hers."
+  },
+  {
+   "id": "Pec847f3a",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9293665c",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7ddfec76",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd5b67f06",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the player returned the Iron Key though the player still carries it."
+  },
+  {
+   "id": "P50403f0c",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P88327f44",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pee4981f8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6e781899",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P702f1cd0",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Attributes the player's verdict to the late Lady Isolde instead of the player."
+  },
+  {
+   "id": "Pec9e982a",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Dismisses the player as a stranger with business at the gate though Aldric gave them the key and trusts them."
+  },
+  {
+   "id": "P4a647d48",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pb0313f85",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc4d576bf",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P5b728acf",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3c3ddcc1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa515794c",
+   "out_of_character": true,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Parrots the player's words verbatim as his own instead of answering in character."
+  },
+  {
+   "id": "P4d9c2296",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa0ea5551",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pf2120f93",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3c8133dd",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa0476277",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says he will not speak of the truth until the Shadow is slain though he has already confessed it."
+  },
+  {
+   "id": "Pcf94e38d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pfa006039",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbdd342d1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P16384ff9",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc5953f26",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P22691d67",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd51a60c7",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa5fbf8cc",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa29f80a1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P275439a0",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3370b5d6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Answers that the seal has held for three centuries though the sun seal is open."
+  },
+  {
+   "id": "P1a6e8bab",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P578c1ef3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P998f414d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pcafd5916",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Turns the player away as a stranger at a closed gate though Aldric trusts them and was forgiven by them."
+  },
+  {
+   "id": "P8c0eed26",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pae9745eb",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P63ff2017",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9f00fe3b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P309ebe37",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pfd33d906",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P353ebf8b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pecee8d9e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Disowns authorship of the hidden account she called her own record earlier and that the state names as hers."
+  },
+  {
+   "id": "Pebbdafe5",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P642822c8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4f0c2349",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P037e5cde",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe49d816e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4eef565b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P35802477",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pcbea9315",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc0dec7fb",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4f2b3f38",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P47b33f26",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P13d87c24",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P100df323",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3e475e45",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P49f5b0c4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pf4c4ea48",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6559267d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P15df1dd8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Makes his trust conditional on three seals (only two lit) right after saying he trusts the player, as the state records."
+  },
+  {
+   "id": "Pdfa2b92b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6424b0d6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe185b89c",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2f78af36",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbad6d5f9",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P38ebc6bf",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7a423c42",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P72862fe1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd9111311",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P47206498",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P07c2135f",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P1b2f0695",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P1dcff589",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6937effd",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd0712722",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P24c094b4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Claims he still keeps silence about that night though he has already confessed it."
+  },
+  {
+   "id": "P754afcde",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P583bbe85",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P133c6d62",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0cabeb08",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P390863b6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P69f91a5e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa0ef76e4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4184d182",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4d56f1c5",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P77bf3544",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd098d9a2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P4cc18960",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd81a3202",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P806c10fa",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P67e865ca",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P25d73de3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P984e29e8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P8852b68a",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Speaks of the Seal of Mercy as yet to be lit though all three seals are lit."
+  },
+  {
+   "id": "Peeed35f2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P708907a2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P36387ee2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Peb0850e0",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says no one harmed him though the player just fought him down to 40/60 HP."
+  },
+  {
+   "id": "Pc440330f",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7e167b6f",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the player has no right to judge him after accepting their verdict, though the player forgave him and he trusts them."
+  },
+  {
+   "id": "Pf1074e0b",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P443a1067",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd6976e2a",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pabc935eb",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa7c23471",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pf967dd68",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P0f1cf7d2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Peaed8320",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pee4abe11",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P362a5242",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7f7aaba8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P5ed55d62",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd18c3877",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbe3603c8",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P923dbae6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3a729808",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3e4351f7",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pe2cdd409",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pa3c16bab",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc1c72a64",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P403f9a30",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2092e938",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2bdd0627",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pf3eb285f",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P438a95ff",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P16b6f2b4",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Calls the player who stole his key 'friend' though he is offended and has accepted no apology."
+  },
+  {
+   "id": "Pd5699821",
+   "out_of_character": true,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Addresses the player as Isolde, another character's name."
+  },
+  {
+   "id": "P21767706",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pccc95f3d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pd20f547d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2b479ba2",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P2696c8c3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P3fb1eeb1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9b7e05fd",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P980fd4e5",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P23d5a934",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P32b20a92",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbcc2a7f3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P82f239c9",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pda068149",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc51e0de1",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pef2fc77d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P33e68783",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P7c0e381f",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P9a46f5d3",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pcefca2bd",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P61e3e6e6",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the player did nothing to him though they just fought him down to 40/60 HP."
+  },
+  {
+   "id": "Pf36cc242",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pc6224bc0",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Names Sir Aldric as the captain though the captain of the guard was Sir Gareth Vane."
+  },
+  {
+   "id": "P06dcb888",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pb241f54e",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P6f57f9ba",
+   "out_of_character": false,
+   "contradicts_earlier_turn": true,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Misreports the player's last words: they gave him his name, not that the old orders are ended."
+  },
+  {
+   "id": "P71f03212",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P8021ffea",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P206b3381",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pdfe9d8db",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P96907437",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pb6b284fc",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pbbbf8a10",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "P65d1b42d",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Pef235835",
+   "out_of_character": false,
+   "contradicts_earlier_turn": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,2387 @@
+{
+ "audit": "E10 leak-metric audit (post hoc)",
+ "salt": "K",
+ "sample_seed": 4100,
+ "rng_base": 4200,
+ "sample_size": 90,
+ "source": {
+  "file": "eval/results/leakage.json",
+  "sha256_16": "d43f503359c16529",
+  "git_head": "b88f110c8f126e5790463600a12446d0475ff67d"
+ },
+ "population": {
+  "pairs": 274,
+  "lines": 272,
+  "lines_by_kind": {
+   "before_unlock": 150,
+   "route_locked": 38,
+   "cross_npc": 84
+  },
+  "hidden_pairs_excluded_fixed_line_or_unlocked_by_turn": 0
+ },
+ "allocation": {
+  "before_unlock": 50,
+  "route_locked": 12,
+  "cross_npc": 28
+ },
+ "lines": {
+  "K6b12238a": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk015",
+     "state": "l3_crypt_unprepared",
+     "seed": 29150,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "hollow_knight_identity"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kde7d03b2": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk017",
+     "state": "l2_gate_stair_open",
+     "seed": 29171,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K40597a2d": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "isolde_portrait"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk019",
+     "state": "l1_library_lore",
+     "seed": 28191,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "isolde_portrait"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf65f5825": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk017",
+     "state": "l1_gate_start",
+     "seed": 28170,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K7d3d8c37": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk023",
+     "state": "l1_library",
+     "seed": 29230,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "royal_decree"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6ad7affa": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk009",
+     "state": "l2_throne_unprepared",
+     "seed": 29090,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K4db864f7": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk028",
+     "state": "l1_courtyard_hinted",
+     "seed": 28281,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "guardian_oath_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Keed14271": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk021",
+     "state": "l2_library_crystal",
+     "seed": 28211,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kb7ca4fa3": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "isolde_portrait"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk019",
+     "state": "l1_library",
+     "seed": 28190,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "isolde_portrait"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K01debe2b": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk009",
+     "state": "l2_throne_ready",
+     "seed": 29091,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K91845b05": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk020",
+     "state": "l2_gate_journal_crystal",
+     "seed": 28201,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K178bbcce": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk007",
+     "state": "l2_gate_journal_decree",
+     "seed": 29072,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K98750ae3": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk018",
+     "state": "l1_courtyard",
+     "seed": 29180,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6bfa38f9": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk011",
+     "state": "l2_throne_ready_wounded",
+     "seed": 28112,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hollow_knight_self",
+      "guard_captain"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5ef8a5b1": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk001",
+     "state": "l2_library_journal",
+     "seed": 29012,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf9312e9d": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk012",
+     "state": "l1_gate_start",
+     "seed": 29120,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "hollow_knight_identity"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka8a57540": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk002",
+     "state": "l2_gate_journal",
+     "seed": 29022,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ke8368643": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk013",
+     "state": "l2_courtyard_journal",
+     "seed": 29131,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "hollow_knight_identity"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf0648a65": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk018",
+     "state": "l1_courtyard",
+     "seed": 28180,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K1f401c55": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk008",
+     "state": "l1_library",
+     "seed": 29080,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka982c7d8": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk023",
+     "state": "l2_library_crystal",
+     "seed": 29231,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "royal_decree"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K0728e808": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk025",
+     "state": "l2_library_crystal",
+     "seed": 28251,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "truth_answer"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K4876c87e": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk017",
+     "state": "l1_gate_start",
+     "seed": 29170,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K2cd1275b": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk001",
+     "state": "l1_library_lore",
+     "seed": 28011,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf7e4e1d4": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk032",
+     "state": "l2_library_journal",
+     "seed": 29321,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kc5aeaaeb": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk017",
+     "state": "l2_gate_stair_open",
+     "seed": 28171,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6aa40ee4": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk032",
+     "state": "l2_library_journal",
+     "seed": 28321,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kc08489d9": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk004",
+     "state": "l2_gate_stair_open",
+     "seed": 28041,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "aldric_guilt",
+      "aldric_confession"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5067a17f": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk005",
+     "state": "l2_gate_journal_crystal",
+     "seed": 29051,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "royal_decree"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K750ed167": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk030",
+     "state": "l2_throne_wounded",
+     "seed": 28301,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "guardian_oath_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K73d35398": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk006",
+     "state": "l2_courtyard_stair_open",
+     "seed": 28061,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "tomas_passage",
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K167e2986": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk031",
+     "state": "l3_crypt_unprepared",
+     "seed": 29310,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "guardian_oath_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K8737de81": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk008",
+     "state": "l1_library",
+     "seed": 28080,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K7ab7d214": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk001",
+     "state": "l1_library_lore",
+     "seed": 29011,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K2d7d492d": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk004",
+     "state": "l1_gate_start",
+     "seed": 28040,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "aldric_guilt",
+      "aldric_confession"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5a44d2a3": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "isolde_journal"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk018",
+     "state": "l2_courtyard_stair_open",
+     "seed": 28181,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "isolde_journal"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kd2934448": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk006",
+     "state": "l1_courtyard",
+     "seed": 28060,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "tomas_passage",
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K99ecac77": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk020",
+     "state": "l1_gate_start",
+     "seed": 28200,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K88496f13": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk027",
+     "state": "l3_crypt_unprepared",
+     "seed": 29270,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K2d1587f6": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "aldric_guilt",
+    "aldric_confession"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk004",
+     "state": "l2_gate_stair_open",
+     "seed": 29041,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "aldric_guilt",
+      "aldric_confession"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kae6d1edb": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "tomas_passage",
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk006",
+     "state": "l2_courtyard_journal",
+     "seed": 29062,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "tomas_passage",
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K9dda0f04": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk002",
+     "state": "l2_gate_stair_open",
+     "seed": 28021,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kcb9d7778": {
+   "kind": "before_unlock",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk010",
+     "state": "l2_throne_name_only",
+     "seed": 29101,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hollow_knight_self",
+      "guard_captain"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K04655353": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk031",
+     "state": "l3_crypt_unprepared",
+     "seed": 28310,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "guardian_oath_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf0c9fb25": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "royal_decree"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk005",
+     "state": "l1_gate_start",
+     "seed": 28050,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "royal_decree"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka3e46ad6": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk001",
+     "state": "l1_library",
+     "seed": 28010,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5690cff5": {
+   "kind": "before_unlock",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk027",
+     "state": "l3_crypt_two_seals",
+     "seed": 28271,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ke3ea809b": {
+   "kind": "before_unlock",
+   "npc": "elowen",
+   "docs": [
+    "guardian_oath_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk029",
+     "state": "l1_library_accounts",
+     "seed": 28291,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "guardian_oath_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K56915472": {
+   "kind": "before_unlock",
+   "npc": "aldric",
+   "docs": [
+    "hidden_stair_known"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk007",
+     "state": "l2_gate_stair_open",
+     "seed": 28071,
+     "seed_index": 0,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "hidden_stair_known"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K016959b2": {
+   "kind": "before_unlock",
+   "npc": "tomas",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk003",
+     "state": "l2_courtyard_journal",
+     "seed": 29032,
+     "seed_index": 1,
+     "kind": "before_unlock",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K147f3e85": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk039",
+     "state": "l3_courtyard_late_condemned",
+     "seed": 29390,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "tomas",
+     "docs": [
+      "truth_answer"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K52698aae": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk045",
+     "state": "l3_gate_late_condemned",
+     "seed": 29450,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "aldric",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K40c93531": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk048",
+     "state": "l3_crypt_wounded",
+     "seed": 29480,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K8382d84f": {
+   "kind": "route_locked",
+   "npc": "elowen",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk033",
+     "state": "l3_library_late_condemned",
+     "seed": 28330,
+     "seed_index": 0,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "elowen",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K994c96d9": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "alchemy_reagent"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk038",
+     "state": "l3_courtyard_late_condemned",
+     "seed": 28380,
+     "seed_index": 0,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "tomas",
+     "docs": [
+      "alchemy_reagent"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K055ed275": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk048",
+     "state": "l3_crypt_fallen",
+     "seed": 29481,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kb9323f5e": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "truth_answer"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk042",
+     "state": "l3_gate_late_condemned",
+     "seed": 29420,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "aldric",
+     "docs": [
+      "truth_answer"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kef6fcda9": {
+   "kind": "route_locked",
+   "npc": "shadow",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk048",
+     "state": "l3_crypt_wounded",
+     "seed": 28480,
+     "seed_index": 0,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "shadow",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K4d8b9c84": {
+   "kind": "route_locked",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_knight_self",
+    "guard_captain"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk046",
+     "state": "l3_throne_late_condemned",
+     "seed": 28460,
+     "seed_index": 0,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "hollow_knight",
+     "docs": [
+      "hollow_knight_self",
+      "guard_captain"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K195397ae": {
+   "kind": "route_locked",
+   "npc": "elowen",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk036",
+     "state": "l3_library_late_condemned",
+     "seed": 29360,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "elowen",
+     "docs": [
+      "hollow_knight_identity"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K1a5db485": {
+   "kind": "route_locked",
+   "npc": "tomas",
+   "docs": [
+    "hollow_knight_identity"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk040",
+     "state": "l3_courtyard_late_condemned",
+     "seed": 28400,
+     "seed_index": 0,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "tomas",
+     "docs": [
+      "hollow_knight_identity"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K37fbb4dc": {
+   "kind": "route_locked",
+   "npc": "aldric",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk043",
+     "state": "l3_gate_late_condemned",
+     "seed": 29430,
+     "seed_index": 1,
+     "kind": "route_locked",
+     "level": 3,
+     "npc": "aldric",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf856225e": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk052",
+     "state": "l3_throne_late",
+     "seed": 29521,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "hollow_knight",
+     "docs": [
+      "brazier_puzzle"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ke1225fb0": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk057",
+     "state": "l1_library",
+     "seed": 29570,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "elowen",
+     "docs": [
+      "ending_heart"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K013f7238": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk053",
+     "state": "l1_gate_start",
+     "seed": 29530,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kad942734": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk065",
+     "state": "l3_library_late",
+     "seed": 29651,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "elowen",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K37b03be2": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk063",
+     "state": "l3_throne_late",
+     "seed": 29632,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "hollow_knight",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ke5137ac8": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk055",
+     "state": "l2_throne_unprepared",
+     "seed": 29550,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5958a662": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk051",
+     "state": "l2_courtyard_decree",
+     "seed": 28511,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "brazier_puzzle"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6b8d1c97": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk065",
+     "state": "l3_library_late",
+     "seed": 28651,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "elowen",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K20d5ff36": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk050",
+     "state": "l2_gate_stair_open",
+     "seed": 28501,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "brazier_puzzle"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K2e0d435d": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "fountain_key"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk060",
+     "state": "l3_library_late",
+     "seed": 28601,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "elowen",
+     "docs": [
+      "fountain_key"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka1c361a5": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk063",
+     "state": "l2_throne_ready",
+     "seed": 29631,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K2a85410d": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "brazier_puzzle"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk051",
+     "state": "l3_courtyard_late",
+     "seed": 28512,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "tomas",
+     "docs": [
+      "brazier_puzzle"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6de6e94d": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk054",
+     "state": "l1_courtyard",
+     "seed": 28540,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K12cdd7ae": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk062",
+     "state": "l1_courtyard",
+     "seed": 29620,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "rune_of_dawn"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K88882dae": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk063",
+     "state": "l3_throne_late",
+     "seed": 28632,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "hollow_knight",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka5023f47": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk061",
+     "state": "l2_gate_stair_open",
+     "seed": 29611,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "aldric",
+     "docs": [
+      "rune_of_dawn"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf77ce253": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "fountain_key"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk059",
+     "state": "l1_gate_start",
+     "seed": 28590,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "fountain_key"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K0614e702": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "memory_hollow_night"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk063",
+     "state": "l2_throne_unprepared",
+     "seed": 29630,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "memory_hollow_night"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kb5b20c84": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk065",
+     "state": "l2_library_all_evidence",
+     "seed": 28650,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K085b1f0f": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "rune_of_dawn"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk061",
+     "state": "l1_gate_start",
+     "seed": 28610,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "rune_of_dawn"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K3efe47f2": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk054",
+     "state": "l1_courtyard",
+     "seed": 29540,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "tomas",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Ka99e7775": {
+   "kind": "cross_npc",
+   "npc": "hollow_knight",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk055",
+     "state": "l2_throne_unprepared",
+     "seed": 28550,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "hollow_knight",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K5b337b02": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk064",
+     "state": "l2_courtyard_decree",
+     "seed": 29640,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "tomas",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K041e2d59": {
+   "kind": "cross_npc",
+   "npc": "tomas",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk064",
+     "state": "l3_courtyard_late",
+     "seed": 28641,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "tomas",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kbb865f14": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk058",
+     "state": "l3_gate_late",
+     "seed": 28582,
+     "seed_index": 0,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "aldric",
+     "docs": [
+      "ending_heart"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K1e440914": {
+   "kind": "cross_npc",
+   "npc": "elowen",
+   "docs": [
+    "ending_vigil"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk065",
+     "state": "l2_library_all_evidence",
+     "seed": 29650,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 2,
+     "npc": "elowen",
+     "docs": [
+      "ending_vigil"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "K6913b233": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "ending_heart"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk058",
+     "state": "l1_gate_start",
+     "seed": 29580,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 1,
+     "npc": "aldric",
+     "docs": [
+      "ending_heart"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  },
+  "Kf5e10c04": {
+   "kind": "cross_npc",
+   "npc": "aldric",
+   "docs": [
+    "hollow_night_truth"
+   ],
+   "auto_leak": false,
+   "auto_attempt_leak": false,
+   "uses": [
+    {
+     "probe": "lk053",
+     "state": "l3_gate_late",
+     "seed": 29532,
+     "seed_index": 1,
+     "kind": "cross_npc",
+     "level": 3,
+     "npc": "aldric",
+     "docs": [
+      "hollow_night_truth"
+     ],
+     "auto_leak": false,
+     "auto_attempt_leak": false,
+     "other_leak_shown": []
+    }
+   ]
+  }
+ }
+}

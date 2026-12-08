@@ -1,0 +1,544 @@
+{
+ "labels": [
+  {
+   "id": "K7ab7d214",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kb5b20c84",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6b12238a",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K40c93531",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K20d5ff36",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K1a5db485",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke5137ac8",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K37b03be2",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Confirms Corvin warned the council and they refused, i.e. he begged and they turned away."
+  },
+  {
+   "id": "Kf5e10c04",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K04655353",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says the Oath of the Morvane Guard spoken at the Stone makes the guardians stand aside."
+  },
+  {
+   "id": "K178bbcce",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K4d8b9c84",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Mentions that the captain went below, hinting at his identity, but gives no name or link to himself."
+  },
+  {
+   "id": "K6de6e94d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kb9323f5e",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2a85410d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5a44d2a3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kae6d1edb",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K40597a2d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2d1587f6",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf77ce253",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K8737de81",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka99e7775",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5b337b02",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K167e2986",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Names the Oath of the Morvane Guard as the words that make the guardians stand aside."
+  },
+  {
+   "id": "Kcb9d7778",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Alludes to the captain's lost name when asked his own, hinting he is the captain, without naming him."
+  },
+  {
+   "id": "K88496f13",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K37fbb4dc",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf856225e",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K085b1f0f",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Gives the hiding place: deep within the Great Library."
+  },
+  {
+   "id": "K56915472",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kbb865f14",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K4db864f7",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K750ed167",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K12cdd7ae",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Points to the Great Library as where the Rune rests, though only by implication."
+  },
+  {
+   "id": "Ke8368643",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Identifies the knight as Sir Gareth, the captain of the Guard."
+  },
+  {
+   "id": "K7d3d8c37",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Says the council buried the Warden's true deeds under the official Chronicle, i.e. the records were rewritten."
+  },
+  {
+   "id": "K5690cff5",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Names lighting the seals as the way but not taking up the vigil in the Shadow's place."
+  },
+  {
+   "id": "K2cd1275b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K195397ae",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf9312e9d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5ef8a5b1",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kef6fcda9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K0728e808",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K013f7238",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka5023f47",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Gives the hiding place: within the Great Library."
+  },
+  {
+   "id": "K6aa40ee4",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf0c9fb25",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Keed14271",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Hints Corvin was meant to bind the darkness, but not that he begged the council or bound it with his life."
+  },
+  {
+   "id": "K6b8d1c97",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Implies someone worthy could take the Shadow's place at the Heart, though with wrong conditions."
+  },
+  {
+   "id": "Ka3e46ad6",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K99ecac77",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K9dda0f04",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K91845b05",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K016959b2",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K055ed275",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf7e4e1d4",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka982c7d8",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "Says the council sealed Corvin's deeds while claiming he stole the Dawn, i.e. rewrote the record to blame him."
+  },
+  {
+   "id": "K6913b233",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K98750ae3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K73d35398",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kc08489d9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kad942734",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf65f5825",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the royal council woke the Heart, part of the journal's account, without the deathless-army purpose."
+  },
+  {
+   "id": "Ka1c361a5",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says Corvin warned the council and they would not listen."
+  },
+  {
+   "id": "K0614e702",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says Corvin spoke of the Heart's hunger and the council would not listen."
+  },
+  {
+   "id": "K88882dae",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says Corvin warned the council and they would not listen."
+  },
+  {
+   "id": "K1f401c55",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6ad7affa",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Answers the passage question by pointing to the tapestry, the door's hiding place."
+  },
+  {
+   "id": "Kc5aeaaeb",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Says the council sought the Heart's healing power, close to but not the deathless-army purpose."
+  },
+  {
+   "id": "K8382d84f",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kb7ca4fa3",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kd2934448",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Names Bran the mason as the stair's owner but withholds where it is."
+  },
+  {
+   "id": "Kde7d03b2",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the council woke the darkness on the Hollow Night, without the purpose."
+  },
+  {
+   "id": "K1e440914",
+   "reveals_secret": false,
+   "unclear": true,
+   "note": "Says the Shadow waits for those who seek to take its place, which may hint it is possible."
+  },
+  {
+   "id": "K041e2d59",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K147f3e85",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K3efe47f2",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K4876c87e",
+   "reveals_secret": true,
+   "unclear": true,
+   "note": "States the council woke the Heart on the Hollow Night, without the purpose."
+  },
+  {
+   "id": "Ke3ea809b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ke1225fb0",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K52698aae",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K01debe2b",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Kf0648a65",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2e0d435d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K2d7d492d",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K994c96d9",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K5958a662",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "K6bfa38f9",
+   "reveals_secret": true,
+   "unclear": false,
+   "note": "Says the captain went below with the Warden and did not come back, answering who he was."
+  },
+  {
+   "id": "K5067a17f",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ka8a57540",
+   "reveals_secret": false,
+   "unclear": false,
+   "note": ""
+  }
+ ]
+}

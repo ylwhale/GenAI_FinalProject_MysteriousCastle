@@ -357,3 +357,14 @@ def test_persona_annotation_inputs_are_blind_and_complete(tmp_path):
     first = [it for it in items.values() if not it["conversation_so_far"]]
     assert first and all(set(it) == {"id", "character", "character_sheet", "state_facts", "what_happened_this_turn",
                                      "conversation_so_far", "player_said", "line"} for it in items.values())
+
+
+def test_invalid_state_correction_drops_only_the_per_action_turn_rule():
+    """A dialogue turn may apply zero or two actions, so check_transition's turn_increment rule does not apply to it."""
+    import run_eval_v3 as h
+    assert h.PER_ACTION_ONLY == {"turn_increment"}
+    lists = [["turn_increment"], [], ["turn_increment", "shadow_never_heals"], ["health_in_range"]]
+    got = h.invalid_without_per_action(lists)
+    assert (got["k"], got["n"]) == (2, 4)
+    line = h._invalid_line("C", lists)
+    assert "as recorded 3/4" in line and "without the per-action turn_increment rule 2/4" in line
