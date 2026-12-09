@@ -1,0 +1,18 @@
+start 1: model loaded 1, load failed 0, console has the load line 1; diagnostics: semantic ready llm {'status': 'ready', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': '', 'load_seconds': 2.15, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+start 2: model loaded 1, load failed 0, console has the load line 1; diagnostics: semantic ready llm {'status': 'ready', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': '', 'load_seconds': 0.45, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+start 3: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 4: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 5: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 6: model loaded 1, load failed 0, console has the load line 1; diagnostics: semantic ready llm {'status': 'ready', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': '', 'load_seconds': 0.43, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+start 7: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 8: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 9: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+start 10: model loaded 0, load failed 1, console has the load line 0; diagnostics: semantic ready llm {'status': 'error', 'model': 'Qwen_Qwen3.5-4B-Q4_K_M.gguf', 'error': 'OSError: [Errno 9] Bad file descriptor', 'load_seconds': None, 'n_ctx': 4096, 'n_gpu_layers': -1, 'generations': 0, 'scorings': 0, 'timeouts': 0, 'busy_rejections': 0}
+OSError: [Errno 9] Bad file descriptor
+TOTAL starts 10: model loaded 3, load failed 7, console kept the load line 3

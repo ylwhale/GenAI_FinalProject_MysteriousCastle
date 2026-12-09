@@ -20,13 +20,14 @@
 #
 # Usage: tools/offline_test.sh [screenshot_dir]
 #        ROUTES="combat" tools/offline_test.sh   (a subset of the routes)
+#        REPORT=<file> STDOUT_LOG=<file> tools/offline_test.sh <dir>   (keep docs/ as it is)
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$ROOT/build/MysteriousCastle.app"
 BIN="$APP/Contents/MacOS/Mysterious Castle"
 SHOTS="${1:-$ROOT/docs/screenshots}"
-REPORT="$ROOT/docs/offline_test_report.txt"
-STDOUT_LOG="$ROOT/docs/offline_run_stdout.txt"
+REPORT="${REPORT:-$ROOT/docs/offline_test_report.txt}"           # REPORT=... / STDOUT_LOG=... write elsewhere
+STDOUT_LOG="${STDOUT_LOG:-$ROOT/docs/offline_run_stdout.txt}"     # (v4 kept the v3 run's files: docs/runs/v4_final/)
 ROUTES="${ROUTES:-peaceful combat vigil}"
 ROUTE_LIMIT_S="${ROUTE_LIMIT_S:-1800}"   # a run that has not ended by then is stopped and fails
 # NOTE: "(allow network* (local ip \"localhost:*\"))" looks equivalent but lets

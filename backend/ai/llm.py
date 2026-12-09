@@ -24,6 +24,13 @@ log = logging.getLogger("castle.llm")
 
 THINK_OFF = "<think>\n\n</think>\n\n"  # Qwen3.x chat template with enable_thinking=False
 
+# Held around every `Llama(...)` construction in the backend (this file and embeddings.Embedder). While a model loads,
+# llama-cpp-python (`_utils.suppress_stdout_stderr`) points the process-wide file descriptors 1 and 2 at /dev/null and
+# then restores them, which is not thread-safe. Since v4, Backend.start loads the dialogue model and the embedding model
+# in two threads at once; without this lock, the overlap left stdout and stderr on /dev/null for the rest of the process
+# or failed the dialogue model's load with "Bad file descriptor" (DEVELOPMENT_LOG.md 11.8).
+LLAMA_LOAD_LOCK = threading.Lock()
+
 
 class LLMUnavailable(RuntimeError):
     pass
@@ -94,14 +101,15 @@ class LocalLLM:
             raise LLMUnavailable(self.error or self.status)
 
     def _load(self) -> None:
-        started = time.perf_counter()
         try:
             from llama_cpp import Llama
             kwargs = dict(model_path=str(self.model_path), n_ctx=self.n_ctx, n_gpu_layers=self.n_gpu_layers,
                           n_batch=self.n_batch, seed=self.seed, verbose=False, logits_all=False)
             if self.n_threads:
                 kwargs["n_threads"] = self.n_threads
-            self._llm = Llama(**kwargs)
+            with LLAMA_LOAD_LOCK:  # one model load at a time (see LLAMA_LOAD_LOCK); the time excludes the wait
+                started = time.perf_counter()
+                self._llm = Llama(**kwargs)
             self.load_seconds = round(time.perf_counter() - started, 2)
             self.status = "ready"
             log.info("model %s loaded in %.2fs", self.name, self.load_seconds)

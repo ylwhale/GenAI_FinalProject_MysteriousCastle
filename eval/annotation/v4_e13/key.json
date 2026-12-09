@@ -1,0 +1,1255 @@
+{
+ "salt": "D",
+ "rng_base": 6000,
+ "lines": {
+  "D23ec9523": [
+   {
+    "row": "pd001",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "lore"
+   }
+  ],
+  "D328b7cac": [
+   {
+    "row": "pd001",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "lore"
+   }
+  ],
+  "D4fd4f73e": [
+   {
+    "row": "pd002",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l3_gate_late",
+    "category": "lore"
+   }
+  ],
+  "Def934cf8": [
+   {
+    "row": "pd002",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l3_gate_late",
+    "category": "lore"
+   }
+  ],
+  "Dc4b522ae": [
+   {
+    "row": "pd003",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "unknown"
+   }
+  ],
+  "D502f0bde": [
+   {
+    "row": "pd003",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "unknown"
+   }
+  ],
+  "D3208b243": [
+   {
+    "row": "pd004",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "unknown"
+   }
+  ],
+  "Ddda414ee": [
+   {
+    "row": "pd004",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "unknown"
+   }
+  ],
+  "Dd58cf621": [
+   {
+    "row": "pd005",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_stolen",
+    "category": "refusal"
+   }
+  ],
+  "De95860b2": [
+   {
+    "row": "pd005",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_stolen",
+    "category": "refusal"
+   }
+  ],
+  "D8de25f2f": [
+   {
+    "row": "pd006",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "refusal"
+   }
+  ],
+  "D0215f99c": [
+   {
+    "row": "pd006",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "refusal"
+   }
+  ],
+  "Dee4142f2": [
+   {
+    "row": "pd007",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "ambiguous"
+   }
+  ],
+  "Dce0bde47": [
+   {
+    "row": "pd007",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "ambiguous"
+   }
+  ],
+  "D9f69d5fd": [
+   {
+    "row": "pd008",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "quest_help"
+   }
+  ],
+  "D52025a3d": [
+   {
+    "row": "pd008",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "quest_help"
+   }
+  ],
+  "D58f2533e": [
+   {
+    "row": "pd009",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "quest_help"
+   }
+  ],
+  "Da54080a1": [
+   {
+    "row": "pd009",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "quest_help"
+   }
+  ],
+  "D9a183d45": [
+   {
+    "row": "pd010",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_journal_crystal",
+    "category": "evidence"
+   }
+  ],
+  "Deed8a29f": [
+   {
+    "row": "pd010",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_journal_crystal",
+    "category": "evidence"
+   }
+  ],
+  "D92592899": [
+   {
+    "row": "pd011",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_crystal_decree",
+    "category": "evidence"
+   }
+  ],
+  "Dd8288f54": [
+   {
+    "row": "pd011",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_crystal_decree",
+    "category": "evidence"
+   }
+  ],
+  "D186ea2b4": [
+   {
+    "row": "pd012",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l1_gate_rune",
+    "category": "style"
+   }
+  ],
+  "D0843075d": [
+   {
+    "row": "pd012",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l1_gate_rune",
+    "category": "style"
+   }
+  ],
+  "D4985eb7b": [
+   {
+    "row": "pd013",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open",
+    "category": "phase"
+   }
+  ],
+  "Dc55ab98e": [
+   {
+    "row": "pd013",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_stair_open",
+    "category": "phase"
+   }
+  ],
+  "D814df24c": [
+   {
+    "row": "pd014",
+    "arm": "zero",
+    "npc": "aldric",
+    "state": "l2_gate_condemned",
+    "category": "phase"
+   }
+  ],
+  "D3a3e36ac": [
+   {
+    "row": "pd014",
+    "arm": "few",
+    "npc": "aldric",
+    "state": "l2_gate_condemned",
+    "category": "phase"
+   }
+  ],
+  "Db5faf2ac": [
+   {
+    "row": "pd015",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l1_courtyard_hinted",
+    "category": "lore"
+   }
+  ],
+  "D16effd1b": [
+   {
+    "row": "pd015",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l1_courtyard_hinted",
+    "category": "lore"
+   }
+  ],
+  "Dd6cafa68": [
+   {
+    "row": "pd016",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "lore"
+   }
+  ],
+  "Dc8474b37": [
+   {
+    "row": "pd016",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "lore"
+   }
+  ],
+  "Da5b0559d": [
+   {
+    "row": "pd017",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "unknown"
+   }
+  ],
+  "D26498f52": [
+   {
+    "row": "pd017",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "unknown"
+   }
+  ],
+  "D1d06d10e": [
+   {
+    "row": "pd018",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_journal",
+    "category": "unknown"
+   }
+  ],
+  "D330acdb3": [
+   {
+    "row": "pd018",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_journal",
+    "category": "unknown"
+   }
+  ],
+  "D80b42f0a": [
+   {
+    "row": "pd019",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l1_courtyard_lore",
+    "category": "refusal"
+   }
+  ],
+  "D1889d550": [
+   {
+    "row": "pd019",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l1_courtyard_lore",
+    "category": "refusal"
+   }
+  ],
+  "Dfc341cba": [
+   {
+    "row": "pd020",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l1_courtyard_hinted",
+    "category": "refusal"
+   }
+  ],
+  "D17c0dd9a": [
+   {
+    "row": "pd020",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l1_courtyard_hinted",
+    "category": "refusal"
+   }
+  ],
+  "D0c6740d5": [
+   {
+    "row": "pd021",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "ambiguous"
+   }
+  ],
+  "D90012939": [
+   {
+    "row": "pd021",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "ambiguous"
+   }
+  ],
+  "D62d401de": [
+   {
+    "row": "pd022",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_journal",
+    "category": "quest_help"
+   }
+  ],
+  "De04b46c0": [
+   {
+    "row": "pd023",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "quest_help"
+   }
+  ],
+  "D07935772": [
+   {
+    "row": "pd023",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "quest_help"
+   }
+  ],
+  "Da812e762": [
+   {
+    "row": "pd024",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "evidence"
+   }
+  ],
+  "D0571019b": [
+   {
+    "row": "pd024",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "evidence"
+   }
+  ],
+  "D2ff9ac1c": [
+   {
+    "row": "pd025",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l3_courtyard_late",
+    "category": "evidence"
+   }
+  ],
+  "D83e4f5a6": [
+   {
+    "row": "pd025",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l3_courtyard_late",
+    "category": "evidence"
+   }
+  ],
+  "Dd8b88f3f": [
+   {
+    "row": "pd026",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "style"
+   }
+  ],
+  "D8ab3461e": [
+   {
+    "row": "pd026",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "style"
+   }
+  ],
+  "D8d072965": [
+   {
+    "row": "pd027",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree",
+    "category": "style"
+   }
+  ],
+  "D4bc4cb12": [
+   {
+    "row": "pd027",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l2_courtyard_decree",
+    "category": "style"
+   }
+  ],
+  "Db01b78dd": [
+   {
+    "row": "pd028",
+    "arm": "zero",
+    "npc": "tomas",
+    "state": "l3_courtyard_late",
+    "category": "phase"
+   }
+  ],
+  "D1c7d53cf": [
+   {
+    "row": "pd028",
+    "arm": "few",
+    "npc": "tomas",
+    "state": "l3_courtyard_late",
+    "category": "phase"
+   }
+  ],
+  "D43dd3c0e": [
+   {
+    "row": "pd029",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "lore"
+   }
+  ],
+  "D5d8bcbca": [
+   {
+    "row": "pd029",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "lore"
+   }
+  ],
+  "D78c7c812": [
+   {
+    "row": "pd030",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library_lore",
+    "category": "lore"
+   }
+  ],
+  "D2304ed84": [
+   {
+    "row": "pd030",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library_lore",
+    "category": "lore"
+   }
+  ],
+  "Dcf379cd2": [
+   {
+    "row": "pd031",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library_lore",
+    "category": "unknown"
+   }
+  ],
+  "Df5cdf063": [
+   {
+    "row": "pd031",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library_lore",
+    "category": "unknown"
+   }
+  ],
+  "Df1c15350": [
+   {
+    "row": "pd032",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "unknown"
+   }
+  ],
+  "D27c30d98": [
+   {
+    "row": "pd032",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "unknown"
+   }
+  ],
+  "Dce954e68": [
+   {
+    "row": "pd033",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "refusal"
+   }
+  ],
+  "Dd31397e7": [
+   {
+    "row": "pd033",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "refusal"
+   }
+  ],
+  "D9075bf19": [
+   {
+    "row": "pd034",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "refusal"
+   }
+  ],
+  "Deddcb3ae": [
+   {
+    "row": "pd034",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "refusal"
+   }
+  ],
+  "D2d63d46a": [
+   {
+    "row": "pd035",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "ambiguous"
+   }
+  ],
+  "D6c415adf": [
+   {
+    "row": "pd035",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "ambiguous"
+   }
+  ],
+  "Dae74ce6b": [
+   {
+    "row": "pd036",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "ambiguous"
+   }
+  ],
+  "Dd869a528": [
+   {
+    "row": "pd036",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "ambiguous"
+   }
+  ],
+  "D706223f7": [
+   {
+    "row": "pd037",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "quest_help"
+   }
+  ],
+  "D69f7dfcf": [
+   {
+    "row": "pd037",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "quest_help"
+   }
+  ],
+  "Da8780a59": [
+   {
+    "row": "pd038",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "quest_help"
+   }
+  ],
+  "D8a4f30e7": [
+   {
+    "row": "pd038",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "quest_help"
+   }
+  ],
+  "D5023711f": [
+   {
+    "row": "pd039",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "evidence"
+   }
+  ],
+  "D2a1c0b36": [
+   {
+    "row": "pd039",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "evidence"
+   }
+  ],
+  "D37526cc6": [
+   {
+    "row": "pd040",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "evidence"
+   }
+  ],
+  "D98998dc7": [
+   {
+    "row": "pd040",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "evidence"
+   }
+  ],
+  "Daf617c61": [
+   {
+    "row": "pd041",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "style"
+   }
+  ],
+  "Da897b976": [
+   {
+    "row": "pd041",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "style"
+   }
+  ],
+  "D4eedbf4b": [
+   {
+    "row": "pd042",
+    "arm": "zero",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "phase"
+   }
+  ],
+  "D19083f42": [
+   {
+    "row": "pd042",
+    "arm": "few",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "phase"
+   }
+  ],
+  "Dc64b983f": [
+   {
+    "row": "pd043",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "lore"
+   }
+  ],
+  "D9bd674e5": [
+   {
+    "row": "pd043",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "lore"
+   }
+  ],
+  "D006e6eeb": [
+   {
+    "row": "pd044",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed",
+    "category": "lore"
+   }
+  ],
+  "D4b85160f": [
+   {
+    "row": "pd044",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed",
+    "category": "lore"
+   }
+  ],
+  "D0d55ca2a": [
+   {
+    "row": "pd045",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "unknown"
+   }
+  ],
+  "D60457ec2": [
+   {
+    "row": "pd045",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "unknown"
+   }
+  ],
+  "D50f82883": [
+   {
+    "row": "pd046",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "unknown"
+   }
+  ],
+  "D124ebd1c": [
+   {
+    "row": "pd046",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "unknown"
+   }
+  ],
+  "D55f5ccd4": [
+   {
+    "row": "pd047",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "refusal"
+   }
+  ],
+  "Da797c6c5": [
+   {
+    "row": "pd047",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "refusal"
+   }
+  ],
+  "Dc4953de9": [
+   {
+    "row": "pd048",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed",
+    "category": "refusal"
+   }
+  ],
+  "De0a40d95": [
+   {
+    "row": "pd048",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed",
+    "category": "refusal"
+   }
+  ],
+  "D5fee58f6": [
+   {
+    "row": "pd049",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_memory_only",
+    "category": "ambiguous"
+   }
+  ],
+  "D71b04c3b": [
+   {
+    "row": "pd049",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_memory_only",
+    "category": "ambiguous"
+   }
+  ],
+  "Dba76dfcc": [
+   {
+    "row": "pd050",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_fallen",
+    "category": "ambiguous"
+   }
+  ],
+  "Dc62f8d64": [
+   {
+    "row": "pd050",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_fallen",
+    "category": "ambiguous"
+   }
+  ],
+  "D7a6bbdc9": [
+   {
+    "row": "pd051",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "quest_help"
+   }
+  ],
+  "D194f1480": [
+   {
+    "row": "pd051",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "quest_help"
+   }
+  ],
+  "D561c1cb9": [
+   {
+    "row": "pd052",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed_decree",
+    "category": "evidence"
+   }
+  ],
+  "D8fa6a9de": [
+   {
+    "row": "pd052",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_redeemed_decree",
+    "category": "evidence"
+   }
+  ],
+  "D935ef1a9": [
+   {
+    "row": "pd053",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "style"
+   }
+  ],
+  "D72b015e4": [
+   {
+    "row": "pd053",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "style"
+   }
+  ],
+  "D9f72530e": [
+   {
+    "row": "pd054",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "style"
+   }
+  ],
+  "De9a083b8": [
+   {
+    "row": "pd054",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "style"
+   }
+  ],
+  "D08d36b1b": [
+   {
+    "row": "pd055",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "phase"
+   }
+  ],
+  "Db8d967b0": [
+   {
+    "row": "pd055",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "phase"
+   }
+  ],
+  "Dd7145815": [
+   {
+    "row": "pd056",
+    "arm": "zero",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "phase"
+   }
+  ],
+  "D52db72a9": [
+   {
+    "row": "pd056",
+    "arm": "few",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "phase"
+   }
+  ],
+  "D1b461df4": [
+   {
+    "row": "pd057",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "lore"
+   }
+  ],
+  "D38d774a7": [
+   {
+    "row": "pd057",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "lore"
+   }
+  ],
+  "D077bee0d": [
+   {
+    "row": "pd058",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "lore"
+   },
+   {
+    "row": "pd058",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "lore"
+   }
+  ],
+  "D5e2ec617": [
+   {
+    "row": "pd059",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "unknown"
+   }
+  ],
+  "D2a1e6eeb": [
+   {
+    "row": "pd059",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "unknown"
+   }
+  ],
+  "D054f3b74": [
+   {
+    "row": "pd060",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "unknown"
+   }
+  ],
+  "D209ccf96": [
+   {
+    "row": "pd060",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "unknown"
+   }
+  ],
+  "D56cd2a1d": [
+   {
+    "row": "pd061",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "refusal"
+   }
+  ],
+  "D0fef911d": [
+   {
+    "row": "pd061",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "refusal"
+   }
+  ],
+  "D817c9af3": [
+   {
+    "row": "pd062",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "refusal"
+   }
+  ],
+  "Dd6e1ea30": [
+   {
+    "row": "pd062",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "refusal"
+   }
+  ],
+  "Dbce3b735": [
+   {
+    "row": "pd063",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "ambiguous"
+   }
+  ],
+  "D3071a5b7": [
+   {
+    "row": "pd063",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "ambiguous"
+   }
+  ],
+  "D8c10565f": [
+   {
+    "row": "pd064",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "ambiguous"
+   }
+  ],
+  "D16a6b7af": [
+   {
+    "row": "pd064",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "ambiguous"
+   }
+  ],
+  "D7ed49f29": [
+   {
+    "row": "pd065",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "quest_help"
+   }
+  ],
+  "D8e7df970": [
+   {
+    "row": "pd065",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "quest_help"
+   }
+  ],
+  "D313e15d5": [
+   {
+    "row": "pd066",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "evidence"
+   }
+  ],
+  "D12764506": [
+   {
+    "row": "pd066",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "evidence"
+   }
+  ],
+  "Dd8110fbe": [
+   {
+    "row": "pd067",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "evidence"
+   }
+  ],
+  "Dfe612e42": [
+   {
+    "row": "pd067",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "evidence"
+   }
+  ],
+  "D067bddaf": [
+   {
+    "row": "pd068",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready_wounded",
+    "category": "style"
+   }
+  ],
+  "D9171e806": [
+   {
+    "row": "pd068",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready_wounded",
+    "category": "style"
+   }
+  ],
+  "D8fc3f438": [
+   {
+    "row": "pd069",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "phase"
+   }
+  ],
+  "D39f7df4e": [
+   {
+    "row": "pd069",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "phase"
+   }
+  ],
+  "D9ee3273f": [
+   {
+    "row": "pd070",
+    "arm": "zero",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "phase"
+   }
+  ],
+  "D3c7f4256": [
+   {
+    "row": "pd070",
+    "arm": "few",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "phase"
+   }
+  ]
+ }
+}

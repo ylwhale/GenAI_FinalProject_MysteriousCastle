@@ -18,7 +18,7 @@ from backend.ai.classify import VERDICT_INTENTS, allowed_intents, classify_llm_d
 from backend.ai.decision import LETTERS
 from backend.ai.retrieval import get_retriever
 from backend.ai.validation import EMOTIONS, asks_for_judgement, check_npc_line, escape_untrusted
-from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, load_fallback_lines, run_dialogue
+from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, fewshot_for, load_fallback_lines, run_dialogue
 from backend.engine import Engine, GameState, load_world
 from backend.engine.state import ALL_FLAGS
 from backend.paths import content_dir
@@ -275,8 +275,10 @@ def _dialogue_prompt(llm) -> str:
     ("hollow_knight", PEACEFUL_ROUTE[:PEACEFUL_ROUTE.index(("talk_to", {"npc": "hollow_knight"}, "player")) + 1]),
     ("shadow", COMBAT_ROUTE[:COMBAT_AT_SHADOW]),
 ])
-@pytest.mark.parametrize("few", [True, False])
+@pytest.mark.parametrize("few", [True, "intent", False])
 def test_a_dialogue_turn_uses_v5_with_the_examples_only_when_fewshot_is_on(world, npc, prefix, few):
+    """fewshot=True: examples in the intent decision and the dialogue prompt. "intent" (the v4 default): the intent
+    decision only, dialogue stays on npc_dialogue.v4. False: neither."""
     eng = Engine(world)
     play(eng, prefix)
     examples = fewshot.dialogue_examples(npc, eng.state)
@@ -290,7 +292,7 @@ def test_a_dialogue_turn_uses_v5_with_the_examples_only_when_fewshot_is_on(world
                 + json.dumps({"line": ex["reply"]["line"], "emotion": ex["reply"]["emotion"]}, ensure_ascii=False)
                 for ex in examples]
     semif = [p for p in llm.prompts if '"criterion"' in p and "player_latest_utterance" in p]
-    if few:
+    if few is True:
         assert r["diagnostics"]["prompt"] == "npc_dialogue.v5"
         assert "# Examples" in prompt and fewshot.render_dialogue_examples(examples) in prompt
         assert all(block in prompt for block in rendered)
@@ -298,14 +300,20 @@ def test_a_dialogue_turn_uses_v5_with_the_examples_only_when_fewshot_is_on(world
     else:
         assert r["diagnostics"]["prompt"] == "npc_dialogue.v4"
         assert "# Examples" not in prompt and not any(ex["reply"]["line"] in prompt for ex in examples)
-        assert semif and "Examples" not in semif[0]
+        assert semif and ("Examples (an utterance" in semif[0]) == (few == "intent")
     # The examples sit in the system turn, before the conversation.
     system = prompt.split("<|im_start|>user", 1)[0]
-    assert all(ex["reply"]["line"] in system for ex in examples) == few
+    assert all(ex["reply"]["line"] in system for ex in examples) == (few is True)
 
 
-def test_fewshot_is_off_by_default():
-    assert DEFAULT_CONFIG["fewshot"] is False
+def test_the_default_uses_fewshot_for_the_intent_decision_only():
+    # Chosen from E13 (EVALUATION.md §6.14, §6.16): few-shot helped the intent decision, not the dialogue.
+    assert DEFAULT_CONFIG["fewshot"] == "intent"
+    svc = Services(None, None, None, [], dict(DEFAULT_CONFIG))
+    assert fewshot_for(svc, "intent") and not fewshot_for(svc, "dialogue")
+    for value, intent, dialogue in [(False, False, False), (True, True, True), ("intent", True, False)]:
+        svc = Services(None, None, None, [], {**DEFAULT_CONFIG, "fewshot": value})
+        assert (fewshot_for(svc, "intent"), fewshot_for(svc, "dialogue")) == (intent, dialogue), value
 
 
 def test_every_character_is_shown_three_dialogue_examples_in_every_route_state(world):

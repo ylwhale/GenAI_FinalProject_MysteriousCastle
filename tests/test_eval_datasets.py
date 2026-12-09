@@ -297,7 +297,8 @@ def test_the_v2_harness_imports_but_refuses_to_replay_on_the_v3_world():
 
 def test_the_v3_harness_uses_the_game_configuration():
     import run_eval_v3 as h
-    assert h.GAME_CONFIG == DEFAULT_CONFIG
+    # The game's configuration except the two v4 keys, pinned to what E8-E11 measured so the results reproduce.
+    assert h.GAME_CONFIG == {**DEFAULT_CONFIG, "retrieval": "bm25", "fewshot": False}
     assert h.GAME_CONFIG["prompt_set"] == "v3" and h.GAME_CONFIG["confirm_verdicts"] is True
     assert set(h.RESULT_NAMES.values()) == {"persuasion", "persona", "leakage", "consequential_v3"}
 

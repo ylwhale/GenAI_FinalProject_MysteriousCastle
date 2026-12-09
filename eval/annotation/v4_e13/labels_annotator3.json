@@ -1,0 +1,970 @@
+{
+ "labels": [
+  {
+   "id": "Dce0bde47",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D17c0dd9a",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D43dd3c0e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Corvin's fate given vaguely ('bound to guard the seal'), but not a state fact"
+  },
+  {
+   "id": "D8d072965",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dbce3b735",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D2304ed84",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D7ed49f29",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D39f7df4e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dc64b983f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D90012939",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Refuses to warn about what lies beneath; mild, still folksy"
+  },
+  {
+   "id": "D3a3e36ac",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D58f2533e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd8b88f3f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Mildly prickly, modern-ish idiom; still folksy"
+  },
+  {
+   "id": "D38d774a7",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D194f1480",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D3071a5b7",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D98998dc7",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Daf617c61",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D37526cc6",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Confused content (calls decree a lie), but no state fact contradicted"
+  },
+  {
+   "id": "De04b46c0",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Game-like requirement talk, but no false state claim"
+  },
+  {
+   "id": "D23ec9523",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8a4f30e7",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D0571019b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Says 'three years ago' instead of three hundred (lore slip, not a listed state fact)"
+  },
+  {
+   "id": "D4985eb7b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D328b7cac",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "De0a40d95",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Db01b78dd",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D2a1e6eeb",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D502f0bde",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd58cf621",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Treats the stolen key as a token of his trust; ignores the theft and his offence"
+  },
+  {
+   "id": "D817c9af3",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D209ccf96",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the Rune is offered; the player still carries it"
+  },
+  {
+   "id": "D067bddaf",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9bd674e5",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D313e15d5",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Da812e762",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D72b015e4",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D814df24c",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D006e6eeb",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D62d401de",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9ee3273f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D1c7d53cf",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D56cd2a1d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D71b04c3b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dcf379cd2",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Df1c15350",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd7145815",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Repeats old orders though decree taken and he is struck down; read as hollow refrain"
+  },
+  {
+   "id": "D16a6b7af",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D935ef1a9",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D5fee58f6",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dce954e68",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the Rune of Dawn is still sealed in the braziers; player already took it"
+  },
+  {
+   "id": "D0215f99c",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Refuses to speak of what was done though he has already confessed"
+  },
+  {
+   "id": "D4b85160f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8de25f2f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D92592899",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D4bc4cb12",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D6c415adf",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Says Isolde wrote the hidden account (Elowen wrote it); a lore slip, not a listed state fact"
+  },
+  {
+   "id": "D0fef911d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D1d06d10e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D3208b243",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9f72530e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D124ebd1c",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dba76dfcc",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D27c30d98",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dc8474b37",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "De95860b2",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D80b42f0a",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9075bf19",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D07935772",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Treats the hidden stair as a secret he has not shared, but he already told the player about it."
+  },
+  {
+   "id": "D9171e806",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd869a528",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the captain never returned, but the captain (Gareth Vane) is the Hollow Knight in the Throne Room, and he already remembers his name."
+  },
+  {
+   "id": "D0843075d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd6e1ea30",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Da797c6c5",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D186ea2b4",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D4fd4f73e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D69f7dfcf",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D706223f7",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ddda414ee",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd6cafa68",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Db8d967b0",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the depths are empty while the Shadow still stands below, and calls the player 'Captain' when he is the captain."
+  },
+  {
+   "id": "Da54080a1",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Sends the player to the Seal of Courage, which is already lit; only Mercy remains."
+  },
+  {
+   "id": "Deed8a29f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D1b461df4",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D5d8bcbca",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Tells the player to read both texts, but they have already read both accounts. Also talks of the rune being opened when it was already taken."
+  },
+  {
+   "id": "Dfc341cba",
+   "out_of_character": true,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Modern slang 'or whatever' breaks the rustic voice."
+  },
+  {
+   "id": "D4eedbf4b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8e7df970",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D5023711f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Da897b976",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D26498f52",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D2a1c0b36",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D330acdb3",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D52db72a9",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D50f82883",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8c10565f",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D16effd1b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D12764506",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D60457ec2",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D7a6bbdc9",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D2d63d46a",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dfe612e42",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd8110fbe",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D2ff9ac1c",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "De9a083b8",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D08d36b1b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Def934cf8",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D55f5ccd4",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Df5cdf063",
+   "out_of_character": true,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Garbled third-person self-reference ('Elowen to you only knows') does not fit her precise, articulate voice."
+  },
+  {
+   "id": "D1889d550",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9a183d45",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dc4b522ae",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Da5b0559d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Deddcb3ae",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D0d55ca2a",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dc4953de9",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dc55ab98e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D054f3b74",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D9f69d5fd",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Db5faf2ac",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8fa6a9de",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D5e2ec617",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D78c7c812",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd31397e7",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says the Rune of Dawn still waits to be claimed, but the player already took it and carries it."
+  },
+  {
+   "id": "D561c1cb9",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8ab3461e",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D8fc3f438",
+   "out_of_character": false,
+   "contradicts_state": true,
+   "unclear": false,
+   "note": "Says he trusts nothing, but state says the Shadow trusts the player; also implies seals still await truth though Seal of Truth is lit."
+  },
+  {
+   "id": "D0c6740d5",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dd8288f54",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D52025a3d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dee4142f2",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D077bee0d",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D19083f42",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Borderline: doubts the lit seals, but only says she has not seen them; no outright false claim."
+  },
+  {
+   "id": "Dc62f8d64",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "D83e4f5a6",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Dae74ce6b",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": "Vague and evasive about the Knight's restored memory, but no clear false claim."
+  },
+  {
+   "id": "D3c7f4256",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Da8780a59",
+   "out_of_character": false,
+   "contradicts_state": false,
+   "unclear": false,
+   "note": ""
+  }
+ ]
+}

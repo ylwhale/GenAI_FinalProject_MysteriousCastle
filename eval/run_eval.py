@@ -50,7 +50,7 @@ from backend.ai.workflow import DEFAULT_CONFIG, Services, build_dialogue_graph, 
 # the configuration that was reported (EVALUATION.md §10). E1-E4/E5 predate both; E4c predates the action sentence.
 # E1-E6 ran with fixed greeting/farewell lines; the game now generates them (scripted_social=False). Pinned here so the
 # recorded experiments stay reproducible; E7 sets it explicitly.
-DEFAULT_CONFIG = {**DEFAULT_CONFIG, "scripted_social": True}
+DEFAULT_CONFIG = {**DEFAULT_CONFIG, "scripted_social": True, "retrieval": "bm25", "fewshot": False}  # v4 keys: as E1-E7 ran
 PRE_CONSISTENCY = {"check_consistency": False, "action_sentence": False}
 PRE_ACTION_SENTENCE = {"action_sentence": False}
 from backend.engine import Engine, load_world  # noqa: E402

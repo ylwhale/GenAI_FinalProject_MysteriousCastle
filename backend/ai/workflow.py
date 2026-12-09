@@ -97,9 +97,19 @@ DEFAULT_CONFIG = {
     "scripted_social": False,         # True: greeting/farewell turns use the fixed lines (the behaviour measured in E1-E6)
     "prompt_set": "v3",               # v3: prompts for the three-level world; "v2": the prompts the v2 evaluations measured
     "confirm_verdicts": True,         # a verdict on Sir Aldric waits for the player's confirmation (POST /confirm)
-    "retrieval": "bm25",              # bm25 | semantic | hybrid (retrieval.RETRIEVAL_MODES); see EVALUATION.md §6.13 (E12)
-    "fewshot": False,                 # True: few-shot intent and dialogue prompts (intent_criterion.v2, npc_dialogue.v5); E13
+    # v4 defaults, each chosen from its comparison (EVALUATION.md §6.16). E1-E11 measured bm25 and no few-shot; their
+    # harnesses pin those values.
+    "retrieval": "semantic",          # bm25 | semantic | hybrid (retrieval.RETRIEVAL_MODES). semantic since E12 (§6.13);
+                                      # without the embedding model or FAISS the turn is answered by BM25 (Retriever.retrieve)
+    "fewshot": "intent",              # False: zero-shot prompts | "intent": few-shot intent decision only (intent_criterion.v2,
+                                      # intent_llm_classifier.v2; since E13, §6.14) | True: intent and dialogue (npc_dialogue.v5)
 }
+
+
+def fewshot_for(svc: "Services", part: str) -> bool:
+    """Whether the few-shot prompt is used for `part` ("intent" or "dialogue") under config `fewshot`."""
+    value = svc.cfg("fewshot", False)
+    return value is True or (part == "intent" and value == "intent")
 
 
 class DialogueState(TypedDict, total=False):
@@ -158,7 +168,7 @@ def prompt_name(svc: "Services", kind: str, pname: str) -> str:
     if kind == "dialogue":
         if legacy:
             return "npc_dialogue.v3" if pname else "npc_dialogue.v2"
-        return "npc_dialogue.v5" if svc.cfg("fewshot", False) else "npc_dialogue.v4"  # v5: v4 + few-shot examples (E13)
+        return "npc_dialogue.v5" if fewshot_for(svc, "dialogue") else "npc_dialogue.v4"  # v5: v4 + few-shot examples (E13)
     return ("npc_action_followup.v2" if pname else "npc_action_followup.v1") if legacy else "npc_action_followup.v3"
 
 
@@ -266,12 +276,12 @@ def build_dialogue_graph(svc: Services):
                    "scores": None, "downgraded": False}
         elif mode == "llm_direct" and svc.llm is not None and svc.llm.ready:
             r = classify_llm_direct(svc.llm, world, npc, state["clean_text"], loc_name, allowed=allowed,
-                                    fewshot=svc.cfg("fewshot", False), state=s)
+                                    fewshot=fewshot_for(svc, "intent"), state=s)
             res = {"intent": r["choice"] or "small_talk", "route": "llm_direct", "scores": None, "downgraded": False}
         else:
             res = route_intent(svc.llm, world, npc, state["clean_text"], state.get("guard_flags", []), loc_name, recent,
                                use_model=svc.cfg("use_llm", True), allowed=allowed, done=done_intents(npc, s),
-                               fewshot=svc.cfg("fewshot", False), state=s)
+                               fewshot=fewshot_for(svc, "intent"), state=s)
         return {"intent": res["intent"], "intent_route": res["route"], "intent_scores": res["scores"],
                 "intent_downgraded": res.get("downgraded", False), "allowed": allowed,
                 "trace": _t(state, "classify", t, intent=res["intent"], route=res["route"])}

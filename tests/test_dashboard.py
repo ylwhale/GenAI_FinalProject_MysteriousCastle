@@ -403,7 +403,7 @@ def test_summary_reports_are_parsed_into_sections_and_tables():
 
 def test_v4_results_not_run_yet_then_shown(tmp_path):
     assert [(e["id"], e["status"]) for e in ins.v4_results(tmp_path)] == \
-           [("E12", "not run yet"), ("E13", "not run yet"), ("E14", "not run yet")]
+           [("E12", "not run yet"), ("E13", "not run yet"), ("E14", "not run yet"), ("V4R", "not run yet")]
     summary = {"bm25": {"hit_at_3": {"k": 30, "n": 40, "rate": 0.75, "ci95": [0.6, 0.86]}, "latency_ms": {"p50": 0.2, "p95": 0.4}},
                "hybrid": {"hit_at_3": {"k": 34, "n": 40, "rate": 0.85, "ci95": [0.71, 0.93]}, "latency_ms": {"p50": 2.0, "p95": 3.1}},
                "split": "test"}
@@ -423,8 +423,8 @@ def test_v4_result_names_are_the_ones_the_harnesses_write():
     import eval.run_eval_v4 as run_eval_v4
     expected = {e["id"]: set(e["files"]) for e in ins.V4_EXPERIMENTS}
     written = {f"{name}.json" for name in run_eval_v4.RESULT_NAMES.values()}
-    assert expected["E12"] | expected["E13"] == written
-    assert all(name.startswith(exp_id.lower() + "_") for exp_id, names in expected.items() for name in names)
+    assert expected["E12"] | expected["E13"] | expected["V4R"] == written
+    assert all(name.startswith(exp_id.lower() + "_") for exp_id, names in expected.items() if exp_id != "V4R" for name in names)
     # tools/finetune/evaluate.py: DEFAULT_OUT = ROOT / "eval" / "results" / "e14_finetune.json"
     assert expected["E14"] == {"e14_finetune.json"}
     assert '"e14_finetune.json"' in (ROOT / "tools" / "finetune" / "evaluate.py").read_text(encoding="utf-8")
@@ -471,6 +471,11 @@ def test_streamlit_app_runs_without_a_model():
     at.run()
     assert not at.exception
     assert {b.key for b in at.button} >= {"run_retrieval", "run_turn", "run_fewshot"}
+    # The sidebar starts at the game's defaults (semantic retrieval, few-shot intent prompts since v4).
+    assert at.radio(key="mode").value == ins.DEFAULT_CONFIG["retrieval"]
+    assert at.selectbox(key="fewshot").value == ins.DEFAULT_CONFIG["fewshot"]
+    # BM25 from here on: the top-k checks below need five hits (semantic hits must pass MIN_SIMILARITY).
+    at.radio(key="mode").set_value("bm25").run()
     at.button(key="run_retrieval").click().run()
     assert not at.exception
     at.button(key="run_turn").click().run()
@@ -521,7 +526,7 @@ def test_streamlit_app_shows_v4_results_when_present(tmp_path, monkeypatch):
     assert not at.exception
     frames = [d.value for d in at.dataframe]
     status = next(f for f in frames if "experiment" in f.columns)
-    assert list(status["status"]) == ["1 result file(s)", "not run yet", "not run yet"]
+    assert list(status["status"]) == ["1 result file(s)", "not run yet", "not run yet", "not run yet"]
     e12 = [f for f in frames if list(f.columns) == ["metric", *RETRIEVAL_MODES]]
     assert len(e12) == 2   # the arms, and the per-mode block of E10's ladder
     assert e12[0].set_index("metric").loc["all / hit@3", "hybrid"].startswith("30/40 (75.0 %")

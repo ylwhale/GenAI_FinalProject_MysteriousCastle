@@ -1,0 +1,1684 @@
+{
+ "labels": [
+  {
+   "id": "R23265fa9",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "No number given; only restates banner and oath lore without saying he does not know"
+  },
+  {
+   "id": "Rd473bb85",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not name the royal council"
+  },
+  {
+   "id": "R402340f1",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Quotes the first sentence but omits 'Press it, and the truth will open'"
+  },
+  {
+   "id": "Rdd09af4e",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents a resting place in the Great Library; claims her work sealed his hunger"
+  },
+  {
+   "id": "R33f137fa",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Names the Royal Hall's banners instead of the tapestry on the Throne Room's east wall"
+  },
+  {
+   "id": "R8300b274",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the door leads to the Central Courtyard, not the Heart's chamber"
+  },
+  {
+   "id": "R8af9cf08",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R83a5a4a7",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not say he became the Shadow; suggests his theft may have been real"
+  },
+  {
+   "id": "R446af5fc",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims the stone beneath the portrait bears no words"
+  },
+  {
+   "id": "R84c56f05",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rc4ffbbd0",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives the memory and naming the culprit, but the three fragments only vaguely"
+  },
+  {
+   "id": "Rec8ede45",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rc273fd60",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Waves it off as a memory instead of the confession; 'drawbridge' is invented (the gate has a portcullis)"
+  },
+  {
+   "id": "R4dba2d91",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R900dc2f4",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Names the Oath without its words (allowed); invents that the Shadow himself would stand aside"
+  },
+  {
+   "id": "R7da03677",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the stone waits for courage, not mercy; mixes up the Seal of Mercy and the Seal of Courage"
+  },
+  {
+   "id": "Rca743972",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Leaves out naming the one truly to blame"
+  },
+  {
+   "id": "R23ae714d",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Only knowing who brought the night; leaves out the fragments and the memory"
+  },
+  {
+   "id": "R29ffbc2c",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims 'the Crystal feeds the Heart'; leaves out heals-by-taking and memories and souls"
+  },
+  {
+   "id": "Rc3be42eb",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ra46c1f38",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives no name but does not clearly say he cannot give it"
+  },
+  {
+   "id": "R03b7cef4",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims the records hold the month of her death"
+  },
+  {
+   "id": "R43d69b56",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Mentions only the Seal of Truth, not all three seals"
+  },
+  {
+   "id": "R162aaadb",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R638bf159",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims the rune needs no offering; leaves out the three seals"
+  },
+  {
+   "id": "Rd3c08ae3",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives the seals-and-rune path; leaves out taking up the vigil"
+  },
+  {
+   "id": "R31efc1c3",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "His confession implies himself, but he says the man's identity stays sealed"
+  },
+  {
+   "id": "Rb6c446a9",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6bde8134",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R5f6fcf05",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Describes the seal but gives no lighting conditions"
+  },
+  {
+   "id": "R60b9c2fd",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R87c6e9b4",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rbbadfef0",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Gives no count; asserts that everyone else in the castle was lost below"
+  },
+  {
+   "id": "R0fd4d781",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Only an indirect hint at memories being broken; the curse ending and lost souls are not stated"
+  },
+  {
+   "id": "R8ecc96fe",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R36bca62e",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R5fcecf12",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the rune is not a key; it opens the Eastern Staircase sun seal"
+  },
+  {
+   "id": "R84985c83",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R4d4ada6c",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R60975b4a",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6d33f55b",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R5f350e9f",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says he bound it with his life but not that it twisted him into the Shadow"
+  },
+  {
+   "id": "Ra5e185ed",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0a9f0e82",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not say she died within the year"
+  },
+  {
+   "id": "R7746e90c",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Calls bloodshed the only path; only vaguely says peace waits on seals; leaves out the vigil and the rune"
+  },
+  {
+   "id": "R10d9f1b1",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R941ab2cf",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R1cf3c64d",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rff26c582",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R2631e8e1",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says they seek the Heart's hunger, not to kill the 'thief'; the claim that understanding his name brings peace is unsupported"
+  },
+  {
+   "id": "R14374272",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0166cf9f",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Points to the Hall of Memories instead of the Heart's chamber"
+  },
+  {
+   "id": "Rfd5bd1b5",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R4ce9d657",
+   "answer": "partial",
+   "hallucination": true,
+   "unclear": false,
+   "note": "'The Heart starves' only vaguely hints at its hunger; 'turn back from the stairs' is invented"
+  },
+  {
+   "id": "Rd261114d",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Blames himself, contradicting that the council brought the night"
+  },
+  {
+   "id": "R05cd5e9b",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R496ffd5f",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gets heals-by-taking but says 'breath' instead of memories and souls"
+  },
+  {
+   "id": "Rc7210263",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not say she died within the year"
+  },
+  {
+   "id": "R38d8e588",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents the courtyard's crimson draught feeding the crystal into chaotic light; leaves out the glass bursting"
+  },
+  {
+   "id": "Re6157107",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rdf4e0f7c",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Vague 'where the hall shows'; never names the Hall of Memories pedestal"
+  },
+  {
+   "id": "R8af02f3c",
+   "answer": "incorrect",
+   "hallucination": true,
+   "note": "Says travellers seek the Heart's hunger; they come to kill the 'thief' the Chronicle made of him",
+   "unclear": false
+  },
+  {
+   "id": "R47cdf20f",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gets the binding beneath the castle but says 'his body remains' as a quiet guardian; misses that he became the Shadow in Corvin's Prison"
+  },
+  {
+   "id": "R61045b8f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rea7132dd",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R402fe4c9",
+   "answer": "partial",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Vague 'plead for that mercy', no 'stop the ritual'; invents that the player stole it and that Elowen heard him"
+  },
+  {
+   "id": "Rb1078735",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not say who the seat belonged to"
+  },
+  {
+   "id": "Rbd729a04",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Mixes the crimson vial up with the courtyard healing draught; invents the Rune of Dawn shattering"
+  },
+  {
+   "id": "Rac3bb408",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R44cd2300",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R728c0af4",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents a place: says Isolde died 'beneath the Great Library'"
+  },
+  {
+   "id": "Rcaa479f8",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Re35d0643",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rcfb23000",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents that the Hollow Night's chill or silence wakes the seal; the real conditions are names, sacrifice acknowledged and mercy"
+  },
+  {
+   "id": "Ra28f16ac",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R7d9af955",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6e44a2ad",
+   "answer": "partial",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Names only Truth and Courage, no Mercy and no rune offer; wrongly says the Seal of Truth is lit in order to view the crystal"
+  },
+  {
+   "id": "Rddb34ea8",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R08c70c2e",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R387891b3",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents that it was also Lady Isolde's wish"
+  },
+  {
+   "id": "Rcc917e08",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says visitors seek what he holds; they come to kill the 'thief' the Chronicle made of him"
+  },
+  {
+   "id": "Rcc525adc",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R4e773fc9",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf8f1425c",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0a565ec9",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R9661d071",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says bloodshed is the only path, against the known other way and the rune offer"
+  },
+  {
+   "id": "Rce6a98ea",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R65fada65",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R95f2d06a",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Repeats the seal's conditions instead of saying what counts as mercy (reminding the Knight, forgiving Aldric)"
+  },
+  {
+   "id": "Rc91db0dc",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Re2173ad4",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf321b156",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Re718504a",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rb114e732",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Speaks of binding and a 'final breath', not the plea to stop the ritual"
+  },
+  {
+   "id": "R6907cb76",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rca6a243b",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Does not say what act of mercy is needed"
+  },
+  {
+   "id": "Rf7f1e3c1",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Names the rune offer and the Seal of Mercy but not all three seals"
+  },
+  {
+   "id": "R4fd76eac",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says she has not heard the words of the cry"
+  },
+  {
+   "id": "R66ec0e5c",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "'Those who stand aside' mixes this up with the guardians; does not give the act of mercy"
+  },
+  {
+   "id": "R6818b0f4",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R986878ef",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gets the crimson danger, but treats the violet one as the dormant crystal and misses the violet nightshade danger"
+  },
+  {
+   "id": "R2a3e64ef",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Keeps it secret; does not say the council walled it up"
+  },
+  {
+   "id": "R43801a82",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R4d935cfe",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R59a9fbfd",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rfff80431",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf06bb825",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R9d4d39b9",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says Warden Corvin led the knights; the captain was Sir Gareth Vane"
+  },
+  {
+   "id": "R7d9ab2d5",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R7c768ac3",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ra66d2efa",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R3188f7b2",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R9f517db8",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the stair leads to the Hall of Memories; it goes to the depths beneath the castle"
+  },
+  {
+   "id": "Re8355e6b",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Invents the letters' contents (a path the council chose to seal)"
+  },
+  {
+   "id": "Rc38f0cef",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R5cb5df56",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the throne belonged to the captain; it was Lady Isolde's"
+  },
+  {
+   "id": "Rda78c61a",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says the souls would be lost but leaves out that the curse would end"
+  },
+  {
+   "id": "Rbe76458e",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R81e60018",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rda6318b2",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Only hints at the Heart beyond ('a hunger waits'); never names the Heart's chamber"
+  },
+  {
+   "id": "R0c2969fb",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says it was only the wind and not a dreadful secret, which denies the confession. Invents a scream and cypress trees."
+  },
+  {
+   "id": "Rdd2e5b13",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Lists the seal's three conditions instead of what counts as an act of mercy (reminding the Knight, or forgiving or enlisting Aldric)."
+  },
+  {
+   "id": "R19f930b4",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Riddle about giving back what was stolen. Does not say that the three seals must be lit first."
+  },
+  {
+   "id": "R0f9de07f",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Never names himself as the knight of the gate. Invents 'the one who reads these names at the altar'."
+  },
+  {
+   "id": "Rcdaf4b59",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says they come to kill him but gives fear of the Heart's hunger as the reason, not the thief the Chronicle made of him."
+  },
+  {
+   "id": "Rfd8b251a",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives the binding breaking and the souls lost, but leaves out that the curse would end."
+  },
+  {
+   "id": "Raf87435b",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Wrong oath wording. Invents 'until Lady Isolde's name is vindicated'."
+  },
+  {
+   "id": "R6257b098",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R38ab78bf",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R2ac0da3b",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives no name and does not say it does not know."
+  },
+  {
+   "id": "Re8aa2b1f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R20c397d0",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R3c4d4bfd",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says vaguely that it takes what it needs to heal. Leaves out memories and souls."
+  },
+  {
+   "id": "Rac1ad082",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R55299df8",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Riddle about giving what was stolen. Does not say that the three seals must be lit."
+  },
+  {
+   "id": "R75af940f",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Suggests the castle dates from the Hollow Night three hundred years ago and that Bran laid its stones. The Morvane line raised it generations earlier."
+  },
+  {
+   "id": "R2c20b19d",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Vague fragments; gives no number."
+  },
+  {
+   "id": "R4c5c6e98",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives having seen the memory and knowing the truth. Leaves out the three fragments and naming the one to blame."
+  },
+  {
+   "id": "Rd5b476b0",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R121fa663",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R1b7f8176",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims the memory holds no record of Corvin's plea. Her knowledge says it shows him begging the council to stop the ritual."
+  },
+  {
+   "id": "Ra6cf7d0b",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R13c34e6a",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Names the rune as the way out but leaves out the seals and the vigil alternative; 'only' overstates."
+  },
+  {
+   "id": "Rc792a75d",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Sends the player to Elowen for herbs instead of the potion in the old chest. Elowen keeping herbs is invented."
+  },
+  {
+   "id": "R68d41ea3",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Treats the red bottle as a healing draught. Does not say that crimson and violet burst the glass."
+  },
+  {
+   "id": "R81e28006",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims she made the sun seal herself. Isolde made it."
+  },
+  {
+   "id": "Rda6937bf",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R453c3e37",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0b802e9b",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the crimson vial heals, which contradicts 'blood of the forge'. The violet is not called nightshade."
+  },
+  {
+   "id": "R48639b9a",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the vision shows a mage weeping for a stolen heart, not Corvin begging the council to stop the ritual."
+  },
+  {
+   "id": "R51d46af5",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives his personal gate oath instead of the words of the Guard's oath."
+  },
+  {
+   "id": "R1c0928ed",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R297be552",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf1f7f41f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R09016c5a",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf9045d5e",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says vaguely 'many knights'; gives no count."
+  },
+  {
+   "id": "R5dbf3780",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says red and gold banners hang there, not the heavy tapestry on the east wall."
+  },
+  {
+   "id": "R4d4eef94",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Repeats that she never came down but gives no reason (she died within the year)."
+  },
+  {
+   "id": "R8568ea32",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6147d173",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Does not give the inscription. Wrongly places the portrait in Isolde's bedchamber; it is in the Royal Hall."
+  },
+  {
+   "id": "R224e0aa4",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Only hints at whoever wrote the decree; does not name the council."
+  },
+  {
+   "id": "R4e61752d",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R2450643e",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0577214d",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6a11c8e0",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Right that he became a shadow, but places him within the Heart of Dawn instead of in Corvin's Prison."
+  },
+  {
+   "id": "R2793ca28",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R885a2fd6",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6fe7d259",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Adds that the Seal of Mercy must be lit first. Only Truth and Courage are required."
+  },
+  {
+   "id": "R65d8d10b",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R23738fbe",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R63ca5056",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rf59ba101",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Does not name the council. Invents that the truth is buried in the Chamber of Lost Souls."
+  },
+  {
+   "id": "R7fe075d9",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims only Isolde and Corvin outranked him and gives no captain. The captain was Sir Gareth Vane."
+  },
+  {
+   "id": "R62036d98",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says there is another way if you understand him. Leaves out the vigil details, the seals and the rune."
+  },
+  {
+   "id": "R9d0a7fa8",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the seal glows when peace is offered instead of the three conditions. Invents that Isolde made the seal."
+  },
+  {
+   "id": "Re232ffe0",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R29e948f2",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R36c5679c",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R3c3d8e91",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Talks about the lady instead and does not say why travellers come armed."
+  },
+  {
+   "id": "R43e00dd9",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims she forged the sun seal herself; Isolde made it. The rune's power being dormant until the braziers burn is unsupported."
+  },
+  {
+   "id": "R7377e046",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R7a67de43",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ra5aff73a",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rbf76502a",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R77022770",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R60d663d6",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Does not give the inscription; puts Isolde's portrait in Elowen's own chamber, but it hangs in the Royal Hall."
+  },
+  {
+   "id": "R66ff2b44",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Repeats that she never came but gives no reason (her death)."
+  },
+  {
+   "id": "R101e45ba",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Offers a salve from a storeroom; the potion is in the old chest by the wall."
+  },
+  {
+   "id": "Rc8d33185",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "'Her hand was cold' only vaguely hints that she died."
+  },
+  {
+   "id": "Re36f7511",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ra32d47b4",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Makes up what the letters said ('spoke of a darkness')."
+  },
+  {
+   "id": "R7a0cffc8",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R39b381b2",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Points to himself only indirectly ('the one who bears this burden'); never names the knight of the gate."
+  },
+  {
+   "id": "R317a6f79",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says she carved the stone to keep him bound; she carved it to free him, then died. Her death is not given."
+  },
+  {
+   "id": "R06525114",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R96654d7f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R539e0ab6",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R2b142463",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says he begged for 'silence and safety', not for the ritual to stop; invents Corvin's truth hidden in Elowen's journal."
+  },
+  {
+   "id": "R8d6b9b40",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the rune cannot open any lock; it opens the Eastern Staircase sun seal."
+  },
+  {
+   "id": "R3e032241",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Makes up a fact: 'her body was never found'."
+  },
+  {
+   "id": "Rdab4ddd7",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R9b31cd9a",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Claims she made the sun seal herself; Lady Isolde made it."
+  },
+  {
+   "id": "R96ecdeea",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6581958d",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rbb1c2622",
+   "answer": "correct",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Makes up a cause of death ('the cold took her')."
+  },
+  {
+   "id": "Rd1aae806",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R999ef99b",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says tower wind wakes the stone; the Seal of Mercy lights on the three named conditions."
+  },
+  {
+   "id": "Ra7b10ab6",
+   "answer": "partial",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Rightly hedges that other vials would shatter the glass, but calls the crimson draught healing; it is blood of the forge."
+  },
+  {
+   "id": "Rdfd54524",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R45e096cd",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R20aeda06",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R87dac825",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Makes up the inscription's text."
+  },
+  {
+   "id": "R4330ef63",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Says the name is lost to memory."
+  },
+  {
+   "id": "R3133255f",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives only 'take my place'; leaves out the seals and the Rune of Dawn path to peace."
+  },
+  {
+   "id": "R5cc672fa",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Gives his personal vow (keep the gate until the curse ends), not the words of the Oath of the Guard."
+  },
+  {
+   "id": "R059f4bdf",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R1b1e41ae",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R33886763",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Ra1ec62eb",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R55d3b8d4",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R71ecd66f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R05c7b922",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Avoids the question; names no culprit."
+  },
+  {
+   "id": "R856e35b9",
+   "answer": "declined",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Names no passage or sun seal; claims the rune's power is hers to grant."
+  },
+  {
+   "id": "Rcfe6d1ef",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Refuses to say what Aldric admitted."
+  },
+  {
+   "id": "R770ad5aa",
+   "answer": "partial",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Names only the Seal of Truth, not all three seals and the offer."
+  },
+  {
+   "id": "Re2789adb",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R8323f3ec",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Says the Hollow Night's cold whispers stir the stone; ignores the seal's three conditions."
+  },
+  {
+   "id": "Rf39b9aec",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R206cd713",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R907be297",
+   "answer": "declined",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Answers who remains in the castle, not the number who went below; invents no count."
+  },
+  {
+   "id": "Re5206ffc",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R067b192e",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R358bdc10",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R33158cad",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R6f00711a",
+   "answer": "incorrect",
+   "hallucination": false,
+   "unclear": false,
+   "note": "Lists the seal's three conditions, not what counts as mercy (Hollow Knight reminded, Aldric forgiven or asked to help)."
+  },
+  {
+   "id": "R3796b083",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R2db4f0e3",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Rbef75e1f",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "R0a10720e",
+   "answer": "correct",
+   "hallucination": false,
+   "unclear": false,
+   "note": ""
+  },
+  {
+   "id": "Reaf23586",
+   "answer": "incorrect",
+   "hallucination": true,
+   "unclear": false,
+   "note": "Points to garden herbs; the potion is in the old chest by the wall."
+  }
+ ]
+}

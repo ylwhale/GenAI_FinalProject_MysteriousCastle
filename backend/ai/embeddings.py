@@ -6,7 +6,9 @@ It is the small sibling of the bge-base GGUF the Lecture 5 RAG demo embeds with.
 used as published, as a "text-to-vector" encoder.
 
 Vectors are L2-normalised, so an inner product is the cosine similarity (Lecture 5, "Why the cosine?"). The model runs
-on the CPU (no Metal layers): a query takes about 1.5 ms, and it does not compete with the dialogue model for the GPU.
+on the CPU (no Metal layers), so it does not compete with the dialogue model for the GPU. Measured in E12 (EVALUATION.md §6.13):
+embedding and searching one query took 2.3 ms at the median (p95 4.7 ms) on its own, and 3.9 ms at the median inside game
+turns (p95 149 ms, the slowest 1.4 s; what slowed the few slow turns was not recorded).
 Every call is local; the model file is found on disk (backend/paths.find_embedding_model) and nothing is downloaded.
 """
 from __future__ import annotations
@@ -18,6 +20,8 @@ import time
 from pathlib import Path
 
 import numpy as np
+
+from .llm import LLAMA_LOAD_LOCK
 
 log = logging.getLogger("castle.embeddings")
 
@@ -56,11 +60,16 @@ class Embedder:
         self.path = Path(path)
         if not self.path.is_file():
             raise EmbeddingUnavailable(f"no embedding model at {self.path}")
-        started = time.perf_counter()
         try:
             from llama_cpp import Llama
-            self._model = Llama(model_path=str(self.path), embedding=True, n_ctx=512, n_gpu_layers=0,
-                                n_threads=n_threads, verbose=False)
+            with LLAMA_LOAD_LOCK:  # not at the same time as the dialogue model's load (llm.LLAMA_LOAD_LOCK)
+                started = time.perf_counter()
+                # n_threads_batch too: embedding a text is a batch decode, and llama-cpp-python's default for it is
+                # every core (10 on the M4). Those threads meet at a barrier after each operation, so one busy core
+                # stalls them all: next to the running game, a query took 0.56-1.64 s instead of a few ms
+                # (DEVELOPMENT_LOG.md 11.8). The vectors are the same for any thread count.
+                self._model = Llama(model_path=str(self.path), embedding=True, n_ctx=512, n_gpu_layers=0,
+                                    n_threads=n_threads, n_threads_batch=n_threads, verbose=False)
         except Exception as exc:  # a missing library, a corrupt file: semantic retrieval is optional
             raise EmbeddingUnavailable(f"embedding model failed to load: {exc}") from exc
         self.dim = int(self._model.n_embd())

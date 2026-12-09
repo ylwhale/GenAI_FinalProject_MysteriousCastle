@@ -14,10 +14,12 @@ rm -rf build/pyinstaller build/backend_dist
   --paths "$ROOT" \
   --add-data "$ROOT/content:content" \
   --collect-all llama_cpp \
+  --collect-all faiss \
   --collect-submodules langgraph \
   --collect-submodules langchain_core \
   --exclude-module tkinter --exclude-module matplotlib --exclude-module IPython \
   --exclude-module pytest --exclude-module hypothesis \
+  --exclude-module streamlit --exclude-module torch --exclude-module transformers \
   backend/server.py
 # Smoke test: the frozen backend must start, answer /health and shut down without a model.
 TOKEN=$(openssl rand -hex 16)

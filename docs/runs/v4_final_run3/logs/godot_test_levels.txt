@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+navigation rebake: full bake 42.6 ms on one thread; longest frame of the portcullis opening 14.1 ms; main-thread part of the game's bake 12.868 ms
+navigation bake: 24.8 ms
+lights per storey: { "Moon": 1, "Level1": 38, "Level2": 20, "Level3": 24, "EastStair": 3, "HiddenStair": 4, "ChapelStair": 2, "Player": 1 }, casting shadows: 3
+title-screen build (Level I): 10.9 ms
+level tests: 139 passed, 0 failed

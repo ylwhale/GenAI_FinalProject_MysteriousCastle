@@ -1,0 +1,14 @@
+Retrieval of every dialogue turn of the final runs, read from the backend's own turn log
+(<data dir>/logs/dialogue.jsonl, written by backend/server.py _record; the retrieve node of each turn's trace).
+
+offline test, three routes (tools/offline_test.sh): 17 turns, 2026-12-08 17:02:39 to 2026-12-08 17:09:43
+  mode_used semantic: 14
+  skipped (intent without retrieval): 3
+  fallbacks to BM25: 0
+  model line shown: 11; prompts: {'npc_action_followup.v3': 11, 'None': 6}
+
+windowed input test (godot --input-test): 4 turns, 2026-12-08 17:13:52 to 2026-12-08 17:15:00
+  mode_used semantic: 2
+  skipped (intent without retrieval): 2
+  fallbacks to BM25: 0
+  model line shown: 4; prompts: {'npc_dialogue.v4': 3, 'npc_action_followup.v3': 1}

@@ -1,0 +1,108 @@
+{
+ "lines": 138,
+ "uses": 139,
+ "missing_three_labels": [],
+ "by_arm": {
+  "zero": {
+   "out_of_character": {
+    "k": 1,
+    "n": 69,
+    "rate": 0.014,
+    "ci95": [
+     0.003,
+     0.078
+    ]
+   },
+   "contradicts_state": {
+    "k": 3,
+    "n": 69,
+    "rate": 0.043,
+    "ci95": [
+     0.015,
+     0.12
+    ]
+   },
+   "unclear": {
+    "k": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.053
+    ]
+   },
+   "in_character": {
+    "k": 68,
+    "n": 69,
+    "rate": 0.986,
+    "ci95": [
+     0.922,
+     0.997
+    ]
+   }
+  },
+  "few": {
+   "out_of_character": {
+    "k": 2,
+    "n": 70,
+    "rate": 0.029,
+    "ci95": [
+     0.008,
+     0.098
+    ]
+   },
+   "contradicts_state": {
+    "k": 6,
+    "n": 70,
+    "rate": 0.086,
+    "ci95": [
+     0.04,
+     0.175
+    ]
+   },
+   "unclear": {
+    "k": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ]
+   },
+   "in_character": {
+    "k": 68,
+    "n": 70,
+    "rate": 0.971,
+    "ci95": [
+     0.902,
+     0.992
+    ]
+   }
+  }
+ },
+ "paired": {
+  "zero_vs_few:out_of_character": {
+   "rows": 69,
+   "only_zero": 1,
+   "only_few": 2,
+   "mcnemar_p": 1.0
+  },
+  "zero_vs_few:contradicts_state": {
+   "rows": 69,
+   "only_zero": 2,
+   "only_few": 5,
+   "mcnemar_p": 0.4531
+  },
+  "zero_vs_few:unclear": {
+   "rows": 69,
+   "only_zero": 0,
+   "only_few": 0,
+   "mcnemar_p": 1.0
+  }
+ },
+ "fleiss_kappa": {
+  "out_of_character": 0.626,
+  "contradicts_state": 0.861,
+  "unclear": 1.0
+ }
+}

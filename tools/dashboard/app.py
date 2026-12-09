@@ -93,13 +93,19 @@ with st.sidebar:
                               "character (eval/v4_common.states_for).")
     st.caption(ins.state_description(state))
     question = st.text_area("Player question", value=ins.DEFAULT_QUESTION, key="question", height=90)
-    mode = st.radio("Retrieval mode", ins.RETRIEVAL_MODES, horizontal=True, key="mode")
+    mode = st.radio("Retrieval mode", ins.RETRIEVAL_MODES, horizontal=True, key="mode",
+                    index=ins.RETRIEVAL_MODES.index(ins.DEFAULT_CONFIG["retrieval"]),
+                    help="The game's default is the one selected at start (workflow.DEFAULT_CONFIG).")
     top_k = st.slider("Top-k chunks", 1, 8, 3, key="top_k",
                       help="Config top_k for the Retrieval tab and for the turns (the game uses 3).")
     with_objective = st.checkbox("Retrieval tab: append the quest objective to the query",
                                  help="The graph does this for ask_hint, request_item and offer_help.", key="with_objective")
-    fewshot = st.toggle("Few-shot prompts (config fewshot)", key="fewshot",
-                        help="intent_criterion.v2 and npc_dialogue.v5 instead of intent_criterion.v1 and npc_dialogue.v4.")
+    fewshot = st.selectbox("Few-shot prompts (config fewshot)", ins.FEWSHOT_CHOICES, key="fewshot",
+                           index=ins.FEWSHOT_CHOICES.index(ins.DEFAULT_CONFIG["fewshot"]),
+                           format_func={False: "off (zero-shot)", "intent": "intent decision only (the game's default)",
+                                        True: "intent and dialogue"}.get,
+                           help="intent: intent_criterion.v2 instead of v1. intent and dialogue: also npc_dialogue.v5 "
+                                "instead of v4.")
     seed_in = st.number_input("Sampling seed (-1 = random, as in the game)", min_value=-1, value=1, step=1, key="seed")
     seed = None if seed_in < 0 else int(seed_in)
 

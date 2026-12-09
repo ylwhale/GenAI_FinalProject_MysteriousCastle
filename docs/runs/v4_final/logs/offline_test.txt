@@ -1,0 +1,191 @@
+Mysterious Castle - offline test report
+date: 2026-12-08 17:02:15 CST
+macOS: 26.6.2 (arm64)
+app: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app
+routes: peaceful combat vigil (one launch of the app per route)
+sandbox profile:
+    (version 1)
+    (allow default)
+    (deny network*)
+    (allow network-outbound (remote ip "localhost:*"))
+    (allow network-inbound (local ip "localhost:*"))
+    (allow network-bind (local ip "localhost:*"))
+
+== Negative control (inside the same sandbox) ==
+ok: curl https://example.com blocked (curl: (6) Could not resolve host: example.com )
+ok: curl-free TCP connect to 1.1.1.1:443 blocked (PermissionError: [Errno 1] Operation not permitted)
+ok: UDP datagram to 1.1.1.1:53 blocked (PermissionError: [Errno 1] Operation not permitted)
+limitation: this profile does NOT stop a process from listening on all interfaces and
+            accepting inbound LAN connections (verified manually); the backend's own code binds
+            127.0.0.1 only, and the socket check below asserts every listener is loopback.
+ok: DNS resolution of example.com blocked (socket.gaierror: [Errno 8] nodename nor servname provided, or not known)
+ok: loopback TCP (127.0.0.1) works inside the sandbox (needed for game <-> backend)
+note: outside the sandbox the internet IS reachable, so the block above is caused by the sandbox
+
+== Automated playthrough inside the sandbox: route peaceful (expected ending peaceful_victory) ==
+exit code: 0  (0 = expected ending reached with no autoplay failures)
+duration: 228 s
+    [    7.6s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+    [  227.5s] conversation summary: aldric -> iron_key: reached after 1 attempt(s), 11.6 s
+    [  227.5s] conversation summary: tomas -> tomas_hint: reached after 1 attempt(s), 11.6 s
+    [  227.5s] conversation summary: hollow_knight -> hollow_knight_redeemed: reached after 1 attempt(s), 10.3 s
+    [  227.5s] conversation summary: aldric -> aldric_confessed: reached after 1 attempt(s), 10.9 s
+    [  227.5s] conversation summary: aldric -> aldric_forgiven: reached after 1 attempt(s), 6.2 s
+    [  227.5s] conversation summary: shadow -> corvin_understood: reached after 1 attempt(s), 10.5 s
+    [  227.5s] conversation summary: shadow -> peaceful_victory: reached after 1 attempt(s), 10.9 s
+    [  227.5s] route peaceful: 7 conversations, 7 lines said, 64 screenshots, 220.0 s
+    [  227.5s] AUTOPLAY_RESULT route=peaceful ending=peaceful_victory expected=peaceful_victory failures=0
+screenshots: 66 (in <scratch>/offline_shots as peaceful_*.png)
+-- sockets observed (lsof every 2 s, game + backend processes) --
+samples with sockets: 258
+       3 Mysteriou TCP 127.0.0.1:64854->127.0.0.1:49061 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:64872->127.0.0.1:49061 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:64904->127.0.0.1:49061 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:64915->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:64941->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:64972->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:64993->127.0.0.1:49061 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65008->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65021->127.0.0.1:49061 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65029->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65045->127.0.0.1:49061 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65062->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65077->127.0.0.1:49061 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65087->127.0.0.1:49061 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:65113->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65121->127.0.0.1:49061 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65141->127.0.0.1:49061 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65154->127.0.0.1:49061 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65166->127.0.0.1:49061 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65176->127.0.0.1:49061 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65190->127.0.0.1:49061 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:65213->127.0.0.1:49061 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65231->127.0.0.1:49061 (ESTABLISHED)
+     110 castle_ba TCP 127.0.0.1:49061 (LISTEN)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64854 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64872 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64904 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64915 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64941 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64972 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:64993 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65008 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65021 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65029 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65045 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65062 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65077 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65087 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65113 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65121 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65141 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65154 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65166 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65176 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65190 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65213 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:49061->127.0.0.1:65231 (ESTABLISHED)
+non-loopback endpoints: 0
+listeners not bound to loopback: 0
+route peaceful: PASS
+
+== Automated playthrough inside the sandbox: route combat (expected ending combat_victory) ==
+exit code: 0  (0 = expected ending reached with no autoplay failures)
+duration: 117 s
+    [    5.5s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+    [  115.6s] conversation summary: aldric -> iron_key: reached after 1 attempt(s), 11.6 s
+    [  115.6s] conversation summary: aldric -> aldric_confessed: reached after 1 attempt(s), 12.1 s
+    [  115.6s] conversation summary: aldric -> aldric_condemned: reached after 1 attempt(s), 6.9 s
+    [  115.6s] route combat: 3 conversations, 3 lines said, 23 screenshots, 110.1 s
+    [  115.6s] AUTOPLAY_RESULT route=combat ending=combat_victory expected=combat_victory failures=0
+screenshots: 25 (in <scratch>/offline_shots as combat_*.png)
+-- sockets observed (lsof every 2 s, game + backend processes) --
+samples with sockets: 136
+       3 Mysteriou TCP 127.0.0.1:65254->127.0.0.1:47645 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:65266->127.0.0.1:47645 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65277->127.0.0.1:47645 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65301->127.0.0.1:47645 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65303->127.0.0.1:47645 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65313->127.0.0.1:47645 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65333->127.0.0.1:47645 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:65357->127.0.0.1:47645 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65358->127.0.0.1:47645 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65368->127.0.0.1:47645 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65390->127.0.0.1:47645 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65392->127.0.0.1:47645 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65411->127.0.0.1:47645 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65425->127.0.0.1:47645 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65439->127.0.0.1:47645 (ESTABLISHED)
+      56 castle_ba TCP 127.0.0.1:47645 (LISTEN)
+       3 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65254 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65266 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65277 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65301 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65303 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65313 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65333 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65357 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65358 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65368 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65390 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65392 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65411 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65425 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:47645->127.0.0.1:65439 (ESTABLISHED)
+non-loopback endpoints: 0
+listeners not bound to loopback: 0
+route combat: PASS
+
+== Automated playthrough inside the sandbox: route vigil (expected ending eternal_guardian) ==
+exit code: 0  (0 = expected ending reached with no autoplay failures)
+duration: 131 s
+    [    5.3s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+    [  129.7s] conversation summary: aldric -> iron_key: reached after 1 attempt(s), 11.2 s
+    [  129.7s] conversation summary: aldric -> aldric_confessed: reached after 1 attempt(s), 11.3 s
+    [  129.7s] conversation summary: aldric -> aldric_enlisted: reached after 1 attempt(s), 7.9 s
+    [  129.7s] conversation summary: shadow -> corvin_understood: reached after 1 attempt(s), 15.8 s
+    [  129.7s] route vigil: 4 conversations, 4 lines said, 21 screenshots, 124.5 s
+    [  129.7s] AUTOPLAY_RESULT route=vigil ending=eternal_guardian expected=eternal_guardian failures=0
+screenshots: 23 (in <scratch>/offline_shots as vigil_*.png)
+-- sockets observed (lsof every 2 s, game + backend processes) --
+samples with sockets: 155
+       3 Mysteriou TCP 127.0.0.1:49179->127.0.0.1:48181 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:49210->127.0.0.1:48181 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:49223->127.0.0.1:48181 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:49250->127.0.0.1:48181 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:49274->127.0.0.1:48181 (ESTABLISHED)
+       6 Mysteriou TCP 127.0.0.1:49281->127.0.0.1:48181 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:49306->127.0.0.1:48181 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:49323->127.0.0.1:48181 (ESTABLISHED)
+       2 Mysteriou TCP 127.0.0.1:65469->127.0.0.1:48181 (ESTABLISHED)
+       5 Mysteriou TCP 127.0.0.1:65476->127.0.0.1:48181 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65488->127.0.0.1:48181 (ESTABLISHED)
+       4 Mysteriou TCP 127.0.0.1:65496->127.0.0.1:48181 (ESTABLISHED)
+       3 Mysteriou TCP 127.0.0.1:65524->127.0.0.1:48181 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65527->127.0.0.1:48181 (ESTABLISHED)
+       1 Mysteriou TCP 127.0.0.1:65531->127.0.0.1:48181 (ESTABLISHED)
+      63 castle_ba TCP 127.0.0.1:48181 (LISTEN)
+       3 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49179 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49210 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49223 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49250 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49274 (ESTABLISHED)
+       6 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49281 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49306 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48181->127.0.0.1:49323 (ESTABLISHED)
+       2 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65469 (ESTABLISHED)
+       5 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65476 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65488 (ESTABLISHED)
+       4 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65496 (ESTABLISHED)
+       3 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65524 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65527 (ESTABLISHED)
+       1 castle_ba TCP 127.0.0.1:48181->127.0.0.1:65531 (ESTABLISHED)
+non-loopback endpoints: 0
+listeners not bound to loopback: 0
+route vigil: PASS
+
+== Summary ==
+    peaceful: PASS - ending peaceful_victory (expected peaceful_victory), exit code 0, 228 s, 66 screenshots, 0 non-loopback endpoints
+    combat: PASS - ending combat_victory (expected combat_victory), exit code 0, 117 s, 25 screenshots, 0 non-loopback endpoints
+    vigil: PASS - ending eternal_guardian (expected eternal_guardian), exit code 0, 131 s, 23 screenshots, 0 non-loopback endpoints
+RESULT: PASS - every route played to its ending with outbound network denied; only loopback sockets were used

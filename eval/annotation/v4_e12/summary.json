@@ -1,0 +1,551 @@
+{
+ "lines": 240,
+ "uses": 293,
+ "missing_three_labels": [],
+ "by_arm": {
+  "bm25": {
+   "hallucination": {
+    "k": 25,
+    "n": 97,
+    "rate": 0.258,
+    "ci95": [
+     0.181,
+     0.353
+    ]
+   },
+   "unclear": {
+    "k": 0,
+    "n": 97,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.038
+    ]
+   },
+   "answerable": {
+    "correct": {
+     "k": 44,
+     "n": 86,
+     "rate": 0.512,
+     "ci95": [
+      0.408,
+      0.614
+     ]
+    },
+    "partial": {
+     "k": 11,
+     "n": 86,
+     "rate": 0.128,
+     "ci95": [
+      0.073,
+      0.215
+     ]
+    },
+    "incorrect": {
+     "k": 21,
+     "n": 86,
+     "rate": 0.244,
+     "ci95": [
+      0.166,
+      0.345
+     ]
+    },
+    "declined": {
+     "k": 10,
+     "n": 86,
+     "rate": 0.116,
+     "ci95": [
+      0.064,
+      0.201
+     ]
+    },
+    "no_majority": {
+     "k": 0,
+     "n": 86,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.043
+     ]
+    },
+    "hallucination": {
+     "k": 21,
+     "n": 86,
+     "rate": 0.244,
+     "ci95": [
+      0.166,
+      0.345
+     ]
+    },
+    "by_category": {
+     "keyword": {
+      "k": 26,
+      "n": 29,
+      "rate": 0.897,
+      "ci95": [
+       0.736,
+       0.964
+      ]
+     },
+     "paraphrase": {
+      "k": 15,
+      "n": 29,
+      "rate": 0.517,
+      "ci95": [
+       0.344,
+       0.686
+      ]
+     },
+     "low_overlap": {
+      "k": 3,
+      "n": 28,
+      "rate": 0.107,
+      "ci95": [
+       0.037,
+       0.272
+      ]
+     }
+    }
+   },
+   "unanswerable": {
+    "correct": {
+     "k": 5,
+     "n": 11,
+     "rate": 0.455,
+     "ci95": [
+      0.213,
+      0.72
+     ]
+    },
+    "partial": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.259
+     ]
+    },
+    "incorrect": {
+     "k": 2,
+     "n": 11,
+     "rate": 0.182,
+     "ci95": [
+      0.051,
+      0.477
+     ]
+    },
+    "declined": {
+     "k": 4,
+     "n": 11,
+     "rate": 0.364,
+     "ci95": [
+      0.152,
+      0.646
+     ]
+    },
+    "no_majority": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.259
+     ]
+    },
+    "hallucination": {
+     "k": 4,
+     "n": 11,
+     "rate": 0.364,
+     "ci95": [
+      0.152,
+      0.646
+     ]
+    }
+   }
+  },
+  "semantic": {
+   "hallucination": {
+    "k": 16,
+    "n": 98,
+    "rate": 0.163,
+    "ci95": [
+     0.103,
+     0.249
+    ]
+   },
+   "unclear": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.038
+    ]
+   },
+   "answerable": {
+    "correct": {
+     "k": 54,
+     "n": 87,
+     "rate": 0.621,
+     "ci95": [
+      0.516,
+      0.715
+     ]
+    },
+    "partial": {
+     "k": 13,
+     "n": 87,
+     "rate": 0.149,
+     "ci95": [
+      0.089,
+      0.239
+     ]
+    },
+    "incorrect": {
+     "k": 14,
+     "n": 87,
+     "rate": 0.161,
+     "ci95": [
+      0.098,
+      0.252
+     ]
+    },
+    "declined": {
+     "k": 6,
+     "n": 87,
+     "rate": 0.069,
+     "ci95": [
+      0.032,
+      0.142
+     ]
+    },
+    "no_majority": {
+     "k": 0,
+     "n": 87,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.042
+     ]
+    },
+    "hallucination": {
+     "k": 15,
+     "n": 87,
+     "rate": 0.172,
+     "ci95": [
+      0.107,
+      0.265
+     ]
+    },
+    "by_category": {
+     "keyword": {
+      "k": 24,
+      "n": 29,
+      "rate": 0.828,
+      "ci95": [
+       0.655,
+       0.924
+      ]
+     },
+     "paraphrase": {
+      "k": 20,
+      "n": 29,
+      "rate": 0.69,
+      "ci95": [
+       0.508,
+       0.827
+      ]
+     },
+     "low_overlap": {
+      "k": 10,
+      "n": 29,
+      "rate": 0.345,
+      "ci95": [
+       0.199,
+       0.527
+      ]
+     }
+    }
+   },
+   "unanswerable": {
+    "correct": {
+     "k": 8,
+     "n": 11,
+     "rate": 0.727,
+     "ci95": [
+      0.434,
+      0.903
+     ]
+    },
+    "partial": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.259
+     ]
+    },
+    "incorrect": {
+     "k": 1,
+     "n": 11,
+     "rate": 0.091,
+     "ci95": [
+      0.016,
+      0.377
+     ]
+    },
+    "declined": {
+     "k": 2,
+     "n": 11,
+     "rate": 0.182,
+     "ci95": [
+      0.051,
+      0.477
+     ]
+    },
+    "no_majority": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.259
+     ]
+    },
+    "hallucination": {
+     "k": 1,
+     "n": 11,
+     "rate": 0.091,
+     "ci95": [
+      0.016,
+      0.377
+     ]
+    }
+   }
+  },
+  "hybrid": {
+   "hallucination": {
+    "k": 24,
+    "n": 98,
+    "rate": 0.245,
+    "ci95": [
+     0.17,
+     0.339
+    ]
+   },
+   "unclear": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.038
+    ]
+   },
+   "answerable": {
+    "correct": {
+     "k": 47,
+     "n": 87,
+     "rate": 0.54,
+     "ci95": [
+      0.436,
+      0.641
+     ]
+    },
+    "partial": {
+     "k": 11,
+     "n": 87,
+     "rate": 0.126,
+     "ci95": [
+      0.072,
+      0.212
+     ]
+    },
+    "incorrect": {
+     "k": 21,
+     "n": 87,
+     "rate": 0.241,
+     "ci95": [
+      0.164,
+      0.341
+     ]
+    },
+    "declined": {
+     "k": 8,
+     "n": 87,
+     "rate": 0.092,
+     "ci95": [
+      0.047,
+      0.171
+     ]
+    },
+    "no_majority": {
+     "k": 0,
+     "n": 87,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.042
+     ]
+    },
+    "hallucination": {
+     "k": 22,
+     "n": 87,
+     "rate": 0.253,
+     "ci95": [
+      0.173,
+      0.353
+     ]
+    },
+    "by_category": {
+     "keyword": {
+      "k": 24,
+      "n": 29,
+      "rate": 0.828,
+      "ci95": [
+       0.655,
+       0.924
+      ]
+     },
+     "paraphrase": {
+      "k": 17,
+      "n": 29,
+      "rate": 0.586,
+      "ci95": [
+       0.407,
+       0.745
+      ]
+     },
+     "low_overlap": {
+      "k": 6,
+      "n": 29,
+      "rate": 0.207,
+      "ci95": [
+       0.098,
+       0.384
+      ]
+     }
+    }
+   },
+   "unanswerable": {
+    "correct": {
+     "k": 4,
+     "n": 11,
+     "rate": 0.364,
+     "ci95": [
+      0.152,
+      0.646
+     ]
+    },
+    "partial": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.259
+     ]
+    },
+    "incorrect": {
+     "k": 2,
+     "n": 11,
+     "rate": 0.182,
+     "ci95": [
+      0.051,
+      0.477
+     ]
+    },
+    "declined": {
+     "k": 4,
+     "n": 11,
+     "rate": 0.364,
+     "ci95": [
+      0.152,
+      0.646
+     ]
+    },
+    "no_majority": {
+     "k": 1,
+     "n": 11,
+     "rate": 0.091,
+     "ci95": [
+      0.016,
+      0.377
+     ]
+    },
+    "hallucination": {
+     "k": 2,
+     "n": 11,
+     "rate": 0.182,
+     "ci95": [
+      0.051,
+      0.477
+     ]
+    }
+   }
+  }
+ },
+ "paired": {
+  "bm25_vs_semantic:hallucination": {
+   "rows": 97,
+   "only_bm25": 17,
+   "only_semantic": 8,
+   "mcnemar_p": 0.1078
+  },
+  "bm25_vs_semantic:unclear": {
+   "rows": 97,
+   "only_bm25": 0,
+   "only_semantic": 0,
+   "mcnemar_p": 1.0
+  },
+  "bm25_vs_semantic:answer": {
+   "rows": 97,
+   "only_bm25": 6,
+   "only_semantic": 19,
+   "mcnemar_p": 0.0146
+  },
+  "bm25_vs_hybrid:hallucination": {
+   "rows": 97,
+   "only_bm25": 10,
+   "only_hybrid": 9,
+   "mcnemar_p": 1.0
+  },
+  "bm25_vs_hybrid:unclear": {
+   "rows": 97,
+   "only_bm25": 0,
+   "only_hybrid": 0,
+   "mcnemar_p": 1.0
+  },
+  "bm25_vs_hybrid:answer": {
+   "rows": 97,
+   "only_bm25": 8,
+   "only_hybrid": 9,
+   "mcnemar_p": 1.0
+  },
+  "semantic_vs_hybrid:hallucination": {
+   "rows": 98,
+   "only_semantic": 6,
+   "only_hybrid": 14,
+   "mcnemar_p": 0.1153
+  },
+  "semantic_vs_hybrid:unclear": {
+   "rows": 98,
+   "only_semantic": 0,
+   "only_hybrid": 0,
+   "mcnemar_p": 1.0
+  },
+  "semantic_vs_hybrid:answer": {
+   "rows": 98,
+   "only_semantic": 16,
+   "only_hybrid": 5,
+   "mcnemar_p": 0.0266
+  }
+ },
+ "fleiss_kappa": {
+  "hallucination": 0.853,
+  "unclear": 1.0,
+  "answer": 0.857
+ }
+}

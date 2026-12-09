@@ -61,6 +61,8 @@ build tool and is not part of the repository; the three PNG files are committed.
 | Fonts | No font files are shipped. The interface asks the operating system for installed fonts by name (`godot/scripts/ui/ui_theme.gd`: Palatino, Book Antiqua, Georgia, Times New Roman or any serif; Avenir Next, Helvetica Neue, Segoe UI, Arial or any sans-serif). |
 | Audio | None. The game ships no sound effects or music. |
 | Language model | Qwen3.5-4B Q4_K_M GGUF, Apache-2.0. See `models/README.md`. |
+| Embedding model (v4) | BAAI bge-small-en-v1.5 as the Q8_0 GGUF conversion by CompendiumLabs (`models/embeddings/bge-small-en-v1.5-q8_0.gguf`), MIT, used as published for semantic retrieval; embedded in the app when present. See `models/README.md`. |
+| Few-shot examples, the knowledge-base index (v4) | Written or built for this project: `content/fewshot/` by hand, `content/index/` by `tools/build_index.py` from `content/knowledge/` with the embedding model above. |
 | Story text, knowledge base, dialogue fallbacks, prompts | Written for this project, extending the HW6/HW7 story (`content/`). |
 
 ## Software (not bundled as assets, listed for completeness)
@@ -70,3 +72,9 @@ langchain-core (MIT). pydantic (MIT). PyYAML (MIT). NumPy (BSD-3-Clause).
 PyInstaller (GPL-2.0 with the bootloader exception that permits bundling).
 Dafny (MIT, used for verification only). The SemIf direct-scoring protocol is
 re-implemented from SemIf-OpenJev (MIT, TheoLeeCJ); no SemIf code is bundled.
+v4: faiss-cpu 1.16.1 (MIT; bundled in the frozen backend for the vector index). For
+optional developer tools only, never bundled in the app: Streamlit 1.68.0 (Apache-2.0;
+`tools/dashboard`, `requirements-dashboard.txt`), and for the separate fine-tuning
+experiment PyTorch 2.11.0 (BSD-3-Clause) and Transformers 5.27.0 (Apache-2.0) with the
+original BAAI/bge-small-en-v1.5 weights (MIT; `tools/finetune`, `requirements-finetune.txt`).
+The licences are those in each package's metadata.

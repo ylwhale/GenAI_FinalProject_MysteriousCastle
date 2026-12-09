@@ -314,7 +314,7 @@ def test_compared_predictions_need_the_same_test_file(tmp_path):
     assert got["compared_test_file_sha256"] == got["test_file"]["sha256"]
 
 
-# --------------------------------------------------------------- the lora variant (LoRA, Lecture 8 pp. 41-42)
+# --------------------------------------------------------------- the lora variant (LoRA, Lecture 5 p. 43)
 # The game venv has no torch: the checks that need it run once, as a subprocess, in the fine-tuning venv .venv-ft
 # (or in this interpreter if it has torch), on a tiny randomly initialised BERT (hidden 32, 2 layers, 2 heads,
 # vocabulary 100) saved with save_pretrained in a temporary folder: CPU only, one thread, offline, a few seconds.
@@ -787,8 +787,9 @@ def test_variants_order_and_the_lora_grid():
 
 def test_readme_documents_lora():
     readme = (TOOLS / "README.md").read_text(encoding="utf-8")
-    for needle in ("| `lora` |", "Lecture 8, pp. 41-42", "Lecture 5, p. 43", "parameter-efficient", "LoRA",
+    for needle in ("| `lora` |", "Lecture 5, p. 43", "parameter-efficient", "LoRA",
                    "| lora | 5e-4, 1e-3 | up to 8 | 16 |", "lora.safetensors", "needs_base_model", "147,456",
                    "155,926", "`query`", "`value`", "r = 8", "alpha = 16", "--lora-lr", "--lora-epochs",
-                   "not been run on the real data"):
+                   "## Results (E14", "not adopted"):
         assert needle in readme, needle
+    assert "not been run on the real data" not in readme   # E14 ran every variant

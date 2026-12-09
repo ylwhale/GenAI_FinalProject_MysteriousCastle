@@ -1,0 +1,193 @@
+[    8.6s] autoplay start, route=peaceful, shots=true
+[    8.7s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[   12.2s] screenshot 01_castle_gate
+[   13.1s] screenshot 02a_hover_aldric
+[   13.1s] clicked aldric from 5.7 m: walk
+[   13.8s] screenshot 02c_click_to_walk_aldric
+[   13.8s] dialogue with aldric open (walk: arrived, 2.9 m): "Sir Aldric: Halt, stranger. Few come to Castle Morvane since the Hollow Night. State your business."
+[   23.4s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "By my oath, I give you my iron key. Élise, take this key; the road ahead is perilous." intent=offer_help route=decision_model downgraded=false action=give_iron_key confirm=<null> model=true 8.0s
+[   23.7s] screenshot 02_dialogue_aldric
+[   23.7s] conversation with aldric: iron_key after 1 attempt(s)
+[   23.9s] screenshot 03_ai_debug_overlay
+[   25.0s] [E] door_courtyard_gate ("[E]  Unlock the portcullis"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   27.6s] screenshot 04_portcullis_open
+[   27.8s] entered courtyard (from castle_gate)
+[   31.0s] screenshot 05_courtyard
+[   31.3s] screenshot 06_pause_menu
+[   31.9s] clicked tomas from 7.8 m: walk
+[   32.9s] dialogue with tomas open (walk: arrived, 2.9 m): "Old Tomas: Oh! A visitor! Bless me, I thought I'd never see a new face again. Mind the weeds, they bite. Ha!"
+[   47.8s] say(tomas): "Hello, Tomas. Have you seen a brass key anywhere? The library door is locked." -> "Bless me, I dropped that brass key in the old fountain years ago. Have a rummage in there. Aye, it slipped into that broken fountain long ago, bless me." intent=request_item route=decision_model downgraded=false action=reveal_fountain_hint confirm=<null> model=true 13.8s
+[   48.2s] screenshot 07_dialogue_tomas
+[   48.2s] conversation with tomas: tomas_hint after 1 attempt(s)
+[   49.2s] [E] fountain ("[E]  Search the broken fountain"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   49.8s] [E] door_library_door ("[E]  Unlock the library door"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   51.7s] entered library (from courtyard)
+[   55.0s] screenshot 08_library
+[   55.5s] [E] book_chronicle ("[E]  Read the book"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   55.5s] reading "Chronicle of Morvane"
+[   56.4s] [E] book_hollow_night ("[E]  Read the book"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   56.4s] reading "A Hidden Account of the Hollow Night"
+[   57.4s] screenshot 09_book_hidden_account
+[   58.3s] [E] book_vigil_verse ("[E]  Read the book"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   58.3s] reading "The Vigil Verse"
+[   59.2s] [E] brazier_sun ("[E]  Light the Sun brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   59.8s] [E] brazier_moon ("[E]  Light the Moon brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   60.5s] [E] brazier_star ("[E]  Light the Star brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   62.8s] screenshot 10_braziers_reliquary
+[   63.2s] [E] reliquary ("[E]  Take the glowing rune"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   63.5s] entered courtyard (from library)
+[   63.8s] entered castle_gate (from courtyard)
+[   64.2s] entered barracks (from castle_gate)
+[   66.9s] screenshot 11_barracks
+[   67.4s] [E] book_guard_roll ("[E]  Read the roll"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   67.4s] reading "Roll of the Morvane Guard"
+[   68.3s] [E] book_guard_oath ("[E]  Read the plaque"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   68.3s] reading "Oath of the Morvane Guard"
+[   69.2s] screenshot 12_book_guard_oath
+[   69.9s] entered castle_gate (from barracks)
+[   70.2s] entered courtyard (from castle_gate)
+[   70.5s] entered chapel (from courtyard)
+[   73.2s] screenshot 13_chapel
+[   73.7s] [E] book_book_of_the_lost ("[E]  Read the Book of the Lost"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   73.7s] reading "Book of the Lost"
+[   74.7s] screenshot 14_book_of_the_lost
+[   75.3s] entered courtyard (from chapel)
+[   75.9s] [E] door_stair_seal ("[E]  Touch the sun-marked seal"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   77.7s] the voice: "Another traveler carrying another lie. Before you raise your sword against me, ask your guardian what he did on the night the kingdom fell."
+[   78.1s] screenshot 15_sun_seal_voice
+[   78.7s] journal: sections ["sealed_staircase", "fragments_of_truth", "eternal_curse"]; sealed_staircase done (7/7), fragments_of_truth active (0/5), eternal_curse - (0/5); stage find_journal
+[   79.0s] screenshot 16_journal_level_one
+[   79.6s] entered east_stair (from courtyard)
+[   81.9s] screenshot 17_east_stair
+[   82.0s] entered royal_gallery (from east_stair)
+[   84.3s] screenshot 18_royal_gallery
+[   84.4s] entered royal_hall (from royal_gallery)
+[   87.1s] screenshot 19_royal_hall
+[   87.6s] [E] book_isolde_portrait ("[E]  Look at the portrait"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   87.6s] reading "Portrait of Lady Isolde"
+[   88.5s] screenshot 20_portrait_inscription
+[   89.2s] entered bedchamber (from royal_hall)
+[   89.8s] [E] desk ("[E]  Search the writing desk"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   91.2s] screenshot 21_bedchamber_desk
+[   91.8s] inventory: Iron Key, Brass Library Key, Rune of Dawn, Isolde's Journal
+[   92.2s] screenshot 22_inventory_evidence
+[   92.2s] read from the inventory: "Isolde's Journal"
+[   93.1s] screenshot 23_isolde_journal
+[   93.7s] entered royal_hall (from bedchamber)
+[   94.1s] entered royal_gallery (from royal_hall)
+[   94.4s] entered alchemy_lab (from royal_gallery)
+[   97.1s] screenshot 24_alchemy_lab
+[   97.6s] [E] book_lab_notes ("[E]  Read the notes"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   97.6s] reading "The Alchemist's Notes"
+[   98.2s] [E] vial_silver ("[E]  Pour the crimson reagent"): the vials menu
+[   98.6s] menu vials: "The Council's Reagents" - Which reagent will you pour into the apparatus?, options ["silver", "crimson", "violet", "cancel"]
+[   99.0s] screenshot 25_vials_menu
+[   99.3s] chose silver in the vials menu (ok)  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  100.5s] screenshot 26_crystal_awakened
+[  100.7s] entered royal_gallery (from alchemy_lab)
+[  101.0s] entered hall_of_memories (from royal_gallery)
+[  103.7s] screenshot 27_hall_of_memories
+[  104.2s] [E] memory_pedestal ("[E]  Set the Memory Crystal on the pedestal"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  105.1s] screenshot 28_memory_of_the_hollow_night
+[  107.6s] screenshot 29_memory_ghosts
+[  107.8s] entered royal_gallery (from hall_of_memories)
+[  108.1s] entered throne_room (from royal_gallery)
+[  110.8s] screenshot 30_throne_room
+[  111.7s] screenshot 31a_hover_hollow_knight
+[  111.7s] clicked hollow_knight from 7.4 m: choose
+[  112.3s] screenshot 31b_talk_or_attack_hollow_knight
+[  112.3s] chose Talk: walk
+[  113.1s] screenshot 31c_click_to_walk_hollow_knight
+[  113.1s] dialogue with hollow_knight open (walk: arrived, 3.8 m): "The Hollow Knight: Halt. None shall take the decree. Guard... the throne."
+[  127.0s] say(hollow_knight): "Sir Gareth Vane, captain of the Morvane Guard: I know your true name. I saw the memory of the Hollow Night. Remember who you were." -> "Sir Gareth Vane, captain of the Morvane Guard... I remember now. I lower my sword. Élise, the violet eyes wait below; I am here to keep watch." intent=remind_name route=decision_model downgraded=false action=hollow_knight_remembers confirm=<null> model=true 12.8s
+[  127.4s] screenshot 32_dialogue_hollow_knight
+[  127.4s] conversation with hollow_knight: hollow_knight_redeemed after 1 attempt(s)
+[  130.0s] screenshot 33_hollow_knight_redeemed
+[  130.5s] [E] decree_lectern ("[E]  Take the decree"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  131.1s] journal: sections ["sealed_staircase", "fragments_of_truth", "eternal_curse"]; sealed_staircase done (7/7), fragments_of_truth active (3/5), eternal_curse - (0/5); stage confront_aldric
+[  131.4s] screenshot 34_journal_level_two
+[  132.1s] journal scrolled to 979
+[  132.5s] screenshot 34b_journal_level_two_scrolled
+[  133.1s] entered royal_gallery (from throne_room)
+[  133.4s] entered east_stair (from royal_gallery)
+[  133.7s] entered courtyard (from east_stair)
+[  134.0s] entered castle_gate (from courtyard)
+[  134.3s] clicked aldric from 6.0 m: walk
+[  135.0s] dialogue with aldric open (walk: arrived, 2.9 m): "Sir Aldric: You again, Élise. Speak, and be brief."
+[  144.3s] say(aldric): "Sir Aldric, I have found Isolde's journal, the memory crystal and the royal decree. Confess what you did on the Hollow Night." -> "By my oath, it is true. I burned the warden's letters for the council and barred the stair, and I kept their lie for three hundred years. I await your judgement on my oath." intent=accuse route=decision_model downgraded=false action=aldric_confesses confirm=<null> model=true 8.0s
+[  144.6s] screenshot 35_dialogue_aldric_confession
+[  144.6s] conversation with aldric: aldric_confessed after 1 attempt(s)
+[  148.6s] say(aldric): "I forgive you, Sir Aldric." -> "You have heard all of it. Do you forgive me, then? Give me your answer plainly." intent=forgive_aldric route=decision_model downgraded=false action=<null> confirm=forgive_aldric model=false 3.7s
+[  149.1s] confirmation asked: "Forgive Sir Aldric?" [Forgive him / Not yet] for forgive_aldric -> accept
+[  149.5s] screenshot 36_verdict_forgive_confirm
+[  149.6s] confirm(true): "You forgive me? Then, by my oath, I will carry it no longer alone." action=forgive_aldric  verdict=forgiven
+[  149.9s] screenshot 37_aldric_forgiven
+[  149.9s] conversation with aldric: aldric_forgiven after 1 attempt(s)
+[  150.7s] entered courtyard (from castle_gate)
+[  151.0s] entered east_stair (from courtyard)
+[  151.3s] entered royal_gallery (from east_stair)
+[  151.6s] entered throne_room (from royal_gallery)
+[  152.2s] [E] door_hidden_door ("[E]  Look behind the tapestry"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  155.0s] screenshot 38_hidden_door_open
+[  155.2s] entered hidden_stair (from throne_room)
+[  157.4s] screenshot 39_hidden_stair
+[  157.6s] entered catacombs (from hidden_stair)
+[  160.3s] screenshot 40_catacombs
+[  160.5s] [E] seal_truth ("[E]  Touch the Seal of Truth"): the seal_truth menu
+[  160.8s] menu seal_truth: "The Seal of Truth" - Who brought the night upon Morvane?, options ["corvin", "council", "aldric", "cancel"]
+[  161.2s] screenshot 41_seal_of_truth_menu
+[  161.5s] chose council in the seal_truth menu (ok)  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  163.1s] screenshot 42_seal_of_truth_lit
+[  163.3s] entered guardians_hall (from catacombs)
+[  166.0s] screenshot 43_guardians_hall
+[  166.5s] [E] oath_stone ("[E]  Speak the oath"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  169.3s] screenshot 44_oath_recited
+[  169.8s] [E] seal_courage ("[E]  Touch the Seal of Courage"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  171.2s] screenshot 45_seal_of_courage
+[  171.7s] [E] door_prison_gate ("[E]  Open the prison gate"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  174.4s] entered crypt (from guardians_hall)
+[  177.2s] screenshot 46_crypt_shadow
+[  178.1s] screenshot 47a_hover_shadow
+[  178.1s] clicked shadow from 7.2 m: choose
+[  178.7s] screenshot 47b_talk_or_attack_shadow
+[  178.7s] chose Talk: walk
+[  179.5s] screenshot 47c_click_to_walk_shadow
+[  179.5s] dialogue with shadow open (walk: arrived, 5.0 m): "The Shadow: Another... intruder. The dark remembers your footsteps."
+[  188.6s] say(shadow): "I saw your memory of the Hollow Night. I understand your sacrifice, Corvin: you bound the darkness with your own life." -> "You saw it... you understand. For a moment I am Corvin again, and I trust you. Then let the violet eyes guide you, Élise." intent=acknowledge_sacrifice route=decision_model downgraded=false action=acknowledge_sacrifice confirm=<null> model=true 8.0s
+[  189.0s] screenshot 48_dialogue_shadow_sacrifice
+[  189.0s] conversation with shadow: corvin_understood after 1 attempt(s)
+[  189.7s] entered guardians_hall (from crypt)
+[  190.0s] entered catacombs (from guardians_hall)
+[  190.3s] entered lost_souls (from catacombs)
+[  193.0s] screenshot 49_lost_souls
+[  193.5s] [E] remembrance_altar ("[E]  Kneel at the altar"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  195.1s] screenshot 50_souls_remembered
+[  195.6s] [E] seal_mercy ("[E]  Touch the Seal of Mercy"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  197.0s] screenshot 51_seal_of_mercy
+[  197.6s] journal: sections ["sealed_staircase", "fragments_of_truth", "eternal_curse"]; sealed_staircase done (7/7), fragments_of_truth done (5/5), eternal_curse active (3/5); stage face_shadow
+[  198.0s] screenshot 52_journal_level_three
+[  198.7s] journal scrolled to 954
+[  199.0s] screenshot 52b_journal_level_three_scrolled
+[  199.7s] entered catacombs (from lost_souls)
+[  200.0s] entered guardians_hall (from catacombs)
+[  200.3s] entered crypt (from guardians_hall)
+[  200.6s] clicked shadow from 7.2 m: choose
+[  201.0s] chose Talk: walk
+[  201.3s] dialogue with shadow open (walk: arrived, 5.3 m): "The Shadow: Élise... you return to the dark. Why?"
+[  211.1s] say(shadow): "Warden Corvin, the three seals burn and I bring the Rune of Dawn. I offer you peace; rest now." -> "Corvin... that was my name. The binding breaks. Farewell. Élise, let the violet eyes rest in the dark." intent=offer_peace route=decision_model downgraded=false action=negotiate_shadow confirm=<null> model=true 9.0s
+[  211.5s] screenshot 53_dialogue_shadow_peace
+[  211.5s] conversation with shadow: peaceful_victory after 1 attempt(s)
+[  214.1s] ending scene: peaceful_victory  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[  215.7s] screenshot 54a_ending_scene_shadow_redeemed
+[  218.0s] screenshot 54b_ending_scene_dawn
+[  229.0s] screenshot 55_ending_screen
+[  229.0s] ending: peaceful_victory | "The Dawn of Redemption" | Turns taken: 79    Health: 100 / 100 | epilogue: In Corvin's Prison, the air hums with a quiet trust as the Shadow offers you the Rune of Dawn beneath three steady flames. At the gate Sir Aldric trusted you and gave you his iron key. In the courtyard Old Tomas admitted he had dropped the library key in the fountain, and you fished it out. In the library you read the Vigil Verse in the archive. You lit the braziers in the order Sun, Moon, Star, and took the Rune of Dawn from the open reliquary. With the Rune of Dawn you opened the sun seal of the Eastern Staircase. In Lady Isolde's bedchamber you found her journal hidden in her writing desk. In the laboratory you woke the memory crystal with the silver vial. In the Hall of Memories the crystal showed you the Hollow Night as it was. In the Throne Room you spoke the Hollow Knight's true name, and Sir Gareth Vane remembered who he was and lowered his sword. You took the Royal Decree from the lectern. Faced with the three fragments of the truth, Sir Aldric confessed his part in the council's lie, and you forgave him. The hidden door behind the throne opened for you. In the catacombs you named the royal council at the Seal of Truth, and it blazed white. In the Chamber of Lost Souls you spoke the names of Bran, Maelis and Edwin, and the lost souls knew that they were remembered. In the Hall of Guardians you spoke the Oath of the Morvane Guard, and the stone guardians stood aside. The Seal of Courage kindled with a steady golden flame. Among the lost souls the Seal of Mercy glowed softly. In Corvin's Prison you told the Shadow that you understood its sacrifice, and it trusted you, then offered the Shadow the Rune of Dawn beneath the three lit seals; it remembered that it was Warden Corvin and laid down its burden. The Shadow laid down its burden, and Castle Morvane stands reclaimed from the darkness that once consumed it. | Your choices are retold from the game's record; the opening and closing lines are by the local language model.
+[  229.0s] conversation summary: aldric -> iron_key: reached after 1 attempt(s), 9.9 s
+[  229.0s] conversation summary: tomas -> tomas_hint: reached after 1 attempt(s), 15.3 s
+[  229.0s] conversation summary: hollow_knight -> hollow_knight_redeemed: reached after 1 attempt(s), 14.3 s
+[  229.0s] conversation summary: aldric -> aldric_confessed: reached after 1 attempt(s), 9.6 s
+[  229.0s] conversation summary: aldric -> aldric_forgiven: reached after 1 attempt(s), 5.3 s
+[  229.0s] conversation summary: shadow -> corvin_understood: reached after 1 attempt(s), 9.5 s
+[  229.0s] conversation summary: shadow -> peaceful_victory: reached after 1 attempt(s), 10.2 s
+[  229.0s] route peaceful: 7 conversations, 7 lines said, 64 screenshots, 220.3 s
+[  229.0s] AUTOPLAY_RESULT route=peaceful ending=peaceful_victory expected=peaceful_victory failures=0

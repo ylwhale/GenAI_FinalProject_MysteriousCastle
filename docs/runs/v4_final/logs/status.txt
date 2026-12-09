@@ -1,0 +1,29 @@
+HEAD 07cd704; code diff vs HEAD:  21 files changed, 476 insertions(+), 65 deletions(-)
+build_app exit 0 after 52 s
+bundled embedding model: bge-small-en-v1.5-q8_0.gguf 
+bundled index: backend/_internal/content/index/knowledge.faiss backend/_internal/content/index/knowledge.json 
+faiss in the frozen backend: backend/_internal/faiss_cpu-1.16.1.dist-info backend/_internal/libfaiss.dylib backend/_internal/faiss 
+semantic_smoke exit 0 after 19 s
+offline_test exit 0 after 477 s
+offline screenshots: 114 png; sizes:  114 1600x900;
+dafny exit 0 after 24 s
+generated_py changed after verify.sh: 0 files
+pytest exit 0 after 143 s
+godot_check_scripts exit 0 after 0 s
+godot_test_client exit 0 after 9 s
+godot_test_interaction exit 0 after 9 s
+godot_test_levels exit 1 after 6 s
+input_test exit 0 after 104 s
+visual_probe exit 0 after 63 s
+codesign exit 0 after 2 s
+pack matches for res://tests/: 0
+pack matches for test_interaction: 0
+pack matches for visual_probe: 0
+pack matches for input_test: 0
+pack matches for test_levels: 0
+frozen backend files matching streamlit: 0 
+frozen backend files matching torch: 4 _internal/faiss/contrib/torch _internal/faiss/contrib/e_means/e_means_torch.py _internal/faiss/contrib/e_means/torch_backend.py _internal/faiss/contrib/torch_utils.py 
+frozen backend files matching transformers: 0 
+3.2G	build/MysteriousCastle.app
+ALLDONE
+godot_test_levels reruns after the final run (nothing else running; Godot code unchanged since 4d0170a): 3 x exit 0, 139 passed, 0 failed each (logs/godot_test_levels_rerun1-3.txt)

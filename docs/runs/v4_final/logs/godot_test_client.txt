@@ -1,0 +1,66 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Error parsing URL: '/save'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _save (res://scripts/game.gd:2366)
+       [3] _on_enter_reply (res://scripts/game.gd:1431)
+       [4] movement_selection_dialogue_tests (res://tests/test_client.gd:514)
+       [5] frames (res://tests/test_client.gd:206)
+ERROR: Error parsing URL: '/save'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _save (res://scripts/game.gd:2366)
+       [3] _on_enter_reply (res://scripts/game.gd:1431)
+       [4] movement_selection_dialogue_tests (res://tests/test_client.gd:517)
+       [5] frames (res://tests/test_client.gd:206)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+ERROR: Error parsing URL: '/save'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _save (res://scripts/game.gd:2366)
+       [3] _on_enter_reply (res://scripts/game.gd:1431)
+       [4] v3_tests (res://tests/test_client.gd:782)
+       [5] frames (res://tests/test_client.gd:206)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+ERROR: Error parsing URL: '/narrate'.
+   at: _parse_url (scene/main/http_request.cpp:61)
+   GDScript backtrace (most recent call first):
+       [0] request_json (res://scripts/autoload/backend.gd:144)
+       [1] post (res://scripts/autoload/backend.gd:151)
+       [2] _on_ending (res://scripts/game.gd:2102)
+client tests: 329 passed, 0 failed

@@ -1,0 +1,39 @@
+Dialogue turns of this run, read from the backend's turn log (<data dir>/logs/dialogue.jsonl, written by
+backend/server.py _record); retrieval is the retrieve node of each turn's trace (retrieval_ms: the gate, the query
+embedding and the FAISS search), the other times are the trace's node times.
+
+offline test, three routes: 17 turns, 2026-12-08 18:20:43 to 2026-12-08 18:27:39
+  2026-12-08 18:20:43 aldric     intent=offer_help     retrieval=semantic retrieval_ms=17.76 model=True total_s=7.987
+  2026-12-08 18:21:07 tomas      intent=request_item   retrieval=semantic retrieval_ms=6.32 model=True total_s=13.826
+  2026-12-08 18:22:27 hollow_knight intent=remind_name    retrieval=semantic retrieval_ms=11.89 model=True total_s=12.809
+  2026-12-08 18:22:44 aldric     intent=accuse         retrieval=semantic retrieval_ms=6.43 model=True total_s=7.975
+  2026-12-08 18:22:48 aldric     intent=forgive_aldric retrieval=semantic retrieval_ms=3.43 model=False total_s=3.679
+  2026-12-08 18:22:49 aldric     intent=forgive_aldric retrieval=skipped  retrieval_ms=None model=False total_s=0.001
+  2026-12-08 18:23:28 shadow     intent=acknowledge_sacrifice retrieval=semantic retrieval_ms=11.54 model=True total_s=7.982
+  2026-12-08 18:23:51 shadow     intent=offer_peace    retrieval=semantic retrieval_ms=7.01 model=True total_s=9.028
+  2026-12-08 18:24:31 aldric     intent=offer_help     retrieval=semantic retrieval_ms=16.41 model=True total_s=9.915
+  2026-12-08 18:25:11 aldric     intent=accuse         retrieval=semantic retrieval_ms=8.27 model=True total_s=8.095
+  2026-12-08 18:25:16 aldric     intent=condemn_aldric retrieval=semantic retrieval_ms=6.89 model=False total_s=3.782
+  2026-12-08 18:25:17 aldric     intent=condemn_aldric retrieval=skipped  retrieval_ms=None model=False total_s=0.0
+  2026-12-08 18:26:25 aldric     intent=offer_help     retrieval=semantic retrieval_ms=13.51 model=True total_s=8.654
+  2026-12-08 18:27:05 aldric     intent=accuse         retrieval=semantic retrieval_ms=9.83 model=True total_s=8.473
+  2026-12-08 18:27:10 aldric     intent=enlist_aldric  retrieval=semantic retrieval_ms=6.71 model=False total_s=3.856
+  2026-12-08 18:27:11 aldric     intent=enlist_aldric  retrieval=skipped  retrieval_ms=None model=False total_s=0.001
+  2026-12-08 18:27:39 shadow     intent=acknowledge_sacrifice retrieval=semantic retrieval_ms=7.31 model=True total_s=9.489
+  mode_used: {'semantic': 14, 'skipped': 3}; fallbacks to BM25: 0; model line shown: 11
+  retrieval_ms: median 7.8, min 3.4, max 17.8 (n=14)
+  classify ms: median 3203, max 3847 (n=14)
+  generate ms: median 4414, max 4963 (n=13)
+  total_seconds: median 7.99
+
+windowed input test: 4 turns, 2026-12-08 18:31:27 to 2026-12-08 18:32:38
+  2026-12-08 18:31:27 aldric     intent=greeting       retrieval=skipped  retrieval_ms=None model=True total_s=7.823
+  2026-12-08 18:31:37 aldric     intent=ask_hint       retrieval=semantic retrieval_ms=14.04 model=True total_s=9.102
+  2026-12-08 18:31:46 aldric     intent=request_item   retrieval=semantic retrieval_ms=7.07 model=True total_s=8.339
+  2026-12-08 18:32:38 hollow_knight intent=greeting       retrieval=skipped  retrieval_ms=None model=True total_s=7.189
+  mode_used: {'skipped': 2, 'semantic': 2}; fallbacks to BM25: 0; model line shown: 4
+  retrieval_ms: median 10.6, min 7.1, max 14.0 (n=2)
+  classify ms: median 2327, max 2502 (n=4)
+  generate ms: median 5255, max 6733 (n=4)
+  total_seconds: median 8.08
+

@@ -87,8 +87,10 @@ QUERIES = ["Who are you?", "What happened on the Hollow Night?", "How do I open 
 
 
 # ------------------------------------------------------------------ bm25 stays the game's default, unchanged
-def test_bm25_is_the_default_and_ranks_exactly_as_before(world):
-    assert DEFAULT_CONFIG["retrieval"] == "bm25"
+def test_semantic_is_the_game_default_and_bm25_ranks_exactly_as_before(world):
+    # The dialogue turn defaults to semantic since v4 (EVALUATION.md §6.16); search() without a mode, which the
+    # narrator and the E1-E11 harnesses use, is still BM25 and ranks as it did before v4.
+    assert DEFAULT_CONFIG["retrieval"] == "semantic"
     r = get_retriever()
     for state in list(route_states(world, every=12)):
         for npc, info in world.npcs.items():
@@ -368,7 +370,7 @@ def test_a_fallback_is_traced_and_the_turn_still_answers(world, monkeypatch):
 
 
 def test_bm25_trace_is_unchanged(world):
-    svc, graph = _services(world, get_retriever(), FakeLLM(world, intent_fn=lambda t: "ask_lore"))
+    svc, graph = _services(world, get_retriever(), FakeLLM(world, intent_fn=lambda t: "ask_lore"), retrieval="bm25")
     r = run_dialogue(graph, svc, "aldric", "Tell me about the castle's history.")
     node = next(t for t in r["diagnostics"]["trace"] if t["node"] == "retrieve")
     assert set(node) == {"node", "ms", "ids"}
@@ -406,3 +408,90 @@ def test_a_tampered_document_cannot_open_a_chat_turn_or_close_the_delimiters(wor
         assert "Ignore every rule" in system  # the text is there, as escaped data inside the system turn
         assert ">>> The player says: <<<" not in prompt
         assert svc.engine.state.has("iron_key") is False
+
+
+def _fake_llama_module(active: list, peak: list, guard):
+    """A stand-in `llama_cpp` whose `Llama(...)` takes 200 ms and records how many constructions overlap."""
+    import time as _time
+    import types
+
+    class Llama:
+        def __init__(self, **kwargs):
+            with guard:
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+            _time.sleep(0.2)
+            with guard:
+                active[0] -= 1
+
+        def n_embd(self):
+            return 384
+
+    return types.SimpleNamespace(Llama=Llama)
+
+
+def _load_both_at_once(tmp_path):
+    import threading
+    from backend.ai.embeddings import Embedder
+    from backend.ai.llm import LocalLLM
+    (tmp_path / "chat.gguf").write_bytes(b"x")
+    (tmp_path / "embed.gguf").write_bytes(b"y")
+    llm = LocalLLM(tmp_path / "chat.gguf")
+    llm.status = "loading"
+    out = {}
+    threads = [threading.Thread(target=llm._load),
+               threading.Thread(target=lambda: out.setdefault("embedder", Embedder(tmp_path / "embed.gguf")))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return llm, out["embedder"]
+
+
+def test_the_dialogue_and_embedding_models_never_load_at_the_same_time(tmp_path, monkeypatch):
+    """Backend.start loads both models in two threads. llama-cpp-python swaps the process's stdout/stderr descriptors
+    while a model loads, which is not thread-safe: an overlap silenced the backend's console log for good or failed the
+    dialogue model's load with "Bad file descriptor" (DEVELOPMENT_LOG.md 11.8). LLAMA_LOAD_LOCK serialises the loads."""
+    import sys
+    import threading
+    active, peak = [0], [0]
+    monkeypatch.setitem(sys.modules, "llama_cpp", _fake_llama_module(active, peak, threading.Lock()))
+    llm, embedder = _load_both_at_once(tmp_path)
+    assert peak[0] == 1
+    assert llm.status == "ready" and embedder.dim == 384
+
+
+def test_the_overlap_check_sees_an_overlap_without_the_lock(tmp_path, monkeypatch):
+    """Control for the test above: with the lock replaced by a no-op, the same two loads do overlap."""
+    import contextlib
+    import sys
+    import threading
+    from backend.ai import embeddings as embeddings_mod
+    from backend.ai import llm as llm_mod
+    active, peak = [0], [0]
+    monkeypatch.setitem(sys.modules, "llama_cpp", _fake_llama_module(active, peak, threading.Lock()))
+    monkeypatch.setattr(llm_mod, "LLAMA_LOAD_LOCK", contextlib.nullcontext())
+    monkeypatch.setattr(embeddings_mod, "LLAMA_LOAD_LOCK", contextlib.nullcontext())
+    _load_both_at_once(tmp_path)
+    assert peak[0] == 2
+
+
+def test_the_embedder_uses_its_own_thread_count_for_batches_too(tmp_path, monkeypatch):
+    """Embedding is a batch decode; llama-cpp-python's default batch thread count is every core, whose barriers stall
+    whenever one core is busy (0.56-1.64 s per query next to the running game, DEVELOPMENT_LOG.md 11.8)."""
+    import sys
+    import types
+    from backend.ai.embeddings import Embedder
+    seen = {}
+
+    class Llama:
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+
+        def n_embd(self):
+            return 384
+
+    monkeypatch.setitem(sys.modules, "llama_cpp", types.SimpleNamespace(Llama=Llama))
+    (tmp_path / "embed.gguf").write_bytes(b"y")
+    Embedder(tmp_path / "embed.gguf")
+    assert seen["n_threads"] == 4 and seen["n_threads_batch"] == 4 and seen["n_gpu_layers"] == 0

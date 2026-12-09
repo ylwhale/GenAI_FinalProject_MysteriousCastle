@@ -1,6 +1,6 @@
 # AI inspector dashboard (optional developer tool)
 
-A separate [Streamlit](https://streamlit.io) app (course technique: Streamlit apps, Lecture 6) for inspecting and
+A separate [Streamlit](https://streamlit.io) app (course technique: Streamlit apps, Lecture 6 pp. 2–3, 15) for inspecting and
 evaluating the game's AI components: retrieval, intent routing, the constructed prompts and the LangGraph dialogue graph.
 It sits **next to** the Godot game and is never part of it: nothing in `backend/` imports it, the frozen backend
 excludes Streamlit (`tools/build_backend.sh`), and the game's backend does not need it (tested: `backend.server` imports
@@ -36,7 +36,9 @@ statistics. Without a model loaded, nothing else is needed: every turn then runs
 The sidebar sets up a turn: the **character**, a **game state** (only the named states of `eval/data/v3_states.json` in
 which the player can talk to that character, `eval/v4_common.states_for`), the **player question**, the **retrieval
 mode** (bm25 / semantic / hybrid), top-k (`config["top_k"]`, for the Retrieval tab and the turns; the game uses 3),
-the **few-shot** switch (`config["fewshot"]`) and the sampling seed (-1 = random, as in the game). A result stays on
+the **few-shot** setting (`config["fewshot"]`: off, intent decision only, or intent decision and dialogue) and the
+sampling seed (-1 = random, as in the game). The retrieval mode and the few-shot setting start at the game's defaults
+(`workflow.DEFAULT_CONFIG`: semantic retrieval and few-shot for the intent decision only, since v4; EVALUATION.md §6.16). A result stays on
 screen when the sidebar changes, with a note naming the settings that changed since it was computed. The **Load local
 model** button loads
 `LocalLLM(find_model(None, preferred_name="Qwen_Qwen3.5-4B-Q4_K_M.gguf"))` once (`load_blocking`) and keeps it in
@@ -67,13 +69,15 @@ AppTest before the fix).
    that turn's in-memory engine).
 4. **Zero-shot vs few-shot**: the same turn with `fewshot` False and True, each on its own fresh engine: both intent
    decision prompts (`intent_criterion.v1` / `.v2`) and both reply prompts (`npc_dialogue.v4` / `.v5`), their diffs, and
-   with a loaded model both results. Few-shot changes `npc_dialogue` only, so an action turn's follow-up prompt
-   (`npc_action_followup.v3`) is the same in both arms.
+   with a loaded model both results. The game's own setting, `"intent"`, uses the few-shot arm's intent prompt and the
+   zero-shot arm's reply prompt. Of the reply prompts, few-shot changes `npc_dialogue` only, so an action turn's
+   follow-up prompt (`npc_action_followup.v3`) is the same in both arms.
 5. **Saved results**: the tables of `eval/results/summary.md` (E1-E7), `summary_v3.md` (E8-E11) and any other
-   `summary*.md` (e.g. `summary_v4.md`), section by section; the E12-E14 status ("not run yet" until their files exist:
+   `summary*.md` (e.g. `summary_v4.md`), section by section; the E12-E14 and V4R status ("not run yet" until their files exist:
    `e12_retrieval.json`, `e12_dev.json`, `e12_answers.json`, `e12_leakage.json`, `e13_intent.json`,
    `e13_dialogue.json`, `e13_proposer.json` from `eval/run_eval_v4.py`, `e14_finetune.json` from
-   `tools/finetune/evaluate.py`, and any other `e12_*.json`, `e13_*.json`, `e14_*.json`) with each file's summary section
+   `tools/finetune/evaluate.py`, and any other `e12_*.json`, `e13_*.json`, `e14_*.json`; and the post-decision check
+   `v4_defaults_regression.json`, listed as V4R) with each file's summary section
    as tables
    (the methods or arms as columns, e.g. bm25 / semantic / hybrid; other nested blocks as titled sub-tables); and the
    summary section of any result JSON file.

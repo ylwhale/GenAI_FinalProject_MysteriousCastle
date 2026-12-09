@@ -1,0 +1,251 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+2026-12-08 18:38:48,048 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+CASTLE_BACKEND_READY port=48562 model=loading
+2026-12-08 18:38:48,256 faiss.loader INFO Loading faiss.
+2026-12-08 18:38:48,408 faiss.loader INFO Successfully loaded faiss.
+2026-12-08 18:38:50,887 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 2.46s
+INPUT_TEST menu: typed name "Élise"
+ERROR: Can't save PNG at path: '<scratch>/input_shots_rerun2/input_00_naming_screen.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] _capture (res://scripts/ui/main_menu.gd:316)
+INPUT_TEST [    9.7s] input test start
+INPUT_TEST [    9.8s] model: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+INPUT_TEST [   12.0s] ok   naming screen: one Esc closes the naming screen
+INPUT_TEST [   12.0s] ok   naming screen: Tab keeps the focus inside the naming screen
+INPUT_TEST [   12.0s] ok   naming screen: a reserved name is refused with a message (That name belongs to someone else in this tale. Please choose another.)
+INPUT_TEST [   12.0s] ok   naming screen: the name box still takes keys after the refusal
+INPUT_TEST [   12.0s] ok   naming screen: typing replaces the refused name (Élise)
+INPUT_TEST [   12.0s] ok   name typed on the naming screen reached the game state (Élise)
+INPUT_TEST [   12.0s] ok   HUD shows the name
+INPUT_TEST [   12.0s] ok   playing with a visible cursor
+INPUT_TEST [   12.0s] viewport final transform: [X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)], window size (1600, 900)
+INPUT_TEST [   13.7s] ok   W walks forward (4.56 m)
+INPUT_TEST [   14.8s] ok   Shift+S runs backwards (7.60 m/s)
+INPUT_TEST [   15.6s] ok   Left arrow strafes left (2.80 m)
+INPUT_TEST [   17.6s] ok   Space jumps and lands (1.09 m)
+INPUT_TEST [   17.7s] ok   right button captures the mouse for looking around
+INPUT_TEST [   18.1s] ok   dragging turns the camera (-0.70 rad)
+INPUT_TEST [   18.1s] ok   releasing the button frees the cursor
+INPUT_TEST [   18.2s] ok   wheel zooms in (4.6 -> 3.4)
+2026-12-08 18:39:03,619 castle.narrator INFO area intro castle_gate by model in 10.56s
+INPUT_TEST [   21.0s] ok   the closed portcullis blocks the way (z=8.52)
+INPUT_TEST [   21.6s] screenshot input_01_blocked_by_portcullis
+INPUT_TEST [   22.3s] cursor at (798.0, 386.0) (wanted (799.9999, 387.1829))
+INPUT_TEST [   22.3s] ok   the cursor over Sir Aldric highlights him
+INPUT_TEST [   22.8s] screenshot input_02_hover_aldric
+INPUT_TEST [   23.0s] ok   a left click starts the walk to him (walk)
+INPUT_TEST [   23.5s] screenshot input_03_click_to_walk
+INPUT_TEST [   23.6s] ok   on arrival the dialogue opens (arrived)
+INPUT_TEST [   25.1s] screenshot input_04_dialogue_open
+INPUT_TEST [   25.8s] ok   typed into the dialogue box
+INPUT_TEST [   26.1s] ok   Enter sends; the thinking indicator shows
+INPUT_TEST [   39.1s] dialogue: "Hello, Sir Aldric. Do you remember my name?" -> "Aye, stranger. It is Élisé. Yet here you stand with nothing but curiosity in this shadowed hall." (model=true, prompt=npc_dialogue.v4, 13.0s)
+INPUT_TEST [   39.1s] ok   the character answers
+INPUT_TEST [   39.1s] ok   the history shows the player's name and words
+INPUT_TEST [   39.5s] screenshot input_05_dialogue_reply_1
+INPUT_TEST [   40.2s] ok   typed into the dialogue box
+INPUT_TEST [   40.6s] ok   Enter sends; the thinking indicator shows
+INPUT_TEST [   53.7s] dialogue: "Then tell me, what lies beyond the gate?" -> "Beyond lies the courtyard where the Shadow waits. But only one with a true purpose may pass." (model=true, prompt=npc_dialogue.v4, 13.2s)
+INPUT_TEST [   53.7s] ok   the character answers
+INPUT_TEST [   53.7s] ok   the history shows the player's name and words
+INPUT_TEST [   54.2s] screenshot input_06_dialogue_reply_2
+INPUT_TEST [   55.3s] ok   typed into the dialogue box
+INPUT_TEST [   55.7s] ok   Enter sends; the thinking indicator shows
+INPUT_TEST [   69.4s] dialogue: "Please, Sir Aldric, may I have the iron key? I want to end the curse." -> "By my oath, I give you my iron key. Take the key, stranger; it may save you from harm." (model=true, prompt=npc_action_followup.v3, 13.8s)
+INPUT_TEST [   69.4s] ok   the character answers
+INPUT_TEST [   69.4s] ok   the history shows the player's name and words
+INPUT_TEST [   69.4s] ok   Sir Aldric gave the iron key (needed for the walk to the Eastern Staircase)
+INPUT_TEST [   69.8s] ok   Esc closes the dialogue and gives the controls back
+INPUT_TEST [   70.6s] ok   the player walks again after the dialogue
+INPUT_TEST [   72.0s] ok   pressing A cancels the walk
+INPUT_TEST [   72.5s] ok   Old Tomas behind the closed portcullis cannot be walked to
+INPUT_TEST [   73.0s] screenshot input_07_unreachable_behind_gate
+INPUT_TEST [   78.1s] screenshot input_08_stair_seal_open
+INPUT_TEST [   79.8s] walked to east_stair (region east_stair, at (14.0, 0.000098, 11.07956))
+INPUT_TEST [   79.8s] ok   W walked the player through the doorway onto the staircase's floor
+INPUT_TEST [   80.3s] screenshot input_09_east_stair
+INPUT_TEST [   80.3s] ok   walked through the open sun seal into the Eastern Staircase
+INPUT_TEST [   84.6s] ok   W climbs the first flight to the south-east landing (y=4.50, z=21.9)
+2026-12-08 18:40:10,264 castle.narrator INFO area intro east_stair by model in 7.93s
+INPUT_TEST [   87.5s] ok   W walks the south corridor at 4.5 m (x=14.3, y=4.50)
+INPUT_TEST [   91.9s] ok   W climbs the second flight to the upper landing at 9 m (y=9.00, z=10.1)
+INPUT_TEST [  120.0s] screenshot input_10_east_stair_upper_landing
+INPUT_TEST [  121.8s] ok   W walks through the archway onto Level II: the backend moved the player to the Royal Galleries (royal_gallery)
+INPUT_TEST [  121.8s] ok   the HUD names the storey (Level II — The Forgotten Truth)
+INPUT_TEST [  122.4s] screenshot input_11_royal_gallery
+INPUT_TEST [  126.2s] ok   W walks back into the tower and down the second flight (east_stair, y=4.50)
+2026-12-08 18:40:53,715 castle.narrator INFO area intro royal_gallery by model in 9.48s
+INPUT_TEST [  131.8s] ok   W walks down the first flight to the foot of the tower (y=0.00)
+INPUT_TEST [  132.4s] screenshot input_12_east_stair_foot
+INPUT_TEST [  135.9s] screenshot input_13_throne_room
+INPUT_TEST [  136.0s] ok   the cursor over the Hollow Knight shows Talk-or-fight (choose)
+INPUT_TEST [  136.5s] screenshot input_14_hover_knight
+INPUT_TEST [  136.7s] ok   a click on the Hollow Knight opens Talk/Attack, nothing attacked
+INPUT_TEST [  137.2s] screenshot input_15_talk_or_attack
+INPUT_TEST [  137.7s] ok   Talk walks to the Hollow Knight and opens a peaceful conversation
+INPUT_TEST [  138.1s] ok   the player comes to rest once the conversation has locked the controls
+INPUT_TEST [  139.4s] ok   W, A, S, D, Space, F and E typed in the chat move and attack nothing (moved 0.001 m)
+INPUT_TEST [  139.4s] ok   the typed letters went into the chat box (wasd f)
+INPUT_TEST [  139.8s] screenshot input_16_typing_in_chat
+INPUT_TEST [  139.9s] ok   clicks on the history and on the Hollow Knight during the conversation do nothing (ignored:ui)
+INPUT_TEST [  140.6s] ok   a click on Send sends
+INPUT_TEST [  151.3s] dialogue: "Who are you, knight?" -> "I guard the throne. None shall take the decree." (model=true, intent=greeting)
+INPUT_TEST [  151.3s] ok   the Hollow Knight answers; no fight started
+INPUT_TEST [  151.7s] screenshot input_17_knight_answers
+INPUT_TEST [  151.8s] ok   Close closes the chat, and a click right after it does not reach the world (ignored:ui_just_closed)
+INPUT_TEST [  152.1s] ok   controls are back after the conversation
+INPUT_TEST [  152.9s] ok   before any blow the menu asks again
+INPUT_TEST [  153.0s] ok   Attack: approach and swing (approach)
+INPUT_TEST [  154.2s] ok   the blow lands: Hollow Knight 60 -> 40, damage number shown (fight_hollow_knight)
+INPUT_TEST [  154.2s] ok   the boss bar shows the Hollow Knight
+INPUT_TEST [  154.6s] screenshot input_18_attack_hit
+INPUT_TEST [  156.9s] ok   five quick clicks: one swing, one blow (requests 1, Hollow Knight 20)
+INPUT_TEST [  157.0s] ok   [E] opens a conversation with the Hollow Knight after the blows
+INPUT_TEST [  157.4s] screenshot input_19_talk_after_blows
+INPUT_TEST [  157.7s] ok   Esc closes it
+INPUT_TEST [  159.7s] ok   the last blow fells the Hollow Knight; he plays his fall and the game goes on (Death_C_Skeletons, health 76.0)
+INPUT_TEST [  160.1s] screenshot input_20_knight_defeated
+INPUT_TEST [  160.1s] INPUT_TEST_RESULT passed=65 failed=0
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)

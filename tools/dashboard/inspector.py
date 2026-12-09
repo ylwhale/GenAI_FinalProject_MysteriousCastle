@@ -75,6 +75,8 @@ V4_EXPERIMENTS = (
     {"id": "E13", "title": "Prompting methods: zero-shot vs few-shot",
      "files": ("e13_intent.json", "e13_dialogue.json", "e13_proposer.json"), "glob": "e13_*.json"},
     {"id": "E14", "title": "Fine-tuning an intent classifier", "files": ("e14_finetune.json",), "glob": "e14_*.json"},
+    {"id": "V4R", "title": "Post-decision check: E8/E11's game arm with the v4 defaults",
+     "files": ("v4_defaults_regression.json",), "glob": "v4_defaults_*.json"},
 )
 
 # Who sent a prompt (the function on the call stack) -> what the prompt is for. The tags of the yes/no decisions are the
@@ -397,14 +399,19 @@ def fallback_lines() -> dict:
     return load_fallback_lines()
 
 
-def turn_config(retrieval: str = "bm25", fewshot: bool = False, seed: int | None = 1, **overrides) -> dict:
+FEWSHOT_CHOICES = (False, "intent", True)  # workflow.DEFAULT_CONFIG "fewshot": none / intent decision only / intent + dialogue
+
+
+def turn_config(retrieval: str = "bm25", fewshot: bool | str = False, seed: int | None = 1, **overrides) -> dict:
     """The game's DEFAULT_CONFIG with the dashboard's choices (retrieval mode, few-shot prompts, sampling seed)."""
     if retrieval not in RETRIEVAL_MODES:
         raise ValueError(f"unknown retrieval mode {retrieval!r} (one of {RETRIEVAL_MODES})")
+    if fewshot not in FEWSHOT_CHOICES:
+        raise ValueError(f"unknown fewshot setting {fewshot!r} (one of {FEWSHOT_CHOICES})")
     unknown = set(overrides) - set(DEFAULT_CONFIG)
     if unknown:
         raise ValueError(f"unknown config keys {sorted(unknown)}")
-    return {**DEFAULT_CONFIG, "retrieval": retrieval, "fewshot": bool(fewshot), "seed": seed, **overrides}
+    return {**DEFAULT_CONFIG, "retrieval": retrieval, "fewshot": fewshot, "seed": seed, **overrides}
 
 
 def _state_changes(before: dict, after: dict) -> list[dict]:
@@ -461,7 +468,7 @@ def _seconds(calls: list[PromptCall]) -> float | None:
     return round(sum(timed), 3) if timed else None
 
 
-def inspect_turn(npc: str, state: str, question: str, *, llm=None, retrieval: str = "bm25", fewshot: bool = False,
+def inspect_turn(npc: str, state: str, question: str, *, llm=None, retrieval: str = "bm25", fewshot: bool | str = False,
                  seed: int | None = 1, config: dict | None = None, retriever: Retriever | None = None) -> dict:
     """Run one dialogue turn through the game's graph on a fresh in-memory engine and report everything about it.
 

@@ -1,0 +1,12 @@
+idle n_threads_batch=default(10) n=60 median 2.1 ms p95 3.6 max 22.5; max |diff| vs default 0.00e+00
+idle n_threads_batch=4 n=60 median 1.9 ms p95 2.2 max 2.7; max |diff| vs default 0.00e+00
+idle n_threads_batch=2 n=60 median 3.1 ms p95 3.8 max 4.1; max |diff| vs default 0.00e+00
+idle n_threads_batch=1 n=60 median 5.7 ms p95 6.7 max 7.0; max |diff| vs default 0.00e+00
+four_cpu_burners n_threads_batch=default(10) n=60 median 22.7 ms p95 153.8 max 237.9; max |diff| vs default 0.00e+00
+four_cpu_burners n_threads_batch=4 n=60 median 4.7 ms p95 5.6 max 6.5; max |diff| vs default 0.00e+00
+four_cpu_burners n_threads_batch=2 n=60 median 7.8 ms p95 10.3 max 10.5; max |diff| vs default 0.00e+00
+four_cpu_burners n_threads_batch=1 n=60 median 6.0 ms p95 11.6 max 12.7; max |diff| vs default 0.00e+00
+eight_cpu_burners n_threads_batch=default(10) n=60 median 23.0 ms p95 262.5 max 3832.9; max |diff| vs default 0.00e+00
+eight_cpu_burners n_threads_batch=4 n=60 median 4.6 ms p95 7.6 max 11.6; max |diff| vs default 0.00e+00
+eight_cpu_burners n_threads_batch=2 n=60 median 8.3 ms p95 10.1 max 13.1; max |diff| vs default 0.00e+00
+eight_cpu_burners n_threads_batch=1 n=60 median 8.0 ms p95 14.0 max 16.5; max |diff| vs default 0.00e+00

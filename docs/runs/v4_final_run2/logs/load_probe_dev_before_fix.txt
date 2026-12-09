@@ -1,0 +1,41 @@
+Load-race reproduction on the development backend BEFORE the fix (tree without LLAMA_LOAD_LOCK), 2026-12-08 17:45.
+Command, five times: .venv/bin/python -m backend.server --port <p> --data-dir <tmp>/d<i> --token t (dialogue model and the default semantic retrieval),
+stopped about 1 s after the file log reported the model's load (or after 20 s). Columns: the file log's 'loaded in' and 'load failed' lines, the console's 'loaded in' line.
+
+start 1: model loaded 1, load failed 0, console has the load line 1; console lines 5
+start 2: model loaded 1, load failed 0, console has the load line 0; console lines 4
+start 3: model loaded 0, load failed 1, console has the load line 0; console lines 4
+OSError: [Errno 9] Bad file descriptor
+start 4: model loaded 1, load failed 0, console has the load line 0; console lines 4
+start 5: model loaded 0, load failed 1, console has the load line 0; console lines 4
+OSError: [Errno 9] Bad file descriptor
+
+TOTAL starts 5: model loaded 3, load failed 2, console kept the load line 1
+
+--- start 3, file log (backend.log), the failed load:
+2026-12-08 17:45:36,903 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+2026-12-08 17:45:36,937 faiss.loader INFO Loading faiss.
+2026-12-08 17:45:36,985 faiss.loader INFO Successfully loaded faiss.
+2026-12-08 17:45:37,022 castle.llm ERROR model load failed
+Traceback (most recent call last):
+  File "~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/backend/ai/llm.py", line 104, in _load
+    self._llm = Llama(**kwargs)
+                ~~~~~^^^^^^^^^^
+  File "~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/.venv/lib/python3.13/site-packages/llama_cpp/llama.py", line 388, in __init__
+    internals.LlamaModel(
+    ~~~~~~~~~~~~~~~~~~~~^
+        path_model=self.model_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        params=self.model_params,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        verbose=self.verbose,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/.venv/lib/python3.13/site-packages/llama_cpp/_internals.py", line 56, in __init__
+    with suppress_stdout_stderr(disable=verbose):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/.venv/lib/python3.13/site-packages/llama_cpp/_utils.py", line 32, in __enter__
+    self.old_stderr_fileno = self.os.dup(self.old_stderr_fileno_undup)
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor

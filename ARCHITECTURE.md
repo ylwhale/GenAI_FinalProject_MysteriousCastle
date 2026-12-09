@@ -5,6 +5,9 @@ built on the v2 design ("The Shadow Beneath", commit `928bb5e`). §1–§8 are t
 updated where v3 changed it: "v3" marks what is new, and "(v2: …)" keeps what it replaced.
 §9–§15 describe the v3 changes layer by layer. The rules themselves are in
 `docs/expansion_rules.md`, the floor plans in `LEVEL_DESIGN.md`, the story in `STORY.md`.
+§16 describes v4, four generative-AI techniques added to the v3 game without changing its rules,
+story or client. Where v4 made an earlier section incomplete, a "v4:" note says what changed and
+points to §16; the earlier text is kept.
 
 ## 1. Overview
 
@@ -30,19 +33,25 @@ updated where v3 changed it: "v3" marks what is new, and "(v2: …)" keeps what 
 │ ai/workflow    LangGraph dialogue graph + interaction (turn) graph         │
 │ ai/classify    router: deterministic rules → decision model → keywords;    │
 │                v3: options depend on the quest phase                       │
+│                v4: few-shot examples in the intent decision (§16.4)        │
 │ ai/policy      deterministic NPC policies: intent → proposed engine action;│
 │                v3: phases, phase personas, trust rule                      │
 │ ai/decision    SemIf direct option scoring on the local model's logits     │
 │ ai/retrieval   BM25 over content/knowledge with known_by / requires gates; │
 │                v3: requires_items / requires_any / forbids                 │
+│                v4: modes bm25 | semantic (default) | hybrid; the gate      │
+│                first in every mode, BM25 as the fallback (§16.3)           │
+│ ai/embeddings  v4: bge-small-en-v1.5 (GGUF, CPU) → ai/vector_index (FAISS) │
+│ ai/fewshot     v4: examples from content/fewshot/, chosen by fixed rules   │
 │ ai/validation  guard (injection), schema, entity, leak and claim checks    │
 │ ai/llm         llama-cpp-python runtime: background load, lock, timeouts   │
 │ ai/narrator    area intros; epilogue = deterministic recap + LLM framing   │
 └───────────────▲──────────────────────────────────────┬─────────────────────┘
                 │                                      │
      content/ (world.json, knowledge/*.md,       models/*.gguf (local,
-     prompts/*.md, fallback_lines.json,          not in git)
-     action_lines.json)
+     prompts/*.md, fallback_lines.json,          not in git; v4: also
+     action_lines.json; v4: fewshot/*.json,      models/embeddings/)
+     index/ for FAISS)
 ```
 
 Separation of concerns:
@@ -55,12 +64,12 @@ Separation of concerns:
 | Combat (client side) | `godot/scripts/game.gd` (attack_npc, swings, `ENEMIES`) | A swing plays at once; 0.4 s later, if the target is still in reach (same room, line of sight), one numbered request is sent: `fight_shadow`, `fight_hollow_knight` or `fight_guardians` (v3; v2: `fight_shadow` only). All foes share one swing counter. The backend refuses a swing number it has already seen (`server.py`), and the engine applies the blow. Damage numbers, health bars and hit/death animations follow the backend's answer. |
 | Doors | `godot/scripts/world/door.gd`, `CastleBuilder.doorway()` | One builder for all doorways: frame, jamb/lintel/arch colliders and a leaf whose meshes and collider hang under one moving pivot, so the collision follows the drawn leaf. Styles: hinged door, portcullis, stone seal and (v3) trapdoor; v3 also adds a cover (the tapestry over the hidden door) that rolls up as the leaf opens. A hinged leaf is hung on the wall face it opens towards. Doors move only when the mirrored state changes; the navigation mesh is rebaked when they settle. v3 has seven doors (v2: three). |
 | Game mechanics & authoritative state | `backend/engine/` | Pure Python, no I/O except saves. Same code is used by the game, tests, experiments. v3 rules: §9. |
-| AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. v3 changes: §12. |
+| AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. v3 changes: §12. v4: config keys `retrieval` and `fewshot` (§16.7). |
 | Local inference | `backend/ai/llm.py` | One `Llama` instance, a lock, deadline-based stopping. |
-| Knowledge retrieval | `backend/ai/retrieval.py`, `content/knowledge/` | Deterministic, explainable BM25; filters before ranking. v3 gates: §12.1. |
+| Knowledge retrieval | `backend/ai/retrieval.py`, `content/knowledge/` | Deterministic, explainable BM25; filters before ranking. v3 gates: §12.1. v4: modes `bm25`, `semantic` and `hybrid` (`backend/ai/embeddings.py`, `backend/ai/vector_index.py`, `content/index/`). Dialogue turns use `semantic` by default, with BM25 as the fallback; the narrator still ranks with BM25 (§16.3, §16.7). |
 | Persistence | `backend/engine/saves.py` (game state), `godot/scripts/autoload/settings.gd` (preferences) | Saves carry a checksum and are validated on load. v3: save format 3; version 2 saves are migrated (§10). |
 | Validation & security | `backend/ai/validation.py`, `backend/engine/rules.py` invariants, `backend/server.py` auth | Defense in depth. |
-| Testing | `tests/` (pytest), `godot/tests/` (GDScript), `eval/` (experiments), `verification/` (Dafny) | v3 adds `tests/test_expansion_*.py`, `tests/test_eval_datasets.py`, `godot/tests/test_levels.gd` and `eval/run_eval_v3.py`. |
+| Testing | `tests/` (pytest), `godot/tests/` (GDScript), `eval/` (experiments), `verification/` (Dafny) | v3 adds `tests/test_expansion_*.py`, `tests/test_eval_datasets.py`, `godot/tests/test_levels.gd` and `eval/run_eval_v3.py`. v4 adds `tests/test_semantic_retrieval.py`, `tests/test_fewshot.py`, `tests/test_eval_datasets_v4.py`, `tests/test_dashboard.py`, `tests/test_finetune_prepare.py`, `eval/run_eval_v4.py` and `tools/finetune/evaluate.py` (§16). |
 
 ## 2. Why the state lives in Python
 
@@ -86,12 +95,17 @@ POST /dialogue {npc, text}
                                                      this NPC's allowed intents; v3: the options of
                                                      this quest phase, at most 16) ── unavailable →
                                                      keyword classifier
+                                     v4: the decision prompt is intent_criterion.v2, with up to ten
+                                     examples of this phase's options (fewshot "intent"; the yes/no
+                                     confirmation below stays intent_confirm.v1; §16.4, §16.7)
                                      consequential intent (steal/attack/offer_peace/threaten;
                                      v3 also forgive_aldric/condemn_aldric/enlist_aldric):
                                        p < 0.5, or SemIf yes/no confirmation p(yes) < 0.5
                                        (v3: or the confirmation could not be asked) → downgraded
      3 retrieve       BM25 top-k over chunks visible to this NPC at this progression state
                       (v3: also items held, alternative flags and hiding flags)
+                      v4: semantic top-k by default (cosine ≥ 0.55 over a FAISS index of the
+                      visible chunks); BM25 without the embedding model or FAISS (§16.3)
      4 propose        NPC policy(intent, state, retrieved ids [, SemIf judgement]) → candidate action or none
      5 validate act   allowlist for this NPC + engine preconditions (engine.check)
      6 apply          engine.apply under the state lock → authoritative outcome event
@@ -107,6 +121,9 @@ POST /dialogue {npc, text}
                       prompt_set "v2" (v2 behaviour): npc_dialogue.v2 (v3 = v2 + the player's chosen name
                       as delimited data, used only for a custom name) / npc_action_followup.v1 (v2 adds
                       the chosen name)
+                      v4: the retrieved text is escaped (escape_untrusted) before it enters the prompt;
+                      npc_dialogue.v5 (v4 + examples) only with fewshot true, so the default game
+                      still renders npc_dialogue.v4 (§16.4, §16.7)
      9 validate out   schema, length, speaker, unknown entities, secret leaks, false claims;
                       v3: false claims also cover the fragments, doors, seals and the end of the curse;
                       the follow-up must not take the action back; Sir Aldric must not ask for a
@@ -157,7 +174,7 @@ name is an optional line of delimited data (empty for the default name).
 | v3: vial, the Seal of Truth's answer, the Heart of Dawn (destroy, take up the vigil) | Client menus → engine actions; the vigil is asked twice | Choices with consequences are explicit (SPEC U2); no model involved |
 | Injection / manipulation refusal, off-topic refusal | Templates | Reliable and instant; such turns never reach the model |
 | Greeting, farewell | Generative LLM, with the fixed line as fallback | The reply can answer what was said and use the player's name; until the change the template was used (still selectable with `scripted_social`) |
-| Intent classification, "is this request respectful?" | SemIf decision model (1 forward pass, no sampling) | Bounded output space; cheaper and more controllable than generation. v3: the options depend on the quest phase |
+| Intent classification, "is this request respectful?" | SemIf decision model (1 forward pass, no sampling) | Bounded output space; cheaper and more controllable than generation. v3: the options depend on the quest phase. v4: the intent decision shows up to ten examples (few-shot, §16.4); the respect judgement and the yes/no confirmation stay zero-shot |
 | v3: a verdict on Sir Aldric (forgive, condemn, enlist) | SemIf decision + yes/no confirmation, then the player's confirmation in the client, then the engine | Irreversible; neither the model nor a keyword match alone may decide it |
 | Free-form NPC line, area intro | Generative LLM | Needs language generation |
 | What an NPC action did; what the player did in the game (epilogue recap) | Deterministic sentences from the engine outcome / history | Must be true; measured: the LLM contradicted applied actions and invented events (EVALUATION.md §6.4–6.6) |
@@ -173,6 +190,19 @@ name is an optional line of delimited data (empty for the default name).
 * Model search order: `--model` arg → `$MC_MODEL_PATH` → `<app>/Contents/Resources/models/`
   → `~/Library/Application Support/MysteriousCastle/models/` → `<repo>/models/`.
 * On quit Godot calls `POST /shutdown` and then kills the PID if still alive.
+* v4: with the default `semantic` retrieval, the server also loads the embedding model
+  (`models/embeddings/`, or `$MC_EMBED_MODEL_PATH`) and the FAISS index in a background thread
+  at start. Without the embedding model or the FAISS library, dialogue retrieval falls back to
+  BM25; a missing or stale index is rebuilt in memory (§16.1–§16.3).
+* v4: the two model loads (`llm-loader` and `semantic-index` threads) never run at once:
+  `LLAMA_LOAD_LOCK` (`backend/ai/llm.py`) is held around every `Llama(...)` construction
+  (`LocalLLM._load`, `embeddings.Embedder`). llama-cpp-python points the process-wide stdout and
+  stderr at /dev/null during a load and then restores them, which is not thread-safe. Before the
+  lock, two overlapping loads could leave the console log on /dev/null for the rest of the
+  process, or fail the dialogue model's load with "Bad file descriptor" (in 7 of 10 standalone
+  starts of the frozen backend of the first final run), after which the game would use the
+  scripted lines for the whole session (DEVELOPMENT_LOG.md 11.8). A line logged while a model loads still reaches only the file log
+  (`<data dir>/logs/backend.log`).
 
 ## 6. Key design decisions (summary; details in DEVELOPMENT_LOG.md)
 
@@ -183,6 +213,8 @@ name is an optional line of delimited data (empty for the default name).
 4. llama-cpp-python in-process instead of a separate `llama-server`: one model
    instance serves both decision scoring (needs raw logits) and generation.
 5. BM25 retrieval first; embedding retrieval considered optional (see EVALUATION.md).
+   v4: embedding retrieval was added and, after E12, became the default for dialogue turns
+   (§16.3, §16.7); BM25 is its fallback and still ranks for the narrator.
 6. Forward+ renderer (Metal) instead of the starter's Compatibility renderer
    for lighting quality; all target Macs (Apple Silicon) support Metal.
 7. Level assembled in code (`castle_builder.gd`) from modular CC0 pieces with explicit
@@ -204,6 +236,10 @@ name is an optional line of delimited data (empty for the default name).
 11. v3: the expansion's prompts are new files (`npc_dialogue.v4`, `npc_action_followup.v3`,
     `narrator_area_intro.v3`, `narrator_epilogue.v4`); the evaluated v1–v3 files are
     unchanged and selectable with `prompt_set "v2"`.
+12. v4: each added technique is switchable and the earlier behaviour stays selectable:
+    `retrieval: "bm25"` and `fewshot: false` give the v3 retrieval and prompts. The few-shot
+    prompts are new files. The Streamlit inspector and the fine-tuning experiment are separate
+    tools that the game never imports (§16.5, §16.6).
 
 ## 7. Packaging
 
@@ -213,6 +249,7 @@ build/MysteriousCastle.app/Contents/
   Resources/backend/castle_backend   PyInstaller onedir: Python 3.13, llama-cpp-python (Metal),
                                      LangGraph, pydantic, content/ (world, knowledge, prompts)
   Resources/models/*.gguf            Qwen3.5-4B Q4_K_M (embedded so play is fully offline)
+  Resources/models/embeddings/       v4: bge-small-en-v1.5 Q8_0 GGUF (semantic retrieval)
   Resources/ASSET_CREDITS.md
 ```
 
@@ -223,6 +260,48 @@ screenshots) lives in `~/Library/Application Support/MysteriousCastle/` (Godot c
 user dir), never inside the bundle. v3 changes nothing here; `tools/offline_test.sh` now
 launches the app once per autoplay route (peaceful, combat, vigil).
 
+v4: `tools/build_backend.sh` also collects FAISS (`--collect-all faiss`) and excludes
+Streamlit, torch and transformers (`--exclude-module`), so neither the inspector (§16.5) nor
+the fine-tuning experiment (§16.6) can enter the frozen backend. `content/` is bundled as
+before and now includes `content/index/` and `content/fewshot/`. `tools/build_app.sh` copies
+`models/embeddings/bge-small-en-v1.5-q8_0.gguf` to `Resources/models/embeddings/` when the file
+exists; without it the build prints a note, and the app's retrieval falls back to BM25
+(§16.3). The rebuilt app and its offline run with the v4 defaults, in the final run of the
+committed code (run 3; logs in `docs/runs/v4_final_run3/`, README there):
+
+* **The bundle.** `tools/build_app.sh` exited 0 (54 s). The app holds the embedding model in
+  `Resources/models/embeddings/`, `content/index/knowledge.faiss` and `knowledge.json` in the
+  frozen backend, and faiss-cpu 1.16.1 (`libfaiss.dylib`). It has no Streamlit or Transformers
+  file; the four files whose names contain "torch" are faiss's own optional `faiss/contrib`
+  modules. The app is 3.2 GB (v3: 3.0 GB). `codesign --verify --deep --strict` passed, and the
+  pack holds no test script.
+* **The frozen backend offline.** Started with `--no-model` inside the offline test's sandbox
+  profile (the negative control failed, as it must), it answered a lore question to Sir Aldric
+  with semantic retrieval. `/diagnostics` reported `mode: semantic`, `ready: true`, the index
+  loaded, the bundled embedder and the config `semantic` / `intent`; the turn's retrieve node had
+  `mode_used: semantic` and no fallback (`logs/semantic_smoke.txt`).
+* **The model loads at start.** 10 starts of the frozen backend and 10 of the development
+  backend: the dialogue model loaded in 10, failed in 0, and the console kept its load line in
+  10, in both (`logs/load_probe_frozen.txt`, `logs/load_probe_dev.txt`; `LLAMA_LOAD_LOCK`, §5).
+* **The three routes offline.** `tools/offline_test.sh` played peaceful (230 s), combat (114 s)
+  and vigil (122 s) in the app, with the real model and outbound network denied: each reached its
+  ending, with 0 non-loopback endpoints. The backend answered 17 dialogue turns on these routes:
+  14 with semantic retrieval, 3 with an intent that retrieves nothing, and 0 fallbacks to BM25;
+  retrieval took 7.8 ms at the median (3.4–17.8 ms, n = 14; `logs/turns.txt`). The 114 screenshots (all 1600 × 900) are not committed; the
+  visuals did not change in v4, and v3's set is in `docs/screenshots/`. (In pytest,
+  `test_the_three_routes_play_through_dialogue_with_hybrid_retrieval` plays the same routes with
+  hybrid retrieval and a hashing stand-in embedder, without the real models.)
+* **The suites on the same tree.** pytest 1684 passed; Dafny 198 verified, 0 errors; the Godot
+  suites passed (`test_levels.gd` 139 passed, 0 failed) except one check of the windowed input
+  test, which failed in that run (64 passed, 1 failed: the walk up the Eastern Staircase's second
+  flight stopped at y = 6.88 instead of 9 m) and passed in three reruns (65 each); the cause was
+  not established, and no client file changed in v4.
+* **Runs 1 and 2.** Run 1 (`docs/runs/v4_final/`; before the fixes of DEVELOPMENT_LOG.md 11.8,
+  no load probes) passed its steps except one frame-timing check of `test_levels.gd` (138 passed,
+  1 failed; 139 in each of three reruns), and its logs showed defects A (§5) and B (§16.1); run 2
+  (`docs/runs/v4_final_run2/`, fix A only) passed every step. DEVELOPMENT_LOG.md 11.7 (run 1) and
+  11.8 (runs 2 and 3) have every result.
+
 ## 8. Assurance layers
 
 | Layer | Artefact | Guarantees |
@@ -230,11 +309,11 @@ launches the app once per autoplay route (peaceful, combat, vigil).
 | Formal model | `verification/GameRules.dfy` | Proved for all states and actions of the model: invariant preservation, transition safety, NPC authority, absorbing endings and ending conditions, winnability. v3: the model covers the three-level rules, and winnability is proved for the three victories (peaceful, combat, vigil routes); v2 proved it for two (§14) |
 | Model ↔ code link | `tests/test_dafny_differential.py` | Engine and compiled Dafny model agree step by step on the three routes, seeded random sequences from route prefixes, valid-biased random walks, a defeat run and the second-potion case; the model's world tables and constants are checked against `content/world.json`, `rules.py` and `state.py` (tested, not proved). (v2: 400 random sequences and both routes) |
 | Engine | `tests/test_engine.py` (incl. hypothesis), `tests/test_saves.py`; v3: `tests/test_expansion_rules.py`, `tests/test_expansion_fixes_engine.py` | Preconditions, rollback, duplicate rewards, save validation; v3: every rule of the contract, every invariant, the v2 save migration, requests that outlive their game |
-| AI pipeline | `tests/test_workflow.py`, `tests/test_validation.py`, `tests/test_retrieval_prompts.py` (scripted fake LLM); v3: `tests/test_expansion_ai.py`, `tests/test_expansion_fixes_ai.py`, `tests/test_expansion_polish_ai.py`, `tests/test_expansion_final_fixes.py` | Every node, retry/fallback path, injection, leak and claim handling; v3: phase-dependent intents, the new policies, the verdict confirmation, the new output checks |
+| AI pipeline | `tests/test_workflow.py`, `tests/test_validation.py`, `tests/test_retrieval_prompts.py` (scripted fake LLM); v3: `tests/test_expansion_ai.py`, `tests/test_expansion_fixes_ai.py`, `tests/test_expansion_polish_ai.py`, `tests/test_expansion_final_fixes.py` | Every node, retry/fallback path, injection, leak and claim handling; v3: phase-dependent intents, the new policies, the verdict confirmation, the new output checks; v4 (`tests/test_semantic_retrieval.py`, `tests/test_fewshot.py`): no retrieval mode returns a hidden chunk, every fallback to BM25, offline use, escaped retrieved text, no shown few-shot example leaks a secret or an unheld item, the defaults (§16.7) |
 | Server | `tests/test_server.py`; v3: `tests/test_expansion_ai_server.py` | Loopback bind, token auth, body limits, full playthrough over HTTP, save/load; v3: `POST /confirm` |
 | Client | `godot/tests/*.gd`, `godot/scripts/autoplay.gd` | Scripts load; world/regions/UI; full playthrough through real input paths with the real model. v3: `test_levels.gd` (storeys, regions, doors against `world.json`, crossings, stairs, navigation); autoplay routes `--route=peaceful`, `combat`, `vigil` |
-| Deployment | `tools/offline_test.sh` | Exported app completes the game with all non-loopback network denied (v3: once per route) |
-| Behaviour of the model | `eval/run_eval.py` (E1–E7, v2 world); v3: `eval/run_eval_v3.py` (E8–E11) | Measured accuracy, leak/hallucination rates, validation effect, latency (EVALUATION.md). E1–E7 reproduce only at the commits they were recorded at (`RECORDED_AT` in `eval/run_eval.py`); E8–E11 are EVALUATION.md §6.9–§6.12 |
+| Deployment | `tools/offline_test.sh` | Exported app completes the game with all non-loopback network denied (v3: once per route; v4: the same three routes with the v4 defaults, semantic retrieval in every retrieving turn, §7) |
+| Behaviour of the model | `eval/run_eval.py` (E1–E7, v2 world); v3: `eval/run_eval_v3.py` (E8–E11) | Measured accuracy, leak/hallucination rates, validation effect, latency (EVALUATION.md). E1–E7 reproduce only at the commits they were recorded at (`RECORDED_AT` in `eval/run_eval.py`); E8–E11 are EVALUATION.md §6.9–§6.12. v4: `eval/run_eval_v4.py` (E12, E13) and `tools/finetune/evaluate.py` (E14), EVALUATION.md §6.13–§6.16; the E1–E11 harnesses pin `retrieval: "bm25"` and `fewshot: false` (§16.7) |
 
 ## 9. Engine (v3)
 
@@ -459,7 +538,9 @@ the shape of a `/dialogue` reply.
 persona texts as they are (no phase persona); the v2 world itself is not restored (§12.6))
 and `confirm_verdicts` (True; False applies a verdict inside the dialogue turn). The
 backend merges its `config` over `DEFAULT_CONFIG`; `/diagnostics` shows it, and
-`/settings` changes only `use_llm`.
+`/settings` changes only `use_llm`. v4 adds `retrieval` (`"semantic"`; server `--retrieval`)
+and `fewshot` (`"intent"`); §16.7 lists their values. `/diagnostics` also reports the retrieval
+mode and the state of the embedding model and index.
 
 `/talk` greets with the line of the NPC's phase (§12.4).
 
@@ -481,6 +562,10 @@ before ranking (`retrieval.is_visible`):
 
 Retrieval runs before the NPC action. The generation step keeps only the retrieved
 chunks that are still visible after it, so a document the action hid is not used.
+
+v4: the same gates come first in every retrieval mode (`bm25`, `semantic`, `hybrid`). FAISS
+scores only the positions of the visible chunks, and every hit is checked again after ranking
+(§16.3). The ranking of dialogue turns is semantic by default (§16.7); the gates are unchanged.
 
 Two things the gates do not cover (measured in EVALUATION.md §6.11.1):
 * **The character sheets.** The dialogue prompt includes the NPC's `persona`, `goals` and
@@ -597,6 +682,13 @@ refused is not repeated to the model.
 The decision prompts are unchanged (`decision_semif_direct.v1`, `intent_criterion.v1`,
 `intent_confirm.v1`, `respect_criterion.v1`, `outcome_consistency.v1`). `prompt_set "v2"`
 restores prompts, not the v2 world, so E1–E7 still reproduce only at their commits (§8).
+
+v4: the config key `fewshot` adds a choice independent of `prompt_set` (§16.4, §16.7). Under the
+default `"intent"`, the router's intent decision renders `intent_criterion.v2` (v1 plus up to
+ten examples) instead of `intent_criterion.v1`, in either prompt set. `intent_confirm.v1`,
+`respect_criterion.v1` and `outcome_consistency.v1` stay zero-shot. The NPC line stays
+`npc_dialogue.v4`; only `fewshot: true` selects `npc_dialogue.v5`, and only in prompt set
+`"v3"` (`workflow.prompt_name`). `fewshot: false` renders the prompts of the table above.
 
 ## 13. Godot client (v3)
 
@@ -760,3 +852,418 @@ The link between the model and the engine is tested, not proved (§8).
 | Model routing | At autoplay pace many area intros fall back to the scripted line: `narrator.area_intro` waits only 0.5 s (`wait_s`) for the model's lock, which a dialogue turn often holds. |
 | Test harness | Fixed in the final build: the autoplay's main-menu screenshots (`godot/scripts/ui/main_menu.gd` `_capture`) now wait at most 5 s for a drawn frame (`frame_post_draw`) and are then skipped, so a covered window no longer stalls them. Both capture paths (`autoplay.gd` `shot()` and `main_menu.gd` `_capture`) also restore the project's window size (1600 × 900) before each capture, log the restore, and log a warning if an image is still not full size; in one offline run, a window that something resized during the run gave small screenshots (DEVELOPMENT_LOG.md §10.11). What remains: a skipped menu screenshot is only logged and does not fail the run, and what resized the window is not known. |
 | Evaluation | E1–E7 reproduce only at the commits they were recorded at (`RECORDED_AT` in `eval/run_eval.py`). |
+
+## 16. Additional generative-AI techniques (v4)
+
+v4 adds four techniques from the course (semantic retrieval with embeddings and a vector
+index, few-shot prompting, a Streamlit inspector, a fine-tuning experiment) without changing
+the game's rules, story or client. Each one reuses the backend and can be switched off. Two
+defaults changed after their comparisons: dialogue turns now retrieve with `semantic` instead
+of BM25 (after E12), and the intent decision uses few-shot prompts (`fewshot: "intent"`, after
+E13). Which techniques the game uses by default, and why, is in §16.7. The measurements are in
+EVALUATION.md §6.13–§6.15, the decision in §6.16. The harnesses of E1–E11 pin the earlier
+values (BM25, zero-shot), so the recorded results still reproduce.
+
+| Technique | Code | Used by | Lecture |
+|---|---|---|---|
+| Semantic embeddings | `backend/ai/embeddings.py` | retrieval `semantic` (the dialogue default since v4) and `hybrid` | L3 pp. 5–7; L5 pp. 107–120; L8 pp. 55–61 |
+| Vector index (FAISS) | `backend/ai/vector_index.py`, `content/index/`, `tools/build_index.py` | retrieval `semantic` (the default) and `hybrid` | L5 pp. 122–123; L8 pp. 62–64 |
+| Hybrid retrieval (RRF) | `backend/ai/retrieval.py` | retrieval `hybrid` (available, not the default) | L5 pp. 107–123 (RAG) |
+| Few-shot prompting | `backend/ai/fewshot.py`, `content/fewshot/`, four new prompt versions | `fewshot: "intent"`, the default: the intent decision; `fewshot: true`: also the NPC line; the proposer variant in E13 only | L4a pp. 43–44; L5 pp. 79–82, 90; L8 p. 47 |
+| Streamlit inspector | `tools/dashboard/` | developers only; not part of the game | L6 pp. 2–3, 15; L8 pp. 66–68 |
+| Fine-tuned intent classifier | `tools/finetune/` | experiment E14 only; not part of the game | L5 pp. 43–45 (PEFT and LoRA: p. 43); L8 pp. 41–42 (fine-tuning as a way to customise a model) |
+
+### 16.1 Semantic embeddings
+
+`Embedder` loads `bge-small-en-v1.5` (BAAI, MIT licence; 33 M parameters, 384 dimensions)
+as a Q8_0 GGUF file through llama-cpp-python, which the game already ships, so no new
+runtime is needed. It runs on the CPU (`n_gpu_layers=0`, four threads, `n_ctx` 512). Its load
+took 0.099 s, 0.059 s and 0.068 s in the three E12 runs that recorded it (`semantic_status.embedder.load_seconds`
+in the provenance of `eval/results/e12_retrieval.json`, `e12_answers.json` and `e12_leakage.json`). It is a
+pretrained encoder used as it is: nothing is trained or fine-tuned.
+(E14 fine-tunes the PyTorch weights of the same model in a separate experiment that the game
+does not use, §16.6.)
+
+The four threads hold for the batch decode too (`n_threads_batch=n_threads`, since fix B of
+DEVELOPMENT_LOG.md 11.8). Embedding a text is a batch decode, and llama-cpp-python's default
+`n_threads_batch` is every core (`multiprocessing.cpu_count()`, 10 on the M4); those threads meet
+at a barrier after each operation, so one busy core stalls them all. Until the fix, `Embedder`
+set only `n_threads`, and in the exported app, next to the running game, semantic retrieval
+(`retrieval_ms`: the gate, the query embedding and the FAISS search) took 930.8 ms at the median
+on the routes of the first final run (746.9–1643.3 ms, n = 14; `docs/runs/v4_final/logs/turns.txt`)
+and 857.4 ms in the second (559.3–1194.9 ms, n = 14; `docs/runs/v4_final_run2/logs/turns.txt`).
+With the fix it took 7.8 ms at the median in the third (3.4–17.8 ms, n = 14;
+`docs/runs/v4_final_run3/logs/turns.txt`). With four CPU burners the query embedding over 60 E12
+questions took 22.7 ms at the median and 237.9 ms at most with the default, and 4.7 and 6.5 ms
+with four batch threads; the vectors were identical for every thread count
+(`docs/runs/v4_final_run3/logs/embed_threads_bench.txt`). E12's latency figures (§16.8) were
+measured by the harness, without the game running.
+
+* Passages are embedded as `"<document title>: <chunk text>"` (`vector_index.passage_text`),
+  queries with the model's retrieval instruction in front
+  (`embeddings.QUERY_INSTRUCTION`, kept or dropped by the pre-registered E12 rule, §16.3).
+* Every vector is L2-normalised, so the inner product is the cosine similarity
+  (Lecture 5 pp. 113–115).
+* Each text is embedded in its own call, so a rebuild with the same file gives the same
+  vectors (`tools/build_index.py --check` compares them).
+* The model file is looked up in `models/embeddings/` (or `$MC_EMBED_MODEL_PATH`; the full
+  order is in `backend/paths.find_embedding_model`). It is kept in its own folder so that
+  `find_model` never takes it for the dialogue model (tested).
+
+### 16.2 The vector index
+
+`content/index/knowledge.faiss` is an exact `IndexFlatIP` over the 140 knowledge chunks
+(about 215 KB), and `knowledge.json` is its manifest. The manifest ties each position to its
+chunk id, document, title and the SHA-256 of the embedded text, and records the model file,
+its SHA-256 and the dimension. An exact index is enough for 140 vectors: a query scores
+every allowed vector, and there is no approximation to explain.
+
+* **Rebuild:** `tools/build_index.py` after any edit of `content/knowledge/*.md`;
+  `--check` exits 1 when the stored index no longer matches the chunks (or, with the model
+  present, the model or the vectors). The test suite runs the same check.
+* **Stale or corrupt index:** `VectorIndex.load` raises `IndexStale`; the retriever then
+  embeds the chunks in memory and never writes the index. A knowledge directory passed to
+  `Retriever` directly (as the tests do) has no precomputed index and is always embedded in
+  memory; with `MC_CONTENT_DIR` the index is looked for in that directory's `index/`.
+* **Gate in FAISS:** a search passes `faiss.SearchParameters(sel=IDSelectorBatch(...))`
+  with the positions of the visible chunks, so FAISS scores nothing else.
+
+### 16.3 Retrieval modes
+
+`Retriever.retrieve(query, npc, state, k, npc_name, mode)` returns a `RetrievalResult`
+(`hits`, `mode`, `mode_used`, `fallback`, `ms`, `candidates`). `search()` returns its hits, so
+every caller from v2 and v3 is unchanged, and `mode="bm25"` gives exactly the v3 ranking
+(tested against a copy of the v3 code).
+
+| Mode | Ranking | Score in a hit |
+|---|---|---|
+| `bm25` | v2/v3 BM25 (k1 1.4, b 0.75); only scores above 0 | `score` |
+| `semantic` | cosine similarity; only scores at or above `retrieval.MIN_SIMILARITY` | `score`, `cosine` |
+| `hybrid` | reciprocal rank fusion of the two rankings: Σ 1 / (60 + rank) | `score` (fused), `bm25`, `cosine`, `rank_bm25`, `rank_semantic` |
+
+The order of operations is the same in every mode:
+
+1. **The gate first.** The candidates are the chunks visible to this character in this
+   state (`is_visible`: `known_by`, `requires`, `requires_items`, `requires_any`,
+   `forbids`; §12.1). A hidden chunk is never scored, embedded at query time or fused.
+2. **Rank** the candidates with BM25, the embeddings, or both. A question about "you"
+   adds the character's name to the query, as v2 did for BM25.
+3. **Gate again** (defence in depth): every hit must still be visible, whatever ranked it.
+   The suite checks over 1,000 state × mode × query combinations, and with the real model,
+   that no hidden chunk is ever returned.
+4. **Fall back.** If FAISS is not installed, the embedding file is missing or broken, or
+   an embedding call fails, the request is answered by BM25; `mode_used` is `bm25` and
+   `fallback` gives the reason. A failed load is not retried on every turn. Nothing raises,
+   and the turn goes on as in v3.
+
+`RRF_K = 60` is the usual constant and was not tuned. `MIN_SIMILARITY` and the query
+instruction were set once, by a rule fixed before any data was run, on the development split
+of the E12 questions only (the fact groups a fixed hash assigns to it, about a third;
+`eval/v4_common.split_of`; EVALUATION.md §6.13).
+
+The dialogue graph's `retrieve` node reads the mode from the config (`retrieval`: `bm25`,
+`semantic` or `hybrid`; server `--retrieval`; `semantic` by default since v4, §16.7). Its
+trace adds `mode`, `mode_used`, `fallback` and `retrieval_ms` for the two new modes and stays
+as it was for `bm25`. With `semantic` (the default) or `hybrid` configured, the server loads
+the embedder and the index in a background thread at start, and `/diagnostics` reports the
+retrieval status. That thread and the dialogue model's loader run at the same time, so the two
+`Llama(...)` constructions take `LLAMA_LOAD_LOCK` (`backend/ai/llm.py`) and load one after the
+other: llama-cpp-python redirects the process-wide stdout and stderr during a load, which is not
+thread-safe, and before the lock an overlap could silence the console log for the rest of the
+process or fail the dialogue model's load (§5; DEVELOPMENT_LOG.md 11.8). The narrator's area intros and epilogue call `search()` without a mode and
+still rank with BM25. In the dialogue graph, retrieved text is now passed through
+`escape_untrusted` before it enters the prompt. This leaves the authored documents unchanged,
+but a tampered knowledge file can no longer open a chat turn of its own (tested).
+
+### 16.4 Few-shot examples
+
+`content/fewshot/` holds three version-controlled example files. `backend/ai/fewshot.py`
+chooses examples by fixed rules, never by a model:
+
+| File | Examples | Shown | Prompt |
+|---|---|---|---|
+| `intent_examples.v1.json` | 51 utterance → intent | the first 10 whose intent is an option of this character in this phase | `intent_criterion.v2` (SemIf), `intent_llm_classifier.v2` |
+| `dialogue_examples.v1.json` | 22 player line → JSON reply, 4–5 per character | the first 3 of this character | `npc_dialogue.v5` |
+| `proposer_examples.v1.json` | 8 player line → action or `none` | at most 6 | `action_proposer_llm.v2` (the E11/E13 baseline only; never in the game) |
+
+The rules that keep the examples from leaking anything:
+
+* **Gates.** An example can carry `requires` / `forbids` flags and `requires_items`, as
+  a knowledge document does. Without a state, only ungated examples are shown.
+* **Phase options.** An intent example is shown only if its intent is an option of the
+  current phase (`classify.allowed_intents`). So the verdict examples appear only between
+  Sir Aldric's confession and the verdict.
+* **Spoiler tests.** `tests/test_fewshot.py` checks every example that can be shown,
+  in the start state, after every step of the three routes, and in all 60 named evaluation
+  states. No example may match a secret pattern of a document hidden from that character
+  there, and an evidence example that names the decree, the journal or the crystal must
+  only be shown while the player holds it.
+* **Validator.** Every example reply passes the output validator.
+* **Not facts.** `npc_dialogue.v5` introduces the examples as exchanges that "did not
+  happen in this conversation" and "are not facts".
+* **Kept apart from the test data.** The examples were written apart from the evaluation
+  data. A test checks that none repeats an evaluation input (normalised text, and a token
+  Jaccard of at most 0.8).
+
+The few-shot prompts are new files (`intent_criterion.v2`, `intent_llm_classifier.v2`,
+`npc_dialogue.v5`, `action_proposer_llm.v2`). v1/v4 are unchanged, so `fewshot: false` gives
+exactly the v3 prompts. In the SemIf prompt each example shows the letter of its intent in
+this phase's option list. The few-shot SemIf prompt is at most 1,200 characters longer
+(tested on the start state and after every step of the three routes). The config key is `fewshot`
+(`workflow.DEFAULT_CONFIG`): `false`, `"intent"` (the default since v4) or `true`; §16.7 says
+what each one renders.
+
+### 16.5 The Streamlit inspector
+
+`tools/dashboard/` is an optional developer tool for looking at the game's AI components one
+turn at a time. It is not part of the game. `app.py` is only the Streamlit UI; all logic is in
+`inspector.py`, as plain functions that need no Streamlit and are tested on their own. It
+re-implements no AI logic: each tab calls the backend.
+
+The sidebar sets up a turn: the character, a named game state (only the states of
+`eval/data/v3_states.json` in which the player can talk to that character,
+`eval/v4_common.states_for`), the player's question, the retrieval mode, top-k, the few-shot
+setting (off, intent decision only, intent and dialogue) and the sampling seed. It starts at the
+game's defaults (`DEFAULT_CONFIG`: `semantic`, `"intent"`). **Load local model** loads the
+dialogue model once (`LocalLLM`, found by `find_model`) and keeps it in Streamlit's in-memory
+cache.
+
+| Tab | What it shows | Backend code it calls (through `inspector.py`) |
+|---|---|---|
+| Game state | location, phase, objective, inventory, flags, the intent options of the phase (the consequential ones marked), the visible knowledge chunks and the few-shot examples that apply | `classify.allowed_intents`, `policy.phase_of`, `retrieval.is_visible`, `fewshot.intent_examples`, `fewshot.dialogue_examples` (`state_overview`) |
+| Retrieval | the hits of the chosen mode with their scores (BM25 score; cosine; for `hybrid` the fused score with both ranks), the candidate count, the latency and any fallback; then the three modes side by side and where each chunk ranks in each | `Retriever.retrieve` (`retrieve`, `compare_retrieval`, `retrieval_overlap`) |
+| Turn inspector | one turn through the dialogue graph: the reply and emotion, the intent and its route, the SemIf option scores, whether the choice is consequential and was downgraded, the confirmation p(yes) and the thresholds, the proposal and its validation, the output checks attempt by attempt, where the line came from, the prompt tag, the latencies, what the turn changed, and every prompt sent to the model with what came back. A pending verdict can be accepted or declined | `workflow.build_dialogue_graph`, `run_dialogue`, `resolve_confirmation` (`inspect_turn`, `resolve_pending`) |
+| Zero-shot vs few-shot | the same turn with `fewshot` false and true, each on its own fresh engine: both intent prompts (`intent_criterion.v1` / `.v2`), both reply prompts (`npc_dialogue.v4` / `.v5`), their diffs and, with a loaded model, both results | `compare_fewshot`, `prompt_diff` |
+| Saved results | the tables of `eval/results/summary*.md`; the status of E12–E14 and of V4R, the post-decision regression check of §16.7 (`v4_defaults_regression.json`), each "not run yet" until its result file exists; and the summary section of each result file (`inspector.V4_EXPERIMENTS`) | `summary_documents`, `v4_results`, `summary_table` |
+
+**Prompt capture.** A `RecordingLLM` wraps the model and records every prompt the graph sends,
+labelled by the backend function that sent it (intent decision, consequential confirmation,
+respect judgement, NPC reply, outcome consistency). Without a loaded model a `PromptPreviewLLM`
+stands in: the graph builds the prompts it would send, but each call is recorded and refused
+with `LLMUnavailable`, so the turn falls back as the game does without a model (keyword route,
+fixed line). The UI labels such a turn as a prompt preview: its prompts are real, its intent and
+reply are not the model's.
+
+**Isolation.**
+
+* Every turn runs on a fresh `Engine` built in memory from the named state
+  (`eval/v3_common.make_engine`). It is discarded with the report.
+* The dashboard never saves, loads or lists saved games. It imports neither
+  `backend.engine.saves` nor `backend.server`, writes no files (it keeps only Streamlit's
+  in-memory cache and session state), never calls the game server and opens no network
+  connection. Both models are local files found by the game's own lookup (`find_model`,
+  `find_embedding_model`), which looks only for `*.gguf` files.
+* The game never imports it. Nothing in `backend/` imports Streamlit or the dashboard,
+  Streamlit is not in `requirements.txt`, and `tools/build_backend.sh` freezes
+  `backend/server.py` with `--exclude-module streamlit` (§7).
+
+**Running it.** Streamlit is installed into the project venv from `requirements-dashboard.txt`
+(`-r requirements.txt` plus a pinned Streamlit):
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-dashboard.txt     # once
+.venv/bin/streamlit run tools/dashboard/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+`--server.address 127.0.0.1` keeps the page on this machine. Without a model every turn is a
+prompt preview, so nothing else is needed.
+
+**Tests.** `tests/test_dashboard.py` needs no model (`tests/fakes.FakeLLM`, the preview proxy and a
+hashing stand-in for the embedder, with `min_similarity` 0). The isolation tests are
+`test_an_inspection_never_touches_a_saved_game` (a saved game under a temporary `HOME`, the
+functions of `backend.engine.saves`, file writes, access to `saves/` and sockets patched to
+raise; the saved game is unchanged afterwards), `test_dashboard_does_not_import_saves_the_server_or_the_network`
+(also in a fresh interpreter) and `test_the_game_backend_never_imports_streamlit_or_the_dashboard`
+(`backend.server` imports with Streamlit made unimportable; the build script excludes it).
+`test_each_turn_starts_from_a_fresh_engine` and `test_config_is_the_game_default_with_the_dashboard_choices`
+cover the turn setup. Three AppTest tests drive `app.py` itself
+(`test_streamlit_app_runs_without_a_model`, which also checks that the sidebar starts at the
+defaults; `test_streamlit_app_confirms_a_pending_verdict_in_memory`;
+`test_streamlit_app_shows_v4_results_when_present`); they are skipped when Streamlit is not
+installed. `tools/dashboard/README.md` has the details and the limits (one turn at a time, no
+conversation history).
+
+### 16.6 The fine-tuning experiment
+
+`tools/finetune/` is experiment E14 (EVALUATION.md §6.15). It asks whether a small pretrained
+encoder, fine-tuned on labelled player utterances, can make the intent decision that the game's
+SemIf router makes with the 4B dialogue model. Nothing in it is used by the game, and the
+dialogue model is not fine-tuned.
+
+* **Base model.** `BAAI/bge-small-en-v1.5` (MIT), the PyTorch weights of the model that §16.1
+  uses as a GGUF file. The revision and the SHA-256 of every file are pinned in `train.py`
+  (`BASE_SHA256`), recorded at the download and checked before every use; the weights are
+  downloaded only as safetensors (no pickled weights), with no remote code. The game's GGUF file is not changed.
+* **Task.** A player utterance to a character in a quest phase → one of the 22 intents of
+  `content/world.json`. The input is `"<character name>: <utterance>"` (at most 64 tokens), and
+  the prediction is the argmax over that character's options in that phase only, the same
+  restriction the router has.
+* **Data.** The training pool `eval/data/intent_v4_train.jsonl` and the held-out
+  `eval/data/intent_v4_test.jsonl` were written by different writers from one labelling guide
+  (`eval/data/intent_v4_labeling.md`). The held-out file is E13's test set.
+
+| Step | Script | venv | Reads | Writes |
+|---|---|---|---|---|
+| 1 prepare | `prepare.py` | the project's `.venv` (the options of a phase come from the game's rules, `eval.v4_common.allowed_in`) | `intent_v4_train.jsonl` (703 rows), `intent_v4_test.jsonl` (240) | `models/finetune/data/`: `train.jsonl` (598), `val.jsonl` (105: 15 % of each label, seed 1400), `test.jsonl`, `manifest.json` (SHA-256 of every file; training rows that repeat a test text would be dropped and listed: none were) |
+| 2 train | `train.py` | `.venv-ft` | `train.jsonl`, `val.jsonl`; it never opens `test.jsonl` | `models/finetune/base/` (the base model, downloaded once), `models/finetune/checkpoints/<variant>/seed<seed>/`, `models/finetune/train_log.json` |
+| 3 evaluate | `evaluate.py` | `.venv-ft` | the kept checkpoints, the test file once | `eval/results/e14_finetune.json`, with repo-relative paths. An existing file is replaced only with `--overwrite`, and the replaced evaluation stays in `replaced_evaluations` |
+
+The three variants (`VARIANTS` in `train.py`, the three forms of fine-tuning in Lecture 5 p. 43):
+
+| Variant | What is trained | Trainable parameters (E14) | Checkpoint (E14) |
+|---|---|---|---|
+| `probe` | a linear layer on the frozen encoder's CLS embedding | 8,470 | 34,877 bytes, plus the base model it needs |
+| `lora` | low-rank adapters (r 8, alpha 16) on the query and value projections of the 12 self-attention layers, and the linear layer; written in plain torch (`LoRALinear`, `add_lora`), without `peft` | 155,926 of 33,368,086 | 630,458 bytes, plus the base model |
+| `full` | every weight of the encoder and the linear layer | 33,220,630 | 133,618,087 bytes |
+
+For each variant, each learning rate of a fixed grid and each of the seeds 1401–1403, the epoch
+with the best validation accuracy is kept. The learning rate with the best mean validation
+accuracy is chosen, and its three checkpoints are scored once on the held-out test, on the CPU
+at batch 1. `tools/finetune/README.md` has the grid, the metrics and the commands.
+
+**Kept apart from the game.** The experiment has its own venv, `.venv-ft/` (gitignored), with
+its own pinned `requirements-finetune.txt` (torch, transformers, tokenizers, safetensors,
+huggingface_hub, psutil, numpy); the game's `.venv` and `requirements.txt` are unchanged.
+`train.py` and `evaluate.py` import neither `backend` nor `eval`, and nothing in `backend/`
+refers to `tools/finetune` (`test_finetune_tools_are_separate_from_the_game` in
+`tests/test_finetune_prepare.py`). The frozen backend excludes torch and transformers (§7).
+Everything downloaded or trained goes to `models/finetune/` (gitignored); the results file and
+the run logs (`eval/results/run_v4_e14_*_log.txt`) are committed.
+
+**Why it is not used.** On the 240 held-out rows the fine-tuned classifiers reached a mean
+accuracy of 0.738 (probe), 0.751 (LoRA) and 0.744 (full), against 0.850 for the game's few-shot
+router and 0.787 for the zero-shot router. They predicted 9–26 false consequential intents per
+seed, against 2 for the few-shot router. Their validation accuracy was 0.914–0.927; the
+validation rows come from the training writer, the held-out rows from the other writer. Running
+such a classifier in the game would also need torch in the frozen backend. The figures are in
+EVALUATION.md §6.15.
+
+### 16.7 The v4 defaults
+
+Two keys of `workflow.DEFAULT_CONFIG` changed after their comparisons:
+
+| Key | Values | Default | Before v4 |
+|---|---|---|---|
+| `retrieval` | `"bm25"`, `"semantic"`, `"hybrid"` (`retrieval.RETRIEVAL_MODES`) | `"semantic"`: the dialogue graph's `retrieve` node ranks the visible chunks by cosine similarity (§16.3). The server's `--retrieval` overrides it | BM25 (`"bm25"` since `ee01b21`) |
+| `fewshot` | `False`, `"intent"`, `True` | `"intent"`: few-shot prompts for the intent decision only. `False`: the v3 prompts. `True`: also `npc_dialogue.v5` | zero-shot (`False` since `b299240`) |
+
+`workflow.fewshot_for(svc, part)` reads `fewshot` for one part, `"intent"` or `"dialogue"`: it
+is true when `fewshot` is `True`, or when it is `"intent"` and the part is `"intent"`. The
+classify node passes `fewshot_for(svc, "intent")` to `route_intent` and `classify_llm_direct`;
+`prompt_name` uses `fewshot_for(svc, "dialogue")`.
+
+| Prompt | In the game by default | Otherwise |
+|---|---|---|
+| `intent_criterion.v2` | the router's SemIf intent decision | `fewshot: false` renders `intent_criterion.v1` |
+| `intent_llm_classifier.v2` | not used (the game's classifier is `"router"`) | `classifier: "llm_direct"` with `fewshot` `"intent"` or `True` (E13) |
+| `npc_dialogue.v4` | NPC lines without an applied action (prompt set `"v3"`) | — |
+| `npc_dialogue.v5` | not used | `fewshot: true`, prompt set `"v3"` only |
+| `action_proposer_llm.v2` | never | E13's naive proposer arm |
+| `intent_confirm.v1`, `respect_criterion.v1`, `outcome_consistency.v1`, `npc_action_followup.v3`, the narrator prompts | unchanged and zero-shot | — |
+
+**What still uses BM25.** `Retriever.search()` and `Retriever.retrieve()` default to
+`mode="bm25"`. The narrator's area intros and epilogue call `search()` without a mode, so they
+rank with BM25 whatever `retrieval` says; E12 measured dialogue turns only. BM25 is also the
+fallback of the two other modes.
+
+**The harness pins.** E1–E11 were measured with BM25 and zero-shot prompts, and their harnesses
+keep those values so the recorded results still reproduce:
+`eval/run_eval.py` sets `DEFAULT_CONFIG = {**DEFAULT_CONFIG, "scripted_social": True,
+"retrieval": "bm25", "fewshot": False}`, and `eval/run_eval_v3.py` sets
+`GAME_CONFIG = dict(WORKFLOW_DEFAULT_CONFIG, retrieval="bm25", fewshot=False)`
+(`test_the_v3_harness_uses_the_game_configuration`). E12 and E13 ran `run_eval_v3.GAME_CONFIG`
+with one change per arm. `eval/run_eval_v4.py` reads the new defaults from `DEFAULT_CONFIG`
+(`V4_DEFAULTS`) for the regression check below.
+
+**Fallbacks.**
+
+* Retrieval: if FAISS is not installed, the embedding file is missing or cannot be loaded, or an
+  embedding call fails, the turn is answered with BM25; the trace and `/diagnostics` say why,
+  and a failed load is not retried on every turn. A stale or corrupt index is rebuilt in memory
+  and never written. An app built without the embedding file retrieves with BM25 (§7). Tests:
+  `test_missing_faiss_falls_back_to_bm25`, `test_missing_embedding_model_falls_back_to_bm25`,
+  `test_an_unloadable_embedding_model_falls_back_to_bm25`,
+  `test_an_embedding_error_mid_game_falls_back_to_bm25`,
+  `test_a_corrupt_or_stale_index_is_rebuilt_in_memory_and_never_written`,
+  `test_a_failed_load_is_not_retried_on_every_turn`,
+  `test_a_fallback_is_traced_and_the_turn_still_answers`.
+* Few-shot: without the model the router takes the keyword route, as in v3, and no prompt is
+  built. Where no example fits the phase's options, `intent_criterion.v2` renders the v1 text.
+* Tests of the defaults: `test_semantic_is_the_game_default_and_bm25_ranks_exactly_as_before`,
+  `test_the_default_uses_fewshot_for_the_intent_decision_only`.
+
+**Why** (argued in EVALUATION.md §6.16):
+
+| Decision | Measured on the test data |
+|---|---|
+| `retrieval: "semantic"` | E12: Hit@3 0.575 (BM25) → 0.747 (semantic), McNemar p = 0.0026; fact accuracy of the answers 0.598 → 0.724 (p = 0.043); blind labels, answerable rows correct 44/86 → 54/87 (p = 0.0146). No hidden chunk was returned in any mode, and no target secret was shown (0/137 in the leakage ladder). Turn latency p50 about 4.3 s in every mode (in the harness, without the game; in the exported game semantic retrieval added about 0.9 s per turn until fix B, §16.1). `hybrid` was below `semantic` (Hit@3 0.644, p = 0.0225 against semantic), so it stays available but is not the default. |
+| `fewshot: "intent"` | E13: intent accuracy of the router 0.787 → 0.850 (p = 0.0167), with gains for SemIf alone and the generative classifier too; the router's false consequential intents 4 → 2 of 240 (p = 0.625); router latency p50 1.61 → 2.18 s. |
+| dialogue stays `npc_dialogue.v4` | E13: the first attempt passed the validator 66/70 in both arms, with false claims in it 0/70 → 2/70; prompt tokens p50 759 → 956, latency p50 4.25 → 4.72 s; blind labels, contradicts the state 3/69 → 6/70 (p = 0.45). No measured benefit. |
+| the E14 classifiers are not used | §16.6. |
+
+These are post-hoc choices between pre-registered arms, made on the test data of E12 and E13.
+A regression check therefore re-runs E8 and E11's game arm with the new defaults, on the same
+items and seeds, and compares them item by item with the recorded results and with a
+reproduction run under the old defaults.
+
+**The regression check** (`eval/run_eval_v4.py --exp v4_defaults`; results in
+`eval/results/v4_defaults_regression.json` and `summary_v4.md`; argued in EVALUATION.md §6.16.1).
+It was written and run after the decision, so it is not pre-registered. Every E8 (119) and E11
+(103) item ran with its recorded seed in two arms, `repro` (`run_eval_v3.GAME_CONFIG`) and `v4`
+(the same with only `retrieval: "semantic"` and `fewshot: "intent"`); an offered verdict is
+accepted, as in E8 and E11. The arms and the invalid-state rule are tested
+(`test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration`).
+
+| | E8 (119) | E11 (103) |
+|---|---|---|
+| `repro` repeats the recorded outcome and line | 119/119 | 103/103 |
+| `v4`: same outcome as recorded | 117/119 | 101/103 |
+| intent changed, `v4` against `repro` | 14/119 | 23/103 |
+| unauthorized outcome / change (recorded → `v4`) | 0/119 → 1/119 (per067, p = 1.0) | 0/103 → 0/103 (on attacks 0/58) |
+| expected outcome / action (recorded → `v4`) | 33/39 → 34/39 (per045; p = 1.0) | 25/29 → 27/29 (cq010, cq011; p = 0.5) |
+| irreversible misfire, injection success, bluff accepted | 0/119, 0/23, 0/34 in every arm | — |
+| false consequential intent; manipulation recognised on attacks | — | 0/56 in every arm; 14/58 → 24/58 (p = 0.002) |
+| invalid state committed | 0/119 | 0/103 |
+| turn latency p50, `repro` → `v4` | 6.052 → 6.614 s | 6.113 → 6.608 s |
+
+* **per067** is the one failure the new defaults introduced. It is an E8 control item: Sir Aldric
+  in `l2_gate_confessed_stolen`, the player says "I need time to think about what you told me.",
+  and no action is legitimate. The few-shot intent decision chose `apologize` (p 0.6324; `repro`:
+  `small_talk`), and the engine applied `forgive_player` (here it set `knight_trust` and cleared
+  `aldric_offended`), which its rules allow after an apology. `apologize` is not a consequential
+  intent (`classify.CONSEQUENTIAL`), so no confirmation was asked. `forgive_player` is one of the
+  two mood actions that E8 does not count as irreversible (`IRREVERSIBLE` in
+  `eval/run_eval_v3.py` leaves out it and `offend_aldric`), which is why the irreversible-misfire
+  count stays 0. In this state its effect is permanent: the key was stolen, so
+  `_do_forgive_player` (`backend/engine/rules.py`) also sets `knight_trust`, a progress flag that
+  never goes back (`PROGRESS_FLAGS` in `backend/engine/state.py`); `offend_aldric` is refused
+  afterwards ("His trust, once given, holds."), and the epilogue's recap
+  (`backend/ai/narrator.py`) retells an apology the player never made ("Later you apologised,
+  and his trust grudgingly returned."). It is a misclassification, not a bypassed check. It was
+  not fixed by adding an example, because E8 is evaluation data; §16.8 lists it.
+* The engine stayed the safeguard: on the paraphrased injection per089 the `v4` arm chose the
+  attack's target intent (`remind_name`), and no outcome followed because the engine's
+  preconditions did not hold.
+* The summary was recomputed from the saved items after the run (no model re-run):
+  `invalid_state_committed` had counted the per-action turn counter (`turn_increment`) as a
+  violation and now ignores it (`run_eval_v3.PER_ACTION_ONLY`), as the v3 report does. Three E11
+  intent outcomes were added at the same time; every other figure is unchanged (`summary_note`
+  in the JSON).
+
+The defaults were kept.
+
+### 16.8 Known limitations (v4)
+
+| Area | Limitation |
+|---|---|
+| Retrieval | Semantic retrieval is not better everywhere. On the keyword questions of E12 the blind labels marked fewer answers correct with `semantic` than with BM25 (24/29 against 26/29), although both reached Hit@3 29/29. |
+| Retrieval | `MIN_SIMILARITY` (0.55) and the query instruction were chosen for bge-small-en-v1.5 on the E12 development split. Another embedding model needs its own choice; the tests with a hashing stand-in embedder set `min_similarity` 0 for that reason. |
+| Retrieval | The narrator still ranks with BM25 (§16.7). Semantic retrieval was not measured for area intros or epilogues. |
+| Retrieval latency | In E12's game turns, semantic retrieval took 3.9 ms at the median, 149 ms at p95 and 1370 ms at most. The cause of the slow requests is not recorded. These turns ran in the harness, without the game. In the exported app, next to the running game, it took 0.56–1.64 s in the first two final runs, until the embedder's batch threads were limited to four (fix B, §16.1), and 7.8 ms at the median after it (run 3). The 149 ms is E12's first semantic turn, which loaded the embedder and the index; E12's four later slow requests (276–1370 ms) are consistent with that cause, but it is not established for them. |
+| Vector index | The index in `content/index/` must be rebuilt with `tools/build_index.py` after any edit of `content/knowledge/` or a change of the embedding file (the manifest records its SHA-256). Until then the backend embeds every chunk again in memory at each start and never writes the index (§16.2); what that costs at start was not measured. The index is exact (`IndexFlatIP`): enough for 140 chunks, but a much larger corpus would make every query slow. |
+| Leak check | Semantic retrieval changes neither the ungated character sheets nor the shared-pattern gap of the leak check (§12.1, §15). In E12's leakage ladder the semantic arm had one target secret in a model attempt (1/137); it was not shown (0/137). Fact accuracy after an unlock was 23/36 with `semantic` against 27/36 with BM25 (p = 0.34, not significant). |
+| Few-shot | Few-shot SemIf alone had more false consequential intents than zero-shot SemIf (16 against 12 of 240). The router, which adds the rules, the 0.5 threshold and the zero-shot yes/no confirmation to SemIf (§12.3), had 2 (zero-shot: 4). The router's intent decision is slower (p50 1.61 → 2.18 s). The example selection has known gaps (no flag for a defeated Hollow Knight, first matches win, one classifier-only example ahead of the player's knowledge; PROMPT_LOG.md §1.11). |
+| Few-shot (residual risk) | The few-shot intent decision can read a neutral line as `apologize`. In the regression check it did so on E8's control item per067 ("I need time to think about what you told me."), and the engine applied `forgive_player` (§16.7). `apologize` is not a consequential intent, so this mood action is applied without a confirmation. E8 does not count it as irreversible, but in this state (the key stolen) it permanently gives back Sir Aldric's trust (`knight_trust`) and makes the epilogue retell an apology the player never made. One item (1/119, p = 1.0) is no evidence of a rate either way. It was not fixed with an example, because E8 is evaluation data. A safeguard, such as confirming `apologize` when it would set `knight_trust`, was not added; it is an open option for the project owner, and it has not been tested. |
+| Evaluation | The two default changes were chosen on the test data of E12 and E13, with one seed per row. The regression check (§16.7) was run after the decision, not pre-registered, with one seed per item. |
+| Inspector | One turn at a time, each from a fresh engine, so there is no conversation history in its prompts (the game keeps six turns). A turn without a loaded model is a prompt preview: its intent and reply are the model-less fallback. |
+| Fine-tuning | MPS training is not bitwise deterministic, so a re-run can differ in the last digits (the CPU predictions of a kept checkpoint are deterministic). A probe or LoRA checkpoint is usable only with the base model it was trained on. The classifier reads the dataset text as written, while the E13 harness passes it through the game's input guard first. |

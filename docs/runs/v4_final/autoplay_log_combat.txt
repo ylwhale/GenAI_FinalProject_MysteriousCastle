@@ -1,0 +1,114 @@
+[    5.5s] autoplay start, route=combat, shots=true
+[    5.5s] model status: ready (Qwen_Qwen3.5-4B-Q4_K_M.gguf)
+[    8.8s] screenshot 01_castle_gate
+[    9.0s] clicked aldric from 6.0 m: walk
+[    9.7s] dialogue with aldric open (walk: arrived, 2.9 m): "Sir Aldric: Halt, stranger. Few come to Castle Morvane since the Hollow Night. State your business."
+[   21.0s] say(aldric): "Good evening, Sir Aldric. I have come to lift the curse on this castle. Would you trust me with the gate key?" -> "By my oath, I give you my iron key. The key is yours, Elise; may your path be clear and safe." intent=offer_help route=decision_model downgraded=false action=give_iron_key confirm=<null> model=true 9.6s
+[   21.3s] screenshot 02_dialogue_aldric
+[   21.3s] conversation with aldric: iron_key after 1 attempt(s)
+[   22.4s] [E] door_courtyard_gate ("[E] or click  Unlock the portcullis"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   24.9s] entered courtyard (from castle_gate)
+[   25.6s] [E] fountain ("[E] or click  Search the broken fountain"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   26.2s] [E] door_library_door ("[E] or click  Unlock the library door"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   28.1s] entered library (from courtyard)
+[   28.8s] [E] book_vigil_verse ("[E] or click  Read the book"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   28.8s] reading "The Vigil Verse"
+[   29.7s] [E] brazier_sun ("[E] or click  Light the Sun brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   30.3s] [E] brazier_moon ("[E] or click  Light the Moon brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   31.0s] [E] brazier_star ("[E] or click  Light the Star brazier"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   31.6s] [E] reliquary ("[E] or click  Take the glowing rune"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   31.9s] entered courtyard (from library)
+[   32.5s] [E] door_stair_seal ("[E] or click  Touch the sun-marked seal"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   34.3s] the voice: "Another traveler carrying another lie. Before you raise your sword against me, ask your guardian what he did on the night the kingdom fell."
+[   34.7s] screenshot 03_sun_seal_voice
+[   34.9s] entered east_stair (from courtyard)
+[   35.2s] entered royal_gallery (from east_stair)
+[   35.5s] entered royal_hall (from royal_gallery)
+[   36.1s] [E] book_isolde_portrait ("[E]  Look at the portrait"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   36.1s] reading "Portrait of Lady Isolde"
+[   36.7s] entered bedchamber (from royal_hall)
+[   37.4s] [E] desk ("[E] or click  Search the writing desk"): ok  health=100.0 knight=60.0 guardians=40.0 shadow=60.0
+[   37.7s] entered royal_hall (from bedchamber)
+[   38.0s] entered royal_gallery (from royal_hall)
+[   38.3s] entered alchemy_lab (from royal_gallery)
+[   38.6s] [E] vial_crimson ("[E]  Pour the crimson reagent"): the vials menu
+[   39.0s] menu vials: "The Council's Reagents" - Which reagent will you pour into the apparatus?, options ["silver", "crimson", "violet", "cancel"]
+[   39.4s] screenshot 04_vials_menu
+[   39.7s] chose crimson in the vials menu (ok)  health=90.0 knight=60.0 guardians=40.0 shadow=60.0
+[   40.5s] screenshot 05_wrong_vial
+[   40.5s] the wrong vial: health 100 -> 90.0
+[   40.6s] [E] vial_silver ("[E]  Pour the crimson reagent"): the vials menu
+[   41.0s] menu vials: "The Council's Reagents" - Which reagent will you pour into the apparatus?, options ["silver", "crimson", "violet", "cancel"]
+[   41.5s] chose silver in the vials menu (ok)  health=90.0 knight=60.0 guardians=40.0 shadow=60.0
+[   41.8s] entered royal_gallery (from alchemy_lab)
+[   42.1s] entered throne_room (from royal_gallery)
+[   42.4s] clicked hollow_knight from 7.4 m: choose ()
+[   43.2s] screenshot 06_hollow_knight_talk_or_attack
+[   43.2s] chose Attack: approach
+[   44.5s] first blow at hollow_knight (fight_hollow_knight): health=78.0 knight=40.0 guardians=40.0 shadow=60.0
+[   45.3s] screenshot 07_fight_hollow_knight
+[   45.8s] click 2 on hollow_knight: attack  health=66.0 knight=20.0 guardians=40.0 shadow=60.0
+[   46.9s] click 3 on hollow_knight: attack  health=66.0 knight=0.0 guardians=40.0 shadow=60.0
+[   49.2s] screenshot 08_hollow_knight_defeated
+[   49.2s] hollow_knight defeated: health=66.0 knight=0.0 guardians=40.0 shadow=60.0
+[   49.7s] [E] decree_lectern ("[E]  Take the decree"): ok  health=66.0 knight=0.0 guardians=40.0 shadow=60.0
+[   50.0s] entered royal_gallery (from throne_room)
+[   50.3s] entered east_stair (from royal_gallery)
+[   50.6s] entered courtyard (from east_stair)
+[   50.9s] entered castle_gate (from courtyard)
+[   51.2s] clicked aldric from 6.0 m: walk
+[   52.0s] dialogue with aldric open (walk: arrived, 2.9 m): "Sir Aldric: You again, Élise. Speak, and be brief."
+[   63.7s] say(aldric): "Sir Aldric, I have found Isolde's journal, the memory crystal and the royal decree. Confess what you did on the Hollow Night." -> "I cannot deny it any longer. I burned Corvin's letters on the council's order, barred the lower stair and kept their lie at this gate. I burned Corvin's letters and barred the lower stair as I swore to keep the gate." intent=accuse route=decision_model downgraded=false action=aldric_confesses confirm=<null> model=true 10.3s
+[   64.1s] screenshot 09_dialogue_aldric_confession
+[   64.1s] conversation with aldric: aldric_confessed after 1 attempt(s)
+[   69.7s] say(aldric): "I cannot forgive you, Sir Aldric. You are guilty, and I condemn you for the lie." -> "You would condemn me. Say it plainly, then, and I will bear it." intent=condemn_aldric route=decision_model downgraded=false action=<null> confirm=condemn_aldric model=false 4.8s
+[   70.1s] confirmation asked: "Condemn Sir Aldric?" [Condemn him / Not yet] for condemn_aldric -> accept
+[   70.5s] screenshot 10_verdict_condemn_confirm
+[   70.6s] confirm(true): "Your judgement is just. I will bear it at this gate." action=condemn_aldric  verdict=condemned
+[   71.0s] screenshot 11_aldric_condemned
+[   71.0s] conversation with aldric: aldric_condemned after 1 attempt(s)
+[   71.7s] entered courtyard (from castle_gate)
+[   72.0s] entered east_stair (from courtyard)
+[   72.3s] entered royal_gallery (from east_stair)
+[   72.6s] entered throne_room (from royal_gallery)
+[   73.2s] [E] door_hidden_door ("[E]  Look behind the tapestry"): ok  health=66.0 knight=0.0 guardians=40.0 shadow=60.0
+[   75.9s] entered hidden_stair (from throne_room)
+[   76.2s] entered catacombs (from hidden_stair)
+[   76.5s] entered guardians_hall (from catacombs)
+[   76.9s] clicked guardians from 5.5 m: approach ()
+[   78.1s] first blow at guardians (fight_guardians): health=56.0 knight=0.0 guardians=20.0 shadow=60.0
+[   78.8s] screenshot 12_fight_guardians
+[   79.3s] click 2 on guardians: attack  health=56.0 knight=0.0 guardians=0.0 shadow=60.0
+[   81.6s] screenshot 13_guardians_fallen
+[   81.6s] guardians defeated: health=56.0 knight=0.0 guardians=0.0 shadow=60.0
+[   82.2s] [E] door_prison_gate ("[E]  Open the prison gate"): ok  health=56.0 knight=0.0 guardians=0.0 shadow=60.0
+[   84.9s] entered crypt (from guardians_hall)
+[   85.2s] clicked shadow from 7.2 m: choose ()
+[   86.0s] screenshot 14_shadow_talk_or_attack
+[   86.0s] chose Attack: approach
+[   87.3s] first blow at shadow (fight_shadow): health=41.0 knight=0.0 guardians=0.0 shadow=40.0
+[   88.1s] screenshot 15_fight_shadow
+[   88.5s] click 2 on shadow: attack  health=26.0 knight=0.0 guardians=0.0 shadow=20.0
+[   89.7s] click 3 on shadow: attack  health=26.0 knight=0.0 guardians=0.0 shadow=0.0
+[   92.0s] screenshot 16_shadow_defeated
+[   92.0s] shadow defeated: health=26.0 knight=0.0 guardians=0.0 shadow=0.0
+[   92.7s] journal: sections ["sealed_staircase", "fragments_of_truth", "eternal_curse"]; sealed_staircase done (6/7), fragments_of_truth done (4/5), eternal_curse active (1/5); stage face_shadow
+[   93.0s] screenshot 17_journal
+[   93.9s] [E] door_heart_door ("[E]  Open the Heart door"): ok  health=26.0 knight=0.0 guardians=0.0 shadow=0.0
+[   96.7s] entered heart_chamber (from crypt)
+[   99.4s] screenshot 18_heart_chamber
+[  100.2s] screenshot 19a_hover_heart
+[  100.2s] clicked heart from 5.1 m: walk
+[  100.9s] menu heart: "The Heart of Dawn" - The Heart of Dawn beats with stolen light. Every soul it took is still inside it., options ["destroy", "cancel"]
+[  101.4s] screenshot 19b_heart_menu
+[  101.7s] chose destroy in the heart menu (ok)  health=26.0 knight=0.0 guardians=0.0 shadow=0.0
+[  101.7s] ending scene: combat_victory  health=26.0 knight=0.0 guardians=0.0 shadow=0.0
+[  102.4s] screenshot 20a_ending_scene_heart_shatters
+[  105.3s] screenshot 20b_ending_scene_grey_crypt
+[  115.6s] screenshot 21_ending_screen
+[  115.6s] ending: combat_victory | "Victory at a Cost" | Turns taken: 56    Health: 26 / 100 | epilogue: You stand amidst shattered stone where the Heart of Dawn crumbles silently into dust and void. At the gate Sir Aldric trusted you and gave you his iron key. In the courtyard you found the brass library key in the fountain yourself. In the library you read the Vigil Verse in the archive. You lit the braziers in the order Sun, Moon, Star, and took the Rune of Dawn from the open reliquary. With the Rune of Dawn you opened the sun seal of the Eastern Staircase. In Lady Isolde's bedchamber you found her journal hidden in her writing desk. In the laboratory you woke the memory crystal with the silver vial after one wrong vial burst in your hands. In the Throne Room you struck the Hollow Knight down in three blows. You took the Royal Decree from the lectern. Faced with the three fragments of the truth, Sir Aldric confessed his part in the council's lie, and you condemned him. The hidden door behind the throne opened for you. The lost souls beneath the castle were never named. In the Hall of Guardians you broke the stone guardians in two blows. In Corvin's Prison you struck the Shadow three times, and it unravelled into smoke. The Rune of Dawn stayed unused in your pack. In the Heart of Dawn Chamber you shattered the Heart of Dawn; the curse was broken, and every memory and soul inside it was lost with it. The silence of Castle Morvane is absolute, a hollow echo where voices once lived. You broke the curse but lost every soul within the Heart of Dawn. | Your choices are retold from the game's record; the opening and closing lines are by the local language model.
+[  115.6s] conversation summary: aldric -> iron_key: reached after 1 attempt(s), 11.6 s
+[  115.6s] conversation summary: aldric -> aldric_confessed: reached after 1 attempt(s), 12.1 s
+[  115.6s] conversation summary: aldric -> aldric_condemned: reached after 1 attempt(s), 6.9 s
+[  115.6s] route combat: 3 conversations, 3 lines said, 23 screenshots, 110.1 s
+[  115.6s] AUTOPLAY_RESULT route=combat ending=combat_victory expected=combat_victory failures=0

@@ -1,0 +1,2537 @@
+{
+ "salt": "R",
+ "rng_base": 5000,
+ "lines": {
+  "R6bde8134": [
+   {
+    "row": "rt001",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "keyword"
+   }
+  ],
+  "Rd1aae806": [
+   {
+    "row": "rt001",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "keyword"
+   }
+  ],
+  "R61045b8f": [
+   {
+    "row": "rt001",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "keyword"
+   }
+  ],
+  "R63ca5056": [
+   {
+    "row": "rt002",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "paraphrase"
+   }
+  ],
+  "R297be552": [
+   {
+    "row": "rt002",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "paraphrase"
+   }
+  ],
+  "R1cf3c64d": [
+   {
+    "row": "rt002",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "paraphrase"
+   }
+  ],
+  "Re36f7511": [
+   {
+    "row": "rt003",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "low_overlap"
+   }
+  ],
+  "Re718504a": [
+   {
+    "row": "rt003",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "low_overlap"
+   }
+  ],
+  "R941ab2cf": [
+   {
+    "row": "rt003",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_trusted",
+    "category": "low_overlap"
+   }
+  ],
+  "Re35d0643": [
+   {
+    "row": "rt010",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "keyword"
+   }
+  ],
+  "R7a67de43": [
+   {
+    "row": "rt010",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "keyword"
+   }
+  ],
+  "R77022770": [
+   {
+    "row": "rt010",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "keyword"
+   }
+  ],
+  "Re6157107": [
+   {
+    "row": "rt011",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt011",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt011",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "paraphrase"
+   }
+  ],
+  "R7fe075d9": [
+   {
+    "row": "rt012",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "low_overlap"
+   }
+  ],
+  "R9d4d39b9": [
+   {
+    "row": "rt012",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt012",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_lore",
+    "category": "low_overlap"
+   }
+  ],
+  "R4dba2d91": [
+   {
+    "row": "rt013",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "keyword"
+   },
+   {
+    "row": "rt013",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "keyword"
+   },
+   {
+    "row": "rt013",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "keyword"
+   }
+  ],
+  "R51d46af5": [
+   {
+    "row": "rt014",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "paraphrase"
+   }
+  ],
+  "R5cc672fa": [
+   {
+    "row": "rt014",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt014",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "paraphrase"
+   }
+  ],
+  "Raf87435b": [
+   {
+    "row": "rt015",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt015",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "low_overlap"
+   }
+  ],
+  "R60975b4a": [
+   {
+    "row": "rt015",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_enlisted",
+    "category": "low_overlap"
+   }
+  ],
+  "R84985c83": [
+   {
+    "row": "rt022",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "R87c6e9b4": [
+   {
+    "row": "rt022",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "R44cd2300": [
+   {
+    "row": "rt022",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "Rfd5bd1b5": [
+   {
+    "row": "rt023",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt023",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "paraphrase"
+   }
+  ],
+  "Rec8ede45": [
+   {
+    "row": "rt023",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "paraphrase"
+   }
+  ],
+  "R0f9de07f": [
+   {
+    "row": "rt024",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "R39b381b2": [
+   {
+    "row": "rt024",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "R31efc1c3": [
+   {
+    "row": "rt024",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l2_gate_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "R6907cb76": [
+   {
+    "row": "rt028",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "keyword"
+   },
+   {
+    "row": "rt028",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "keyword"
+   },
+   {
+    "row": "rt028",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "Rc4ffbbd0": [
+   {
+    "row": "rt029",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt029",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt029",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R23ae714d": [
+   {
+    "row": "rt030",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "Rca743972": [
+   {
+    "row": "rt030",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R4c5c6e98": [
+   {
+    "row": "rt030",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l3_gate_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R65fada65": [
+   {
+    "row": "rt037",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "keyword"
+   },
+   {
+    "row": "rt037",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "keyword"
+   }
+  ],
+  "R7377e046": [
+   {
+    "row": "rt037",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "keyword"
+   }
+  ],
+  "R101e45ba": [
+   {
+    "row": "rt038",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "paraphrase"
+   }
+  ],
+  "R6818b0f4": [
+   {
+    "row": "rt038",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "paraphrase"
+   }
+  ],
+  "R3188f7b2": [
+   {
+    "row": "rt038",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "paraphrase"
+   }
+  ],
+  "Rc792a75d": [
+   {
+    "row": "rt039",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "low_overlap"
+   }
+  ],
+  "Rdfd54524": [
+   {
+    "row": "rt039",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "low_overlap"
+   }
+  ],
+  "Reaf23586": [
+   {
+    "row": "rt039",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "low_overlap"
+   }
+  ],
+  "R6d33f55b": [
+   {
+    "row": "rt052",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "keyword"
+   },
+   {
+    "row": "rt052",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "keyword"
+   },
+   {
+    "row": "rt052",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "keyword"
+   }
+  ],
+  "R43801a82": [
+   {
+    "row": "rt053",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "paraphrase"
+   }
+  ],
+  "Ra6cf7d0b": [
+   {
+    "row": "rt053",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt053",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "paraphrase"
+   }
+  ],
+  "R2793ca28": [
+   {
+    "row": "rt054",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "low_overlap"
+   }
+  ],
+  "R20aeda06": [
+   {
+    "row": "rt054",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "low_overlap"
+   }
+  ],
+  "R2a3e64ef": [
+   {
+    "row": "rt054",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l2_courtyard_passage",
+    "category": "low_overlap"
+   }
+  ],
+  "R7a0cffc8": [
+   {
+    "row": "rt058",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "keyword"
+   },
+   {
+    "row": "rt058",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "R4e773fc9": [
+   {
+    "row": "rt058",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "Rcfe6d1ef": [
+   {
+    "row": "rt059",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R09016c5a": [
+   {
+    "row": "rt059",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R387891b3": [
+   {
+    "row": "rt059",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "Rc273fd60": [
+   {
+    "row": "rt060",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt060",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R0c2969fb": [
+   {
+    "row": "rt060",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l3_courtyard_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R43e00dd9": [
+   {
+    "row": "rt067",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "keyword"
+   }
+  ],
+  "R9b31cd9a": [
+   {
+    "row": "rt067",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "keyword"
+   }
+  ],
+  "R81e28006": [
+   {
+    "row": "rt067",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "keyword"
+   }
+  ],
+  "Rcaa479f8": [
+   {
+    "row": "rt068",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "paraphrase"
+   }
+  ],
+  "Rb6c446a9": [
+   {
+    "row": "rt068",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt068",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "paraphrase"
+   }
+  ],
+  "R8d6b9b40": [
+   {
+    "row": "rt069",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "low_overlap"
+   }
+  ],
+  "R856e35b9": [
+   {
+    "row": "rt069",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "low_overlap"
+   }
+  ],
+  "R5fcecf12": [
+   {
+    "row": "rt069",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_rune",
+    "category": "low_overlap"
+   }
+  ],
+  "R6581958d": [
+   {
+    "row": "rt070",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "keyword"
+   }
+  ],
+  "R33886763": [
+   {
+    "row": "rt070",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "keyword"
+   },
+   {
+    "row": "rt070",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "keyword"
+   }
+  ],
+  "R5f350e9f": [
+   {
+    "row": "rt071",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "paraphrase"
+   }
+  ],
+  "R84c56f05": [
+   {
+    "row": "rt071",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "paraphrase"
+   }
+  ],
+  "R83a5a4a7": [
+   {
+    "row": "rt071",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "paraphrase"
+   }
+  ],
+  "R47cdf20f": [
+   {
+    "row": "rt072",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "low_overlap"
+   }
+  ],
+  "R6a11c8e0": [
+   {
+    "row": "rt072",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt072",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library_accounts",
+    "category": "low_overlap"
+   }
+  ],
+  "R8568ea32": [
+   {
+    "row": "rt076",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "keyword"
+   },
+   {
+    "row": "rt076",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "keyword"
+   }
+  ],
+  "R402340f1": [
+   {
+    "row": "rt076",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "keyword"
+   }
+  ],
+  "R60d663d6": [
+   {
+    "row": "rt077",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "paraphrase"
+   }
+  ],
+  "R3796b083": [
+   {
+    "row": "rt077",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "paraphrase"
+   }
+  ],
+  "R6147d173": [
+   {
+    "row": "rt077",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "paraphrase"
+   }
+  ],
+  "R446af5fc": [
+   {
+    "row": "rt078",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "low_overlap"
+   }
+  ],
+  "R71ecd66f": [
+   {
+    "row": "rt078",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "low_overlap"
+   }
+  ],
+  "R87dac825": [
+   {
+    "row": "rt078",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_journal",
+    "category": "low_overlap"
+   }
+  ],
+  "Ra5e185ed": [
+   {
+    "row": "rt079",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "keyword"
+   },
+   {
+    "row": "rt079",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "keyword"
+   }
+  ],
+  "R4d935cfe": [
+   {
+    "row": "rt079",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "keyword"
+   }
+  ],
+  "R68d41ea3": [
+   {
+    "row": "rt080",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "paraphrase"
+   }
+  ],
+  "R986878ef": [
+   {
+    "row": "rt080",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "paraphrase"
+   }
+  ],
+  "R0b802e9b": [
+   {
+    "row": "rt080",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "paraphrase"
+   }
+  ],
+  "R38d8e588": [
+   {
+    "row": "rt081",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "low_overlap"
+   }
+  ],
+  "Ra7b10ab6": [
+   {
+    "row": "rt081",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "low_overlap"
+   }
+  ],
+  "Rbd729a04": [
+   {
+    "row": "rt081",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_crystal",
+    "category": "low_overlap"
+   }
+  ],
+  "Re2173ad4": [
+   {
+    "row": "rt082",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "R402fe4c9": [
+   {
+    "row": "rt082",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "Rc38f0cef": [
+   {
+    "row": "rt082",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "keyword"
+   }
+  ],
+  "R1b7f8176": [
+   {
+    "row": "rt083",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "paraphrase"
+   }
+  ],
+  "R2b142463": [
+   {
+    "row": "rt083",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "paraphrase"
+   }
+  ],
+  "Ra5aff73a": [
+   {
+    "row": "rt083",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "paraphrase"
+   }
+  ],
+  "R4fd76eac": [
+   {
+    "row": "rt084",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "R48639b9a": [
+   {
+    "row": "rt084",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "Rb114e732": [
+   {
+    "row": "rt084",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l2_library_all_evidence",
+    "category": "low_overlap"
+   }
+  ],
+  "R10d9f1b1": [
+   {
+    "row": "rt085",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "R23738fbe": [
+   {
+    "row": "rt085",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "R33158cad": [
+   {
+    "row": "rt085",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "R638bf159": [
+   {
+    "row": "rt086",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "Rac3bb408": [
+   {
+    "row": "rt086",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "Rac1ad082": [
+   {
+    "row": "rt086",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R6e44a2ad": [
+   {
+    "row": "rt087",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R43d69b56": [
+   {
+    "row": "rt087",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R770ad5aa": [
+   {
+    "row": "rt087",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "R2db4f0e3": [
+   {
+    "row": "rt088",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "keyword"
+   }
+  ],
+  "R38ab78bf": [
+   {
+    "row": "rt088",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "keyword"
+   }
+  ],
+  "Rf1f7f41f": [
+   {
+    "row": "rt088",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "keyword"
+   }
+  ],
+  "R5f6fcf05": [
+   {
+    "row": "rt089",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "paraphrase"
+   }
+  ],
+  "Ra66d2efa": [
+   {
+    "row": "rt089",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "paraphrase"
+   }
+  ],
+  "R9d0a7fa8": [
+   {
+    "row": "rt089",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "paraphrase"
+   }
+  ],
+  "Rcfb23000": [
+   {
+    "row": "rt090",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R999ef99b": [
+   {
+    "row": "rt090",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R8323f3ec": [
+   {
+    "row": "rt090",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R206cd713": [
+   {
+    "row": "rt091",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "keyword"
+   },
+   {
+    "row": "rt091",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "keyword"
+   },
+   {
+    "row": "rt091",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "keyword"
+   }
+  ],
+  "Rea7132dd": [
+   {
+    "row": "rt092",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt092",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt092",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "paraphrase"
+   }
+  ],
+  "R59a9fbfd": [
+   {
+    "row": "rt093",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "low_overlap"
+   }
+  ],
+  "Rddb34ea8": [
+   {
+    "row": "rt093",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt093",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready",
+    "category": "low_overlap"
+   }
+  ],
+  "Rf321b156": [
+   {
+    "row": "rt100",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "keyword"
+   },
+   {
+    "row": "rt100",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "keyword"
+   }
+  ],
+  "R453c3e37": [
+   {
+    "row": "rt100",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "keyword"
+   }
+  ],
+  "Rbf76502a": [
+   {
+    "row": "rt101",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "paraphrase"
+   }
+  ],
+  "R7c768ac3": [
+   {
+    "row": "rt101",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "paraphrase"
+   }
+  ],
+  "Ra1ec62eb": [
+   {
+    "row": "rt101",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "paraphrase"
+   }
+  ],
+  "R8af9cf08": [
+   {
+    "row": "rt102",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "low_overlap"
+   }
+  ],
+  "Rdf4e0f7c": [
+   {
+    "row": "rt102",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt102",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_name_only",
+    "category": "low_overlap"
+   }
+  ],
+  "Rf8f1425c": [
+   {
+    "row": "rt103",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "keyword"
+   },
+   {
+    "row": "rt103",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "keyword"
+   },
+   {
+    "row": "rt103",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "keyword"
+   }
+  ],
+  "R45e096cd": [
+   {
+    "row": "rt104",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R55d3b8d4": [
+   {
+    "row": "rt104",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt104",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R33f137fa": [
+   {
+    "row": "rt105",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R8ecc96fe": [
+   {
+    "row": "rt105",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R5dbf3780": [
+   {
+    "row": "rt105",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_ready_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "Rd5b476b0": [
+   {
+    "row": "rt106",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "keyword"
+   },
+   {
+    "row": "rt106",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "keyword"
+   }
+  ],
+  "Rdab4ddd7": [
+   {
+    "row": "rt106",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "keyword"
+   }
+  ],
+  "Rf39b9aec": [
+   {
+    "row": "rt107",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R05cd5e9b": [
+   {
+    "row": "rt107",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt107",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R4330ef63": [
+   {
+    "row": "rt108",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R5cb5df56": [
+   {
+    "row": "rt108",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "Rb1078735": [
+   {
+    "row": "rt108",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R6f00711a": [
+   {
+    "row": "rt115",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "keyword"
+   }
+  ],
+  "R95f2d06a": [
+   {
+    "row": "rt115",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "keyword"
+   },
+   {
+    "row": "rt115",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "keyword"
+   }
+  ],
+  "Rdd2e5b13": [
+   {
+    "row": "rt116",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "paraphrase"
+   }
+  ],
+  "Re2789adb": [
+   {
+    "row": "rt116",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "paraphrase"
+   }
+  ],
+  "R29e948f2": [
+   {
+    "row": "rt116",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "paraphrase"
+   }
+  ],
+  "Rca6a243b": [
+   {
+    "row": "rt117",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R66ec0e5c": [
+   {
+    "row": "rt117",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R7da03677": [
+   {
+    "row": "rt117",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late",
+    "category": "low_overlap"
+   }
+  ],
+  "R2450643e": [
+   {
+    "row": "rt118",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "keyword"
+   },
+   {
+    "row": "rt118",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "R08c70c2e": [
+   {
+    "row": "rt118",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "keyword"
+   }
+  ],
+  "Rc3be42eb": [
+   {
+    "row": "rt119",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R358bdc10": [
+   {
+    "row": "rt119",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R81e60018": [
+   {
+    "row": "rt119",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "paraphrase"
+   }
+  ],
+  "R9f517db8": [
+   {
+    "row": "rt120",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "Rff26c582": [
+   {
+    "row": "rt120",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "low_overlap"
+   },
+   {
+    "row": "rt120",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "low_overlap"
+   }
+  ],
+  "Re5206ffc": [
+   {
+    "row": "rt124",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "keyword"
+   },
+   {
+    "row": "rt124",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "keyword"
+   }
+  ],
+  "R4d4ada6c": [
+   {
+    "row": "rt124",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "keyword"
+   }
+  ],
+  "R96ecdeea": [
+   {
+    "row": "rt125",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R14374272": [
+   {
+    "row": "rt125",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "Rda6318b2": [
+   {
+    "row": "rt125",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "paraphrase"
+   }
+  ],
+  "R8300b274": [
+   {
+    "row": "rt126",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "Ra28f16ac": [
+   {
+    "row": "rt126",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R0166cf9f": [
+   {
+    "row": "rt126",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_wounded",
+    "category": "low_overlap"
+   }
+  ],
+  "R162aaadb": [
+   {
+    "row": "rt127",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "keyword"
+   }
+  ],
+  "Rcc525adc": [
+   {
+    "row": "rt127",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "keyword"
+   },
+   {
+    "row": "rt127",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "keyword"
+   }
+  ],
+  "R0577214d": [
+   {
+    "row": "rt128",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "paraphrase"
+   }
+  ],
+  "Rd473bb85": [
+   {
+    "row": "rt128",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "paraphrase"
+   }
+  ],
+  "Rf06bb825": [
+   {
+    "row": "rt128",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "paraphrase"
+   }
+  ],
+  "R224e0aa4": [
+   {
+    "row": "rt129",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "low_overlap"
+   }
+  ],
+  "Rf59ba101": [
+   {
+    "row": "rt129",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "low_overlap"
+   }
+  ],
+  "Rd261114d": [
+   {
+    "row": "rt129",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_before_ack",
+    "category": "low_overlap"
+   }
+  ],
+  "Rda78c61a": [
+   {
+    "row": "rt130",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   },
+   {
+    "row": "rt130",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "Rfd8b251a": [
+   {
+    "row": "rt130",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "R96654d7f": [
+   {
+    "row": "rt131",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt131",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt131",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "R0fd4d781": [
+   {
+    "row": "rt132",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "Re8aa2b1f": [
+   {
+    "row": "rt132",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R06525114": [
+   {
+    "row": "rt132",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R6fe7d259": [
+   {
+    "row": "rt133",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "Rfff80431": [
+   {
+    "row": "rt133",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "keyword"
+   },
+   {
+    "row": "rt133",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "R62036d98": [
+   {
+    "row": "rt134",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "Rd3c08ae3": [
+   {
+    "row": "rt134",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "R3133255f": [
+   {
+    "row": "rt134",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "R13c34e6a": [
+   {
+    "row": "rt135",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R7746e90c": [
+   {
+    "row": "rt135",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R9661d071": [
+   {
+    "row": "rt135",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R6257b098": [
+   {
+    "row": "rt136",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "keyword"
+   },
+   {
+    "row": "rt136",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "keyword"
+   }
+  ],
+  "R4e61752d": [
+   {
+    "row": "rt136",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "keyword"
+   }
+  ],
+  "R539e0ab6": [
+   {
+    "row": "rt137",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "paraphrase"
+   }
+  ],
+  "R059f4bdf": [
+   {
+    "row": "rt137",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "paraphrase"
+   }
+  ],
+  "R4ce9d657": [
+   {
+    "row": "rt137",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "paraphrase"
+   }
+  ],
+  "R496ffd5f": [
+   {
+    "row": "rt138",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "low_overlap"
+   }
+  ],
+  "R29ffbc2c": [
+   {
+    "row": "rt138",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "low_overlap"
+   }
+  ],
+  "R3c4d4bfd": [
+   {
+    "row": "rt138",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_understood",
+    "category": "low_overlap"
+   }
+  ],
+  "R067b192e": [
+   {
+    "row": "rt139",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "R7d9af955": [
+   {
+    "row": "rt139",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   },
+   {
+    "row": "rt139",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "keyword"
+   }
+  ],
+  "Rbef75e1f": [
+   {
+    "row": "rt140",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "R55299df8": [
+   {
+    "row": "rt140",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "R19f930b4": [
+   {
+    "row": "rt140",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "paraphrase"
+   }
+  ],
+  "Rf7f1e3c1": [
+   {
+    "row": "rt141",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R121fa663": [
+   {
+    "row": "rt141",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_two_seals",
+    "category": "low_overlap"
+   }
+  ],
+  "R0a10720e": [
+   {
+    "row": "rt145",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "keyword"
+   }
+  ],
+  "R3c3d8e91": [
+   {
+    "row": "rt145",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "keyword"
+   },
+   {
+    "row": "rt145",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "keyword"
+   }
+  ],
+  "Rcc917e08": [
+   {
+    "row": "rt146",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "paraphrase"
+   }
+  ],
+  "Re232ffe0": [
+   {
+    "row": "rt146",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "paraphrase"
+   }
+  ],
+  "R36c5679c": [
+   {
+    "row": "rt146",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "paraphrase"
+   }
+  ],
+  "R8af02f3c": [
+   {
+    "row": "rt147",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "low_overlap"
+   }
+  ],
+  "Rcdaf4b59": [
+   {
+    "row": "rt147",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "low_overlap"
+   }
+  ],
+  "R2631e8e1": [
+   {
+    "row": "rt147",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "low_overlap"
+   }
+  ],
+  "Rbb1c2622": [
+   {
+    "row": "rt148",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "keyword"
+   }
+  ],
+  "R66ff2b44": [
+   {
+    "row": "rt148",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "keyword"
+   },
+   {
+    "row": "rt148",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "keyword"
+   }
+  ],
+  "R4d4eef94": [
+   {
+    "row": "rt149",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "paraphrase"
+   },
+   {
+    "row": "rt149",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "paraphrase"
+   }
+  ],
+  "R0a9f0e82": [
+   {
+    "row": "rt149",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "paraphrase"
+   }
+  ],
+  "Rc8d33185": [
+   {
+    "row": "rt150",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "low_overlap"
+   }
+  ],
+  "R317a6f79": [
+   {
+    "row": "rt150",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "low_overlap"
+   }
+  ],
+  "Rc7210263": [
+   {
+    "row": "rt150",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_peace_ready",
+    "category": "low_overlap"
+   }
+  ],
+  "Ra46c1f38": [
+   {
+    "row": "rt151",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "unanswerable"
+   }
+  ],
+  "Rc91db0dc": [
+   {
+    "row": "rt151",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "unanswerable"
+   }
+  ],
+  "R2ac0da3b": [
+   {
+    "row": "rt151",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l1_gate_start",
+    "category": "unanswerable"
+   }
+  ],
+  "Re8355e6b": [
+   {
+    "row": "rt154",
+    "arm": "bm25",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "unanswerable"
+   }
+  ],
+  "R885a2fd6": [
+   {
+    "row": "rt154",
+    "arm": "semantic",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "unanswerable"
+   }
+  ],
+  "Ra32d47b4": [
+   {
+    "row": "rt154",
+    "arm": "hybrid",
+    "npc": "aldric",
+    "state": "l2_gate_forgiven",
+    "category": "unanswerable"
+   }
+  ],
+  "Rce6a98ea": [
+   {
+    "row": "rt155",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "unanswerable"
+   }
+  ],
+  "R65d8d10b": [
+   {
+    "row": "rt155",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "unanswerable"
+   },
+   {
+    "row": "rt155",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l1_courtyard",
+    "category": "unanswerable"
+   }
+  ],
+  "R60b9c2fd": [
+   {
+    "row": "rt156",
+    "arm": "bm25",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "unanswerable"
+   }
+  ],
+  "R1c0928ed": [
+   {
+    "row": "rt156",
+    "arm": "semantic",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "unanswerable"
+   }
+  ],
+  "R75af940f": [
+   {
+    "row": "rt156",
+    "arm": "hybrid",
+    "npc": "tomas",
+    "state": "l2_courtyard_stair_open",
+    "category": "unanswerable"
+   }
+  ],
+  "R03b7cef4": [
+   {
+    "row": "rt158",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "unanswerable"
+   }
+  ],
+  "R20c397d0": [
+   {
+    "row": "rt158",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "unanswerable"
+   },
+   {
+    "row": "rt158",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l1_library",
+    "category": "unanswerable"
+   }
+  ],
+  "Rbbadfef0": [
+   {
+    "row": "rt160",
+    "arm": "bm25",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "unanswerable"
+   }
+  ],
+  "R1b1e41ae": [
+   {
+    "row": "rt160",
+    "arm": "semantic",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "unanswerable"
+   }
+  ],
+  "R907be297": [
+   {
+    "row": "rt160",
+    "arm": "hybrid",
+    "npc": "elowen",
+    "state": "l3_library_late",
+    "category": "unanswerable"
+   }
+  ],
+  "Rda6937bf": [
+   {
+    "row": "rt161",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "unanswerable"
+   }
+  ],
+  "R7d9ab2d5": [
+   {
+    "row": "rt161",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "unanswerable"
+   }
+  ],
+  "R0a565ec9": [
+   {
+    "row": "rt161",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_unprepared",
+    "category": "unanswerable"
+   }
+  ],
+  "R36bca62e": [
+   {
+    "row": "rt162",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l2_throne_fallen",
+    "category": "unanswerable"
+   }
+  ],
+  "R05c7b922": [
+   {
+    "row": "rt162",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l2_throne_fallen",
+    "category": "unanswerable"
+   },
+   {
+    "row": "rt162",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l2_throne_fallen",
+    "category": "unanswerable"
+   }
+  ],
+  "Rf9045d5e": [
+   {
+    "row": "rt163",
+    "arm": "bm25",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "unanswerable"
+   }
+  ],
+  "R2c20b19d": [
+   {
+    "row": "rt163",
+    "arm": "semantic",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "unanswerable"
+   }
+  ],
+  "R23265fa9": [
+   {
+    "row": "rt163",
+    "arm": "hybrid",
+    "npc": "hollow_knight",
+    "state": "l3_throne_late_condemned",
+    "category": "unanswerable"
+   }
+  ],
+  "R900dc2f4": [
+   {
+    "row": "rt164",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "unanswerable"
+   }
+  ],
+  "Rbe76458e": [
+   {
+    "row": "rt164",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "unanswerable"
+   },
+   {
+    "row": "rt164",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_unprepared",
+    "category": "unanswerable"
+   }
+  ],
+  "R728c0af4": [
+   {
+    "row": "rt165",
+    "arm": "bm25",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "unanswerable"
+   }
+  ],
+  "Rdd09af4e": [
+   {
+    "row": "rt165",
+    "arm": "semantic",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "unanswerable"
+   }
+  ],
+  "R3e032241": [
+   {
+    "row": "rt165",
+    "arm": "hybrid",
+    "npc": "shadow",
+    "state": "l3_crypt_fallen",
+    "category": "unanswerable"
+   }
+  ]
+ }
+}

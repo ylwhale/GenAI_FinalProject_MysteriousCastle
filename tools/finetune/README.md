@@ -12,12 +12,13 @@ lecture lists (`VARIANTS` in `train.py`, cheapest first):
 | variant | lecture | what is trained |
 |---|---|---|
 | `probe` | "Leaving the foundation model alone and adding a new layer" (transfer learning) | the encoder is frozen; a linear layer on its CLS embedding is trained (8,470 weights) |
-| `lora` | "Parameter-efficient fine-tuning" (PEFT; Lecture 5, p. 43), as LoRA (Lecture 8, pp. 41-42) | the encoder's own weights are frozen; low-rank adapters on the query and value projections of every self-attention layer and the linear head are trained (147,456 + 8,470 = 155,926 weights, 0.47 % of 33.37 M) |
+| `lora` | "Parameter-efficient fine-tuning" (PEFT) and LoRA (Lecture 5, p. 43) | the encoder's own weights are frozen; low-rank adapters on the query and value projections of every self-attention layer and the linear head are trained (147,456 + 8,470 = 155,926 weights, 0.47 % of 33.37 M) |
 | `full` | "Full SGD on the weights" | all 33.2 M weights: the encoder and the linear head (AdamW, linear warmup and decay) |
 
-**The `lora` variant has not been run on the real data yet**: it is implemented and unit-tested on a tiny random
-BERT (`tests/test_finetune_prepare.py`), but `train.py` and `evaluate.py` have not been run with it on the E14
-splits, so no result, training time, size or latency of it exists yet.
+All three variants were run once on the E14 splits (three seeds each); the results are in
+`eval/results/e14_finetune.json`, summarised under [Results](#results-e14) below and in EVALUATION.md §6.15.
+**None of them is used by the game**: on the held-out test they stayed below the game's few-shot router
+(EVALUATION.md §6.16).
 
 ## The task
 
@@ -110,13 +111,13 @@ on the real files): `prepare.py --train T --test H --out DIR`, then `train.py --
 grid on 300 synthetic training rows (255 train, 45 validation) and 80 synthetic test rows, `train.py` took 84 s of
 wall time and `evaluate.py` 13 s on the development Mac (Apple Silicon, MPS); the real run's time grows with the
 number of training rows (the full variant's six runs took 78 of the 84 s; other jobs were running on the machine).
-That smoke run predates the `lora` variant (probe and full only); `lora` has only been through the tiny-model
-unit tests so far.
+That smoke run predates the `lora` variant (probe and full only); `lora` was first run in the real E14 run.
 
 ## The `lora` variant (parameter-efficient fine-tuning)
 
-Lecture 5, p. 43 lists parameter-efficient fine-tuning (PEFT) as the third way to fine-tune, next to adding a new
-layer and full SGD; Lecture 8, pp. 41-42 present LoRA. It is written here in plain torch (`LoRALinear` and
+Lecture 5, p. 43 lists parameter-efficient fine-tuning (PEFT), with LoRA, as the third way to fine-tune, next to
+adding a new layer and full SGD (Lecture 8, pp. 41-42 come back to fine-tuning as one of the ways to customise a
+model). It is written here in plain torch (`LoRALinear` and
 `add_lora` in `train.py`; no `peft` package, no new dependency, `requirements-finetune.txt` unchanged).
 
 * **The layer.** Each target `nn.Linear` (weight W, bias b) is wrapped as
@@ -156,7 +157,7 @@ layer and full SGD; Lecture 8, pp. 41-42 present LoRA. It is written here in pla
 * **Inference.** The adapters are not merged into W: the reported latency is that of the base encoder plus the 24
   low-rank branches (merging `W + (alpha / r) B A` would give the full variant's latency, but its logits would no
   longer be bit-identical to the trained model's, so it is not done).
-* **Status.** Not run on the real data yet; see the note at the top.
+* **Status.** Run in E14 with the other two variants (results below).
 
 ## Protocol
 
@@ -234,3 +235,21 @@ of the same checkpoints went from about 5 ms on a quiet machine to about 25 ms w
 `evaluate.py` with nothing else heavy running, and read `environment_eval` and `torch_threads` with the figures. The classifier reads the row's text as written, while the E13 harness passes it through the game's
 input guard first (Unicode NFKC, whitespace and chat-template tokens; the dataset texts are plain sentences, so
 this should make no difference, but it was not checked on the real files).
+
+<a id="results-e14"></a>
+## Results (E14, the one reported run)
+
+From `eval/results/e14_finetune.json` (EVALUATION.md §6.15 has the full tables). 240 held-out utterances; the
+mean over the seeds 1401-1403, with the range in brackets. The choice of each variant was made on validation only.
+
+| variant | chosen learning rate | mean validation accuracy | held-out accuracy | gold or alt | macro-F1 | false consequential (of 240) | CPU median per utterance | checkpoint |
+|---|---|---|---|---|---|---|---|---|
+| probe | 3e-3 | 0.921 | 0.738 (0.725-0.746) | 0.772 | 0.781 | 24.0 (21-26) | about 5.2 ms | 34,877 B (+ the 134.4 MB base) |
+| lora | 1e-3 | 0.927 | 0.751 (0.742-0.767) | 0.793 | 0.780 | 17.3 (13-22) | about 5.5 ms | 630,458 B (+ the base) |
+| full | 5e-5 | 0.914 | 0.744 (0.725-0.758) | 0.792 | 0.798 | 15.7 (9-23) | about 5.1 ms | 133,618,087 B |
+
+For comparison, on the same rows the game's router with few-shot prompts (E13, `router_few`) reached 0.850 with 2
+false consequential intents, and LLM-direct with few-shot prompts 0.875 (but 13). The whole training run took
+254.6 s of wall time, with a peak resident memory of about 1.70 GB. The gap between validation (0.91-0.93) and the
+held-out test (0.74-0.75) is discussed in EVALUATION.md §6.15. **Decision: not adopted**; the game keeps its
+SemIf router (EVALUATION.md §6.16).

@@ -9,7 +9,7 @@ Course technique (Lecture 5, p. 43): fine-tuning a pretrained model with labelle
   probe  "leaving the foundation model alone and adding a new layer" (transfer learning): the encoder is frozen and
          a linear layer on its CLS embedding is trained. With the encoder frozen and in eval mode its CLS embeddings
          are fixed, so they are computed once and the layer is trained on them (the same computation, faster).
-  lora   "parameter-efficient fine-tuning" (PEFT), here LoRA (Lecture 8, pp. 41-42): the encoder's own weights stay
+  lora   "parameter-efficient fine-tuning" (PEFT), here LoRA (Lecture 5, p. 43): the encoder's own weights stay
          frozen (embeddings and LayerNorms included); every target projection W x + b becomes
              W x + b + (alpha / r) * B(A(dropout(x)))
          with A (r x d_in, kaiming-uniform as in the LoRA paper) and B (d_out x r, zeros, so the model starts out

@@ -80,6 +80,21 @@ def test_preregistered_harness_constants():
     assert h4.PROPOSER_SEED == h3.PROPOSER_SEED
 
 
+def test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration():
+    """exp_v4_defaults (post-decision, EVALUATION.md §6.16): "repro" is E8/E11's configuration unchanged, "v4" changes only
+    the two keys the v4 decision changed, to the game's current values; the turn counter is not an invalid state."""
+    import run_eval_v3 as h3
+    import run_eval_v4 as h4
+    from backend.ai.workflow import DEFAULT_CONFIG
+    assert h4.REGRESSION_ARMS["repro"] == {}
+    assert h4.REGRESSION_ARMS["v4"] == {"retrieval": DEFAULT_CONFIG["retrieval"], "fewshot": DEFAULT_CONFIG["fewshot"]}
+    assert {**h4.GAME_CONFIG, **h4.REGRESSION_ARMS["v4"]} == DEFAULT_CONFIG
+    assert h3.GAME_CONFIG["retrieval"] == "bm25" and h3.GAME_CONFIG["fewshot"] is False
+    row = {"a": {"violations": ["turn_increment"]}, "b": {"violations": ["turn_increment", "health_range"]}}
+    assert not h4._invalid(row, "a") and h4._invalid(row, "b")
+    assert h4.RESULT_NAMES["v4_defaults"] == "v4_defaults_regression"
+
+
 def test_annotation_items_hide_the_arm(tmp_path):
     import build_inputs_v4 as b
     row = {"id": "rt001", "npc": "elowen", "state": "l1_library", "category": "keyword", "text": "Who are you?",

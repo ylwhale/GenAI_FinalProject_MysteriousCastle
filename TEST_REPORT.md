@@ -1,8 +1,8 @@
 # TEST REPORT
 
-This report covers v3, "The Curse of Morvane". Every v3 result below comes from a real run on
-the development machine (Apple M4, 24 GB, macOS 26.6.2, Godot 4.7.2, Python 3.13.14, Dafny
-4.11.0) on 2026-12-07. The code was commit `b88f110` plus five changed files:
+This report covers v3, "The Curse of Morvane", and the v4 additions to it (below). Every v3
+result below comes from a real run on the development machine (Apple M4, 24 GB, macOS 26.6.2,
+Godot 4.7.2, Python 3.13.14, Dafny 4.11.0) on 2026-12-07. The code was commit `b88f110` plus five changed files:
 * the screenshot fixes in `godot/scripts/autoplay.gd` and `godot/scripts/ui/main_menu.gd`;
 * one grep line in `tools/offline_test.sh`;
 * the report-only invalid-state correction in `eval/run_eval_v3.py`, with its test in
@@ -13,6 +13,35 @@ them is in `backend/` or `content/`. The logs are archived in `docs/runs/v3_fina
 gives the run order and the commands. Commands are given here so each result can be
 reproduced. Rates and latencies of the language model are in EVALUATION.md, not here.
 
+**v4** ("Additional Generative AI Techniques", DEVELOPMENT_LOG.md Phase 11) adds semantic
+retrieval, few-shot prompts, an optional Streamlit inspector and a fine-tuning experiment. Its
+new and changed test files, and the runs on the v4 code (each final run in one row), are in §1.2; its
+gaps are in §9.3. The final v4 run was made three times on 2026-12-08, on the same machine
+(Godot 4.7.2, Python 3.13.14, Dafny 4.11.0), each time on a different tree:
+* **Run 1** (`docs/runs/v4_final/`): HEAD `07cd704` plus the v4 default change (`retrieval`
+  `semantic`, `fewshot` `intent`), the harness pins, the post-decision regression check, the
+  documentation and the build-script changes. Its logs revealed two defects (§9.3): two model
+  loads at once at the backend's start (defect A) and a slow query embedding next to the running
+  game (defect B). Run 1's tree is therefore not the committed tree.
+* **Run 2** (`docs/runs/v4_final_run2/`): run 1's tree plus fix A (`LLAMA_LOAD_LOCK` in
+  `backend/ai/llm.py`) and its two tests.
+* **Run 3** (`docs/runs/v4_final_run3/`): run 2's tree plus fix B (the embedder's
+  `n_threads_batch`, `backend/ai/embeddings.py`) and its test. This is the committed code, and
+  run 3 is its final run.
+
+After run 3 only documentation changed. The section pointer in the header of
+`eval/results/summary_v4.md` (and the line in `eval/run_eval_v4.py` that writes it) was changed
+before run 2. The run order of each run is in its `logs/status.txt`, and each folder's README
+gives the commands. The v4 results are in the v4 summary (§1) and in the paragraphs marked "v4"
+in §2–§7 and §9.3, each figure with its run; run 1's results are kept as history. The rest of
+those sections reports v3, whose evidence files were left as they were. The acceptance matrix
+(§8) is v3's.
+
+Before run 1, a first attempt of the same run script (build, smoke test, offline routes, Dafny,
+pytest and codesign all passed) wrote the Godot logs to a relative path after `cd godot`, so the
+six Godot steps did not run. The script was fixed, and every step was run again on the same tree
+(run 1); the first attempt is not reported here.
+
 The v2 results ("The Shadow Beneath", commit `928bb5e`) are kept as history. Each section marks
 them "v2" and says where their files are now:
 * `docs/runs/v2_final/`: the v2 screenshots, offline report and stdout, moved there from
@@ -22,7 +51,83 @@ them "v2" and says where their files are now:
 
 ## 1. Summary
 
-v3 (logs in `docs/runs/v3_final/logs/` unless another file is named):
+v4, run 3: the final run of the committed code (logs in `docs/runs/v4_final_run3/logs/` unless
+another file is named):
+
+| Check | Result |
+|---|---|
+| Python tests (pytest) | **1684 passed**, 0 failed, 125.17 s; the log reports no skips (`pytest.txt`) |
+| Godot: every script loads | 37 scripts, 0 failed (`godot_check_scripts.txt`) |
+| Godot client tests (headless) | **329 passed**, 0 failed (`godot_test_client.txt`) |
+| Godot: input router, combat, doors, ceilings and camera (headless, §3.2) | **241 passed**, 0 failed (`godot_test_interaction.txt`) |
+| Godot: the three storeys (headless) | **139 passed**, 0 failed (reference bake 42.6 ms, longest frame of the opening 14.1 ms, main-thread part of the game's bake 12.868 ms; `godot_test_levels.txt`) |
+| Windowed input test (real window, synthesized OS events, real model) | **64 passed, 1 failed** (`input_test.txt`): "W climbs the second flight to the upper landing at 9 m (y=6.88, z=15.8)"; the 6 s walk timed out halfway up the second flight, and the next checks passed. Then three reruns with nothing else running: **65 passed**, 0 failed each (110 s, 161 s, 131 s; `input_test_rerun1.txt`–`rerun3.txt`, exit codes appended to `status.txt`). The cause was not established (§3.1) |
+| Visual probe, 39 poses and 10 door poses (§3.3) | no gap pixels in any pose where no sky is expected (0 of 28); door poses as in run 1 (nine with 0 gap pixels, `door_library_half_courtyard` 4 668); GPU 5.47–7.97 ms per frame; up to 2 281 draw calls (`visual_probe.txt`) |
+| Dafny proofs | **198 verified, 0 errors**, 20 s; the regenerated Python translation is byte-identical (`dafny.txt`, `status.txt`) |
+| The dialogue model's load at start (fix A, §9.3) | the frozen backend, 10 starts: the model loaded 10 times, failed 0 times, and the console kept its load line 10 times (`load_probe_frozen.txt`); the development backend, 10 starts: 10 / 0 / 10 (`load_probe_dev.txt`) |
+| The frozen backend in the offline sandbox, semantic retrieval (§6) | **PASS**: the negative control fails; `/diagnostics` reports `mode: semantic`, `ready: true`, `index: loaded` and the bundled embedding model; the turn's retrieve node used `semantic`, with no fallback (`semantic_smoke.txt`) |
+| Exported app, three routes, network denied (§5, §6) | **PASS** with the v4 defaults: peaceful → `peaceful_victory` (230 s), combat → `combat_victory` (114 s), vigil → `eternal_guardian` (122 s); 0 autoplay failures; 0 non-loopback endpoints; 114 screenshots, all 1600 × 900, not committed (`docs/runs/v4_final_run3/offline_test_report.txt`; sizes in `status.txt`) |
+| Retrieval inside those routes | 17 dialogue turns: 14 with semantic retrieval, 3 without retrieval, 0 fallbacks to BM25; the retrieve node took 7.8 ms at the median (3.4–17.8 ms, n = 14). In the windowed input test 4 turns: 2 semantic (7.1 and 14.0 ms), 2 without retrieval, 0 fallbacks (`turns.txt`, from the backend's turn log) |
+| The query embedding under CPU load (fix B, §9.3) | the frozen backend, five questions: 1.74–5.76 ms idle, 3.47–5.98 ms with four CPU burners (`latency_frozen.txt`); the embedder's benchmark over 60 E12 questions is in `embed_threads_bench.txt` (EVALUATION.md §6.13) |
+| App bundle (§7) | 3.2 GB; the embedding model, the FAISS index and faiss-cpu 1.16.1 are in it; no Streamlit or Transformers file; `codesign --verify --deep --strict` exit 0; no test script in the pack (`build_app.txt`, `status.txt`) |
+| Real-model evaluations E12–E14 and the regression check (EVALUATION.md §6.13–§6.16) | not repeated here; see EVALUATION.md |
+
+The order (`status.txt`) was `tools/build_app.sh`, the two load probes (frozen, then
+development backend), the frozen-backend smoke test, `tools/offline_test.sh`, Dafny, pytest,
+the four headless Godot suites, the windowed input test, the visual probe and the bundle checks,
+one step after another; then the turn summary, the embedding benchmark and the latency
+measurement; then the three reruns of the input test. Every step exited 0 except `input_test`
+(exit 1). The three reruns passed; it is reported as a failure followed by passing reruns, not
+as a pass (§3.1, §9.3).
+
+v4, run 1 (logs in `docs/runs/v4_final/logs/` unless another file is named), on the tree before
+fixes A and B; kept as history:
+
+| Check | Result |
+|---|---|
+| Python tests (pytest) | **1681 passed**, 0 failed, 141.52 s; the log reports no skips (`pytest.txt`) |
+| Godot: every script loads | 37 scripts, 0 failed (`godot_check_scripts.txt`) |
+| Godot client tests (headless) | **329 passed**, 0 failed (`godot_test_client.txt`) |
+| Godot: input router, combat, doors, ceilings and camera (headless, §3.2) | **241 passed**, 0 failed (`godot_test_interaction.txt`) |
+| Godot: the three storeys (headless) | **138 passed, 1 failed** in run 1: the frame-timing check "no frame of the opening stalls for the bake" (longest frame 13.7 ms against a limit of half the 22.7 ms reference bake; `godot_test_levels.txt`). Then three reruns with nothing else running: **139 passed**, 0 failed each (reference bake 46.3–48.2 ms, longest frame 13.5–16.4 ms; `godot_test_levels_rerun1.txt`–`rerun3.txt`). The cause was not established (§3) |
+| Windowed input test (real window, synthesized OS events, real model) | **65 passed**, 0 failed, 104 s (`input_test.txt`) |
+| Visual probe, 39 poses and 10 door poses (§3.3) | no gap pixels in any pose where no sky is expected (0 of 28); nine door poses with 0 gap pixels, the tenth (`door_library_half_courtyard`) 4 668, the courtyard's open sky, as in v3; GPU 5.52–8.56 ms per frame; up to 2 280 draw calls (`visual_probe.txt`) |
+| Dafny proofs | **198 verified, 0 errors**, 24 s; the regenerated Python translation is byte-identical (`dafny.txt`, `status.txt`) |
+| The frozen backend in the offline sandbox, semantic retrieval (§6) | **PASS**: the negative control fails; `/diagnostics` reports `mode: semantic`, `ready: true`, `index: loaded` and the bundled embedding model; the turn's retrieve node used `semantic`, with no fallback (`semantic_smoke.txt`) |
+| Exported app, three routes, network denied (§5, §6) | **PASS** with the v4 defaults: peaceful → `peaceful_victory` (228 s), combat → `combat_victory` (117 s), vigil → `eternal_guardian` (131 s); 0 autoplay failures; 0 non-loopback endpoints; 114 screenshots, all 1600 × 900, not committed (`docs/runs/v4_final/offline_test_report.txt`; sizes in `status.txt`) |
+| Retrieval inside those routes | 17 dialogue turns: 14 with semantic retrieval, 3 without retrieval, 0 fallbacks to BM25; in the windowed input test 4 turns: 2 semantic, 2 without retrieval, 0 fallbacks (`retrieval_in_runs.txt`, from the backend's turn log). The retrieve node took 930.8 ms at the median (746.9–1643.3 ms, n = 14) in the routes, and 766.6 and 1077.5 ms in the input test (`turns.txt`, added afterwards): defect B (§9.3) |
+| App bundle (§7) | 3.2 GB; the embedding model, the FAISS index and faiss-cpu 1.16.1 are in it; no Streamlit or Transformers file; `codesign --verify --deep --strict` exit 0; no test script in the pack (`build_app.txt`, `status.txt`) |
+| Real-model evaluations E12–E14 and the regression check (EVALUATION.md §6.13–§6.16) | not repeated here; see EVALUATION.md |
+
+The order was `tools/build_app.sh`, the frozen-backend smoke test, `tools/offline_test.sh`,
+Dafny, pytest, the four headless Godot suites, the windowed input test, the visual probe and the
+bundle checks, one step after another, with nothing else running (`docs/runs/v4_final/README.md`).
+Every step exited 0 except `godot_test_levels` (exit 1). The failing check is a timing check,
+and the three reruns after the run passed; it is reported as a failure followed by passing
+reruns, not as a pass (§3, §9.3). Run 1's console logs and its turn log then showed defects A
+and B (§9.3); `logs/backend_file_log.txt` and `logs/turns.txt` were added to the folder
+afterwards.
+
+v4, run 2 (logs in `docs/runs/v4_final_run2/logs/` unless another file is named), on run 1's
+tree plus fix A; kept as history:
+
+| Check | Result |
+|---|---|
+| Python tests (pytest) | **1683 passed**, 0 failed, 128.54 s; the log reports no skips (`pytest.txt`) |
+| Godot: scripts / client / interaction / the three storeys | 37 scripts, 0 failed / **329 passed**, 0 failed / **241 passed**, 0 failed / **139 passed**, 0 failed (reference bake 47.5 ms, longest frame of the opening 12.9 ms, main-thread part 11.842 ms) |
+| Windowed input test | **65 passed**, 0 failed, 104.2 s (`input_test.txt`) |
+| Visual probe, Dafny | exit 0 (`visual_probe.txt`); **198 verified, 0 errors**, 21 s; the translation byte-identical (`dafny.txt`, `status.txt`) |
+| The dialogue model's load at start (fix A, §9.3) | the frozen backend, 10 starts: loaded 10, failed 0, the console kept the load line 10 (`load_probe_frozen.txt`); the development backend, 10 starts: 10 / 0 / 9 (`load_probe_dev.txt`; that probe's files were not kept, so which line was lost and why was not established); afterwards 20 development starts stopped through `POST /shutdown`: 20 / 0 / 20, and the console still printed "backend stopped" at the end in 20 (`load_probe2_dev_after_fix.txt`) |
+| The frozen backend in the offline sandbox | **PASS** (`semantic_smoke.txt`) |
+| Exported app, three routes, network denied | **PASS**: peaceful (233 s), combat (121 s), vigil (129 s); 0 non-loopback endpoints; 114 screenshots, all 1600 × 900, not committed (`docs/runs/v4_final_run2/offline_test_report.txt`, `status.txt`) |
+| Retrieval inside those routes | 17 turns: 14 semantic, 3 without retrieval, 0 fallbacks; the retrieve node took 857.4 ms at the median (559.3–1194.9 ms, n = 14); input test 2 semantic (827.7 and 1016.6 ms), 2 without (`turns.txt`): defect B was still there |
+| App bundle | built in 52 s; 3.2 GB; the embedding model, the index and faiss-cpu 1.16.1 in it; 0 Streamlit and 0 Transformers files, 4 files named `torch`, all in `faiss/contrib`; `codesign` exit 0; no test script in the pack (`status.txt`) |
+
+Every step of run 2 exited 0. The same folder holds the reproduction of defect A before the fix
+(`load_probe_dev_before_fix.txt`, `load_probe_frozen_before_fix.txt`) and the latency of run 2's
+frozen backend before fix B (`latency_frozen_before_thread_fix.txt`) (§9.3).
+
+v3 (logs in `docs/runs/v3_final/logs/` unless another file is named), kept as history:
 
 | Check | Result |
 |---|---|
@@ -67,11 +172,55 @@ from it. E7 ran in the phase before, before that phase's review fixes, and is re
 measured (EVALUATION.md §6.8). It was not re-run then, because that phase did not change the
 dialogue pipeline.
 
+### 1.2 v4 (Phase 11): new and changed tests, and the runs on the v4 code
+
+v4 adds five test files and changes one (`git diff 24b01c3 -- tests/`). The counts are test
+functions (`grep -c '^def test_'`); parametrised functions expand into more collected tests. Rates
+of the language model are in EVALUATION.md §6.13–§6.16, not here.
+
+| File | Commit | Test functions | What it checks |
+|---|---|---|---|
+| `test_semantic_retrieval.py` | new in `ee01b21`; the fake embedder's threshold in `4ef9115`; the default, the load-lock and batch-thread tests in this commit | 31 (28 at `07cd704`) | **The default and BM25:** `semantic` is the dialogue default, and `search()` without a mode still ranks exactly as the v3 code (a copy of it) over route states, every character and eight questions; an unknown mode is an error; the BM25 trace is unchanged. **The gate:** in `semantic` and `hybrid` no hidden chunk is returned in the sampled route states, even when the query is the hidden chunk's own text (more than 1,000 checks per mode); FAISS is asked only for the visible positions; a character who sees nothing gets nothing; the second gate drops a hidden chunk whatever ranked it. **Ranking:** hybrid is reciprocal rank fusion with k 60, checked against a hand computation; semantic hits are sorted by cosine and respect the threshold; a question about "you" adds the character's name. **Fallbacks:** a missing FAISS, a missing or unloadable embedding model and an embedding error mid-game give BM25's v3 hits with the reason; a corrupt or stale index is rebuilt in memory and nothing is written; a failed load is not retried on every turn; the trace records a fallback and the turn still answers. **The index and the model:** the committed index matches the knowledge base; the embedding model is never taken for the dialogue model; `MC_EMBED_MODEL_PATH`. **The dialogue graph:** the configured mode ranks the turn and is traced; the three routes reach their endings through dialogue with hybrid retrieval, with and without the fake model. **Escaping:** the authored documents are unchanged by it; a tampered document cannot open a chat turn or close the delimiters in any mode, and no key is given. **The model loads** (new after run 1, §9.3): the dialogue and embedding models never load at the same time (`test_the_dialogue_and_embedding_models_never_load_at_the_same_time`: a stand-in `llama_cpp` whose load takes 200 ms, both loads in two threads, at most one at a time), with its control `test_the_overlap_check_sees_an_overlap_without_the_lock` (the lock replaced by a no-op: the two loads overlap); the embedder uses its own thread count for batches too (`test_the_embedder_uses_its_own_thread_count_for_batches_too`: `n_threads` and `n_threads_batch` 4). Four functions need the real embedding model (`needs_embedder`): no hidden chunk with real embeddings, the committed index equals a rebuild, normalised 384-dimensional vectors, retrieval with the network switched off. The others use a hashed bag-of-words embedder with `min_similarity` 0 |
+| `test_fewshot.py` | new in `b299240`; the default in this commit | 17 | **The files:** fields, unique ids, sizes, gates that name real flags and items; every example is shown in some route state. **Spoilers:** no example that can be shown matches a secret pattern hidden from that character, in the start state and after every step of the three routes (more than 5,000 checks) and in the 60 named evaluation states (more than 1,000), where an evidence example appears only while its item is held; the verdict examples appear only between the confession and the verdict; no dialogue example contradicts the phase it is shown in (six cases); without a state only ungated examples. **The SemIf prompt:** each example carries the letter of its intent in this phase's option list and never an option of another phase; each character sees its consequential options and their near misses; the zero-shot prompt has no examples, and the few-shot prompt is at most 1,200 characters longer; the direct classifier shows only this phase's options. **The dialogue prompt:** `fewshot: true` renders `npc_dialogue.v5` with three examples in the system turn; `"intent"` and `false` render v4 without them, and `"intent"` puts examples into the intent decision only; the default is `"intent"` (`workflow.fewshot_for`); every character is shown three dialogue examples in every route state. **The replies:** no claims, and they pass the output validator; v5 marks the examples as not having happened |
+| `test_eval_datasets_v4.py` | new in `b299240`; the regression-check test in this commit | 7 | The E12–E14 datasets pass the preflight (`eval/v4_common.check_all`); the E12 split is by fact group and fixed; the three question categories differ in lexical overlap as designed; no few-shot example repeats or nearly repeats an evaluation input; the pre-registered constants (RRF k 60, 0 in the threshold grid, seeds apart from E8–E11's, E11's proposer seed); the annotation inputs hide the arm. **The post-decision regression check** (`test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration`, new): its `repro` arm adds nothing to E8–E11's configuration (`run_eval_v3.GAME_CONFIG`, still `retrieval: "bm25"` and `fewshot: False`); its `v4` arm changes only `retrieval` and `fewshot`, to the values of the game's `DEFAULT_CONFIG`, so that it equals the game's configuration; a turn whose only violation is the per-action turn counter (`turn_increment`) is not an invalid state (`_invalid`); the result name is `v4_defaults_regression` |
+| `test_dashboard.py` | new in `07cd704`; the sidebar defaults and the V4R entry in this commit | 26 | **States and retrieval:** only states in which the player can talk to the character; the three modes' hits are the backend's own; with the shipped retriever every mode answers or says that it fell back. **Turns:** without a model, the intent and reply prompts the graph would send and the game's fallback; turns without a prompt are explained; few-shot prompts differ from zero-shot ones; the recording proxy passes every prompt unchanged and labels each call; a rejected attempt shows in the validation rows; top-k; a model that is not ready is refused; a consequential intent is confirmed or downgraded; each turn starts from a fresh engine; the configuration is the game's default with the dashboard's choices. **Isolation:** an inspection never touches a saved game (`HOME` on a temporary folder with a save; the saves functions, writing, opening or listing `saves/` and sockets patched to raise; nothing new under `HOME`); no import of the saves, the server or the network, also in a fresh interpreter; the backend never imports Streamlit or the dashboard, starts with Streamlit made unimportable, and the frozen build excludes Streamlit and leaves out the dashboard. **Saved results:** the summaries parse; the four entries E12, E13, E14 and V4R (the regression check, `v4_defaults_regression.json`) show "not run yet" and then their results; the file names are the ones the harnesses write. **The app** (Streamlit's AppTest; skipped without Streamlit, 3 functions): it runs without a model and its sidebar starts at the game's defaults; a pending verdict is confirmed in memory; the v4 results are shown when present |
+| `test_finetune_prepare.py` | new in `07cd704`; the README test in this commit | 22 | **`prepare.py`:** each row gets its phase's options and the character's name; the validation split is stratified, deterministic and taken from the training file only; no held-out row enters train or val; unusable rows are refused. **Separation:** the fine-tuning tools import nothing of the game, and `train.py` never names the test split. **`evaluate.py`:** its metrics on a hand-worked example; its results layout is the one `run_eval_v4.py` reads; the base model's pinned SHA-256s are the README's; predictions are compared only on the same test file. **LoRA** (7 functions on a tiny random BERT in the fine-tuning environment, skipped without torch): the output equals the base model's before training, only the adapters and the head are trained, the best validation epoch is the one saved, a checkpoint rebuilds to the same logits, the parameter counts on bge-small's shapes, and `evaluate.py` handles it. **The README** (`test_readme_documents_lora`): it documents the LoRA variant (Lecture 5, p. 43, its grid, r, alpha, the target projections and the parameter counts), has a Results section for E14 that says it was not adopted, and no longer says the variants have "not been run on the real data" |
+| `test_eval_datasets.py` | one assertion changed in this commit | 28 (as in v3) | `test_the_v3_harness_uses_the_game_configuration` now asserts that `run_eval_v3.GAME_CONFIG` is the game's `DEFAULT_CONFIG` with `retrieval: "bm25"` and `fewshot: False`, the configuration E8–E11 measured |
+
+Runs on the v4 code, on the development machine of §1, in the order they were made:
+
+| Run | Result |
+|---|---|
+| Three of the v4 test files together, after the default change (`test_dashboard.py`, `test_fewshot.py`, `test_semantic_retrieval.py`) | **102 passed** |
+| The whole suite, after the default change | **1679 passed, 1 failed**: `tests/test_eval_datasets.py::test_the_v3_harness_uses_the_game_configuration`. It asserted that the v3 harness runs the game's `DEFAULT_CONFIG`. Since the default change the harness pins `retrieval: "bm25"` and `fewshot: False`, so that E8–E11 still reproduce. The test now asserts the pinned configuration (above) |
+| `tests/test_eval_datasets.py` after that update | **178 passed** |
+| Final run 1 (`docs/runs/v4_final/`), before fixes A and B: the whole suite, the Godot suites, Dafny, the rebuilt app offline and its three routes | pytest **1681 passed** (§2). Godot: 37 scripts, 0 failed; client 329 passed; interaction 241 passed; the level suite **138 passed, 1 failed** (a frame-timing check), then 139 passed in each of three reruns (§3). Input test 65 passed; visual probe 39 + 10 poses (§3.1, §3.3). Dafny 198 verified, 0 errors (§4). The rebuilt app offline: PASS on the three routes (§5, §6). Its logs showed defects A and B (§9.3). The summary is run 1's table in §1 |
+| Defect A reproduced before the fix (`docs/runs/v4_final_run2/logs/`) | the development backend, 5 starts: the dialogue model loaded 3 times and failed 2 times (`OSError: [Errno 9] Bad file descriptor`), and the console kept its load line once (`load_probe_dev_before_fix.txt`); run 1's frozen backend, 10 starts: 3 loaded, 7 failed, the load line kept 3 times (`load_probe_frozen_before_fix.txt`) |
+| Final run 2 (`docs/runs/v4_final_run2/`), with fix A and its two tests | pytest **1683 passed** (§2). Godot: 37 scripts, 0 failed; client 329 passed; interaction 241 passed; the level suite 139 passed, 0 failed (§3). Input test 65 passed (§3.1). Dafny 198 verified, 0 errors. Load probes: frozen 10/10 loaded, dev 10/10 loaded, 0 failed. The rebuilt app offline: PASS on the three routes. Every step exited 0; its turn log still showed defect B (§9.3). The summary is run 2's table in §1 |
+| Final run 3 (`docs/runs/v4_final_run3/`), with fixes A and B and their three tests: the committed code | pytest **1684 passed** (§2). Godot: 37 scripts, 0 failed; client 329 passed; interaction 241 passed; the level suite 139 passed, 0 failed (§3). Input test **64 passed, 1 failed** (a walk up the Eastern Staircase timed out), then 65 passed in each of three reruns (§3.1). Visual probe 39 + 10 poses (§3.3). Dafny 198 verified, 0 errors (§4). Load probes: frozen 10/10 and dev 10/10 loaded, 0 failed, the console kept the load line 10/10 in both. The rebuilt app offline: PASS on the three routes (§5, §6), the retrieve node at 7.8 ms at the median. The summary is the first v4 table of §1 |
+
+Since the default change, the v3 tests that build their configuration from `DEFAULT_CONFIG`
+(`tests/test_workflow.py`, `tests/test_expansion_ai.py` and others) run their dialogue turns with
+semantic retrieval: the real embedding model where it is installed, otherwise its BM25 fallback.
+`test_every_ending_is_reachable_through_dialogue_without_a_model` is one of them. Where a fake
+model answers the SemIf intent decision, its prompt now carries the few-shot examples.
+
 ## 2. Python test suite (pytest)
 
 ```bash
 .venv/bin/python -m pytest -q -p no:cacheprovider
 ```
+
+Result (v4, run 3, the committed code): **1684 passed in 125.17 s** (0 failed; the log reports
+no skips, so the optional tests of §9.3, which need the embedding model, Streamlit or the
+fine-tuning environment, ran too). Log: `docs/runs/v4_final_run3/logs/pytest.txt`; the step
+took 127 s (`status.txt`).
+
+Earlier final runs: run 2, with fix A, **1683 passed in 128.54 s**
+(`docs/runs/v4_final_run2/logs/pytest.txt`; the step took 130 s); run 1, before fixes A and B,
+**1681 passed in 141.52 s** (`docs/runs/v4_final/logs/pytest.txt`; the step took 143 s). All
+three logs report 0 failed and no skips. The differences are the three new functions of
+`test_semantic_retrieval.py`: two for fix A in run 2, one for fix B in run 3 (§1.2).
 
 Result (v3): **1550 passed in 87.08 s** (0 failed; the log reports no skips). Log:
 `docs/runs/v3_final/logs/pytest.txt`. v2: 622 passed in 11.1 s (0 failed, 0 skipped).
@@ -110,6 +259,13 @@ holds 17 test modules and two helpers (`conftest.py`, `fakes.py`).
 
 `pytest.ini` restricts collection to `tests/`; the inherited HW7 tests in `legacy/` belong
 to the old Streamlit project and are not part of this suite.
+
+v4 adds five modules (22 in all) and changes one assertion in `test_eval_datasets.py` (§1.2).
+The counts in the table above are v3's. The v4 logs, like v3's, print only dots and the total
+(1684 in run 3, against v3's 1550). No `--collect-only` listing of the final v4 code is among the
+logs, so its per-file counts are not recorded here; §1.2 gives the number of test functions in
+each v4 file (`test_semantic_retrieval.py`: 31, with the load-lock and batch-thread tests in this
+commit).
 
 The new files (from each file's docstring):
 
@@ -165,12 +321,43 @@ godot --headless --fixed-fps 60 --path godot -s tests/test_interaction.gd
 godot --headless --fixed-fps 60 --path godot -s tests/test_levels.gd
 ```
 
-| Suite | v3 result (`docs/runs/v3_final/logs/`) | Time (`status.txt`) | v2 result (`928bb5e`) |
-|---|---|---|---|
-| `check_scripts.gd` | `checked 37 scripts, 0 failed` | 0 s | 32 scripts, 0 failed |
-| `test_client.gd` | `client tests: 329 passed, 0 failed` | 9 s | 125 passed, 0 failed |
-| `test_interaction.gd` | `interaction tests: 241 passed, 0 failed` | 8 s | 143 passed, 0 failed |
-| `test_levels.gd` | `level tests: 139 passed, 0 failed` | 6 s | new in v3 |
+| Suite | v4 run 3, the committed code (`docs/runs/v4_final_run3/logs/`; time from `status.txt`) | v4 run 2 (`docs/runs/v4_final_run2/logs/`) | v4 run 1 (`docs/runs/v4_final/logs/`) | v4 run 1 time (`status.txt`) | v3 result (`docs/runs/v3_final/logs/`) | v3 time (`status.txt`) | v2 result (`928bb5e`) |
+|---|---|---|---|---|---|---|---|
+| `check_scripts.gd` | `checked 37 scripts, 0 failed`; 0 s | `checked 37 scripts, 0 failed`; 0 s | `checked 37 scripts, 0 failed` | 0 s | `checked 37 scripts, 0 failed` | 0 s | 32 scripts, 0 failed |
+| `test_client.gd` | `client tests: 329 passed, 0 failed`; 9 s | `client tests: 329 passed, 0 failed`; 9 s | `client tests: 329 passed, 0 failed` | 9 s | `client tests: 329 passed, 0 failed` | 9 s | 125 passed, 0 failed |
+| `test_interaction.gd` | `interaction tests: 241 passed, 0 failed`; 8 s | `interaction tests: 241 passed, 0 failed`; 8 s | `interaction tests: 241 passed, 0 failed` | 9 s | `interaction tests: 241 passed, 0 failed` | 8 s | 143 passed, 0 failed |
+| `test_levels.gd` | `level tests: 139 passed, 0 failed`; 6 s | `level tests: 139 passed, 0 failed`; 6 s | **`level tests: 138 passed, 1 failed`** (exit 1); three reruns: `level tests: 139 passed, 0 failed` each | 6 s (the reruns' times were not recorded) | `level tests: 139 passed, 0 failed` | 6 s | new in v3 |
+
+**v4: the level suite failed once in run 1, then passed three reruns; runs 2 and 3 passed it.**
+v4 changed nothing in `godot/` (`git diff 4d0170a -- godot/` is empty on the committed tree), and
+`test_levels.gd` was not changed. In run 1 one check failed: `FAIL: no frame of the opening stalls
+for the bake (longest 13.7 ms, the bake 22.7 ms)`. This check (review fix GEO-4) opens the portcullis, takes the longest
+frame while the navigation mesh is rebuilt, then times a full bake of the same mesh on one thread
+as the reference, and requires `longest < full_ms * 0.5`. The limit in that run was 11.35 ms. The
+suite was then run three more times, with nothing else running, and passed each time. In runs 2
+and 3 it passed the first time:
+
+| Run | Reference bake, one thread | Longest frame of the opening | Main-thread part of the game's bake | Result |
+|---|---|---|---|---|
+| v4 run 1 (`docs/runs/v4_final/logs/godot_test_levels.txt`) | 22.7 ms | 13.7 ms | 12.23 ms | 138 passed, **1 failed** |
+| v4 run 1, rerun 1 (`godot_test_levels_rerun1.txt`) | 46.3 ms | 16.3 ms | 14.311 ms | 139 passed, 0 failed |
+| v4 run 1, rerun 2 (`godot_test_levels_rerun2.txt`) | 47.3 ms | 13.5 ms | 11.997 ms | 139 passed, 0 failed |
+| v4 run 1, rerun 3 (`godot_test_levels_rerun3.txt`) | 48.2 ms | 16.4 ms | 14.53 ms | 139 passed, 0 failed |
+| v4 run 2 (`docs/runs/v4_final_run2/logs/godot_test_levels.txt`) | 47.5 ms | 12.9 ms | 11.842 ms | 139 passed, 0 failed |
+| v4 run 3 (`docs/runs/v4_final_run3/logs/godot_test_levels.txt`) | 42.6 ms | 14.1 ms | 12.868 ms | 139 passed, 0 failed |
+| v3 final (`docs/runs/v3_final/logs/godot_test_levels.txt`) | 47.2 ms | 15.0 ms | 13.064 ms | 139 passed, 0 failed |
+
+* The longest frame was about the same in all four runs of run 1 (13.5–16.4 ms), and 12.9 and
+  14.1 ms in runs 2 and 3. In the failing run the reference bake took about half as long as in the
+  other five (42.6–48.2 ms), so the limit was lower.
+* The cause was not established. The test's own comment records that the check failed in 5 of 8
+  v3 runs before its reference was moved to its present place, after the paced frames.
+* The check depends on timing. Three passing reruns and two passing runs do not show that the
+  failure cannot recur; it is listed in §9.3.
+
+The other v4 suites printed the same expected `Error parsing URL` lines as v3 (below), in each of
+the three runs: three for `/save` and six for `/narrate` in `test_client.gd`, three for `/narrate`
+in `test_interaction.gd`.
 
 `--fixed-fps 60` only makes the runs faster. The suites run with no backend, so their requests
 have no address, and Godot prints `ERROR: Error parsing URL`. This is expected:
@@ -212,16 +399,17 @@ What the v3 suites check (from each script's header):
     not stall a frame, and no trusted path leads through a door while its mesh is rebuilt
     (GEO-4).
 
-Measurements printed by `test_levels.gd` (one headless run, `godot_test_levels.txt`):
+Measurements printed by `test_levels.gd` (one headless run each, `godot_test_levels.txt`; v4:
+run 1 and its three reruns, run 2, run 3):
 
-| Measure | Value |
-|---|---|
-| Full navigation rebake on one thread | 47.2 ms |
-| Longest frame while the portcullis opens | 15.0 ms |
-| Main-thread part of the game's bake | 13.064 ms |
-| Navigation bake | 25.8 ms |
-| Title-screen build (Level I) | 10.8 ms |
-| Lights | Level I 38, Level II 20, Level III 24; Eastern Staircase 3, Hidden Staircase 4, chapel stair 2; the moon 1, the player 1; 3 of them cast shadows |
+| Measure | v3 | v4 run 1 | v4 run 1, reruns 1–3 | v4 run 2 | v4 run 3 |
+|---|---|---|---|---|---|
+| Full navigation rebake on one thread | 47.2 ms | 22.7 ms | 46.3 / 47.3 / 48.2 ms | 47.5 ms | 42.6 ms |
+| Longest frame while the portcullis opens | 15.0 ms | 13.7 ms | 16.3 / 13.5 / 16.4 ms | 12.9 ms | 14.1 ms |
+| Main-thread part of the game's bake | 13.064 ms | 12.23 ms | 14.311 / 11.997 / 14.53 ms | 11.842 ms | 12.868 ms |
+| Navigation bake | 25.8 ms | 22.2 ms | 25.5 / 25.9 / 25.6 ms | 25.9 ms | 24.8 ms |
+| Title-screen build (Level I) | 10.8 ms | 12.5 ms | 12.3 / 11.3 / 12.5 ms | 11.0 ms | 10.9 ms |
+| Lights | Level I 38, Level II 20, Level III 24; Eastern Staircase 3, Hidden Staircase 4, chapel stair 2; the moon 1, the player 1; 3 of them cast shadows | the same in every run | the same | the same | the same |
 
 **v2 (commit `928bb5e`).** Result on the v2 code: `checked 32 scripts, 0 failed`,
 `client tests: 125 passed, 0 failed` and `interaction tests: 143 passed, 0 failed` (§3.2). The
@@ -297,6 +485,56 @@ synthesized OS-level events:
 
 It runs against the real backend and the shipped model. The main menu types the name on the
 naming screen first.
+
+v4 run 3, the committed code: **64 passed, 1 failed** (`INPUT_TEST_RESULT passed=64 failed=1` at
+107.1 s; exit 1 after 107 s; `docs/runs/v4_final_run3/logs/input_test.txt`). The failed check:
+* `FAIL W climbs the second flight to the upper landing at 9 m (y=6.88, z=15.8)`. The test holds W
+  until the player is past z 10.4, for at most 6 s (`walk(0.0, …, 6.0)` in
+  `godot/tests/input_test.gd`), then requires y > 8.8 on the staircase. The walk timed out halfway
+  up the second flight. In runs 1 and 2 and in v3 the same check read y=9.00, z=10.1.
+* The screenshot taken right after it (`input_10_east_stair_upper_landing`, kept in `<scratch>`,
+  not committed) shows the player in the middle of the clear stair, not caught on anything.
+* The next checks passed: W walked on through the archway onto Level II, the HUD named the storey,
+  and the walk back down both flights and the rest of the test passed.
+* The test was then run three more times, with nothing else running: **65 passed**, 0 failed each
+  (`INPUT_TEST_RESULT` at 109.7 s, 160.1 s and 130.4 s; the steps took 110 s, 161 s and 131 s;
+  `input_test_rerun1.txt`–`rerun3.txt`, exit codes appended to `status.txt`). The stair check read
+  y=9.00, z=10.1 in each.
+* The cause was not established. No client file changed in v4 (`git diff 24b01c3 -- godot` is
+  empty). Like run 1's level-suite failure (§3), it is reported as a failure followed by passing
+  reruns, not as a pass (§9.3).
+
+In run 3 the model was ready at 5.6 s (loaded in 2.32 s, a line the console kept: fix A, §9.3).
+The four typed turns all showed a model-written line: Sir Aldric's answer to the name question
+"My memory serves only the gate, stranger. You are Élise, though I recall no purpose in your
+presence yet." (`npc_dialogue.v4`, 7.5 s); a model answer about the gate (8.8 s); the iron key
+with the fixed sentence and the follow-up "Élise, I grant this because your heart is true."
+(`npc_action_followup.v3`, 8.0 s); and the Hollow Knight's "I am the Hollow Knight. I guard this
+throne, until someone remembers my name." Retrieval in these four turns: 2 semantic (7.1 and
+14.0 ms), 2 without retrieval, 0 fallbacks (`docs/runs/v4_final_run3/logs/turns.txt`). As in run 1,
+`input_00_naming_screen.png` was not saved, and Godot printed 70 lines "ERROR: BUG, indexing did
+not unpair geometries from light" after the result, in the first run and in each rerun.
+
+v4 run 2: **65 passed, 0 failed** (`INPUT_TEST_RESULT passed=65 failed=0` at 104.2 s;
+`docs/runs/v4_final_run2/logs/input_test.txt`); the model was ready at 5.2 s.
+
+v4 run 1: **65 passed, 0 failed** (`INPUT_TEST_RESULT passed=65 failed=0` at 103.6 s; the
+step took 104 s; `docs/runs/v4_final/logs/input_test.txt`). The model was ready at 5.3 s. The
+four typed turns all showed a model-written line:
+* "Hello, Sir Aldric. Do you remember my name?" → "Aye, stranger. I recall Élise. But do you
+  seek entry here?" (`npc_dialogue.v4`, 6.8 s);
+* "Then tell me, what lies beyond the gate?" → a model answer (`npc_dialogue.v4`, 9.9 s);
+* the request for the key: Sir Aldric gave the iron key, with the fixed sentence and the model's
+  follow-up "Go forth, Élise, and let the road to Isolde be smooth." (`npc_action_followup.v3`,
+  9.4 s);
+* the Hollow Knight: "I guard the throne. None shall take the decree."
+
+Retrieval in these four turns: 2 semantic, 2 without retrieval, 0 fallbacks to BM25
+(`docs/runs/v4_final/logs/retrieval_in_runs.txt`). The screenshots of the v4 runs were not
+committed. As in v3, `input_00_naming_screen.png` was not saved ("Can't save PNG at path"), and after the result
+Godot printed 70 lines "ERROR: BUG, indexing did not unpair geometries from light" (§9.1). The
+rest of this section describes the v3 run of the same test script (`godot/` is unchanged since
+v3).
 
 v3 final run: **65 passed, 0 failed** (`INPUT_TEST_RESULT passed=65 failed=0` at 99.5 s; the
 step took 100 s). The model loaded in 2.18 s. The log is
@@ -475,6 +713,32 @@ camera at fixed poses in every area. It renders each pose at 1600 × 900 and rec
 * **mean brightness** (Rec. 709 luma) and the share of near-black pixels;
 * **GPU render time and draw calls,** averaged over 90 frames with V-Sync off.
 
+v4 run 3, the committed code (`docs/runs/v4_final_run3/logs/visual_probe.txt`): exit 0, Vulkan
+1.2.334 on the Apple M4, 39 poses (`PROBE_DONE 39`) and 10 door poses. No pose where no sky is
+expected has a gap pixel (0 of 28); the door poses are as in run 1 (nine with 0 gap pixels,
+`door_library_half_courtyard` 4 668); GPU 5.47–7.97 ms per frame; up to 2 281 draw calls
+(computed from the `PROBE` lines); 70 lines "ERROR: BUG, indexing did not unpair geometries from
+light" after `PROBE_DONE`. Run 2 (`docs/runs/v4_final_run2/logs/visual_probe.txt`) exited 0 with
+the same gap counts. Run 1's images were not kept; run 2's were overwritten by run 3's, which
+are in `<scratch>`, not committed.
+
+v4 run 1 (`--label=v4final`, `docs/runs/v4_final/logs/visual_probe.txt`): Vulkan 1.2.334 on
+the Apple M4, 39 poses (`PROBE_DONE 39`) and 10 door poses. The probe's images were not kept.
+* **Gaps.** No pose where no sky is expected has a gap pixel (0 of 28). Nine door poses have 0
+  gap pixels; the tenth, `door_library_half_courtyard`, has 4 668, the courtyard's open sky, the
+  same count as in v3 and as `courtyard_door_open`. The sky poses have 0 to 168 868 sky pixels
+  (`courtyard_up`).
+* **Per level** (computed from the `PROBE` lines): Level I, 19 poses, GPU 5.52–8.56 ms, 123–2 198
+  draw calls, mean luma 0.114–0.271, near-black share 0–0.104; Level II, 11 poses, 5.60–7.77 ms,
+  157–2 280, 0.123–0.251, 0–0.020; Level III, 9 poses, 5.69–6.35 ms, 390–1 692, 0.061–0.136,
+  0.037–0.290 (`crypt_up`).
+* v4 changed nothing in `godot/`. The differences from the v3 numbers below are differences
+  between two single runs of the same scenes, not a change of the game.
+* After `PROBE_DONE` Godot printed 70 lines "ERROR: BUG, indexing did not unpair geometries from
+  light", as in v3.
+
+The table and the notes below are the v3 run.
+
 v3 final run: Vulkan 1.2.334 on the Apple M4, 39 poses (`PROBE_DONE 39`) and 10 door poses
 (`docs/runs/v3_final/logs/visual_probe.txt`). The probe's images were not kept; only the
 numbers are. Poses marked "sky expected" (`SKY_POSES` in the script) take in the courtyard's
@@ -629,6 +893,13 @@ Logs and the combat screenshots are in `docs/runs/final_improvements/autoplay_ed
 tools/verify.sh
 ```
 
+v4, run 3 (Dafny 4.11.0): `Dafny program verifier finished with 198 verified, 0 errors`; 20 s
+in total. The regenerated translation is byte-identical to the committed one (`generated_py
+changed after verify.sh: 0 files`). Logs: `docs/runs/v4_final_run3/logs/dafny.txt` and
+`status.txt`. Runs 2 and 1 gave the same result in 21 s and 24 s
+(`docs/runs/v4_final_run2/logs/`, `docs/runs/v4_final/logs/`). v4 changed nothing in `verification/` or `backend/engine/` (`git diff 24b01c3`), so the proofs
+are those of v3.
+
 v3 (Dafny 4.11.0): `Dafny program verifier finished with 198 verified, 0 errors`, then the
 model was translated to Python (`verification/generated_py/`); 21 s in total. The regenerated
 translation is byte-identical to the committed one (`generated_py changed after verify.sh: 0
@@ -666,7 +937,69 @@ locations and open doors only). Inside a location the player is put next to what
 Dialogue is free text answered by the real local model. Each conversation is retried with
 rephrasings if needed, and every attempt is logged.
 
-Final run: the rebuilt app inside the offline sandbox (`tools/offline_test.sh`, one launch of
+**v4 run 3, the committed code.** The rebuilt v4 app, with the v4 defaults (semantic retrieval,
+few-shot intent decision), inside the offline sandbox: `REPORT=… STDOUT_LOG=…
+tools/offline_test.sh <scratch dir>`, one launch per route. The report is
+`docs/runs/v4_final_run3/offline_test_report.txt`, the app's output
+`docs/runs/v4_final_run3/offline_run_stdout.txt`, the autoplay logs
+`docs/runs/v4_final_run3/autoplay_log_<route>.txt`. The 114 screenshots, all 1600 × 900
+(`status.txt`), were not committed: v4 did not change the game's visuals, and the v3 set is in
+`docs/screenshots/`.
+
+| Route | Ending | Duration | Screenshots | Conversations | Turns, health at the end |
+|---|---|---|---|---|---|
+| peaceful | `peaceful_victory` | 230 s; `AUTOPLAY_RESULT` at 229.0 s | 66 | 7 | 79, 100/100 |
+| combat | `combat_victory` | 114 s; at 112.8 s | 25 | 3 | 56, 26/100 |
+| vigil | `eternal_guardian` | 122 s; at 121.9 s | 23 | 4 | 58, 76/100 |
+
+* Every route exited 0 with `failures=0`, and each conversation goal was reached on the first
+  attempt (the report's conversation summaries, 5.3–15.3 s each, including the simulated typing).
+  The model was ready 8.7 s, 5.5 s and 5.3 s after launch.
+* Together the routes entered all 18 locations (peaceful 17, combat 14, vigil 15), and every
+  conversation was opened by a click and a walk (`arrived`), as in run 1.
+* Of the 14 typed turns, 11 showed a model-written line (`model=true`). The other three were the
+  fixed confirmation questions of the three verdicts. Tomas's hint was model-written.
+* The backend's turn log of these runs (`docs/runs/v4_final_run3/logs/turns.txt`) has 17
+  dialogue turns: 14 answered with semantic retrieval, 3 without retrieval, 0 fallbacks to BM25.
+  The retrieve node took 7.8 ms at the median (3.4–17.8 ms, n = 14), against 930.8 ms in run 1
+  and 857.4 ms in run 2 (each run's `logs/turns.txt`; defect B and fix B, §9.3). A whole turn took
+  7.99 s at the median (9.34 s in run 1, 8.97 s in run 2).
+* The console (`offline_run_stdout.txt`) has the dialogue model's load line in each route and
+  49 narrator lines, which run 1's console lacked (defect A, §9.3).
+* The combat route's epilogue showed the scripted opening and closing: the model's framing was
+  rejected (`epilogue framing fallback: ValueError unknown_entity:The Violet Shadow` in
+  `offline_run_stdout.txt`). The peaceful and vigil epilogues had a model-written framing.
+
+**v4 run 2** (with fix A): PASS on the three routes, peaceful 233 s, combat 121 s, vigil 129 s, 0
+non-loopback endpoints (`docs/runs/v4_final_run2/offline_test_report.txt`).
+
+**v4 run 1** (before fixes A and B), kept as history. The report is
+`docs/runs/v4_final/offline_test_report.txt`, the app's output
+`docs/runs/v4_final/offline_run_stdout.txt`, the autoplay logs
+`docs/runs/v4_final/autoplay_log_<route>.txt`; the 114 screenshots were not committed.
+
+| Route | Ending | Duration | Screenshots | Conversations | Turns, health at the end |
+|---|---|---|---|---|---|
+| peaceful | `peaceful_victory` | 228 s; `AUTOPLAY_RESULT` at 227.5 s | 66 | 7 | 79, 100/100 |
+| combat | `combat_victory` | 117 s; at 115.6 s | 25 | 3 | 56, 26/100 |
+| vigil | `eternal_guardian` | 131 s; at 129.7 s | 23 | 4 | 58, 76/100 |
+
+* Every route exited 0 with `failures=0`, and each conversation goal was reached on the first
+  attempt (the report's conversation summaries, 6.2–15.8 s each, including the simulated typing).
+  The model was ready 7.6 s, 5.5 s and 5.3 s after launch.
+* Together the routes entered all 18 locations (peaceful 17, combat 14, vigil 15), and every
+  conversation was opened by a click and a walk (`arrived`), as in v3.
+* Of the 14 typed turns, 11 showed a model-written line (`model=true`). The other three were the
+  fixed confirmation questions of the three verdicts. Tomas's hint was model-written this time.
+* The backend's own turn log of these runs (`docs/runs/v4_final/logs/retrieval_in_runs.txt`)
+  has 17 dialogue turns: 14 answered with semantic retrieval, 3 without retrieval (intents that
+  use none), 0 fallbacks to BM25. So the shipped v4 defaults ran in the exported app, offline.
+  The same log, summarised afterwards in `logs/turns.txt`, shows the retrieve node at 930.8 ms
+  at the median (defect B, §9.3).
+
+The rest of this section is the v3 run.
+
+Final run (v3): the rebuilt app inside the offline sandbox (`tools/offline_test.sh`, one launch of
 the app per route). The report is `docs/offline_test_report.txt`, the app's output
 `docs/offline_run_stdout.txt`. The logs and screenshots are in `docs/screenshots/`
 (`autoplay_log_<route>.txt`, `<route>_*.png`).
@@ -855,21 +1188,50 @@ The script runs the exported app under `sandbox-exec` with a profile that denies
 networking except loopback. It launches the app once per route (peaceful, combat, vigil),
 plays each route to its ending, and samples every socket of the game and its backend child
 with `lsof` every 2 s. It also copies each route's resize and WARNING lines into the report.
-Full report: `docs/offline_test_report.txt`.
+Full report: v4 run 3 `docs/runs/v4_final_run3/offline_test_report.txt` and run 1
+`docs/runs/v4_final/offline_test_report.txt` (run as `REPORT=… STDOUT_LOG=…
+tools/offline_test.sh <scratch dir>`; since v4 the script takes the report and stdout paths from
+`REPORT` and `STDOUT_LOG`), v3 `docs/offline_test_report.txt`. Run 2's report
+(`docs/runs/v4_final_run2/offline_test_report.txt`) also ends `RESULT: PASS`.
 
-| Check | Result (v3) |
-|---|---|
-| Negative controls in the same sandbox: HTTPS to example.com, raw TCP to 1.1.1.1:443, UDP to 1.1.1.1:53, DNS lookup | all **blocked** |
-| Positive control: loopback TCP | works |
-| Internet reachable outside the sandbox (so the block is caused by the sandbox) | yes |
-| peaceful | exit code **0**, `peaceful_victory`, 236 s; 254 samples with sockets, only `127.0.0.1` ↔ `127.0.0.1:47508` |
-| combat | exit code **0**, `combat_victory`, 115 s; 130 samples, only `127.0.0.1` ↔ `127.0.0.1:48621` |
-| vigil | exit code **0**, `eternal_guardian`, 123 s; 139 samples, only `127.0.0.1` ↔ `127.0.0.1:48398` |
-| Non-loopback endpoints / listeners not on loopback | **0 / 0** on each route |
-| A resized window or a screenshot below full size | no such line in the report or the stdout; 114 of 114 screenshots at 1600 × 900 |
-| Result | **PASS** |
+| Check | Result (v4 run 3, the committed code) | Result (v4 run 1) | Result (v3) |
+|---|---|---|---|
+| Negative controls in the same sandbox: HTTPS to example.com, raw TCP to 1.1.1.1:443, UDP to 1.1.1.1:53, DNS lookup | all **blocked** | all **blocked** | all **blocked** |
+| Positive control: loopback TCP | works | works | works |
+| Internet reachable outside the sandbox (so the block is caused by the sandbox) | yes | yes | yes |
+| peaceful | exit code **0**, `peaceful_victory`, 230 s; 262 samples with sockets, only `127.0.0.1` ↔ `127.0.0.1:48741` | exit code **0**, `peaceful_victory`, 228 s; 258 samples with sockets, only `127.0.0.1` ↔ `127.0.0.1:49061` | exit code **0**, `peaceful_victory`, 236 s; 254 samples with sockets, only `127.0.0.1` ↔ `127.0.0.1:47508` |
+| combat | exit code **0**, `combat_victory`, 114 s; 127 samples, only `127.0.0.1` ↔ `127.0.0.1:47354` | exit code **0**, `combat_victory`, 117 s; 136 samples, only `127.0.0.1` ↔ `127.0.0.1:47645` | exit code **0**, `combat_victory`, 115 s; 130 samples, only `127.0.0.1` ↔ `127.0.0.1:48621` |
+| vigil | exit code **0**, `eternal_guardian`, 122 s; 145 samples, only `127.0.0.1` ↔ `127.0.0.1:47343` | exit code **0**, `eternal_guardian`, 131 s; 155 samples, only `127.0.0.1` ↔ `127.0.0.1:48181` | exit code **0**, `eternal_guardian`, 123 s; 139 samples, only `127.0.0.1` ↔ `127.0.0.1:48398` |
+| Non-loopback endpoints / listeners not on loopback | **0 / 0** on each route | **0 / 0** on each route | **0 / 0** on each route |
+| A resized window or a screenshot below full size | no such line in the report or the stdout; 114 of 114 screenshots at 1600 × 900 (`status.txt`) | no such line in the report or the stdout; 114 of 114 screenshots at 1600 × 900 (`status.txt`) | no such line in the report or the stdout; 114 of 114 screenshots at 1600 × 900 |
+| Retrieval in the routes' dialogue turns (the backend's turn log) | 17 turns: 14 semantic, 3 without retrieval, **0 fallbacks to BM25**; retrieve node 7.8 ms at the median (`turns.txt`) | 17 turns: 14 semantic, 3 without retrieval, **0 fallbacks to BM25** (`retrieval_in_runs.txt`); retrieve node 930.8 ms at the median (`turns.txt`) | BM25, the only mode in v3 (not counted) |
+| Result | **PASS** | **PASS** | **PASS** |
 
 Each port is the backend's port for that launch.
+
+**v4: the frozen backend's semantic retrieval in the sandbox.** Before the routes, a separate
+smoke test (`docs/runs/v4_final/logs/semantic_smoke.txt`) started the frozen backend of the
+rebuilt app (`Contents/Resources/backend/castle_backend --no-model`) inside the offline test's
+sandbox profile:
+* the negative control inside the sandbox failed as it should (`000 exit 6`);
+* `/new_game`, `/talk` and a lore question to Sir Aldric were answered;
+* `/diagnostics` reported retrieval `mode: semantic`, `ready: true`, `index: loaded`, and the
+  bundled embedder `bge-small-en-v1.5-q8_0.gguf` (SHA-256 `ec38e8da…`, 384 dimensions, loaded in
+  0.186 s); the configuration was `semantic` / `intent`;
+* the turn's retrieve node had `mode_used: semantic` and no fallback (48.9 ms);
+* result `SEMANTIC_SMOKE PASS`.
+
+These figures are run 1's. In run 3 the same smoke test
+(`docs/runs/v4_final_run3/logs/semantic_smoke.txt`) gave the same results: the negative control
+`000 exit 6`; `mode: semantic`, `ready: true`, `index: loaded`, the same embedder (loaded in
+0.092 s); `mode_used: semantic`, no fallback (9.8 ms); `SEMANTIC_SMOKE PASS`. Run 2's smoke test
+passed too (`docs/runs/v4_final_run2/logs/semantic_smoke.txt`).
+
+With the model off (`--no-model`), this checks retrieval, not the model's text. The three routes
+above ran with the model and the same defaults. The earlier evidence that the routes play with
+the new retrieval is `test_the_three_routes_play_through_dialogue_with_hybrid_retrieval`, which
+uses hybrid retrieval and a fake embedder (§1.2); the offline routes are the evidence for the
+shipped semantic default.
 
 Limitation (also in the report): the sandbox profile does not stop a process from
 *listening* on all interfaces. The backend binds 127.0.0.1 in code
@@ -884,6 +1246,32 @@ same negative and positive controls; **PASS**. The report is kept in
 
 ## 7. Exported app launches outside the editor
 
+v4, run 3 (the committed code): `tools/build_app.sh` exited 0 after 54 s
+(`docs/runs/v4_final_run3/logs/build_app.txt`, `status.txt`). The build log shows that the
+backend was frozen again (PyInstaller 6.22.3, Python 3.13.14; `243M build/backend_dist/castle_backend`)
+and that the frozen backend answered the smoke test's `/health`, `/new_game` and `/shutdown`
+before the Godot export. Run 1 (`docs/runs/v4_final/logs/build_app.txt`, the first v4 build whose
+log was archived) and run 2 exited 0 after 52 s each, with the same PyInstaller, Python and
+backend size. Since v4, `tools/build_backend.sh` collects faiss (`--collect-all faiss`) and
+excludes Streamlit, torch and transformers, and `tools/build_app.sh` copies the embedding model
+into `Contents/Resources/models/embeddings/` when it is present (otherwise it prints a note, and
+the app's retrieval falls back to BM25).
+
+| Check (`docs/runs/v4_final_run3/logs/status.txt`; the same lines in run 1's and run 2's `status.txt`) | Result (v4, runs 1–3) |
+|---|---|
+| Bundle size | **3.2 GB** (`3.2G build/MysteriousCastle.app`; v2 and v3: 3.0 GB) |
+| The embedding model | `bge-small-en-v1.5-q8_0.gguf` in the bundle |
+| The FAISS index | `backend/_internal/content/index/knowledge.faiss` and `knowledge.json` |
+| faiss in the frozen backend | `faiss_cpu-1.16.1.dist-info`, `libfaiss.dylib`, `faiss/` |
+| Files of the frozen backend matching `streamlit` / `transformers` | 0 / 0 |
+| Files matching `torch` | 4, all faiss's own optional `faiss/contrib` modules (`faiss/contrib/torch`, `faiss/contrib/e_means/e_means_torch.py`, `faiss/contrib/e_means/torch_backend.py`, `faiss/contrib/torch_utils.py`); no other |
+| `codesign --verify --deep --strict build/MysteriousCastle.app`, run last, after the offline test, the suites and the probe | exit 0 |
+| `Contents/Resources/Mysterious Castle.pck` searched for `res://tests/`, `test_interaction`, `visual_probe`, `input_test`, `test_levels` | 0 matches each |
+
+In each run the offline test (§6) started this bundle three times, with no editor, and the smoke
+test of §6 started its frozen backend once. In runs 2 and 3 the frozen load probe also started a
+frozen backend ten times (§9.3).
+
 v3: `tools/build_app.sh` exported `build/MysteriousCastle.app` and exited 0. The script:
 * freezes the backend with `tools/build_backend.sh` (which smoke-tests `/health`, `/new_game`
   and `/shutdown`), unless it is run with `--skip-backend`;
@@ -894,9 +1282,9 @@ v3: `tools/build_app.sh` exported `build/MysteriousCastle.app` and exited 0. The
 The log of this build was not archived, so it is not recorded whether the backend was frozen
 again in this build.
 
-| Check (`docs/runs/v3_final/logs/status.txt`) | Result |
+| Check (`docs/runs/v3_final/logs/status.txt`) | Result (v3) |
 |---|---|
-| Bundle size | 3.0 GB |
+| Bundle size | 3.0 GB (v3) |
 | `codesign --verify --deep --strict build/MysteriousCastle.app`, run after the offline test | exit 0 |
 | `Contents/Resources/Mysterious Castle.pck` searched for `res://tests/`, `test_interaction`, `visual_probe`, `input_test`, `test_levels` | 0 matches each |
 
@@ -1180,3 +1568,175 @@ not examined again for v3.
   transliterates into another script ("Mira" for "Мира") is not recognised and leads to the
   scripted line. A name written without its accents is recognised.
 * The name rules do not detect confusable look-alike text (RESPONSIBLE_AI.md L8).
+
+### 9.3 v4 (Phase 11)
+
+* **The inspector's interface is tested with Streamlit's AppTest, not in a browser.**
+  `tests/test_dashboard.py` drives `tools/dashboard/app.py` headless (`streamlit.testing.v1`):
+  its widgets, buttons, session state and the shown tables. Nothing here checks how the page
+  looks in a browser. The three AppTest functions are skipped where Streamlit is not installed
+  (`requirements-dashboard.txt` is optional).
+* **No test runs the inspector with the dialogue model loaded.** Its model path is tested with
+  `tests/fakes.FakeLLM` and with the prompt-preview stand-in. The isolation test patches Python's
+  file, listing and socket calls, then checks that nothing new was written under `HOME`.
+* **Some v4 tests need optional installs.** Four functions of `test_semantic_retrieval.py` need
+  the real embedding model (`needs_embedder`), and seven LoRA functions of
+  `test_finetune_prepare.py` need torch from the fine-tuning environment (`.venv-ft/`). They are
+  skipped where these are missing, so a pass there does not cover them. In run 3 on the
+  development machine none was skipped (the log reports 1684 passed and no skips; runs 1 and 2
+  likewise, §2). The other
+  semantic tests use a hashed bag-of-words embedder with `min_similarity` 0. So the 0.55 threshold
+  applies only in the tests with the real model, in E12 and in the game.
+* **The gate tests sample the route states.** The gate is applied by construction in every state
+  (RESPONSIBLE_AI.md V1). The tests check it at the start, every fourth step and the last
+  step of each route with the fake embedder, and at every tenth step with the real model, using a
+  sample of each state's hidden chunks as queries. They do not try every state or every chunk.
+* **The routes with the new retrieval.** `test_the_three_routes_play_through_dialogue_with_hybrid_retrieval`
+  plays the three routes with hybrid retrieval and the fake embedder. Semantic retrieval with the
+  real model plays the routes only in the v3 tests that take `DEFAULT_CONFIG` (§1.2), and only
+  where the model is installed. In each of the three final runs the routes in the rebuilt app ran
+  with the shipped defaults (semantic, few-shot intent): the three routes reached their endings,
+  and the backend's turn log shows 14 of 17 dialogue turns answered with semantic retrieval, 3
+  without retrieval and 0 fallbacks (§5, §6). That is one launch per route in each run, with the
+  autoplay's fixed lines; it is not a measure of how often semantic retrieval helps or hurts a
+  player's turn.
+* **Offline: the suite checks it in-process, the sandbox checks the app.**
+  `test_semantic_retrieval_works_with_the_network_switched_off` refuses sockets inside the test
+  process; it is not the sandbox of §6. The rebuilt v4 app passed the sandboxed offline test on
+  the three routes with 0 non-loopback endpoints in each final run, and its frozen backend
+  answered with semantic retrieval inside the same sandbox
+  (`docs/runs/v4_final_run3/logs/semantic_smoke.txt`; run 1: `docs/runs/v4_final/logs/semantic_smoke.txt`; §6). The
+  sandbox's limit is v3's: it does not stop a process from listening on all interfaces (§6).
+* **The level suite's frame-timing check failed once in run 1.** `test_levels.gd` had 138
+  passed and 1 failed ("no frame of the opening stalls for the bake": longest frame 13.7 ms, the
+  limit half of a 22.7 ms reference bake), then 139 passed in each of three reruns with nothing
+  else running (§3). Runs 2 and 3 passed it the first time (139 passed, 0 failed; §3). The cause
+  was not established. The Godot code and the test are unchanged since `4d0170a`, where the suite
+  passed. The check compares two timings taken in the same run, so it can fail again.
+* **The windowed input test failed one check in run 3.** `input_test.gd` had 64 passed and 1
+  failed: "W climbs the second flight to the upper landing at 9 m (y=6.88, z=15.8)"
+  (`docs/runs/v4_final_run3/logs/input_test.txt`). The 6 s walk timed out halfway up the second
+  flight; the screenshot taken after it (in `<scratch>`, not committed) shows the player in the
+  middle of the clear stair, not caught on anything, and the next checks passed. Three reruns with
+  nothing else running passed, 65 passed and 0 failed each (`input_test_rerun1.txt`–`rerun3.txt`,
+  exit codes in `status.txt`; §3.1). The cause was not established. No client file changed in v4
+  (`git diff 24b01c3 -- godot` is empty), and the same check passed in runs 1 and 2 and in v3
+  (y=9.00, z=10.1). The walk has a time limit, so the check can fail again. It is reported as a
+  failure followed by passing reruns, like run 1's level-suite failure.
+* **Defect A, found after run 1 and fixed: two model loads at once** (DEVELOPMENT_LOG.md 11.8).
+  * *Found.* In run 1 the backend's console log (`docs/runs/v4_final/offline_run_stdout.txt`,
+    `logs/input_test.txt`) ended after faiss's loader in all four starts (the three routes and the
+    input test): "Loading faiss." in each route, "Successfully loaded faiss." in the input test.
+    The lines that v3's logs had after it were missing: the model's load time (`castle.llm`) and
+    the area introductions (`castle.narrator`; v3's stdout had 46 of them, 49 narrator lines in
+    all). The file log of the same
+    backends (`docs/runs/v4_final/logs/backend_file_log.txt`, copied afterwards from
+    `<data dir>/logs/backend.log`) has every line, including the dialogue model's loads (2.59 s,
+    1.02 s, 0.77 s, 2.64 s) and the area introductions. So in run 1 the dialogue model did load in
+    all four starts.
+  * *Cause.* `Backend.start` (`backend/server.py`) starts the dialogue model's load (thread
+    `llm-loader`) and, because v4 made `semantic` the default, the load of the embedding model and
+    the FAISS index (thread `semantic-index`) at the same moment. The second thread starts only when
+    retrieval is not `bm25`, so with the default settings the race exists only since the v4 default
+    change; no earlier commit had `semantic` as its default (from `ee01b21` on, `--retrieval semantic`
+    or `hybrid` could already start the second thread).
+    llama-cpp-python's `Llama.__init__` wraps the load in `llama_cpp._utils.suppress_stdout_stderr`,
+    which `dup`s the process-wide file descriptors 1 and 2, points them at /dev/null and restores
+    them afterwards; that is not thread-safe. Two overlapping loads can (a) leave stdout and stderr
+    on /dev/null for the rest of the process (the console log is lost; the file log is not), or
+    (b) fail the dialogue model's load with `OSError: [Errno 9] Bad file descriptor`: its status
+    becomes `error`, and the game falls back to the scripted lines for the whole session.
+  * *Reproduced before the fix.* The development backend, 5 starts: the model loaded 3 times,
+    failed 2 times, and the console kept its load line once
+    (`docs/runs/v4_final_run2/logs/load_probe_dev_before_fix.txt`). Run 1's frozen backend, 10
+    standalone starts: 3 loaded, 7 failed, the load line kept 3 times
+    (`load_probe_frozen_before_fix.txt`). The game's client starts the same backend, so the build
+    of run 1 could lose its dialogue model at start; run 1's four starts happened not to.
+  * *Fix A.* `LLAMA_LOAD_LOCK`, a `threading.Lock` in `backend/ai/llm.py`, is held around every
+    `Llama(...)` construction in the backend (`LocalLLM._load` and `embeddings.Embedder.__init__`).
+    The load timers start after the lock is acquired, so `load_seconds` still measures the load.
+    Tests: `test_the_dialogue_and_embedding_models_never_load_at_the_same_time` and its control
+    `test_the_overlap_check_sees_an_overlap_without_the_lock` (§1.2).
+  * *After the fix.* Run 2: the frozen backend 10 starts, 10 loaded, 0 failed, the console kept the
+    load line 10 times; the development backend 10 / 0 / 9 (that probe's files were not kept, so
+    which line was lost and why was not established); then 20 development starts, 20 / 0 / 20,
+    with the console still alive at the end in 20 (`docs/runs/v4_final_run2/logs/load_probe_frozen.txt`,
+    `load_probe_dev.txt`, `load_probe2_dev_after_fix.txt`). Run 3: frozen 10 / 0 / 10, development 10 / 0 / 10
+    (`docs/runs/v4_final_run3/logs/load_probe_frozen.txt`, `load_probe_dev.txt`). In run 3 the
+    console has the dialogue model's load line in all four starts, and the offline run's stdout has
+    49 narrator lines.
+  * *Residual*, unchanged from v3, because the suppression itself is llama-cpp-python's: a line
+    logged *while* a model is loading still reaches only the file log. In runs 2 and 3, faiss's "Successfully loaded
+    faiss." is missing from the console in every start with the dialogue model (the three routes and
+    the input test; the console of the smoke test, run with `--no-model`, has it) and present in the
+    file log of each run (`logs/backend_file_log.txt`), written while the dialogue model loaded; in run 2 the peaceful
+    route's model-load line is missing from the console too
+    (`docs/runs/v4_final_run2/offline_run_stdout.txt`). After the loads the console carried on.
+  * *The experiments were not affected.* The harnesses load the models one after the other in the
+    caller's thread (`llm.load_blocking()` in `eval/run_eval.py` and `tools/dashboard/inspector.py`;
+    `ensure_semantic()` lazily in `eval/run_eval_v4.py` and `Retriever.retrieve`), so E1–E14 and
+    the regression check never ran two loads at once.
+* **Defect B, found after run 1 and fixed: the query embedding stalled next to the running game**
+  (DEVELOPMENT_LOG.md 11.8; EVALUATION.md §6.13).
+  * *Found.* The backend's turn log (`<data dir>/logs/dialogue.jsonl`) of run 1 records, for every
+    semantic dialogue turn of the exported app, a `retrieval_ms` (the retrieve node: the gate, the
+    query embedding and the FAISS search) of 746.9–1643.3 ms: median 930.8 ms (n = 14) on the
+    routes, and 766.6 and 1077.5 ms in the input test (`docs/runs/v4_final/logs/turns.txt`). Run 2:
+    median 857.4 ms, 559.3–1194.9 ms (n = 14); input test 827.7 and 1016.6 ms
+    (`docs/runs/v4_final_run2/logs/turns.txt`). E12 had measured 3.9 ms at the median inside
+    turns, with the harness and no game running.
+  * *Cause, measured.* Without the game, the frozen backend of run 2 took 1.96–11.31 ms for five
+    questions; with four `yes > /dev/null` processes running, 1289.06, 100.78, 981.71 and 9.64 ms
+    for its four questions with retrieval (the fifth was a greeting, without retrieval;
+    `docs/runs/v4_final_run2/logs/latency_frozen_before_thread_fix.txt`). Embedding a query is a
+    batch decode, and llama-cpp-python's default `n_threads_batch` is `multiprocessing.cpu_count()`
+    (10 on the M4: 4 performance and 6 efficiency cores); `Embedder` set only `n_threads` (4). The
+    batch threads meet at a barrier after each operation, so one busy core stalls them all.
+  * *Fix B.* `Embedder` passes `n_threads_batch=n_threads` (4) (`backend/ai/embeddings.py`). Test:
+    `test_the_embedder_uses_its_own_thread_count_for_batches_too` (§1.2). The benchmark of the
+    query embedding over 60 E12 questions (`docs/runs/v4_final_run3/logs/embed_threads_bench.txt`;
+    median / p95 / max): idle, the default 2.1 / 3.6 / 22.5 ms and 4 threads 1.9 / 2.2 / 2.7 ms;
+    with four CPU burners 22.7 / 153.8 / 237.9 ms against 4.7 / 5.6 / 6.5 ms; with eight 23.0 /
+    262.5 / 3832.9 ms against 4.6 / 7.6 / 11.6 ms (EVALUATION.md §6.13 has 2 and 1 threads too).
+    The vectors were identical for every thread count (max |diff| 0), and the committed index
+    equals a rebuild (`tools/build_index.py --check`: max difference 0.0e+00, an output not kept in
+    the run folders;
+    `test_the_committed_index_loads_and_equals_a_rebuild` passed in run 3), so the stored index and
+    E12's quality figures stand.
+  * *After the fix.* Run 3's frozen backend, five questions: 1.74–5.76 ms idle, 3.47–5.98 ms with
+    four CPU burners (`docs/runs/v4_final_run3/logs/latency_frozen.txt`). In the game (run 3's
+    `logs/turns.txt`): the retrieve node took 7.8 ms at the median (3.4–17.8 ms, n = 14) on the
+    routes, and 7.1 and 14.0 ms in the input test; a turn took 7.99 s at the median, against 9.34 s
+    in run 1 and 8.97 s in run 2.
+  * *Not established.* The cause of E12's few slow turns (276–1370 ms) was not recorded. The
+    benchmark shows that the default batch threads give a tail of that size under load, so E12's
+    slow turns are consistent with defect B, but it is not shown to be their cause.
+* **Not kept from the v4 final runs:** the 114 offline screenshots of each run and the input
+  test's screenshots of each run and rerun (in `<scratch>`, not committed; the v3 set is in
+  `docs/screenshots/`), the probe's images, the per-file counts of the suite (§2), and the files of
+  run 2's development load probe (`load_probe_dev.txt` keeps only the counts per start).
+  `input_00_naming_screen.png` was again not saved (§3.1, §9.1), and the windowed runs again
+  printed 70 lines "ERROR: BUG, indexing did not unpair geometries from light" each.
+* **No human playtest of v4 is recorded.** Every v4 playthrough in the evidence is the automated
+  driver (§5) or the windowed input test (§3.1), as for v3.
+* **The v4 harness is not run by the suite.** No test runs the experiments of `eval/run_eval_v4.py`,
+  not even with the fake model; v3's harness has `test_fake_dry_run_of_every_experiment_and_the_report`.
+  The tests check its constants, its result names and its E14 comparison table. Its code paths
+  were checked by its `--fake` dry run, which is not part of the suite. The regression check
+  (`--exp v4_defaults`) has one test of its configuration:
+  `test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration` checks its
+  two arms, its invalid-state rule and its result name, not its run. The check itself ran once with
+  the real model, after the default change (`eval/results/v4_defaults_regression.json`,
+  `wall_seconds` 2495.3; log `eval/results/run_v4_defaults_regression_log.txt`). Its repro arm
+  repeated the recorded outcome and line of every item, E8 119/119 and E11 103/103, which checks
+  that the harness replays E8 and E11. Its summary was then recomputed from the saved items,
+  without a new model run, because it had first counted the per-action turn counter as an invalid
+  state (the JSON's `summary_note`). The results are in EVALUATION.md §6.16.1 and RESPONSIBLE_AI.md
+  L24, L26.
+* **E14's training and evaluation are tested only by their own run.** `tests/test_finetune_prepare.py`
+  covers `prepare.py`, `evaluate.py`'s metrics on a hand-worked example, its results layout and
+  the LoRA layers on a tiny random BERT. Training bge-small with `train.py` and evaluating the
+  checkpoints with `evaluate.py` were run once, for E14 (`eval/results/e14_finetune.json`).
+* **The v4 measurements are not tests.** E12 and E13 are single runs with one seed per row, and
+  their blind labels come from AI annotators. E14 is one run of three seeds per variant
+  (EVALUATION.md §6.13–§6.15; RESPONSIBLE_AI.md L22, L25).

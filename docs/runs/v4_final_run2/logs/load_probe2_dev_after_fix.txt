@@ -1,0 +1,21 @@
+start 1: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 2: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 3: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 4: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 5: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 6: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 7: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 8: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 9: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 10: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 11: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 12: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 13: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 14: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 15: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 16: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 17: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 18: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 19: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+start 20: model loaded 1, load failed 0, console has the load line 1, console has 'backend stopped' 1
+TOTAL starts 20: model loaded 20, load failed 0, console kept the load line 20, console alive at the end 20

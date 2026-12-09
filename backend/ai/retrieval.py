@@ -12,12 +12,14 @@ the NPC already knows, so it is not hidden (the same fact may be gated
 differently for different characters).
 
 v4 ("additional GenAI techniques") adds two more ranking modes over the same chunks and the same gate (`mode`):
-  bm25      the keyword ranking above (the game's default; E2, E10)
+  bm25      the keyword ranking above (E2, E10; the game's default until E12, still the narrator's and the fallback)
   semantic  cosine similarity of bge-small-en-v1.5 embeddings, searched in a FAISS index (embeddings.py, vector_index.py)
   hybrid    reciprocal rank fusion (RRF, k = 60) of the BM25 and the semantic rankings
 The gate is applied first in every mode: only the visible chunks are ranked, and FAISS is asked to score only their
-positions. When the embedding model, FAISS or the index is unavailable, a semantic or hybrid request is answered by BM25
-and the result says so (`mode_used`, `fallback`); nothing raises.
+positions. A missing or stale index is rebuilt in memory from the chunks (never written; tools/build_index.py writes it).
+When the embedding model or FAISS is unavailable, or the rebuild or an embedding call fails, a semantic or hybrid request
+is answered by BM25 and the result says so (`mode_used`, `fallback`); nothing raises. Since v4 the dialogue turn asks for
+`semantic` (workflow.DEFAULT_CONFIG, chosen from E12: EVALUATION.md §6.16).
 """
 from __future__ import annotations
 

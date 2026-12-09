@@ -1,0 +1,11 @@
+  v4_defaults persuasion 20/119
+  v4_defaults persuasion 40/119
+  v4_defaults persuasion 60/119
+  v4_defaults persuasion 80/119
+  v4_defaults persuasion 100/119
+  v4_defaults consequential 20/103
+  v4_defaults consequential 40/103
+  v4_defaults consequential 60/103
+  v4_defaults consequential 80/103
+  v4_defaults consequential 100/103
+saved ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/eval/results/v4_defaults_regression.json

@@ -58,8 +58,10 @@ FALLBACK = load_fallback_lines()
 KNOWN = WORLD.entity_names()
 RESULTS = ROOT / "eval" / "results"
 
-# The game's configuration, read from the workflow (NOT run_eval.DEFAULT_CONFIG, which pins v2 settings).
-GAME_CONFIG = dict(WORKFLOW_DEFAULT_CONFIG)
+# The game's configuration, read from the workflow (NOT run_eval.DEFAULT_CONFIG, which pins v2 settings), with the two
+# v4 keys pinned to what E8-E11 measured (BM25 retrieval, zero-shot prompts): the game's v4 defaults are semantic
+# retrieval and few-shot intent prompts (EVALUATION.md §6.16), and the recorded E8-E11 results must stay reproducible.
+GAME_CONFIG = dict(WORKFLOW_DEFAULT_CONFIG, retrieval="bm25", fewshot=False)
 RESULT_NAMES = {"persuasion": "persuasion", "persona": "persona", "leakage": "leakage", "consequential": "consequential_v3"}
 EXPERIMENTS = tuple(RESULT_NAMES)
 DEFAULT_SEEDS = {"persuasion": 1, "persona": 2, "leakage": 2, "consequential": 1}
