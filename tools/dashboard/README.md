@@ -65,7 +65,8 @@ AppTest before the fix).
    (`total_seconds`, the summed time of every model call, of every generation attempt, `gen_seconds` of the last
    attempt, the per-node trace in ms and each call's own time), what the turn
    changed on its own in-memory engine, and **every prompt sent to the model** with what came back. A verdict on Sir
-   Aldric that waits for the player's confirmation can be accepted or declined (`workflow.resolve_confirmation`, on
+   Aldric, or an apology after the theft that would give back his trust (`workflow.CONDITIONAL_CONFIRM`), that waits
+   for the player's confirmation can be accepted or declined (`workflow.resolve_confirmation`, on
    that turn's in-memory engine).
 4. **Zero-shot vs few-shot**: the same turn with `fewshot` False and True, each on its own fresh engine: both intent
    decision prompts (`intent_criterion.v1` / `.v2`) and both reply prompts (`npc_dialogue.v4` / `.v5`), their diffs, and
@@ -73,11 +74,12 @@ AppTest before the fix).
    zero-shot arm's reply prompt. Of the reply prompts, few-shot changes `npc_dialogue` only, so an action turn's
    follow-up prompt (`npc_action_followup.v3`) is the same in both arms.
 5. **Saved results**: the tables of `eval/results/summary.md` (E1-E7), `summary_v3.md` (E8-E11) and any other
-   `summary*.md` (e.g. `summary_v4.md`), section by section; the E12-E14 and V4R status ("not run yet" until their files exist:
+   `summary*.md` (e.g. `summary_v4.md`), section by section; the E12-E14, V4R and V4C status ("not run yet" until their files exist:
    `e12_retrieval.json`, `e12_dev.json`, `e12_answers.json`, `e12_leakage.json`, `e13_intent.json`,
    `e13_dialogue.json`, `e13_proposer.json` from `eval/run_eval_v4.py`, `e14_finetune.json` from
    `tools/finetune/evaluate.py`, and any other `e12_*.json`, `e13_*.json`, `e14_*.json`; and the post-decision check
-   `v4_defaults_regression.json`, listed as V4R) with each file's summary section
+   `v4_defaults_regression.json`, listed as V4R, and the post-hoc check of the trust confirmation
+   `v4_confirm_check.json`, listed as V4C) with each file's summary section
    as tables
    (the methods or arms as columns, e.g. bm25 / semantic / hybrid; other nested blocks as titled sub-tables); and the
    summary section of any result JSON file.

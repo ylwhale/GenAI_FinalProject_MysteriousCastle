@@ -77,6 +77,8 @@ V4_EXPERIMENTS = (
     {"id": "E14", "title": "Fine-tuning an intent classifier", "files": ("e14_finetune.json",), "glob": "e14_*.json"},
     {"id": "V4R", "title": "Post-decision check: E8/E11's game arm with the v4 defaults",
      "files": ("v4_defaults_regression.json",), "glob": "v4_defaults_*.json"},
+    {"id": "V4C", "title": "Post-hoc check: the same arm with the trust confirmation (per067)",
+     "files": ("v4_confirm_check.json",), "glob": "v4_confirm_*.json"},
 )
 
 # Who sent a prompt (the function on the call stack) -> what the prompt is for. The tags of the yes/no decisions are the

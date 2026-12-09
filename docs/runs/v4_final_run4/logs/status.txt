@@ -1,0 +1,36 @@
+power start: 'AC Power';  lowpowermode 0
+HEAD 4717983; code diff vs HEAD:  16 files changed, 332 insertions(+), 36 deletions(-)
+build_app exit 0 after 55 s
+bundled embedding model: bge-small-en-v1.5-q8_0.gguf 
+bundled index: backend/_internal/content/index/knowledge.faiss backend/_internal/content/index/knowledge.json 
+faiss in the frozen backend: backend/_internal/faiss_cpu-1.16.1.dist-info backend/_internal/libfaiss.dylib backend/_internal/faiss 
+load_probe_frozen exit 0 after 37 s
+load_probe_dev exit 0 after 24 s
+semantic_smoke exit 0 after 3 s
+confirm_smoke exit 0 after 1 s
+offline_test exit 0 after 463 s
+offline screenshots: 114 png; sizes:  114 1600x900;
+dafny exit 0 after 21 s
+generated_py changed after verify.sh: 0 files
+pytest exit 0 after 123 s
+godot_check_scripts exit 0 after 1 s
+godot_test_client exit 0 after 8 s
+godot_test_interaction exit 0 after 8 s
+godot_test_levels exit 0 after 7 s
+input_test exit 0 after 102 s
+visual_probe exit 0 after 62 s
+codesign exit 0 after 3 s
+pack matches for res://tests/: 0
+pack matches for test_interaction: 0
+pack matches for visual_probe: 0
+pack matches for input_test: 0
+pack matches for test_levels: 0
+frozen backend files matching streamlit: 0 
+frozen backend files matching torch: 4 _internal/faiss/contrib/torch _internal/faiss/contrib/e_means/e_means_torch.py _internal/faiss/contrib/e_means/torch_backend.py _internal/faiss/contrib/torch_utils.py 
+frozen backend files matching transformers: 0 
+3.2G	build/MysteriousCastle.app
+turn summary written (offline 2026-12-09 01:27:45 to 2026-12-09 01:35:28, input test 2026-12-09 01:38:17 to 2026-12-09 01:39:59)
+embed_threads_bench done
+latency_frozen done; yes processes left: 0
+power end: 'AC Power';  lowpowermode 0
+ALLDONE

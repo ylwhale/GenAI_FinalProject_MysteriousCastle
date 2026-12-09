@@ -1,0 +1,8 @@
+start 2026-12-09 01:21:42
+Now drawing from 'AC Power'
+ -InternalBattery-0	80%; AC attached; not charging present: true
+ lowpowermode         0
+end 2026-12-09 01:25:21
+Now drawing from 'AC Power'
+ -InternalBattery-0	80%; AC attached; not charging present: true
+ lowpowermode         0

@@ -28,7 +28,8 @@ from .validation import parse_json_object
 # Consequential intents need a confident decision AND an independent yes/no
 # confirmation; otherwise they are downgraded to a harmless intent.
 CONSEQUENTIAL = {"steal", "attack", "offer_peace", "threaten", "forgive_aldric", "condemn_aldric", "enlist_aldric"}
-# The verdicts on Sir Aldric are also confirmed by the player in the client before they are applied (workflow.CONFIRM_ACTIONS).
+# The verdicts on Sir Aldric are also confirmed by the player in the client before they are applied (workflow.CONFIRM_ACTIONS),
+# and so is an apology that would restore his trust for good (workflow.CONDITIONAL_CONFIRM; apologize is not consequential).
 VERDICT_INTENTS = ("forgive_aldric", "condemn_aldric", "enlist_aldric")
 EVIDENCE_ITEMS = ("isolde_journal", "memory_crystal", "royal_decree")
 # The yes/no confirmation sees the utterance alone, so it is asked what the utterance does: the plain act, without

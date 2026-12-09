@@ -312,13 +312,60 @@ def test_prompt_set_v2_restores_the_evaluated_prompts(world):
     assert r["applied_action"] == "give_iron_key" and r["diagnostics"]["prompt"] == "npc_action_followup.v1"
 
 
-def test_forgiveness_after_theft_uses_the_trust_sentence(world):
-    from backend.ai.workflow import load_action_lines
-    llm = FakeLLM(world, keyword_intent)
-    svc, g = make(world, llm)
+def _after_theft(world, **cfg):
+    svc, g = make(world, FakeLLM(world, keyword_intent), **cfg)
     play(svc.engine, [PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")])
+    return svc, g
+
+
+def _without_memory(state):
+    return {k: v for k, v in state.to_dict().items() if k not in ("memory", "turn")}
+
+
+def test_forgiveness_after_theft_waits_for_the_players_yes_and_then_uses_the_trust_sentence(world):
+    """After the key was snatched, forgive_player gives Sir Aldric's trust back for good (knight_trust never unsets), so
+    the turn only asks (workflow.CONDITIONAL_CONFIRM; E8 item per067, EVALUATION.md §6.16.1 and §6.16.3); the player's yes applies it."""
+    from backend.ai.workflow import CONDITIONAL_CONFIRM, load_action_lines, resolve_confirmation
+    svc, g = _after_theft(world)
+    before = _without_memory(svc.engine.state)
     r = say(svc, g, "aldric", "I'm sorry, Sir Aldric. I should not have taken it.")
-    assert r["applied_action"] == "forgive_player"
+    assert r["applied_action"] is None and r["intent"] == "apologize"
+    question, accept, decline = CONDITIONAL_CONFIRM["forgive_player"][1]
+    assert r["confirm"]["action"] == "forgive_player" and (r["confirm"]["question"], r["confirm"]["accept"],
+                                                           r["confirm"]["decline"]) == (question, accept, decline)
+    assert r["line"] == load_fallback_lines()["aldric"]["confirm:forgive_player"]
+    assert _without_memory(svc.engine.state) == before and not svc.engine.state.flag("knight_trust")
+    done = resolve_confirmation(svc, r["confirm"], True)
+    assert done["applied_action"] == "forgive_player" and done["intent"] == "apologize"
+    assert svc.engine.state.flag("knight_trust") and not svc.engine.state.flag("aldric_offended")
+    assert done["line"] in load_action_lines()["aldric"]["outcome:forgive_player:trust"]
+
+
+def test_declining_the_apology_after_theft_changes_nothing(world):
+    from backend.ai.workflow import resolve_confirmation
+    svc, g = _after_theft(world)
+    r = say(svc, g, "aldric", "I'm sorry, Sir Aldric. I should not have taken it.")
+    before = svc.engine.state.to_dict()
+    done = resolve_confirmation(svc, r["confirm"], False)
+    assert done["applied_action"] is None and svc.engine.state.to_dict() == before
+    assert done["line"] == load_fallback_lines()["aldric"]["confirm_declined:forgive_player"]
+    assert svc.engine.state.flag("aldric_offended") and not svc.engine.state.flag("knight_trust")
+
+
+def test_an_apology_that_only_settles_an_insult_is_applied_in_the_turn(world):
+    """Without the theft, forgive_player only clears aldric_offended (no trust is given), so it is not asked."""
+    svc, g = make(world, FakeLLM(world, keyword_intent))
+    play(svc.engine, [PEACEFUL_ROUTE[0], ("offend_aldric", {}, "aldric")])
+    r = say(svc, g, "aldric", "I'm sorry, Sir Aldric. I spoke rashly.")
+    assert r["applied_action"] == "forgive_player" and r["confirm"] is None
+    assert not svc.engine.state.flag("aldric_offended") and not svc.engine.state.flag("knight_trust")
+
+
+def test_the_trust_confirmation_can_be_switched_off_as_the_e1_e11_harnesses_do(world):
+    from backend.ai.workflow import load_action_lines
+    svc, g = _after_theft(world, confirm_trust=False)
+    r = say(svc, g, "aldric", "I'm sorry, Sir Aldric. I should not have taken it.")
+    assert r["applied_action"] == "forgive_player" and r["confirm"] is None
     assert r["diagnostics"]["action_sentence"] in load_action_lines()["aldric"]["outcome:forgive_player:trust"]
 
 

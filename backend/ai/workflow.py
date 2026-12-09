@@ -60,6 +60,30 @@ CONFIRM_ACTIONS = {
     "condemn_aldric": ("Condemn Sir Aldric?", "Condemn him", "Not yet"),
     "enlist_aldric": ("Ask Sir Aldric to help you end the curse?", "Ask for his help", "Not yet"),
 }
+# Actions the player confirms only in some states: action -> (predicate on the engine state, (question, accept, decline)).
+# After the key was snatched, forgive_player gives Sir Aldric's trust back for good (rules._do_forgive_player sets the
+# progress flag knight_trust, which never unsets), so a line misread as an apology must not do that unasked (E8 item
+# per067 with the v4 defaults, EVALUATION.md §6.16.1; this confirmation's post-hoc check: §6.16.3). Elsewhere the
+# apology only clears aldric_offended and is applied in the turn, as before.
+CONDITIONAL_CONFIRM = {
+    "forgive_player": (lambda s: s.flag("key_stolen") and not s.flag("knight_trust"),
+                       ("Apologise to Sir Aldric for snatching his key? He would forgive you and trust you again.",
+                        "Apologise", "Not now")),
+}
+# What the turn's line is told while the player is asked (outcome_desc; the line itself is the fixed confirm:<action>).
+_PENDING_DESC = {"forgive_player": "The player may be apologising for taking your key; you ask them to say it plainly."}
+
+
+def confirmation_for(svc: "Services", action: str | None) -> tuple[str, str, str] | None:
+    """The (question, accept, decline) the player must answer before `action` is applied, or None to apply it now:
+    the verdicts on Sir Aldric (config confirm_verdicts) and, in the states CONDITIONAL_CONFIRM names, the actions
+    listed there (config confirm_trust)."""
+    if action in CONFIRM_ACTIONS and svc.cfg("confirm_verdicts", True):
+        return CONFIRM_ACTIONS[action]
+    rule = CONDITIONAL_CONFIRM.get(action)
+    if rule and svc.cfg("confirm_trust", True) and rule[0](svc.engine.state):
+        return rule[1]
+    return None
 # Door flags (an NPC turn never opens a door; listed so a line may state one the engine opened this turn).
 _DOOR_FLAGS = ("gate_open", "library_open", "stair_open", "hidden_open", "shortcut_open", "prison_open", "heart_open")
 _SEAL_FLAGS = ("seal_truth", "seal_courage", "seal_mercy")
@@ -97,6 +121,8 @@ DEFAULT_CONFIG = {
     "scripted_social": False,         # True: greeting/farewell turns use the fixed lines (the behaviour measured in E1-E6)
     "prompt_set": "v3",               # v3: prompts for the three-level world; "v2": the prompts the v2 evaluations measured
     "confirm_verdicts": True,         # a verdict on Sir Aldric waits for the player's confirmation (POST /confirm)
+    "confirm_trust": True,            # v4: an apology that would give Sir Aldric's trust back for good waits for it too
+                                      # (CONDITIONAL_CONFIRM; after E8 item per067, §6.16.1, §6.16.3). E1-E11 pin False.
     # v4 defaults, each chosen from its comparison (EVALUATION.md §6.16). E1-E11 measured bm25 and no few-shot; their
     # harnesses pin those values.
     "retrieval": "semantic",          # bm25 | semantic | hybrid (retrieval.RETRIEVAL_MODES). semantic since E12 (§6.13);
@@ -330,12 +356,17 @@ def build_dialogue_graph(svc: Services):
         t = time.perf_counter()
         prop = state["proposal"]
         outcome = state.get("outcome")
-        if state.get("action_valid") and prop["action"] in CONFIRM_ACTIONS and svc.cfg("confirm_verdicts", True):
-            # U2: the verdict passed the consequential checks and its precondition (validate_action), but it is applied
-            # only after the player confirms it in the client. Nothing changes in this turn.
-            pending = {"npc": state["npc"], "action": prop["action"], "args": dict(prop["args"])}
+        texts = confirmation_for(svc, prop["action"]) if state.get("action_valid") else None
+        if texts:
+            # U2: the verdict (or an apology that would restore Sir Aldric's trust for good) passed the consequential
+            # checks and its precondition (validate_action), but it is applied only after the player confirms it in the
+            # client. Nothing changes in this turn.
+            question, accept, decline = texts
+            pending = {"npc": state["npc"], "action": prop["action"], "args": dict(prop["args"]), "intent": state["intent"],
+                       "question": question, "accept": accept, "decline": decline}
             return {"outcome": None, "outcome_key": f"confirm:{prop['action']}", "pending_confirm": pending,
-                    "outcome_desc": "The player is about to give a verdict on you; you ask for their final word.",
+                    "outcome_desc": _PENDING_DESC.get(prop["action"],
+                                                      "The player is about to give a verdict on you; you ask for their final word."),
                     "trace": _t(state, "apply", t, applied=False, key=f"confirm:{prop['action']}", pending=True)}
         if state.get("action_valid"):
             # Engine.apply re-checks preconditions atomically under its lock.
@@ -658,9 +689,10 @@ def run_dialogue(graph, svc: Services, npc: str, text: str) -> dict:
     pending = result.get("pending_confirm")
     confirm = None
     if pending:
-        question, accept, decline = CONFIRM_ACTIONS[pending["action"]]
+        question, accept, decline = pending["question"], pending["accept"], pending["decline"]
         confirm = {"id": secrets.token_urlsafe(12), "npc": pending["npc"], "action": pending["action"],
-                   "args": pending.get("args", {}), "question": question, "accept": accept, "decline": decline}
+                   "args": pending.get("args", {}), "intent": pending.get("intent"), "question": question, "accept": accept,
+                   "decline": decline}
     return {
         "npc": npc,
         "npc_name": svc.engine.world.npc_name(npc),
@@ -698,7 +730,8 @@ def run_dialogue(graph, svc: Services, npc: str, text: str) -> dict:
 
 
 def resolve_confirmation(svc: Services, pending: dict, accept: bool) -> dict:
-    """Apply (accept) or drop (decline) a verdict the player was asked to confirm (SPEC U2, server POST /confirm).
+    """Apply (accept) or drop (decline) an action the player was asked to confirm (SPEC U2, server POST /confirm): a
+    verdict on Sir Aldric, or an apology that would restore his trust (CONDITIONAL_CONFIRM).
 
     On accept the engine applies the stored action with the NPC as actor and re-checks every precondition; the reply is
     the deterministic action sentence for the outcome (or the fixed line for a refusal). On decline nothing changes,
@@ -714,11 +747,13 @@ def resolve_confirmation(svc: Services, pending: dict, accept: bool) -> dict:
         line = (action_sentence_for(svc, npc, key) if outcome["ok"] else "") or lines.get(key) or lines["unknown"]
         svc.engine.remember(npc, "npc", line)
     else:
-        line = lines.get("confirm_declined", lines["unknown"])
+        line = lines.get(f"confirm_declined:{action}") or lines.get("confirm_declined", lines["unknown"])
     ok = bool(outcome and outcome.get("ok"))
+    verdict = action in CONFIRM_ACTIONS
     return {
-        "npc": npc, "npc_name": svc.engine.world.npc_name(npc), "line": line, "emotion": "sad" if ok else "neutral",
-        "intent": action if accept else None, "applied_action": action if ok else None,
+        "npc": npc, "npc_name": svc.engine.world.npc_name(npc), "line": line, "emotion": "sad" if ok and verdict else "neutral",
+        "intent": (action if verdict else pending.get("intent", action)) if accept else None,
+        "applied_action": action if ok else None,
         "event": outcome.get("message") if ok else None, "used_model": False, "confirm": None, "outcome": outcome,
         "diagnostics": {"intent_route": "confirmation", "intent_scores": None, "intent_downgraded": False, "intent_options": None,
                         "guard_flags": [], "retrieved": [], "proposal": {"action": action, "args": args, "reason": "player_confirmed",

@@ -1,9 +1,12 @@
-# v4 final verification logs, run 3 (the committed code: fixes A and B)
+# v4 final verification logs, run 3 (the code of commit `4717983`: fixes A and B)
 
-**Run 3 of three, the final run of the committed code.** This folder is the last of the three final runs of v4 (all
-on 2026-12-08, same machine). It was run on run 2's tree (`docs/runs/v4_final_run2/`: run 1's tree plus fix A) plus
-fix B with its test. After this run only documentation changed: no code, test, content or build-script file is newer
-than this folder's `logs/build_app.txt`. Run 1 (`docs/runs/v4_final/`, before both fixes) and run 2 (before fix B)
+**Run 3 of four, the final run of the code of commit `4717983`.** This folder is the third of the four final runs of v4
+and the last of the three on 2026-12-08 (run 4 on 2026-12-09; same machine). It was run on run 2's tree (`docs/runs/v4_final_run2/`: run 1's tree plus fix A) plus
+fix B with its test. Up to `4717983`, only documentation changed after this run: no code, test, content or
+build-script file in that commit is newer than this folder's `logs/build_app.txt`. The trust confirmation added after
+`4717983` (ARCHITECTURE.md §12.3, `docs/runs/v4_confirm_timing/`) changes backend, content, eval, test and tool
+files; this run did not test it. Run 4 (`docs/runs/v4_final_run4/`, 2026-12-09) is the run of this commit's code,
+the trust confirmation included. Run 1 (`docs/runs/v4_final/`, before both fixes) and run 2 (before fix B)
 are kept as the record of those trees. Both defects are described in DEVELOPMENT_LOG.md 11.8. `$HOME` is written as
 `~`, and the session's temporary scratch folder (where the screenshots, the driver script and the probe, benchmark
 and latency scripts are; none of them is committed) as `<scratch>`.
@@ -21,7 +24,7 @@ and latency scripts are; none of them is committed) as `<scratch>`.
   (4). The batch threads meet at a barrier after each operation, so one busy core stalls all of them.
 - **Fix B**: `Embedder` passes `n_threads_batch=n_threads` (4) (`backend/ai/embeddings.py`, with a comment).
 - **Its test** (`tests/test_semantic_retrieval.py`): `test_the_embedder_uses_its_own_thread_count_for_batches_too`.
-  The file now has 31 test functions (28 at HEAD, 2 added for fix A, 1 for fix B).
+  The file now has 31 test functions (28 at `07cd704`, 2 added for fix A, 1 for fix B).
 
 The first line of `logs/status.txt` gives the code diff against HEAD `07cd704` (over `backend`, `content`, `eval`,
 `godot`, `tools`, `verification` and `tests`): 22 files changed, 586 insertions, 73 deletions (run 2: 22 files, 561
@@ -71,6 +74,16 @@ caught on anything; the next steps passed (through the archway onto Level II, an
 was not established. No client file changed in v4 (`git diff 24b01c3 -- godot` is empty), and the test was not
 changed. The three reruns (`logs/input_test_rerun1-3.txt`) passed 65 of 65 each, and reached the upper landing at
 y=9.00, z=10.1 each time.
+
+The power source changed during the reruns (found afterwards; `docs/runs/v4_confirm_timing/`, whose
+`power_source_transitions.txt` lists the switches). This run's routes and first input test ran on AC power (AC from
+15:32:38 to 18:38:17). The Mac switched to battery at 18:38:17, during rerun 1: after its three turns with Sir Aldric
+and a few seconds before its last dialogue turn (the Hollow Knight's, which the backend's turn log,
+`~/Library/Application Support/MysteriousCastle/logs/dialogue.jsonl`, records as ending at 18:38:33 after 12.8 s).
+Reruns 2 and 3 ran on battery, for which macOS Low Power Mode is set (`lowpowermode_by_source.txt` in the same
+folder). In the turn log the input test's dialogue turns on AC took 7.2–9.1 s (`logs/turns.txt`); rerun 1's
+(18:37:21–18:38:33) 7.8–8.9 s and then 12.8 s for the last; reruns 2 (18:39:22–18:41:14) and 3
+(18:41:59–18:43:25) 11.0–15.2 s. All three still passed 65 of 65; this changes no result.
 
 ## Fix B: benchmark and latency
 

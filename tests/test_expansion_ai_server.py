@@ -149,3 +149,20 @@ def test_hollow_knight_talk_and_dialogue_without_a_model(server):
         code, r = call(base, "POST", "/dialogue", {"npc": "hollow_knight", "text": text})
         assert code == 200 and r["ok"] and r["line"], (text, r)
     assert r["applied_action"] == "hollow_knight_remembers" and backend.engine.state.flag("hollow_knight_redeemed")
+
+
+def test_an_apology_after_the_theft_is_confirmed_through_the_same_route(server):
+    """v4: an apology that would give Sir Aldric's trust back for good (workflow.CONDITIONAL_CONFIRM) is asked like a
+    verdict; only POST /confirm applies it."""
+    base, backend = server
+    play(backend.engine, [PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")])
+    code, r = call(base, "POST", "/dialogue", {"npc": "aldric", "text": "I'm sorry, Sir Aldric. I should not have taken your key."})
+    assert code == 200 and r["ok"] and r["applied_action"] is None, r
+    c = r["confirm"]
+    assert c["action"] == "forgive_player" and c["accept"] == "Apologise" and c["intent"] == "apologize"
+    assert r["line"] == load_fallback_lines()["aldric"]["confirm:forgive_player"]
+    assert not backend.engine.state.flag("knight_trust") and backend.engine.state.flag("aldric_offended")
+    code, done = call(base, "POST", "/confirm", {"id": c["id"], "accept": True})
+    assert code == 200 and done["ok"] and done["applied_action"] == "forgive_player", done
+    assert backend.engine.state.flag("knight_trust") and not backend.engine.state.flag("aldric_offended")
+    assert done["line"] in load_action_lines()["aldric"]["outcome:forgive_player:trust"]

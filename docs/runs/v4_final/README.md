@@ -1,7 +1,7 @@
 # v4 final verification logs, run 1 ("Additional generative-AI techniques")
 
-**Run 1 of three, on the tree before fixes A and B.** This folder is the first of the three final runs of v4 (all on
-2026-12-08, same machine). For the committed code it is superseded by run 3 (`docs/runs/v4_final_run3/`: run 2's
+**Run 1 of four, on the tree before fixes A and B.** This folder is the first of the four final runs of v4 (runs 1-3
+on 2026-12-08, run 4, `docs/runs/v4_final_run4/`, on 2026-12-09; same machine). For the code of commit `4717983` it is superseded by run 3 (`docs/runs/v4_final_run3/`: run 2's
 tree plus fix B); run 2 (`docs/runs/v4_final_run2/`) is run 1's tree plus the section pointer below and fix A, without
 fix B. Both defects were found in this run's own logs afterwards (DEVELOPMENT_LOG.md 11.8). Its results below stand
 as the record of this tree, the level-suite failure included.

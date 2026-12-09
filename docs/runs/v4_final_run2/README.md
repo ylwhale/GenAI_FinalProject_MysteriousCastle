@@ -1,8 +1,8 @@
 # v4 final verification logs, run 2 (fix A: one model load at a time)
 
-**Run 2 of three, on the tree with fix A but not fix B.** This folder is the second of the three final runs of v4
-(all on 2026-12-08, same machine). It was run on run 1's tree (`docs/runs/v4_final/`) plus fix A with its two tests
-and the section pointer below. For the committed code it is superseded by run 3 (`docs/runs/v4_final_run3/`), which
+**Run 2 of four, on the tree with fix A but not fix B.** This folder is the second of the four final runs of v4
+(runs 1-3 on 2026-12-08, run 4, `docs/runs/v4_final_run4/`, on 2026-12-09; same machine). It was run on run 1's tree (`docs/runs/v4_final/`) plus fix A with its two tests
+and the section pointer below. For the code of commit `4717983` it is superseded by run 3 (`docs/runs/v4_final_run3/`), which
 adds fix B. Both defects are described in DEVELOPMENT_LOG.md 11.8. `$HOME` is written as `~`, and the session's
 temporary scratch folder (where the screenshots, the driver script and the probe scripts are; none of them is
 committed) as `<scratch>`.

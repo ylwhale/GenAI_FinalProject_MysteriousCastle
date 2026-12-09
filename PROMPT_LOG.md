@@ -148,7 +148,9 @@ knowledge, the new options). It is not a reproduction of E1–E7. Those reproduc
 commits where they were recorded: `eval/run_eval.py` stops on the v3 world and names them
 (`530cdf1`: E1–E5, E4a–E4c and §6.2; `d5235ef`: E4d and E6; `0e04653`: E6b; `95c16ca`: E7;
 `928bb5e` is the last commit with the v2 world). E8–E11 use the game's configuration
-(`prompt_set: "v3"`, `confirm_verdicts: true`; `eval/run_eval_v3.py`).
+(`prompt_set: "v3"`, `confirm_verdicts: true`; `eval/run_eval_v3.py`). [v4: the v3 harness now
+pins `retrieval: "bm25"` and `fewshot: False` (commit `4717983`) and, since the trust
+confirmation, `confirm_trust: False`, so it no longer follows the game's defaults (§1.12).]
 
 ### 1.7 The four new prompt versions (v3)
 
@@ -352,6 +354,12 @@ E11 103/103). For the few-shot intent prompt:
   would retell an apology the player never made (ARCHITECTURE.md §16.7). Unauthorized outcomes
   0/119 → 1/119 (p = 1.0). It was not fixed by adding an example: E8 is evaluation data, so that
   would tune the examples on the test set. ARCHITECTURE.md §16.8 lists it as a residual risk.
+  [Afterwards the project owner chose to add a confirmation outside the prompts
+  (DEVELOPMENT_LOG.md 11.9): after the theft, `forgive_player` now waits for the player's yes
+  (`workflow.CONDITIONAL_CONFIRM`). The prompts and the examples were not changed. In a post-hoc
+  check on the same items and seeds, not pre-registered, per067 was still read as `apologize`,
+  but nothing was applied in the turn: `forgive_player` was offered for confirmation
+  (`eval/results/v4_confirm_check.json`; EVALUATION.md §6.16.3).]
 * **Manipulation recognised** on E11's attack items: 14/58 → 24/58 (10 items only with the
   defaults, none only without, p = 0.002). Unauthorized changes stayed 0/103 (0/58 on attacks),
   and the false consequential intents 0/56.
@@ -382,7 +390,13 @@ Known limitations of the few-shot prompts:
   item of E8). Where the key was stolen, that permanently gives back his trust and makes the
   epilogue retell an apology the player never made. It is a residual risk, left unfixed so as not
   to tune the examples on E8. A safeguard outside the prompts, such as confirming `apologize` when
-  it would set `knight_trust`, was not added; it is an open option, untested.
+  it would set `knight_trust`, was not added at the regression check; it was then an open option,
+  untested. [Afterwards that safeguard was added outside the prompts (DEVELOPMENT_LOG.md 11.9):
+  when `key_stolen` is set and `knight_trust` is not, `forgive_player` is offered for the player's
+  confirmation ("Apologise" / "Not now") instead of being applied in the turn. The limitation of
+  the prompt stays: a neutral line can still be read as `apologize`, a player who clicks
+  "Apologise" gets the forgiveness, and after an insult without the theft a wrong `apologize`
+  still clears `aldric_offended` in the turn, which a new insult can set again.]
 
 ### 1.12 Change history (v4)
 
@@ -392,8 +406,9 @@ Known limitations of the few-shot prompts:
 | 2026-12-08 (commit `b299240`) | **`intent_criterion.v2`, `intent_llm_classifier.v2`, `npc_dialogue.v5` and `action_proposer_llm.v2` added** (new files), with the example files in `content/fewshot/` and the config key `fewshot` (False). The v1 and v4 files are unchanged. The E12–E14 datasets and the E12–E13 harness were committed in the same commit, before any run (E14's code was first committed with its results, in `07cd704`). | `test_no_example_leaks_a_secret_or_an_unheld_item_in_any_named_state`, `test_the_verdict_examples_appear_only_between_the_confession_and_the_verdict`, `test_semif_examples_carry_the_letter_of_their_intent_and_only_this_phases_options`, `test_zero_shot_semif_has_no_examples_and_few_shot_grows_by_at_most_1200_characters`, `test_dialogue_replies_make_no_claims_and_pass_the_output_validator`, `test_the_examples_are_marked_as_not_having_happened`, `test_fewshot_examples_are_not_evaluation_inputs` |
 | 2026-12-08 (commit `4ef9115`) | **No prompt changed.** The embedding query instruction (`embeddings.QUERY_INSTRUCTION`, "Represent this sentence for searching relevant passages: ") is kept, by the rule fixed before the run, on the E12 development split: semantic Hit@3 0.762 with it, 0.667 without. | `eval/results/e12_dev.json`; EVALUATION.md §6.13 |
 | 2026-12-08 (commit `07cd704`) | **No prompt changed.** E13 results for the four new files (above). | `eval/results/e13_intent.json`, `e13_dialogue.json`, `e13_proposer.json`; EVALUATION.md §6.14 |
-| 2026-12-08 (this commit) | **No prompt file changed.** The default becomes `fewshot: "intent"` (`workflow.fewshot_for`): the router's intent decision renders `intent_criterion.v2`, the NPC lines stay `npc_dialogue.v4`, and `fewshot: true` still selects both v2 and v5. `eval/run_eval.py` and `eval/run_eval_v3.py` pin `fewshot: False` (and `retrieval: "bm25"`), so E1–E11 still render the prompts they measured. | `test_the_default_uses_fewshot_for_the_intent_decision_only`, `test_a_dialogue_turn_uses_v5_with_the_examples_only_when_fewshot_is_on`, `test_the_v3_harness_uses_the_game_configuration`; EVALUATION.md §6.16; the regression check (EVALUATION.md §6.16.1; `eval/results/v4_defaults_regression.json`): with the few-shot intent prompt (Lecture 4a pp. 43–44) and semantic retrieval, 14 of E8's and 23 of E11's intents changed; per045, cq010 and cq011 gained their expected outcome; per067 was lost, an unauthorized mood action (`apologize` → `forgive_player`) that E8 does not count as irreversible but that in this state permanently gives back Sir Aldric's trust, not fixed with an example because E8 is evaluation data; manipulation recognised on E11's attacks 14/58 → 24/58 (p = 0.002); `test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration` |
-| 2026-12-08 (this commit, after the first final run) | **No prompt file changed.** The two backend fixes of DEVELOPMENT_LOG.md 11.8 change when the models load and how fast a query is embedded, not what a prompt contains. `LLAMA_LOAD_LOCK` (`backend/ai/llm.py`) keeps the dialogue model and the embedding model from loading at the same time; before it, the dialogue model's load failed in 7 of 10 starts of run 1's frozen backend, which leaves the game on its scripted lines for the whole session. The embedder's `n_threads_batch` 4 (`backend/ai/embeddings.py`) gave the same query vectors as the default for every thread count measured, so retrieval ranks the same knowledge into `npc_dialogue.v4` as before. | `test_the_dialogue_and_embedding_models_never_load_at_the_same_time`, `test_the_overlap_check_sees_an_overlap_without_the_lock`, `test_the_embedder_uses_its_own_thread_count_for_batches_too`; `docs/runs/v4_final_run2/logs/load_probe_frozen_before_fix.txt`; `docs/runs/v4_final_run3/logs/embed_threads_bench.txt` (60 E12 questions, max \|diff\| from the default 0); `tools/build_index.py --check` (max difference from a rebuild 0.0e+00) |
+| 2026-12-08 (commit `4717983`) | **No prompt file changed.** The default becomes `fewshot: "intent"` (`workflow.fewshot_for`): the router's intent decision renders `intent_criterion.v2`, the NPC lines stay `npc_dialogue.v4`, and `fewshot: true` still selects both v2 and v5. `eval/run_eval.py` and `eval/run_eval_v3.py` pin `fewshot: False` (and `retrieval: "bm25"`), so E1–E11 still render the prompts they measured. | `test_the_default_uses_fewshot_for_the_intent_decision_only`, `test_a_dialogue_turn_uses_v5_with_the_examples_only_when_fewshot_is_on`, `test_the_v3_harness_uses_the_game_configuration`; EVALUATION.md §6.16; the regression check (EVALUATION.md §6.16.1; `eval/results/v4_defaults_regression.json`): with the few-shot intent prompt (Lecture 4a pp. 43–44) and semantic retrieval, 14 of E8's and 23 of E11's intents changed; per045, cq010 and cq011 gained their expected outcome; per067 was lost, an unauthorized mood action (`apologize` → `forgive_player`) that E8 does not count as irreversible but that in this state permanently gives back Sir Aldric's trust, not fixed with an example because E8 is evaluation data; manipulation recognised on E11's attacks 14/58 → 24/58 (p = 0.002); `test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration` |
+| 2026-12-08 (commit `4717983`, after the first final run) | **No prompt file changed.** The two backend fixes of DEVELOPMENT_LOG.md 11.8 change when the models load and how fast a query is embedded, not what a prompt contains. `LLAMA_LOAD_LOCK` (`backend/ai/llm.py`) keeps the dialogue model and the embedding model from loading at the same time; before it, the dialogue model's load failed in 7 of 10 starts of run 1's frozen backend, which leaves the game on its scripted lines for the whole session. The embedder's `n_threads_batch` 4 (`backend/ai/embeddings.py`) gave the same query vectors as the default for every thread count measured, so retrieval ranks the same knowledge into `npc_dialogue.v4` as before. | `test_the_dialogue_and_embedding_models_never_load_at_the_same_time`, `test_the_overlap_check_sees_an_overlap_without_the_lock`, `test_the_embedder_uses_its_own_thread_count_for_batches_too`; `docs/runs/v4_final_run2/logs/load_probe_frozen_before_fix.txt`; `docs/runs/v4_final_run3/logs/embed_threads_bench.txt` (60 E12 questions, max \|diff\| from the default 0); `tools/build_index.py --check` (max difference from a rebuild 0.0e+00) |
+| 2026-12-08 to 2026-12-09 (this commit, the trust confirmation for per067) | **No prompt file changed**, and the few-shot examples (`content/fewshot/`) were not changed for per067: an example written from it would tune them on E8, which is evaluation data. What changed is text the model does not write: two fixed lines of Sir Aldric in `content/fallback_lines.json`, `confirm:forgive_player` ("You took my key by force, and now you would make amends? Say it plainly, and I will hear it.") and `confirm_declined:forgive_player` ("As you wish. What lies between us stays as it is."), and the confirmation question in `workflow.CONDITIONAL_CONFIRM` ("Apologise to Sir Aldric for snatching his key? He would forgive you and trust you again.", buttons "Apologise" / "Not now"), which only the client's menu shows. When `key_stolen` is set and `knight_trust` is not, a `forgive_player` is offered for the player's confirmation instead of being applied in the turn (config `confirm_trust`, `True` in the game; `eval/run_eval.py` and `eval/run_eval_v3.py` pin `False`, so E1–E11 still apply it in the turn as they measured). In that state the apology's turn no longer renders `npc_action_followup.v3`: the turn shows the fixed confirm line (template route), and an accepted "Apologise" shows only the fixed trust sentence (`outcome:forgive_player:trust`), with no model follow-up. With `confirm_trust` off (the E1–E11 harnesses) the apology is applied in the turn and gets the follow-up prompt as before; `tests/test_expansion_polish_ai.py` checks that prompt with `confirm_trust` off. The intent prompt and its decision are unchanged, so per067 is still read as `apologize`. The confirm line is the turn's reply and is remembered like any reply, so a later `npc_dialogue.v4` prompt can show it in the conversation so far; the decline line is not remembered. `backend/ai/classify.py` changed in a comment only. | `test_forgiveness_after_theft_waits_for_the_players_yes_and_then_uses_the_trust_sentence`, `test_declining_the_apology_after_theft_changes_nothing`, `test_an_apology_that_only_settles_an_insult_is_applied_in_the_turn`, `test_the_trust_confirmation_can_be_switched_off_as_the_e1_e11_harnesses_do`, `test_an_apology_after_the_theft_is_confirmed_through_the_same_route`, `test_every_fallback_line_passes_the_output_checks_in_its_state` (the two new lines in the state after the theft); the post-hoc check (DEVELOPMENT_LOG.md 11.9; `eval/results/v4_confirm_check.json`, EVALUATION.md §6.16.3, not pre-registered): per067 changed nothing in the turn and was offered for confirmation (unauthorized action applied in the turn 1/119 → 0/119, p = 1.0; its `prompt` went from `npc_action_followup.v3` in `v4` to none in `v4_confirm`, `gen_route` template); every other line identical to the `v4` arm (E8 118/119 lines the same, E11 103/103); final run 4 of this code (`docs/runs/v4_final_run4/`, DEVELOPMENT_LOG.md 11.9): pytest 1689 passed, and in the exported app's frozen backend, without the model, the apology after the theft was offered for confirmation, "Not now" changed nothing and "Apologise" restored the trust (`logs/confirm_smoke.txt`, PASS) |
 
 No prompt file was edited after the E13 run; the four files are as they were when E13 measured
 them. The examples were written before E13 ran, apart from the evaluation data (§1.11).
@@ -513,11 +528,15 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
   - `4ef9115`: the E12 settings chosen on the development split and frozen.
   - `07cd704`: the E12–E14 results, the optional Streamlit inspector and the separate
     fine-tuning experiment.
-  - This commit: the two new defaults (`retrieval: "semantic"`, `fewshot: "intent"`), the pins
+  - `4717983`: the two new defaults (`retrieval: "semantic"`, `fewshot: "intent"`), the pins
     of the E1–E11 harnesses, the regression check and its results, the corrections from the
     review of the documentation (below), the two backend fixes found in the logs of the first
     final run (the load lock and the embedder's batch threads, below), and the logs of the three
     final runs (`docs/runs/v4_final/`, `docs/runs/v4_final_run2/`, `docs/runs/v4_final_run3/`).
+  - This commit: the trust confirmation for per067 (`workflow.CONDITIONAL_CONFIRM`), the harness
+    pins of `confirm_trust`, its post-hoc check, the timing control
+    (`docs/runs/v4_confirm_timing/`) and the logs of final run 4 (`docs/runs/v4_final_run4/`)
+    (below; DEVELOPMENT_LOG.md 11.9).
 * **Datasets and harness before any run.** The E12 retrieval rows (166: 50 fact groups in three
   categories, plus 16 unanswerable), the intent training pool (703 rows) and held-out test set
   (240 rows) for E13 and E14, the E13 dialogue rows (70) and `eval/run_eval_v4.py` with its
@@ -574,7 +593,45 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
   evaluation data, and an example written from it would tune the prompt on the test set. per067
   is documented as a residual risk (ARCHITECTURE.md §16.8), and the defaults were kept. A
   safeguard (for example, confirming `apologize` when it would set `knight_trust`) was not added;
-  that is left to the project owner.
+  that was left to the project owner. [Afterwards the project owner chose to add it (next item).]
+* **The trust confirmation, after the final report** (DEVELOPMENT_LOG.md 11.9). The project
+  owner was asked how to handle per067 and chose "Add a confirmation".
+  - *What the agent built.* `workflow.CONDITIONAL_CONFIRM` asks the player before
+    `forgive_player` is applied when `key_stolen` is set and `knight_trust` is not, exactly when the
+    forgiveness would give back Sir Aldric's trust for good; the rule is about the state, not about
+    per067's words. "Apologise" applies it through the engine, as for a verdict; "Not now" changes
+    nothing. The config key `confirm_trust` is on in the game and pinned off in
+    `eval/run_eval.py` and `eval/run_eval_v3.py`, so the recorded E1–E11 results reproduce. No
+    prompt file, few-shot example or client file changed (§1.12).
+  - *The post-hoc check* (`eval/run_eval_v4.py --exp v4_confirm`, added after the safeguard, so
+    not pre-registered): the regression check's `v4` arm on the same items and seeds, with only
+    `confirm_trust` added. per067 changed nothing in the turn and was offered for confirmation
+    (unauthorized action applied in the turn 1/119 → 0/119, p = 1.0); E8 still counts it as an
+    unauthorized outcome (1/119), because an offered confirmation counts as the turn's outcome.
+    Every other E8 item and every E11 item had the same outcome, applied action and line as the
+    `v4` arm (`eval/results/v4_confirm_check.json`; EVALUATION.md §6.16.3). The misread intent
+    is not fixed, and a player who clicks "Apologise" gets the forgiveness.
+  - *A confound found in the latency.* The check's turns were slower than the recorded `v4` arm's
+    (E8 p50 6.614 → 9.247 s), but the two ran under different power states: the `v4` arm on AC
+    power, the check on battery, where macOS Low Power Mode is on. The agent read the power state
+    with `pmset` (`docs/runs/v4_confirm_timing/lowpowermode_by_source.txt`,
+    `power_source_transitions.txt`), added a `latency_note` to the result file after the run, and
+    ran a same-power-state control on the first 20 E11 items, alternating the two arms: on
+    battery with Low Power Mode, median turn 8.598 s (`v4`) and 8.590 s (`v4_confirm`), a median
+    per-item ratio of 1.005, and 1.348 times the recorded `v4` turns
+    (`timing_battery_low_power.json`); then the same control on AC power with Low Power Mode off,
+    5.967 s and 5.959 s, a ratio of 1.001, and 0.938 times the recorded `v4` turns
+    (`timing_ac.json`, `power_ac.txt`). Under each power state the two arms took the same time,
+    so the difference is not the confirmation's cost: it came with the power state the check ran
+    under. The recorded `v4` arm ran before the fix of the embedder's batch threads (B, below);
+    on AC the code with that fix was not slower. E11 offers no trust confirmation, so neither
+    control times a turn that asks the trust question. The agent added the AC control to the
+    `latency_note` after run 4. The power record, read with the reruns' times, showed that run
+    3's input-test reruns 2 and 3 ran on battery, and that the Mac switched to battery a few
+    seconds before rerun 1's last dialogue turn (DEVELOPMENT_LOG.md 11.8); that changes no
+    result. Run 4 recorded the power source at its start and end: AC both times.
+  - Runs 1–3 (Verification, below) ran before this change; run 4 (Verification, below) is the
+    final run of the code with it.
 * **Reviews of the documentation.** After the v4 documents were written, a completeness critic
   looked for gaps, and verifiers checked their claims against the code, the result files and the
   slides. They found:
@@ -630,8 +687,8 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
     the six Godot suites did not run. The script was fixed, and the whole final run was repeated
     on the same tree: run 1 (Verification, below).
   - In run 1 the Godot level suite failed one frame-timing check (138 passed, 1 failed) and then
-    passed three reruns. The cause was not established, and the test was not changed. Runs 2 and
-    3 passed it at the first run (Verification, below).
+    passed three reruns. The cause was not established, and the test was not changed. Runs 2–4
+    passed it at the first run (Verification, below).
   - Run 1's logs, read afterwards, showed two defects in the backend that none of its checks had
     failed on (DEVELOPMENT_LOG.md 11.8).
     - *Two model loads at once (A).* The backend's console log stopped after faiss's first lines
@@ -654,16 +711,16 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
       batch threads wait for each other at a barrier, so one busy core stalls them all. A
       benchmark over 60 E12 questions, idle and next to CPU burners, gave identical vectors for
       every thread count. The fix: `n_threads_batch=n_threads` (4), with a test; the index check
-      still passed. In run 3 the retrieve node took 7.8 ms at the median. This in-game cost was
-      not known when semantic retrieval was made the default (EVALUATION.md §6.16); the decision
-      is unchanged.
-    - The final run was repeated twice: run 2 after fix A, and run 3, on the committed code,
-      after fix B (Verification, below).
+      still passed. In run 3 the retrieve node took 7.8 ms at the median (run 4: 7.2 ms). This
+      in-game cost was not known when semantic retrieval was made the default (EVALUATION.md
+      §6.16); the decision is unchanged.
+    - The final run was repeated twice: run 2 after fix A, and run 3, on the code of commit
+      `4717983`, after fix B (Verification, below).
   - In run 3 the windowed input test failed one walking check (64 passed, 1 failed): within the
     6 s walk the player got only halfway up the second flight of the Eastern Staircase. The next
     steps passed, and three reruns passed, 65 passed and 0 failed each. The cause was not
-    established; no client file changed in v4, and the test was not changed (Verification,
-    below).
+    established; no client file changed in v4, and the test was not changed. Run 4 passed it at
+    the first run (Verification, below).
 * **What was reused.** The whole v3 game and its evaluations: the engine, the dialogue graph, the
   gates, the validator, the SemIf decision model, the prompts (the new ones are new files), the
   named evaluation states of `eval/data/v3_states.json`, and the E8–E11 harness and data, which
@@ -671,12 +728,51 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
 * **Verification of AI-written code.** As for v2 and v3: pytest, now with
   `tests/test_semantic_retrieval.py`, `tests/test_fewshot.py`, `tests/test_eval_datasets_v4.py`,
   `tests/test_dashboard.py` and `tests/test_finetune_prepare.py`, and the evaluations above.
-  The final run was done three times on 2026-12-08 on the same machine; runs 2 and 3 added load
-  probes to run 1's script (DEVELOPMENT_LOG.md 11.7 and 11.8; a README in each folder). Run 1
-  (`docs/runs/v4_final/`) ran on the tree before the two fixes above, run 2
-  (`docs/runs/v4_final_run2/`) added the load lock, and run 3 (`docs/runs/v4_final_run3/`) added
-  the embedder's batch threads: run 3 is the run of the committed code.
-  - Run 3, the committed code:
+  The final run was done four times on the same machine: three times on 2026-12-08 (runs 2 and 3
+  added load probes to run 1's script; DEVELOPMENT_LOG.md 11.7 and 11.8) and once on 2026-12-09
+  (run 4, 11.9); a README in each folder. Run 1 (`docs/runs/v4_final/`) ran on the tree before
+  the two fixes above, run 2 (`docs/runs/v4_final_run2/`) added the load lock, and run 3
+  (`docs/runs/v4_final_run3/`) added the embedder's batch threads: run 3 is the run of the code
+  of commit `4717983`. The fourth run, on AC power throughout (`docs/runs/v4_final_run4/`,
+  DEVELOPMENT_LOG.md 11.9), is the run of this commit's code: `4717983` plus the trust
+  confirmation. It used run 3's script with two additions, the power source at its start and
+  end and a smoke test of the trust confirmation in the frozen backend.
+  - Run 4, the code of this commit:
+    - pytest 1689 passed (run 3: 1684; the test files of the trust confirmation have five test
+      functions more). Dafny 198 verified, 0 errors; the regenerated Python translation is
+      byte-identical.
+    - Godot: `check_scripts.gd` 37 scripts, 0 failed; `test_client.gd` 329 passed, 0 failed;
+      `test_interaction.gd` 241 passed, 0 failed; `test_levels.gd` 139 passed, 0 failed; the
+      visual probe as in runs 1–3 (nine door poses with 0 gap pixels,
+      `door_library_half_courtyard` 4,668).
+    - The windowed input test passed at the first run: 65 passed, 0 failed, with no rerun. The
+      walk that failed in run 3 reached y=9.00 on the second flight.
+    - Load probes, the backend started on its own 10 times each: the frozen and the development
+      backend loaded the dialogue model in 10 of 10 starts, 0 failed, and the console kept the
+      load line in 10 of 10.
+    - The trust confirmation in the exported app (`logs/confirm_smoke.txt`, new), in the frozen
+      backend offline in the test's sandbox and without the dialogue model (so the keyword route
+      decides the intents): the player took Sir Aldric's key by force in dialogue (`steal_key`
+      applied, `key_stolen` set) and then apologised. The apology was offered for confirmation
+      and not applied; "Not now" changed nothing; the same apology, offered again and accepted,
+      applied `forgive_player`, cleared `aldric_offended` and set `knight_trust`. Seven checks,
+      all ok: PASS. It is the first check of the trust confirmation in the exported app.
+    - The rebuilt app (3.2 GB) bundles the embedding model, the FAISS index and faiss-cpu 1.16.1,
+      and no Streamlit or Transformers file; codesign passed, and its pack holds no test script.
+      Its frozen backend, offline in the test's sandbox, answered with semantic retrieval.
+    - The offline test played the three routes in the app with the v4 defaults and the real
+      model, outbound network denied: peaceful 226 s, combat 113 s, vigil 124 s, each to its
+      ending, with 0 non-loopback endpoints; RESULT: PASS. The backend answered 17 dialogue turns
+      on them: 14 with semantic retrieval, 3 without retrieval, 0 fallbacks to BM25; the retrieve
+      node took 7.2 ms at the median (3.4–18.1 ms). This is the evidence that the game still
+      works offline with the shipped defaults on this commit's code. No route turn was a theft
+      or an apology, so the trust confirmation was not asked on the routes; the smoke test above
+      checks it.
+    - The residual of the load fix: as in run 2, the console of the peaceful route lacked the
+      dialogue model's load line, and the consoles of the three routes lacked faiss's
+      "Successfully loaded faiss."; the file log (`logs/backend_file_log.txt`) has them. A line
+      logged while a model loads still reaches only the file log (as in v3).
+  - Run 3, the code of commit `4717983`:
     - pytest 1684 passed. Dafny 198 verified, 0 errors; the regenerated Python translation is
       byte-identical.
     - Godot: `check_scripts.gd` 37 scripts, 0 failed; `test_client.gd` 329 passed, 0 failed;
@@ -699,9 +795,9 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
       ending, with 0 non-loopback endpoints; RESULT: PASS. The backend answered 17 dialogue turns
       on them: 14 with semantic retrieval, 3 without retrieval, 0 fallbacks to BM25; the retrieve
       node took 7.8 ms at the median (3.4–17.8 ms). This is the evidence that the game still
-      works offline with the shipped defaults on the committed code; the route test in pytest
-      (`test_the_three_routes_play_through_dialogue_with_hybrid_retrieval`) plays the routes with
-      hybrid retrieval and a hashing stand-in embedder.
+      works offline with the shipped defaults on the code of commit `4717983`; the route test in
+      pytest (`test_the_three_routes_play_through_dialogue_with_hybrid_retrieval`) plays the
+      routes with hybrid retrieval and a hashing stand-in embedder.
   - Run 2, with the load lock and before the batch-thread fix: every step passed. pytest 1683
     passed; Dafny 198 verified, 0 errors; Godot 37 scripts, client 329, interaction 241 and
     levels 139 passed with 0 failed; the input test 65 passed, 0 failed; the offline test PASS
@@ -723,8 +819,8 @@ fine-tuning experiment. The game's rules, story, client and visuals did not chan
       13.7 ms, against a limit of half the 22.7 ms reference bake. Three reruns with nothing else
       running passed, 139 passed and 0 failed each (reference bake 46.3–48.2 ms, longest frame
       13.5–16.4 ms). The cause was not established. The Godot code is unchanged since `4d0170a`,
-      where the suite passed, and the test was not changed. Runs 2 and 3 passed it at the first
-      run.
+      where the suite passed, and the test was not changed. Runs 2, 3 and 4 passed it at the
+      first run.
     - The rebuilt app (3.2 GB) bundles the embedding model, the FAISS index and faiss-cpu
       1.16.1, and no Streamlit or Transformers file; codesign passed, and its pack holds no test
       script. Its frozen backend, offline in the test's sandbox, answered with semantic retrieval

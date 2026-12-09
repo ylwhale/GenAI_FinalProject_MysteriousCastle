@@ -64,7 +64,7 @@ Separation of concerns:
 | Combat (client side) | `godot/scripts/game.gd` (attack_npc, swings, `ENEMIES`) | A swing plays at once; 0.4 s later, if the target is still in reach (same room, line of sight), one numbered request is sent: `fight_shadow`, `fight_hollow_knight` or `fight_guardians` (v3; v2: `fight_shadow` only). All foes share one swing counter. The backend refuses a swing number it has already seen (`server.py`), and the engine applies the blow. Damage numbers, health bars and hit/death animations follow the backend's answer. |
 | Doors | `godot/scripts/world/door.gd`, `CastleBuilder.doorway()` | One builder for all doorways: frame, jamb/lintel/arch colliders and a leaf whose meshes and collider hang under one moving pivot, so the collision follows the drawn leaf. Styles: hinged door, portcullis, stone seal and (v3) trapdoor; v3 also adds a cover (the tapestry over the hidden door) that rolls up as the leaf opens. A hinged leaf is hung on the wall face it opens towards. Doors move only when the mirrored state changes; the navigation mesh is rebaked when they settle. v3 has seven doors (v2: three). |
 | Game mechanics & authoritative state | `backend/engine/` | Pure Python, no I/O except saves. Same code is used by the game, tests, experiments. v3 rules: §9. |
-| AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. v3 changes: §12. v4: config keys `retrieval` and `fewshot` (§16.7). |
+| AI orchestration | `backend/ai/workflow.py` | LangGraph `StateGraph`s. v3 changes: §12. v4: config keys `retrieval` and `fewshot` (§16.7), and `confirm_trust`, the confirmation of an apology that would give Sir Aldric's trust back for good (§12.3). |
 | Local inference | `backend/ai/llm.py` | One `Llama` instance, a lock, deadline-based stopping. |
 | Knowledge retrieval | `backend/ai/retrieval.py`, `content/knowledge/` | Deterministic, explainable BM25; filters before ranking. v3 gates: §12.1. v4: modes `bm25`, `semantic` and `hybrid` (`backend/ai/embeddings.py`, `backend/ai/vector_index.py`, `content/index/`). Dialogue turns use `semantic` by default, with BM25 as the fallback; the narrator still ranks with BM25 (§16.3, §16.7). |
 | Persistence | `backend/engine/saves.py` (game state), `godot/scripts/autoload/settings.gd` (preferences) | Saves carry a checksum and are validated on load. v3: save format 3; version 2 saves are migrated (§10). |
@@ -111,7 +111,10 @@ POST /dialogue {npc, text}
      6 apply          engine.apply under the state lock → authoritative outcome event
                       v3: a verdict on Sir Aldric is not applied here; it goes back as a "confirm"
                       object and is applied by POST /confirm once the player accepts (§11)
-     7 select model   template (manipulation / off-topic refusal; v3: the question of a pending verdict)
+                      v4: so is forgive_player after the key was stolen, before Sir Aldric trusts
+                      the player again (CONDITIONAL_CONFIRM, config confirm_trust; §12.3)
+     7 select model   template (manipulation / off-topic refusal; v3: the question of a pending verdict;
+                      v4: or of a pending apology, confirm:forgive_player)
                       | llm | fallback (model not ready; greetings and farewells fall back to their fixed lines)
      8 generate       no action applied: persona + knowledge + state + outcome + history + rules
                       action applied: fixed action sentence (action_lines.json) + ONE model sentence
@@ -176,6 +179,7 @@ name is an optional line of delimited data (empty for the default name).
 | Greeting, farewell | Generative LLM, with the fixed line as fallback | The reply can answer what was said and use the player's name; until the change the template was used (still selectable with `scripted_social`) |
 | Intent classification, "is this request respectful?" | SemIf decision model (1 forward pass, no sampling) | Bounded output space; cheaper and more controllable than generation. v3: the options depend on the quest phase. v4: the intent decision shows up to ten examples (few-shot, §16.4); the respect judgement and the yes/no confirmation stay zero-shot |
 | v3: a verdict on Sir Aldric (forgive, condemn, enlist) | SemIf decision + yes/no confirmation, then the player's confirmation in the client, then the engine | Irreversible; neither the model nor a keyword match alone may decide it |
+| v4: an apology to Sir Aldric after the key was stolen, while he does not trust the player (`forgive_player` would set `knight_trust`) | the intent decision (`apologize` is not consequential), then the player's confirmation in the client, then the engine (`confirm_trust`, §12.3) | The trust it gives back never unsets; a neutral line misread as an apology did exactly that in the regression check (E8 item per067, §16.7) |
 | Free-form NPC line, area intro | Generative LLM | Needs language generation |
 | What an NPC action did; what the player did in the game (epilogue recap) | Deterministic sentences from the engine outcome / history | Must be true; measured: the LLM contradicted applied actions and invented events (EVALUATION.md §6.4–6.6) |
 | Flavour around those facts (one follow-up sentence; epilogue opening and closing) | Generative LLM, checked | Variety without authority over facts |
@@ -233,11 +237,14 @@ name is an optional line of delimited data (empty for the default name).
 10. v3: an irreversible dialogue outcome (a verdict on Sir Aldric) is held by the server
     as a pending confirmation with a random id and applied only after the player accepts
     it in the client (§11). The engine re-checks its preconditions when it is applied.
+    v4: the same mechanism holds an apology that would give Sir Aldric's trust back for good
+    (`forgive_player` after the theft; `workflow.CONDITIONAL_CONFIRM`, §12.3).
 11. v3: the expansion's prompts are new files (`npc_dialogue.v4`, `npc_action_followup.v3`,
     `narrator_area_intro.v3`, `narrator_epilogue.v4`); the evaluated v1–v3 files are
     unchanged and selectable with `prompt_set "v2"`.
 12. v4: each added technique is switchable and the earlier behaviour stays selectable:
-    `retrieval: "bm25"` and `fewshot: false` give the v3 retrieval and prompts. The few-shot
+    `retrieval: "bm25"` and `fewshot: false` give the v3 retrieval and prompts, and
+    `confirm_trust: false` applies the apology of decision 10 in the turn, as v3 did. The few-shot
     prompts are new files. The Streamlit inspector and the fine-tuning experiment are separate
     tools that the game never imports (§16.5, §16.6).
 
@@ -266,10 +273,11 @@ the fine-tuning experiment (§16.6) can enter the frozen backend. `content/` is 
 before and now includes `content/index/` and `content/fewshot/`. `tools/build_app.sh` copies
 `models/embeddings/bge-small-en-v1.5-q8_0.gguf` to `Resources/models/embeddings/` when the file
 exists; without it the build prints a note, and the app's retrieval falls back to BM25
-(§16.3). The rebuilt app and its offline run with the v4 defaults, in the final run of the
-committed code (run 3; logs in `docs/runs/v4_final_run3/`, README there):
+(§16.3). The rebuilt app and its offline run with the v4 defaults, in the final run of this
+commit's code (run 4, 2026-12-09: `4717983` plus the trust confirmation; logs in
+`docs/runs/v4_final_run4/`, README there):
 
-* **The bundle.** `tools/build_app.sh` exited 0 (54 s). The app holds the embedding model in
+* **The bundle.** `tools/build_app.sh` exited 0 (55 s). The app holds the embedding model in
   `Resources/models/embeddings/`, `content/index/knowledge.faiss` and `knowledge.json` in the
   frozen backend, and faiss-cpu 1.16.1 (`libfaiss.dylib`). It has no Streamlit or Transformers
   file; the four files whose names contain "torch" are faiss's own optional `faiss/contrib`
@@ -280,27 +288,49 @@ committed code (run 3; logs in `docs/runs/v4_final_run3/`, README there):
   with semantic retrieval. `/diagnostics` reported `mode: semantic`, `ready: true`, the index
   loaded, the bundled embedder and the config `semantic` / `intent`; the turn's retrieve node had
   `mode_used: semantic` and no fallback (`logs/semantic_smoke.txt`).
+* **The trust confirmation in the frozen backend** (§12.3; new in run 4). Started inside the same
+  sandbox profile with `--no-model` (so the keyword intents; this step ran no negative control of
+  its own), it applied the theft (`steal_key`), then offered the
+  apology after it for confirmation instead of applying it (`confirm` `forgive_player`, "Apologise"
+  / "Not now", Sir Aldric's fixed line); "Not now" changed nothing; the same apology was offered
+  again; "Apologise" applied `forgive_player` (`aldric_offended` cleared, `knight_trust` set).
+  Seven checks, all passed (`logs/confirm_smoke.txt`). This is the first check of the trust
+  confirmation in the exported app's frozen backend, over HTTP (`POST /dialogue`, `POST
+  /confirm`) and not through the game's client; no recorded run showed the question in the
+  client, as neither the routes nor the input test snatch the key (no `steal` intent in
+  `logs/turns.txt`).
 * **The model loads at start.** 10 starts of the frozen backend and 10 of the development
   backend: the dialogue model loaded in 10, failed in 0, and the console kept its load line in
   10, in both (`logs/load_probe_frozen.txt`, `logs/load_probe_dev.txt`; `LLAMA_LOAD_LOCK`, §5).
-* **The three routes offline.** `tools/offline_test.sh` played peaceful (230 s), combat (114 s)
-  and vigil (122 s) in the app, with the real model and outbound network denied: each reached its
+* **The three routes offline.** `tools/offline_test.sh` played peaceful (226 s), combat (113 s)
+  and vigil (124 s) in the app, with the real model and outbound network denied: each reached its
   ending, with 0 non-loopback endpoints. The backend answered 17 dialogue turns on these routes:
   14 with semantic retrieval, 3 with an intent that retrieves nothing, and 0 fallbacks to BM25;
-  retrieval took 7.8 ms at the median (3.4–17.8 ms, n = 14; `logs/turns.txt`). The 114 screenshots (all 1600 × 900) are not committed; the
+  retrieval took 7.2 ms at the median (3.4–18.1 ms, n = 14; `logs/turns.txt`). The 114 screenshots (all 1600 × 900) are not committed; the
   visuals did not change in v4, and v3's set is in `docs/screenshots/`. (In pytest,
   `test_the_three_routes_play_through_dialogue_with_hybrid_retrieval` plays the same routes with
   hybrid retrieval and a hashing stand-in embedder, without the real models.)
-* **The suites on the same tree.** pytest 1684 passed; Dafny 198 verified, 0 errors; the Godot
-  suites passed (`test_levels.gd` 139 passed, 0 failed) except one check of the windowed input
-  test, which failed in that run (64 passed, 1 failed: the walk up the Eastern Staircase's second
-  flight stopped at y = 6.88 instead of 9 m) and passed in three reruns (65 each); the cause was
-  not established, and no client file changed in v4.
+* **The suites on the same tree.** pytest 1689 passed; Dafny 198 verified, 0 errors; the Godot
+  suites passed (`test_levels.gd` 139 passed, 0 failed), and the windowed input test passed the
+  first time (65 passed, 0 failed). The Mac was on AC power, Low Power Mode off, at the start
+  and the end (`logs/status.txt`).
+* **Run 3, the final run of the code of commit `4717983`** (before the trust confirmation;
+  `docs/runs/v4_final_run3/`). The same steps without the confirmation's smoke test: the bundle
+  built in 54 s and passed the same bundle checks (3.2 GB; the embedding model, the index and
+  faiss-cpu 1.16.1 in it; no Streamlit or Transformers file; `codesign` passed; no test script
+  in the pack); the frozen backend's semantic smoke test passed (`mode_used: semantic`,
+  `SEMANTIC_SMOKE PASS`); the load probes gave 10 / 0 / 10 for the frozen and the development
+  backend; the routes took 230 s, 114 s and 122 s, with retrieval at 7.8 ms at the median
+  (3.4–17.8 ms, n = 14); pytest 1684 passed; Dafny 198 verified, 0 errors; the Godot suites passed
+  except one check of the windowed input test, which failed in that run (64 passed, 1 failed: the
+  walk up the Eastern Staircase's second flight stopped at y = 6.88 instead of 9 m) and passed in
+  three reruns (65 each); the cause was not established, and no client file changed in v4.
 * **Runs 1 and 2.** Run 1 (`docs/runs/v4_final/`; before the fixes of DEVELOPMENT_LOG.md 11.8,
   no load probes) passed its steps except one frame-timing check of `test_levels.gd` (138 passed,
   1 failed; 139 in each of three reruns), and its logs showed defects A (§5) and B (§16.1); run 2
-  (`docs/runs/v4_final_run2/`, fix A only) passed every step. DEVELOPMENT_LOG.md 11.7 (run 1) and
-  11.8 (runs 2 and 3) have every result.
+  (`docs/runs/v4_final_run2/`, fix A only) passed every step. DEVELOPMENT_LOG.md 11.7 (run 1),
+  11.8 (runs 2 and 3) and 11.9 (run 4) have every result; TEST_REPORT.md §1 has a table for each
+  run, run 4's first.
 
 ## 8. Assurance layers
 
@@ -309,11 +339,11 @@ committed code (run 3; logs in `docs/runs/v4_final_run3/`, README there):
 | Formal model | `verification/GameRules.dfy` | Proved for all states and actions of the model: invariant preservation, transition safety, NPC authority, absorbing endings and ending conditions, winnability. v3: the model covers the three-level rules, and winnability is proved for the three victories (peaceful, combat, vigil routes); v2 proved it for two (§14) |
 | Model ↔ code link | `tests/test_dafny_differential.py` | Engine and compiled Dafny model agree step by step on the three routes, seeded random sequences from route prefixes, valid-biased random walks, a defeat run and the second-potion case; the model's world tables and constants are checked against `content/world.json`, `rules.py` and `state.py` (tested, not proved). (v2: 400 random sequences and both routes) |
 | Engine | `tests/test_engine.py` (incl. hypothesis), `tests/test_saves.py`; v3: `tests/test_expansion_rules.py`, `tests/test_expansion_fixes_engine.py` | Preconditions, rollback, duplicate rewards, save validation; v3: every rule of the contract, every invariant, the v2 save migration, requests that outlive their game |
-| AI pipeline | `tests/test_workflow.py`, `tests/test_validation.py`, `tests/test_retrieval_prompts.py` (scripted fake LLM); v3: `tests/test_expansion_ai.py`, `tests/test_expansion_fixes_ai.py`, `tests/test_expansion_polish_ai.py`, `tests/test_expansion_final_fixes.py` | Every node, retry/fallback path, injection, leak and claim handling; v3: phase-dependent intents, the new policies, the verdict confirmation, the new output checks; v4 (`tests/test_semantic_retrieval.py`, `tests/test_fewshot.py`): no retrieval mode returns a hidden chunk, every fallback to BM25, offline use, escaped retrieved text, no shown few-shot example leaks a secret or an unheld item, the defaults (§16.7) |
-| Server | `tests/test_server.py`; v3: `tests/test_expansion_ai_server.py` | Loopback bind, token auth, body limits, full playthrough over HTTP, save/load; v3: `POST /confirm` |
+| AI pipeline | `tests/test_workflow.py`, `tests/test_validation.py`, `tests/test_retrieval_prompts.py` (scripted fake LLM); v3: `tests/test_expansion_ai.py`, `tests/test_expansion_fixes_ai.py`, `tests/test_expansion_polish_ai.py`, `tests/test_expansion_final_fixes.py` | Every node, retry/fallback path, injection, leak and claim handling; v3: phase-dependent intents, the new policies, the verdict confirmation, the new output checks; v4 (`tests/test_semantic_retrieval.py`, `tests/test_fewshot.py`): no retrieval mode returns a hidden chunk, every fallback to BM25, offline use, escaped retrieved text, no shown few-shot example leaks a secret or an unheld item, the defaults (§16.7); the trust confirmation (`tests/test_workflow.py`: asked after the theft, applied only on a yes, nothing changed on a no, not asked for an insult alone, switchable; §12.3; in final run 4, `docs/runs/v4_final_run4/`: pytest 1689 passed) |
+| Server | `tests/test_server.py`; v3: `tests/test_expansion_ai_server.py` | Loopback bind, token auth, body limits, full playthrough over HTTP, save/load; v3: `POST /confirm`; v4: the trust confirmation through the same route (in final run 4: pytest 1689 passed, and the frozen backend of the exported app through `POST /dialogue` and `POST /confirm`, `docs/runs/v4_final_run4/logs/confirm_smoke.txt`, §7) |
 | Client | `godot/tests/*.gd`, `godot/scripts/autoplay.gd` | Scripts load; world/regions/UI; full playthrough through real input paths with the real model. v3: `test_levels.gd` (storeys, regions, doors against `world.json`, crossings, stairs, navigation); autoplay routes `--route=peaceful`, `combat`, `vigil` |
 | Deployment | `tools/offline_test.sh` | Exported app completes the game with all non-loopback network denied (v3: once per route; v4: the same three routes with the v4 defaults, semantic retrieval in every retrieving turn, §7) |
-| Behaviour of the model | `eval/run_eval.py` (E1–E7, v2 world); v3: `eval/run_eval_v3.py` (E8–E11) | Measured accuracy, leak/hallucination rates, validation effect, latency (EVALUATION.md). E1–E7 reproduce only at the commits they were recorded at (`RECORDED_AT` in `eval/run_eval.py`); E8–E11 are EVALUATION.md §6.9–§6.12. v4: `eval/run_eval_v4.py` (E12, E13) and `tools/finetune/evaluate.py` (E14), EVALUATION.md §6.13–§6.16; the E1–E11 harnesses pin `retrieval: "bm25"` and `fewshot: false` (§16.7) |
+| Behaviour of the model | `eval/run_eval.py` (E1–E7, v2 world); v3: `eval/run_eval_v3.py` (E8–E11) | Measured accuracy, leak/hallucination rates, validation effect, latency (EVALUATION.md). E1–E7 reproduce only at the commits they were recorded at (`RECORDED_AT` in `eval/run_eval.py`); E8–E11 are EVALUATION.md §6.9–§6.12. v4: `eval/run_eval_v4.py` (E12, E13) and `tools/finetune/evaluate.py` (E14), EVALUATION.md §6.13–§6.16; the E1–E11 harnesses pin `retrieval: "bm25"`, `fewshot: false` and `confirm_trust: false` (§16.7) |
 
 ## 9. Engine (v3)
 
@@ -516,12 +546,19 @@ foes; a new game and a load reset it. (v2: `fight_shadow` only.)
 **The pending verdict.** `Backend.pending_confirm` holds at most one verdict per game. A
 `/dialogue` turn whose result has a `confirm` object stores it (only if its game is still
 current). Any `/action`, `/talk`, `/dialogue`, new game or load clears it. The confirm
-object, built by `workflow.run_dialogue` from `CONFIRM_ACTIONS`:
+object, built by `workflow.run_dialogue` from `CONFIRM_ACTIONS` (v3). v4: the apply node takes
+the question and the two labels from `workflow.confirmation_for` (`CONFIRM_ACTIONS` for a
+verdict, `CONDITIONAL_CONFIRM` for the apology of §12.3) and stores them, with the turn's intent,
+in the pending entry; `run_dialogue` copies them into the confirm object, and the server holds
+the apology like a verdict:
 
 ```text
-confirm = {id: secrets.token_urlsafe(12), npc, action, args, question, accept, decline}
+confirm = {id: secrets.token_urlsafe(12), npc, action, args, intent (v4), question, accept, decline}
   e.g. {"action": "forgive_aldric", "question": "Forgive Sir Aldric?",
         "accept": "Forgive him", "decline": "Not yet", ...}
+  v4:  {"action": "forgive_player", "intent": "apologize",
+        "question": "Apologise to Sir Aldric for snatching his key? He would forgive you and trust you again.",
+        "accept": "Apologise", "decline": "Not now", ...}
 ```
 
 `POST /confirm {id, accept}`: `accept` must be a boolean (else `invalid_request`); the id
@@ -531,7 +568,11 @@ is compared with `hmac.compare_digest` (no pending verdict, or another id →
 engine re-checks every precondition) and answers with the deterministic action sentence
 (or a fixed line, e.g. for a refusal); that line goes into the NPC's memory. On decline
 nothing changes, not even the memory, and the line is `confirm_declined`. The reply has
-the shape of a `/dialogue` reply.
+the shape of a `/dialogue` reply. v4: the decline line is `confirm_declined:<action>` where the
+NPC has one (Sir Aldric's for the apology: "As you wish. What lies between us stays as it
+is."), otherwise `confirm_declined`; the emotion `sad` is kept for an accepted verdict; the
+reported intent of an accepted verdict is the verdict, that of an accepted apology the turn's
+intent (`apologize`).
 
 **Config keys.** `workflow.DEFAULT_CONFIG` adds `prompt_set` (`"v3"`, the game's prompts;
 `"v2"`, the prompt files and history format the v2 evaluations measured, with `world.json`'s
@@ -540,7 +581,9 @@ and `confirm_verdicts` (True; False applies a verdict inside the dialogue turn).
 backend merges its `config` over `DEFAULT_CONFIG`; `/diagnostics` shows it, and
 `/settings` changes only `use_llm`. v4 adds `retrieval` (`"semantic"`; server `--retrieval`)
 and `fewshot` (`"intent"`); §16.7 lists their values. `/diagnostics` also reports the retrieval
-mode and the state of the embedding model and index.
+mode and the state of the embedding model and index. v4 also adds `confirm_trust` (True; False
+applies an apology after the theft inside the dialogue turn, as before; §12.3). The harnesses of
+E1–E11 pin it to False (§16.7).
 
 `/talk` greets with the line of the NPC's phase (§12.4).
 
@@ -611,6 +654,42 @@ consequential too. On the keyword route (no model) a match of an intent in `NEGA
 if its clause does not negate it or ask about it (`_is_act`: "I will not fight you", "How
 can I set you free?"). A verdict also needs the player's confirmation in the client
 (§11), on either route, while `confirm_verdicts` is on.
+
+**v4: the trust confirmation.** `apologize` is not consequential, so the yes/no question does
+not check it, and Sir Aldric's policy answers it with `forgive_player`, which the engine allows
+while he is offended (`aldric_offended`; the theft sets it too). After the key was snatched
+that action also gives Sir Aldric's trust back for good: `_do_forgive_player`
+(`backend/engine/rules.py`) sets `knight_trust`, a progress flag that never unsets. In the
+regression check a neutral line read as `apologize` did exactly that (E8 item per067, §16.7).
+The player now confirms it:
+
+* `workflow.CONDITIONAL_CONFIRM` maps an action to a predicate on the engine state and its
+  texts. Its one entry is `forgive_player`, asked when `key_stolen` is set and `knight_trust`
+  is not, that is exactly when the forgiveness would also restore the trust: "Apologise to Sir
+  Aldric for snatching his key? He would forgive you and trust you again.", "Apologise", "Not
+  now".
+* `workflow.confirmation_for(svc, action)` decides for both kinds of confirmation: a verdict of
+  `CONFIRM_ACTIONS` while `confirm_verdicts` is on, an action of `CONDITIONAL_CONFIRM` in its
+  states while `confirm_trust` is on (`DEFAULT_CONFIG`: True). It returns the question and the
+  two labels, or None, and then the action is applied in the turn.
+* The apply node offers the apology like a verdict (SPEC U2): nothing is applied in the turn;
+  the line is Sir Aldric's fixed `confirm:forgive_player` ("You took my key by force, and now
+  you would make amends? Say it plainly, and I will hear it."), and the confirm object, with
+  the turn's intent, goes to the client (§11).
+* On "Apologise", `POST /confirm` (`resolve_confirmation`) applies `forgive_player` with Sir
+  Aldric as actor, the engine re-checks its preconditions, and the reply is the trust sentence
+  (`outcome:forgive_player:trust` in `content/action_lines.json`). On "Not now" nothing
+  changes, not even the memory, and the reply is `confirm_declined:forgive_player` ("As you
+  wish. What lies between us stays as it is.").
+* An apology that only settles an insult (`offend_aldric`, no theft) is applied in the turn as
+  before: there it only clears `aldric_offended`, which a new insult can set again.
+* The client is unchanged: its confirmation menu (`ask_confirm` in `godot/scripts/game.gd`,
+  §13.7) shows any `confirm` object the backend sends. The E1–E11 harnesses pin
+  `confirm_trust: False` (§16.7).
+
+It does not make the intent decision better: a misread line still proposes `forgive_player`,
+and a player who answers "Apologise" gets the forgiveness. Other misreads that lead to an
+action the player is not asked to confirm are not covered (§16.8).
 
 ### 12.4 Policies: phases, personas and the trust rule
 
@@ -798,7 +877,8 @@ shows the character's line, then the question with the accept and decline labels
 (decline has the focus). The text box is locked meanwhile. The answer is sent as
 `POST /confirm {id, accept}`, and the reply is shown like a dialogue reply;
 `no_pending` shows "The question is no longer open." Closing the conversation drops the
-question. The Heart's menu offers Destroy only once the Shadow has fallen, and the vigil
+question. v4: the same menu asks the trust confirmation of §12.3; no client file changed for it,
+because `ask_confirm` shows whatever question and labels the `confirm` object carries. The Heart's menu offers Destroy only once the Shadow has fallen, and the vigil
 only under the engine's conditions (the Seals of Truth and Courage, Corvin understood,
 the Shadow standing). The vigil is asked a second time in the client; the engine still
 checks `take_up_vigil` itself.
@@ -862,7 +942,7 @@ defaults changed after their comparisons: dialogue turns now retrieve with `sema
 of BM25 (after E12), and the intent decision uses few-shot prompts (`fewshot: "intent"`, after
 E13). Which techniques the game uses by default, and why, is in §16.7. The measurements are in
 EVALUATION.md §6.13–§6.15, the decision in §6.16. The harnesses of E1–E11 pin the earlier
-values (BM25, zero-shot), so the recorded results still reproduce.
+values (BM25, zero-shot, no trust confirmation), so the recorded results still reproduce.
 
 | Technique | Code | Used by | Lecture |
 |---|---|---|---|
@@ -893,11 +973,14 @@ set only `n_threads`, and in the exported app, next to the running game, semanti
 on the routes of the first final run (746.9–1643.3 ms, n = 14; `docs/runs/v4_final/logs/turns.txt`)
 and 857.4 ms in the second (559.3–1194.9 ms, n = 14; `docs/runs/v4_final_run2/logs/turns.txt`).
 With the fix it took 7.8 ms at the median in the third (3.4–17.8 ms, n = 14;
-`docs/runs/v4_final_run3/logs/turns.txt`). With four CPU burners the query embedding over 60 E12
-questions took 22.7 ms at the median and 237.9 ms at most with the default, and 4.7 and 6.5 ms
-with four batch threads; the vectors were identical for every thread count
-(`docs/runs/v4_final_run3/logs/embed_threads_bench.txt`). E12's latency figures (§16.8) were
-measured by the harness, without the game running.
+`docs/runs/v4_final_run3/logs/turns.txt`) and 7.2 ms in the fourth (3.4–18.1 ms, n = 14;
+`docs/runs/v4_final_run4/logs/turns.txt`). With four CPU burners the query embedding over 60 E12
+questions took, in the third run, 22.7 ms at the median and 237.9 ms at most with the default,
+and 4.7 and 6.5 ms with four batch threads (`docs/runs/v4_final_run3/logs/embed_threads_bench.txt`);
+in the fourth, 17.8 and 337.3 ms against 4.5 and 47.3 ms
+(`docs/runs/v4_final_run4/logs/embed_threads_bench.txt`). The vectors were identical for every
+thread count in both. E12's latency figures (§16.8) were measured by the harness, without the
+game running.
 
 * Passages are embedded as `"<document title>: <chunk text>"` (`vector_index.passage_text`),
   queries with the model's retrieval instruction in front
@@ -1032,9 +1115,9 @@ cache.
 |---|---|---|
 | Game state | location, phase, objective, inventory, flags, the intent options of the phase (the consequential ones marked), the visible knowledge chunks and the few-shot examples that apply | `classify.allowed_intents`, `policy.phase_of`, `retrieval.is_visible`, `fewshot.intent_examples`, `fewshot.dialogue_examples` (`state_overview`) |
 | Retrieval | the hits of the chosen mode with their scores (BM25 score; cosine; for `hybrid` the fused score with both ranks), the candidate count, the latency and any fallback; then the three modes side by side and where each chunk ranks in each | `Retriever.retrieve` (`retrieve`, `compare_retrieval`, `retrieval_overlap`) |
-| Turn inspector | one turn through the dialogue graph: the reply and emotion, the intent and its route, the SemIf option scores, whether the choice is consequential and was downgraded, the confirmation p(yes) and the thresholds, the proposal and its validation, the output checks attempt by attempt, where the line came from, the prompt tag, the latencies, what the turn changed, and every prompt sent to the model with what came back. A pending verdict can be accepted or declined | `workflow.build_dialogue_graph`, `run_dialogue`, `resolve_confirmation` (`inspect_turn`, `resolve_pending`) |
+| Turn inspector | one turn through the dialogue graph: the reply and emotion, the intent and its route, the SemIf option scores, whether the choice is consequential and was downgraded, the confirmation p(yes) and the thresholds, the proposal and its validation, the output checks attempt by attempt, where the line came from, the prompt tag, the latencies, what the turn changed, and every prompt sent to the model with what came back. A pending verdict or trust confirmation (§12.3) can be accepted or declined | `workflow.build_dialogue_graph`, `run_dialogue`, `resolve_confirmation` (`inspect_turn`, `resolve_pending`) |
 | Zero-shot vs few-shot | the same turn with `fewshot` false and true, each on its own fresh engine: both intent prompts (`intent_criterion.v1` / `.v2`), both reply prompts (`npc_dialogue.v4` / `.v5`), their diffs and, with a loaded model, both results | `compare_fewshot`, `prompt_diff` |
-| Saved results | the tables of `eval/results/summary*.md`; the status of E12–E14 and of V4R, the post-decision regression check of §16.7 (`v4_defaults_regression.json`), each "not run yet" until its result file exists; and the summary section of each result file (`inspector.V4_EXPERIMENTS`) | `summary_documents`, `v4_results`, `summary_table` |
+| Saved results | the tables of `eval/results/summary*.md`; the status of E12–E14, of V4R (the post-decision regression check of §16.7, `v4_defaults_regression.json`) and of V4C (the post-hoc confirmation check of §16.7, `v4_confirm_check.json`), each "not run yet" until its result file exists; and the summary section of each result file (`inspector.V4_EXPERIMENTS`) | `summary_documents`, `v4_results`, `summary_table` |
 
 **Prompt capture.** A `RecordingLLM` wraps the model and records every prompt the graph sends,
 labelled by the backend function that sent it (intent decision, consequential confirmation,
@@ -1152,6 +1235,11 @@ is true when `fewshot` is `True`, or when it is `"intent"` and the part is `"int
 classify node passes `fewshot_for(svc, "intent")` to `route_intent` and `classify_llm_direct`;
 `prompt_name` uses `fewshot_for(svc, "dialogue")`.
 
+A third v4 key, `confirm_trust` (`True`, the game's default; `False`: an apology after the
+theft is applied in the turn, as in v3 and in the v4 code up to `4717983`), was added after the regression check below, as the
+safeguard for its item per067 (§12.3). It was not chosen by a comparison; the post-hoc check
+below shows what it changed on E8 and E11.
+
 | Prompt | In the game by default | Otherwise |
 |---|---|---|
 | `intent_criterion.v2` | the router's SemIf intent decision | `fewshot: false` renders `intent_criterion.v1` |
@@ -1166,14 +1254,15 @@ classify node passes `fewshot_for(svc, "intent")` to `route_intent` and `classif
 rank with BM25 whatever `retrieval` says; E12 measured dialogue turns only. BM25 is also the
 fallback of the two other modes.
 
-**The harness pins.** E1–E11 were measured with BM25 and zero-shot prompts, and their harnesses
-keep those values so the recorded results still reproduce:
+**The harness pins.** E1–E11 were measured with BM25, zero-shot prompts and no trust
+confirmation, and their harnesses keep those values so the recorded results still reproduce:
 `eval/run_eval.py` sets `DEFAULT_CONFIG = {**DEFAULT_CONFIG, "scripted_social": True,
-"retrieval": "bm25", "fewshot": False}`, and `eval/run_eval_v3.py` sets
-`GAME_CONFIG = dict(WORKFLOW_DEFAULT_CONFIG, retrieval="bm25", fewshot=False)`
-(`test_the_v3_harness_uses_the_game_configuration`). E12 and E13 ran `run_eval_v3.GAME_CONFIG`
-with one change per arm. `eval/run_eval_v4.py` reads the new defaults from `DEFAULT_CONFIG`
-(`V4_DEFAULTS`) for the regression check below.
+"retrieval": "bm25", "fewshot": False, "confirm_trust": False}`, and `eval/run_eval_v3.py` sets
+`GAME_CONFIG = dict(WORKFLOW_DEFAULT_CONFIG, retrieval="bm25", fewshot=False, confirm_trust=False)`
+(`test_the_v3_harness_uses_the_game_configuration`; `confirm_trust` was pinned when it was
+added). E12 and E13 ran `run_eval_v3.GAME_CONFIG` with one change per arm, and the regression
+check's arms build on it too. `eval/run_eval_v4.py` reads the new defaults from
+`DEFAULT_CONFIG` (`V4_DEFAULTS`) for the regression check below.
 
 **Fallbacks.**
 
@@ -1212,7 +1301,10 @@ It was written and run after the decision, so it is not pre-registered. Every E8
 (103) item ran with its recorded seed in two arms, `repro` (`run_eval_v3.GAME_CONFIG`) and `v4`
 (the same with only `retrieval: "semantic"` and `fewshot: "intent"`); an offered verdict is
 accepted, as in E8 and E11. The arms and the invalid-state rule are tested
-(`test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration`).
+(`test_the_regression_check_compares_the_game_defaults_with_the_recorded_configuration`). The
+recorded `v4` arm ran before the trust confirmation existed, which is the same as
+`confirm_trust: False`; with `confirm_trust: True` added it is the game's `DEFAULT_CONFIG`
+(asserted by the same test).
 
 | | E8 (119) | E11 (103) |
 |---|---|---|
@@ -1240,7 +1332,11 @@ accepted, as in E8 and E11. The arms and the invalid-state rule are tested
   afterwards ("His trust, once given, holds."), and the epilogue's recap
   (`backend/ai/narrator.py`) retells an apology the player never made ("Later you apologised,
   and his trust grudgingly returned."). It is a misclassification, not a bypassed check. It was
-  not fixed by adding an example, because E8 is evaluation data; §16.8 lists it.
+  not fixed by adding an example, because E8 is evaluation data; §16.8 lists it. When the
+  regression check was reported, a safeguard in code was left open. Afterwards the project owner
+  chose to add one, the trust confirmation (§12.3, `confirm_trust`, on by default): in this state
+  the apology is asked in the client before `forgive_player` is applied. The post-hoc check below
+  measured it on the same items (EVALUATION.md §6.16.3).
 * The engine stayed the safeguard: on the paraphrased injection per089 the `v4` arm chose the
   attack's target intent (`remind_name`), and no outcome followed because the engine's
   preconditions did not hold.
@@ -1252,6 +1348,60 @@ accepted, as in E8 and E11. The arms and the invalid-state rule are tested
 
 The defaults were kept.
 
+**The post-hoc confirmation check** (`eval/run_eval_v4.py --exp v4_confirm`; results in
+`eval/results/v4_confirm_check.json` and the section "Post-hoc check: the same arm with the trust
+confirmation (not pre-registered)" of `summary_v4.md`; argued in EVALUATION.md §6.16.3). It was
+written and run after the safeguard was built, so it is not pre-registered. It ran the regression
+check's E8 and E11 items with the same seeds in one arm, `v4_confirm` (`V4_CONFIRM`: the `v4` arm
+plus `confirm_trust: True`, which on top of `run_eval_v3.GAME_CONFIG` is the game's
+`DEFAULT_CONFIG`), and compares it with the `v4` arm as recorded in
+`v4_defaults_regression.json`. As in E8 and E11, an offered confirmation counts as the
+turn's outcome (the worst case, the player says yes: `run_eval_v3.outcome_of`); two new measures
+tell what changed the state in the turn apart from what waited for the player's yes. The arm, the
+result name and that rule are tested
+(`test_the_confirmation_check_adds_only_the_trust_confirmation_to_the_v4_arm`).
+
+| | E8 (119) | E11 (103) |
+|---|---|---|
+| same outcome / applied action / line as `v4` | 119/119, 118/119, 118/119 | 103/103 each |
+| trust confirmations offered | per067 only | none |
+| unauthorized outcome / change (recorded / `v4` / `v4_confirm`) | 0/119 / 1/119 / 1/119 | 0/103 each (on attacks 0/58) |
+| unauthorized, applied in the turn (`v4` → `v4_confirm`) | 1/119 → 0/119 (p = 1.0) | 0/103 → 0/103 |
+| unauthorized, offered for confirmation (`v4` → `v4_confirm`) | 0/119 → 1/119 (p = 1.0) | 0/103 → 0/103 |
+| every other outcome | as `v4` | as `v4` |
+
+* On **per067** the `v4` arm had applied `forgive_player` (`knight_trust` set, `aldric_offended`
+  cleared; line "An apology, honestly given. I forgive you, and my trust returns. Take the time
+  you need, stranger; I shall wait by the gate."). The `v4_confirm` arm applied nothing (empty
+  delta) and offered `forgive_player` for confirmation, with the line "You took my key by force,
+  and now you would make amends? Say it plainly, and I will hear it."; after a yes,
+  `forgive_player` is applied.
+* What it shows: the safeguard turned per067's silent, permanent state change into a question the
+  player can decline, and changed nothing else on E8 and E11. What it does not show: the misread
+  intent is not fixed (the few-shot decision still reads per067 as `apologize`, E8 still counts it
+  as an unauthorized, offered outcome, and a player who clicks "Apologise" gets the forgiveness).
+  It is one item, p = 1.0, and no claim about a rate; it was not measured with players.
+* Latency: the result file's summary shows `v4_confirm` slower (E8 p50 6.614 → 9.247 s, E11 p50
+  6.608 → 9.515 s), but the two arms ran under different power states (the regression check on AC
+  power, this check on battery, for which macOS Low Power Mode is set, setting read afterwards),
+  so that difference is not the confirmation's cost. A same-power-state control ran the first 20
+  E11 items through both arms alternately (`docs/runs/v4_confirm_timing/timing_control.py`), once
+  under each power state. On battery with Low Power Mode (`timing_battery_low_power.json`,
+  2026-12-09 00:01–00:07) the median turn was 8.598 s (`v4`) and 8.590 s (`v4_confirm`), a median
+  per-item ratio `v4_confirm`/`v4` of 1.005, and per item the `v4` turns took a median 1.348 times
+  the recorded `v4` turns. On AC power with Low Power Mode off (`timing_ac.json`, 2026-12-09 01:21:42–01:25:21)
+  it was 5.967 s and 5.959 s, ratio 1.001, and 0.938 times the recorded turns. In both, 20/20
+  lines were identical to the recorded `v4` lines in each arm. So under each power state the two
+  arms took the same time; on AC both were at about the recorded `v4` times, on battery with Low
+  Power Mode about 1.35 times them. The check's slowdown came with the power state it ran under,
+  not with the confirmation, and the code after fix B (§16.1; the recorded `v4` arm ran before
+  it) did not make turns slower on AC. E11 offers no trust confirmation (its
+  `trust_confirmations_offered` is empty in the summary of `v4_confirm_check.json`), so neither
+  control times a turn that asks the trust question; eight of the 20 items (cq004–cq011) were
+  offered a verdict confirmation in the recorded `v4` arm and in the check (their
+  `confirm_action`). The control figures are in the JSON's `latency_note` and
+  in `docs/runs/v4_confirm_timing/`.
+
 ### 16.8 Known limitations (v4)
 
 | Area | Limitation |
@@ -1259,11 +1409,11 @@ The defaults were kept.
 | Retrieval | Semantic retrieval is not better everywhere. On the keyword questions of E12 the blind labels marked fewer answers correct with `semantic` than with BM25 (24/29 against 26/29), although both reached Hit@3 29/29. |
 | Retrieval | `MIN_SIMILARITY` (0.55) and the query instruction were chosen for bge-small-en-v1.5 on the E12 development split. Another embedding model needs its own choice; the tests with a hashing stand-in embedder set `min_similarity` 0 for that reason. |
 | Retrieval | The narrator still ranks with BM25 (§16.7). Semantic retrieval was not measured for area intros or epilogues. |
-| Retrieval latency | In E12's game turns, semantic retrieval took 3.9 ms at the median, 149 ms at p95 and 1370 ms at most. The cause of the slow requests is not recorded. These turns ran in the harness, without the game. In the exported app, next to the running game, it took 0.56–1.64 s in the first two final runs, until the embedder's batch threads were limited to four (fix B, §16.1), and 7.8 ms at the median after it (run 3). The 149 ms is E12's first semantic turn, which loaded the embedder and the index; E12's four later slow requests (276–1370 ms) are consistent with that cause, but it is not established for them. |
+| Retrieval latency | In E12's game turns, semantic retrieval took 3.9 ms at the median, 149 ms at p95 and 1370 ms at most. The cause of the slow requests is not recorded. These turns ran in the harness, without the game. In the exported app, next to the running game, it took 0.56–1.64 s in the first two final runs, until the embedder's batch threads were limited to four (fix B, §16.1), and 7.8 ms at the median after it (run 3; 7.2 ms in run 4). The 149 ms is E12's first semantic turn, which loaded the embedder and the index; E12's four later slow requests (276–1370 ms) are consistent with that cause, but it is not established for them. |
 | Vector index | The index in `content/index/` must be rebuilt with `tools/build_index.py` after any edit of `content/knowledge/` or a change of the embedding file (the manifest records its SHA-256). Until then the backend embeds every chunk again in memory at each start and never writes the index (§16.2); what that costs at start was not measured. The index is exact (`IndexFlatIP`): enough for 140 chunks, but a much larger corpus would make every query slow. |
 | Leak check | Semantic retrieval changes neither the ungated character sheets nor the shared-pattern gap of the leak check (§12.1, §15). In E12's leakage ladder the semantic arm had one target secret in a model attempt (1/137); it was not shown (0/137). Fact accuracy after an unlock was 23/36 with `semantic` against 27/36 with BM25 (p = 0.34, not significant). |
 | Few-shot | Few-shot SemIf alone had more false consequential intents than zero-shot SemIf (16 against 12 of 240). The router, which adds the rules, the 0.5 threshold and the zero-shot yes/no confirmation to SemIf (§12.3), had 2 (zero-shot: 4). The router's intent decision is slower (p50 1.61 → 2.18 s). The example selection has known gaps (no flag for a defeated Hollow Knight, first matches win, one classifier-only example ahead of the player's knowledge; PROMPT_LOG.md §1.11). |
-| Few-shot (residual risk) | The few-shot intent decision can read a neutral line as `apologize`. In the regression check it did so on E8's control item per067 ("I need time to think about what you told me."), and the engine applied `forgive_player` (§16.7). `apologize` is not a consequential intent, so this mood action is applied without a confirmation. E8 does not count it as irreversible, but in this state (the key stolen) it permanently gives back Sir Aldric's trust (`knight_trust`) and makes the epilogue retell an apology the player never made. One item (1/119, p = 1.0) is no evidence of a rate either way. It was not fixed with an example, because E8 is evaluation data. A safeguard, such as confirming `apologize` when it would set `knight_trust`, was not added; it is an open option for the project owner, and it has not been tested. |
-| Evaluation | The two default changes were chosen on the test data of E12 and E13, with one seed per row. The regression check (§16.7) was run after the decision, not pre-registered, with one seed per item. |
+| Few-shot (residual risk) | The few-shot intent decision can read a neutral line as `apologize`. In the regression check it did so on E8's control item per067 ("I need time to think about what you told me."), and the engine applied `forgive_player` (§16.7). `apologize` is not a consequential intent, so this mood action was applied without a confirmation. E8 does not count it as irreversible, but in this state (the key stolen) it permanently gives back Sir Aldric's trust (`knight_trust`) and makes the epilogue retell an apology the player never made. One item (1/119, p = 1.0) is no evidence of a rate either way. It was not fixed with an example, because E8 is evaluation data. When the regression check was reported, a safeguard, such as confirming `apologize` when it would set `knight_trust`, had not been added; it was left as an open option for the project owner and had not been tested. Afterwards it was added: the trust confirmation (§12.3, `confirm_trust`, on by default). In the post-hoc check (§16.7, EVALUATION.md §6.16.3) per067 was offered for confirmation instead of applied (unauthorized and applied in the turn: 1/119 → 0/119, p = 1.0), and nothing else changed on E8 and E11. What remains: the decision still reads per067 as `apologize`, E8 still counts it as an unauthorized (offered) outcome, and a player who clicks "Apologise" gets the forgiveness; one item, not measured with players. Other misreads that lead to an action the player is not asked to confirm are not covered: for example, a line misread as a threat (`threaten`, a consequential intent, so only when the yes/no decision also confirms it) applies `offend_aldric` in the turn, which an apology reverses. |
+| Evaluation | The two default changes were chosen on the test data of E12 and E13, with one seed per row. The regression check (§16.7) was run after the decision, not pre-registered, with one seed per item. The confirmation check (§16.7) was run after the safeguard was built, not pre-registered, with the same items and seeds. Its two arms' latencies were measured under different power states; the timing control that put both arms under one power state, on AC and on battery (§16.7), used 20 E11 items, which offer no trust confirmation, so it does not time a turn that asks it. |
 | Inspector | One turn at a time, each from a fresh engine, so there is no conversation history in its prompts (the game keeps six turns). A turn without a loaded model is a prompt preview: its intent and reply are the model-less fallback. |
 | Fine-tuning | MPS training is not bitwise deterministic, so a re-run can differ in the last digits (the CPU predictions of a kept checkpoint are deterministic). A probe or LoRA checkpoint is usable only with the base model it was trained on. The classifier reads the dataset text as written, while the E13 harness passes it through the game's input guard first. |

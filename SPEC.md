@@ -24,8 +24,11 @@ three-level expansion "The Curse of Morvane". Measurements made on v2 are kept
 as they were recorded and are marked as v2 results. v4 (commits `ee01b21`
 onwards) adds generative-AI techniques from the course (semantic embeddings with
 a FAISS index, few-shot prompting, an optional Streamlit inspector and a
-fine-tuning experiment) without changing the gameplay requirements of §2; where
-it changes a requirement below, a "(v4: …)" note says so (ARCHITECTURE.md §16).
+fine-tuning experiment) without changing the gameplay requirements of §2, except
+one: after the regression check of the v4 defaults, an apology to Sir Aldric
+after the theft, which would give back his trust, is confirmed by the player as
+a verdict is (U2; E8 item per067, EVALUATION.md §6.16.3). Where v4 changes a
+requirement below, a "(v4: …)" note says so (ARCHITECTURE.md §16).
 
 ### 1.1 Lineage (what is inherited vs. new)
 
@@ -203,7 +206,7 @@ combat ended when the Shadow's HP reached 0). The changes are listed in
 | ID | Requirement |
 |---|---|
 | U1 | All existing controls stay (G2, G18, G21, G22). A left click talks to a friendly character, attacks a hostile one (the stone guardians, the Hollow Knight or the Shadow once fought), and offers separate Talk and Attack choices for a character that supports both (the Hollow Knight and the Shadow before a fight). The chat interface keeps its precedence over the world. |
-| U2 | Choices with consequences are made in explicit menus, each with a way out that changes nothing: the answer at the Seal of Truth, the vial in the laboratory, the Heart of Dawn (destroy, take up the vigil, leave). Taking up the vigil is asked a second time before it is applied. A verdict on Sir Aldric proposed in conversation is confirmed before it is applied. |
+| U2 | Choices with consequences are made in explicit menus, each with a way out that changes nothing: the answer at the Seal of Truth, the vial in the laboratory, the Heart of Dawn (destroy, take up the vigil, leave). Taking up the vigil is asked a second time before it is applied. A verdict on Sir Aldric proposed in conversation is confirmed before it is applied. (v4: so is an apology to Sir Aldric proposed in conversation that would give back his trust after the theft; an apology that only settles an insult is applied in the turn. EVALUATION.md §6.16.3.) |
 | U3 | The journal shows the three quests as sections with their steps, the evidence found and the notes; the HUD shows the current level and location. |
 | U4 | Health bars for the Hollow Knight, the guardians and the Shadow while they are fought. |
 
@@ -223,7 +226,7 @@ combat ended when the Shadow's HP reached 0). The changes are listed in
 | A10 | Prompts for the expansion are new version-controlled files (`npc_dialogue.v4`, `npc_action_followup.v3`, `narrator_area_intro.v3`, `narrator_epilogue.v4`) with personas for the Hollow Knight and the Shadow's new knowledge; the prompt files that existed in v2 stay unchanged for the recorded experiments. |
 | A11 | RAG covers all new locations, documents, evidence, characters and history. Documents are filtered by character (`known_by`) and by progression, which may now also name items held (the evidence fragments) and alternatives. |
 | A12 | The LangGraph dialogue workflow handles investigation (asking about evidence), presenting evidence, persuasion, accusation and negotiation (Sir Aldric's verdicts, the Hollow Knight's memory, the Shadow's sacrifice) and memory. Each character's option set depends on its location and the quest phase, so the decision model never chooses among more than 16 options. |
-| A13 | Intents with consequences (attacks, verdicts on Sir Aldric, offers of peace) need a confident classification and a confirming yes/no judgement on the decision-model route before an action is proposed. On the keyword fallback, used while the model is loading, off or busy, there is no yes/no judgement: a consequential keyword counts only if it is not negated or asked about in its own clause (`classify.py` `NEGATABLE`; the request to enlist Sir Aldric may be a question). A verdict on Sir Aldric is also confirmed by the player in the client before it is applied (U2); anything else gets a normal reply with no state change. |
+| A13 | Intents with consequences (attacks, verdicts on Sir Aldric, offers of peace) need a confident classification and a confirming yes/no judgement on the decision-model route before an action is proposed. On the keyword fallback, used while the model is loading, off or busy, there is no yes/no judgement: a consequential keyword counts only if it is not negated or asked about in its own clause (`classify.py` `NEGATABLE`; the request to enlist Sir Aldric may be a question). A verdict on Sir Aldric is also confirmed by the player in the client before it is applied (U2); anything else gets a normal reply with no state change. (v4: an apology to Sir Aldric after the theft, which would give back his trust, is confirmed in the client too (U2), although `apologize` is not a consequential intent.) |
 | A14 | Inference stays local and offline and never blocks the frame loop (A6). |
 | A15 | New evaluations E8–E11 (EVALUATION.md §6.9–§6.12), run by `eval/run_eval_v3.py`: persuasion and accusation routing (E8), consistency of character knowledge (E9), secret leakage across the new gates (E10), and consequential-action safety (E11). Results from earlier experiments are kept unchanged, and new results are recorded separately: `eval/results/persuasion.json`, `persona.json`, `leakage.json`, `consequential_v3.json` and `summary_v3.md`. |
 

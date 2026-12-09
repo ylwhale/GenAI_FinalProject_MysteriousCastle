@@ -275,13 +275,18 @@ def test_every_fallback_line_passes_the_output_checks_in_its_state(world):
                 if action in CONFIRM_ACTIONS:
                     after.setdefault((actor, f"confirm:{action}"), (before, []))
                     after.setdefault((actor, "confirm_declined"), (before, []))
+    # The apology that would give Sir Aldric's trust back (workflow.CONDITIONAL_CONFIRM) is asked after the key was snatched.
+    stolen = Engine(world)
+    play(stolen, [PEACEFUL_ROUTE[0], ("steal_key", {}, "aldric")])
+    for key in ("confirm:forgive_player", "confirm_declined:forgive_player"):
+        after.setdefault(("aldric", key), (stolen.state.clone(), []))
     checked = 0
     for npc, lines in fallback.items():
         for key, line in lines.items():
             text = line.replace("{player}", "Mira").replace("{fact}", "the old tale")
             if (npc, key) in after:
                 state, granted = after[(npc, key)]
-            elif not key.startswith(("outcome:", "confirm:")) and ":" in key:
+            elif not key.startswith(("outcome:", "confirm:", "confirm_declined:")) and ":" in key:
                 state, granted = phases[(npc, key.rsplit(":", 1)[1])], []
             else:
                 state, granted = meet[npc], []

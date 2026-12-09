@@ -1,0 +1,15 @@
+backend: build/MysteriousCastle.app/Contents/Resources/backend/castle_backend
+negative control (must fail): 000 exit 6
+health: {"ok": true, "version": "1.0.0", "model": {"status": "disabled", "model": "none", "error": "", "load_seconds": null, "n_ctx": 4096, "n_gpu_layers": -1, "generations": 0, "scorings": 0, "timeouts": 0, "busy_rejections": 0}, "use_llm": true, "uptime_s": 0.1}
+talk: {"ok": true, "npc": "aldric", "npc_name": "Sir Aldric", "npc_title": "Knight of the Gate", "line": "Halt, stranger. Few come to Castle Morvane since the Hollow Night. State your business.", "history":
+dialogue: {"ok": true, "npc": "aldric", "npc_name": "Sir Aldric", "line": "Hear me, stranger: Castle Morvane was raised by the Morvane line to guard the northern pass; since the Hollow Night three hundred years ago it has lain under an endless night in which nobody ages.", "emotion": "neutral", "intent": "ask_lore", "applied_action": null, "event": null, "used_model": false, "confirm": null, "diagnostics": 
+diagnostics retrieval: {"mode": "semantic", "ready": true, "error": null, "index": "loaded", "embedder": {"model": "bge-small-en-v1.5-q8_0.gguf", "sha256": "ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514", "dim": 384, "load_seconds": 0.097, "query_instruction": "Represent this sentence for searching relevant passages: "}}
+config retrieval / fewshot: semantic intent
+last turn retrieve node: {"node": "retrieve", "ms": 20.8, "ids": ["castle_morvane#2", "hollow_night_common#0", "items#2"], "mode": "semantic", "mode_used": "semantic", "fallback": null, "retrieval_ms": 20.76}
+SEMANTIC_SMOKE PASS
+backend log tail:
+2026-12-09 01:27:41,461 castle.server INFO model: None (disabled)
+CASTLE_BACKEND_READY port=47998 model=disabled
+2026-12-09 01:27:41,485 faiss.loader INFO Loading faiss.
+2026-12-09 01:27:41,506 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:27:43,972 castle.server INFO backend stopped

@@ -83,7 +83,9 @@ OUTCOME_CASES = {
 def action_turn(world, case, followup="So it is, stranger."):
     steps, npc, intent, text, action = OUTCOME_CASES[case]
     llm = FakeLLM(world, lambda t, i=intent: i, reply(followup))
-    svc, g = make(world, llm)
+    # By default the apology after a theft waits for the player's yes (CONDITIONAL_CONFIRM; tests/test_workflow.py covers
+    # that path). This case checks the follow-up prompt when the apology is applied in the turn, as with confirm_trust off.
+    svc, g = make(world, llm, **({"confirm_trust": False} if case.endswith("after a theft") else {}))
     play(svc.engine, steps)
     r = run_dialogue(g, svc, npc, text)
     assert r["applied_action"] == action, (case, r["intent"], r["diagnostics"]["proposal"], r["diagnostics"]["action_reject"])

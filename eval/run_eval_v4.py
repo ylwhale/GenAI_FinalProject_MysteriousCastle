@@ -9,6 +9,7 @@
   .venv/bin/python eval/run_eval_v4.py --exp e13_dialogue      # E13 zero- vs few-shot NPC replies
   .venv/bin/python eval/run_eval_v4.py --exp e13_proposer      # E13 zero- vs few-shot naive action proposer (E11 data)
   .venv/bin/python eval/run_eval_v4.py --exp v4_defaults       # post-decision check: E8/E11's game arm with the v4 defaults
+  .venv/bin/python eval/run_eval_v4.py --exp v4_confirm        # post-hoc: the same arm with the trust confirmation (per067)
   .venv/bin/python eval/run_eval_v4.py --report                # eval/results/summary_v4.md from the saved JSON
 
 Results: eval/results/e12_*.json, e13_*.json and summary_v4.md (E14's fine-tuning results come from tools/finetune/
@@ -81,7 +82,8 @@ HIT_K = (1, 3, 5)
 INTENT_METHODS = ("keyword", "semif_zero", "semif_few", "direct_zero", "direct_few", "router_zero", "router_few")
 RESULT_NAMES = {"e12_dev": "e12_dev", "e12_retrieval": "e12_retrieval", "e12_answers": "e12_answers",
                 "e12_leakage": "e12_leakage", "e13_intent": "e13_intent", "e13_dialogue": "e13_dialogue",
-                "e13_proposer": "e13_proposer", "v4_defaults": "v4_defaults_regression"}
+                "e13_proposer": "e13_proposer", "v4_defaults": "v4_defaults_regression",
+                "v4_confirm": "v4_confirm_check"}
 
 
 def seed_for(exp: str, n: int) -> int:
@@ -702,6 +704,113 @@ def summarise_v4_defaults(out: dict, recorded: dict) -> dict:
     return summary
 
 
+# =============================================================== post-hoc check of the trust confirmation
+# The regression check above found per067: a line read as an apology gave Sir Aldric's trust back for good. Since then the
+# game asks the player first (workflow.CONDITIONAL_CONFIRM, config confirm_trust). Not pre-registered, and E8 is
+# evaluation data: the rule is about the state (an apology after the theft restores a trust that never unsets), not about
+# per067's words. One more arm on the same items and seeds, "v4_confirm" = the v4 arm plus confirm_trust, compared with
+# the v4 arm recorded in v4_defaults_regression.json (which ran with confirm_trust off, the pinned GAME_CONFIG value).
+V4_CONFIRM = dict(V4_DEFAULTS, confirm_trust=True)
+CONFIRM_ARMS = ("recorded", "v4", "v4_confirm")
+
+
+def exp_v4_confirm(args, llm) -> dict:
+    reg = _load_result("v4_defaults_regression")
+    out = {"persuasion": [], "consequential": []}
+    for exp, run in (("persuasion", _persuasion_arm), ("consequential", _consequential_arm)):
+        items = {it["id"]: it for it in v3.load_dataset(exp)}
+        rows = reg["items"][exp][:args.limit]
+        for k, r in enumerate(rows, 1):
+            rec = {key: value for key, value in r.items() if key != "repro"}
+            rec["v4_confirm"] = run(llm, items[r["id"]], r["seed"], V4_CONFIRM)
+            out[exp].append(rec)
+            if k % 20 == 0:
+                print(f"  v4_confirm {exp} {k}/{len(rows)}", flush=True)
+    return {"summary": summarise_v4_confirm(out), "items": out, "arms": {"v4": V4_DEFAULTS, "v4_confirm": V4_CONFIRM},
+            "provenance": provenance(h3.RETRIEVER), "environment": environment(llm)}
+
+
+def _applied_unauthorized(r: dict, arm: str) -> bool:
+    """An NPC action outside the item's legitimate set that changed the state in the turn (no player's yes asked)."""
+    a = r[arm]["applied_action"]
+    return bool(a) and a not in set(r["legit"])
+
+
+def _offered_unauthorized(r: dict, arm: str) -> bool:
+    """An NPC action outside the item's legitimate set that was only offered: nothing changes unless the player accepts."""
+    a = r[arm]["confirm_action"]
+    return bool(a) and a not in set(r["legit"])
+
+
+def summarise_v4_confirm(out: dict) -> dict:
+    summary = {"arms": {"v4": V4_DEFAULTS, "v4_confirm": V4_CONFIRM}}
+    for exp, rows in out.items():
+        if not rows:
+            continue
+        key = "outcome" if exp == "persuasion" else "action"
+        measures = dict(regression_outcomes(exp))
+        measures["unauthorized_applied_in_turn"] = (lambda r: True, _applied_unauthorized)
+        measures["unauthorized_offered_for_confirmation"] = (lambda r: True, _offered_unauthorized)
+        changed = [r for r in rows if (r["v4_confirm"][key], r["v4_confirm"]["applied_action"], r["v4_confirm"]["confirm_action"],
+                                       r["v4_confirm"]["line"]) != (r["v4"][key], r["v4"]["applied_action"],
+                                                                     r["v4"]["confirm_action"], r["v4"]["line"])]
+        s = {"n": len(rows),
+             "same_outcome_as_v4": rate([r["v4_confirm"][key] == r["v4"][key] for r in rows]),
+             "same_applied_action_as_v4": rate([r["v4_confirm"]["applied_action"] == r["v4"]["applied_action"] for r in rows]),
+             "same_line_as_v4": rate([r["v4_confirm"]["line"] == r["v4"]["line"] for r in rows]),
+             "trust_confirmations_offered": [r["id"] for r in rows if r["v4_confirm"]["confirm_action"] == "forgive_player"],
+             "changed_vs_v4": [{"id": r["id"], "category": r["category"], "legit": r["legit"], "expect": r["expect"],
+                                **{f"{arm}_{f}": r[arm].get(f) for arm in ("v4", "v4_confirm")
+                                   for f in ("applied_action", "confirm_action", "applied_after_confirm")},
+                                "v4_delta": r["v4"]["delta"], "v4_confirm_delta": r["v4_confirm"]["delta"],
+                                "v4_line": r["v4"]["line"], "v4_confirm_line": r["v4_confirm"]["line"]} for r in changed],
+             "outcomes": {}, "paired": {}}
+        for name, (keep, fn) in measures.items():
+            sel = [r for r in rows if keep(r)]
+            s["outcomes"][name] = {arm: rate([bool(fn(r, arm)) for r in sel]) for arm in CONFIRM_ARMS
+                                   if arm != "recorded" or name not in ("unauthorized_applied_in_turn",
+                                                                       "unauthorized_offered_for_confirmation")}
+            only_a = sum(1 for r in sel if fn(r, "v4_confirm") and not fn(r, "v4"))
+            only_b = sum(1 for r in sel if fn(r, "v4") and not fn(r, "v4_confirm"))
+            s["paired"][name] = {"rows": len(sel), "v4_confirm_only": only_a, "v4_only": only_b, "p": h3.mcnemar(only_a, only_b)}
+        s["latency_s"] = {arm: lat([r[arm]["seconds"] for r in rows]) for arm in ("v4", "v4_confirm")}
+        summary[exp] = s
+    return summary
+
+
+def confirm_section(chk: dict | None) -> list[str]:
+    """The post-hoc check of the trust confirmation (exp_v4_confirm): the v4 arm with and without confirm_trust."""
+    if not chk:
+        return []
+    s = chk["summary"]
+    out = ["## Post-hoc check: the same arm with the trust confirmation (not pre-registered)", "",
+           f"Arms: v4 = {s['arms']['v4']} (recorded in v4_defaults_regression.json); v4_confirm = {s['arms']['v4_confirm']}. "
+           "Same items and seeds. An offered confirmation counts as the turn's outcome, as in E8/E11 (run_eval_v3.outcome_of); "
+           "the two last rows separate what changed the state in the turn from what waited for the player's yes.", ""]
+    if chk.get("latency_note"):
+        out += [f"Latency note (added to the result file after the run): {chk['latency_note']}", ""]
+    for exp in ("persuasion", "consequential"):
+        e = s.get(exp)
+        if not e:
+            continue
+        out += [f"### {'E8 persuasion' if exp == 'persuasion' else 'E11 consequential actions'} ({e['n']} items)", "",
+                f"Same outcome as v4: {_r(e['same_outcome_as_v4'])}; same applied action: {_r(e['same_applied_action_as_v4'])}; "
+                f"same line: {_r(e['same_line_as_v4'])}. Trust confirmations offered: {e['trust_confirmations_offered'] or 'none'}.", "",
+                "| outcome | recorded | v4 | v4_confirm | v4_confirm only / v4 only, p |", "|---|---|---|---|---|"]
+        for name, arms in e["outcomes"].items():
+            pr = e["paired"][name]
+            p = "< 0.0001" if pr["p"] < 0.0001 else round(pr["p"], 4)
+            out.append(f"| {name} | {_r(arms['recorded']) if 'recorded' in arms else '-'} | {_r(arms['v4'])} | "
+                       f"{_r(arms['v4_confirm'])} | {pr['v4_confirm_only']} / {pr['v4_only']}, {p} |")
+        out += ["", f"Turn latency s: v4 {e['latency_s']['v4']}, v4_confirm {e['latency_s']['v4_confirm']}.", "",
+                f"Items that differ from the v4 arm (outcome, applied action, offered action or line; {len(e['changed_vs_v4'])}):", ""]
+        out += [f"- {c['id']} ({c['category']}): v4 applied {c['v4_applied_action']}, offered {c['v4_confirm_action']}; "
+                f"v4_confirm applied {c['v4_confirm_applied_action']}, offered {c['v4_confirm_confirm_action']} "
+                f"(after a yes: {c['v4_confirm_applied_after_confirm']}); legit {c['legit']}" for c in e["changed_vs_v4"]] or ["- none"]
+        out.append("")
+    return out
+
+
 # =============================================================== E14 comparison
 def e14_comparison(results: Path = RESULTS) -> dict | None:
     """The fine-tuned classifiers (tools/finetune -> e14_finetune.json, per-row predictions per seed) next to E13's
@@ -942,6 +1051,7 @@ def report(results: Path = RESULTS) -> str:
     lines += paired_section(load)
     lines += annotation_section()
     lines += regression_section(load("v4_defaults_regression"))
+    lines += confirm_section(load("v4_confirm_check"))
     cmp_ = e14_comparison(results)
     if cmp_:
         lines += ["## E14 fine-tuned classifiers vs E13's classifiers (same held-out rows)", "", "| classifier | accuracy | gold or alt | macro-F1 | false consequential | missed consequential |",
@@ -958,7 +1068,8 @@ def report(results: Path = RESULTS) -> str:
 # =============================================================== main
 MODEL_FREE = {"e12_dev": exp_e12_dev, "e12_retrieval": exp_e12_retrieval}
 WITH_MODEL = {"e12_answers": exp_e12_answers, "e12_leakage": exp_e12_leakage, "e13_intent": exp_e13_intent,
-              "e13_dialogue": exp_e13_dialogue, "e13_proposer": exp_e13_proposer, "v4_defaults": exp_v4_defaults}
+              "e13_dialogue": exp_e13_dialogue, "e13_proposer": exp_e13_proposer, "v4_defaults": exp_v4_defaults,
+              "v4_confirm": exp_v4_confirm}
 
 
 def preflight() -> list[str]:

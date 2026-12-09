@@ -1,0 +1,193 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.2.334 - Forward+ - Using Device #0: Apple - Apple M4
+
+PROBE {"cpu_ms":1.187,"dark_share":0.0,"draw_calls":2198,"frame_ms":8.307,"gap_pixels":0,"gpu_ms":7.668,"level":1,"mean_luma":0.2254,"pixels":1440000,"pose":"gate_spawn","sky_expected":false}
+PROBE {"cpu_ms":1.044,"dark_share":0.0,"draw_calls":1929,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":7.859,"level":1,"mean_luma":0.2176,"pixels":1440000,"pose":"gate_up","sky_expected":false}
+PROBE {"cpu_ms":0.885,"dark_share":0.0074,"draw_calls":1060,"frame_ms":8.333,"gap_pixels":0,"gpu_ms":6.646,"level":1,"mean_luma":0.1263,"pixels":1440000,"pose":"gate_corner_up","sky_expected":false}
+PROBE {"cpu_ms":0.13,"dark_share":0.0,"draw_calls":174,"frame_ms":8.331,"gap_pixels":3228,"gpu_ms":5.577,"level":1,"mean_luma":0.1838,"pixels":1440000,"pose":"barracks","sky_expected":true}
+PROBE {"cpu_ms":0.512,"dark_share":0.0044,"draw_calls":182,"frame_ms":8.335,"gap_pixels":2368,"gpu_ms":5.714,"level":1,"mean_luma":0.1442,"pixels":1440000,"pose":"barracks_up","sky_expected":true}
+PROBE {"cpu_ms":0.628,"dark_share":0.0,"draw_calls":434,"frame_ms":8.331,"gap_pixels":0,"gpu_ms":6.189,"level":1,"mean_luma":0.265,"pixels":1440000,"pose":"courtyard_library_door","sky_expected":false}
+PROBE {"cpu_ms":0.984,"dark_share":0.0018,"draw_calls":1620,"frame_ms":8.335,"gap_pixels":304,"gpu_ms":7.4,"level":1,"mean_luma":0.2407,"pixels":1440000,"pose":"courtyard_center","sky_expected":true}
+PROBE {"cpu_ms":0.87,"dark_share":0.0008,"draw_calls":1123,"frame_ms":8.333,"gap_pixels":168868,"gpu_ms":7.272,"level":1,"mean_luma":0.1886,"pixels":1440000,"pose":"courtyard_up","sky_expected":true}
+PROBE {"cpu_ms":0.625,"dark_share":0.0,"draw_calls":313,"frame_ms":8.333,"gap_pixels":0,"gpu_ms":5.877,"level":1,"mean_luma":0.2185,"pixels":1440000,"pose":"courtyard_east_wall","sky_expected":true}
+PROBE {"cpu_ms":0.858,"dark_share":0.0,"draw_calls":867,"frame_ms":8.318,"gap_pixels":0,"gpu_ms":6.268,"level":1,"mean_luma":0.1715,"pixels":1440000,"pose":"courtyard_stair_seal","sky_expected":true}
+PROBE {"cpu_ms":0.654,"dark_share":0.0,"draw_calls":525,"frame_ms":8.332,"gap_pixels":4668,"gpu_ms":6.341,"level":1,"mean_luma":0.271,"pixels":1440000,"pose":"courtyard_door_open","sky_expected":true}
+PROBE {"cpu_ms":0.333,"dark_share":0.0,"draw_calls":272,"frame_ms":8.334,"gap_pixels":0,"gpu_ms":6.39,"level":1,"mean_luma":0.212,"pixels":1440000,"pose":"library","sky_expected":false}
+PROBE {"cpu_ms":0.188,"dark_share":0.1057,"draw_calls":258,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":6.684,"level":1,"mean_luma":0.1862,"pixels":1440000,"pose":"library_up","sky_expected":false}
+PROBE {"cpu_ms":1.086,"dark_share":0.0,"draw_calls":2130,"frame_ms":8.335,"gap_pixels":0,"gpu_ms":7.913,"level":1,"mean_luma":0.2547,"pixels":1440000,"pose":"library_door_inside","sky_expected":false}
+PROBE {"cpu_ms":0.584,"dark_share":0.0306,"draw_calls":400,"frame_ms":8.336,"gap_pixels":0,"gpu_ms":5.932,"level":1,"mean_luma":0.1984,"pixels":1440000,"pose":"chapel","sky_expected":false}
+PROBE {"cpu_ms":0.599,"dark_share":0.0167,"draw_calls":352,"frame_ms":8.33,"gap_pixels":0,"gpu_ms":5.895,"level":1,"mean_luma":0.1785,"pixels":1440000,"pose":"chapel_up","sky_expected":false}
+PROBE {"cpu_ms":0.411,"dark_share":0.0416,"draw_calls":123,"frame_ms":8.331,"gap_pixels":0,"gpu_ms":5.721,"level":1,"mean_luma":0.1147,"pixels":1440000,"pose":"east_stair_foot","sky_expected":false}
+PROBE {"cpu_ms":1.033,"dark_share":0.0005,"draw_calls":1835,"frame_ms":8.336,"gap_pixels":0,"gpu_ms":6.287,"level":1,"mean_luma":0.2036,"pixels":1440000,"pose":"east_stair_landing","sky_expected":false}
+PROBE {"cpu_ms":0.782,"dark_share":0.0009,"draw_calls":619,"frame_ms":8.333,"gap_pixels":0,"gpu_ms":5.815,"level":2,"mean_luma":0.2368,"pixels":1440000,"pose":"east_stair_top","sky_expected":false}
+PROBE {"cpu_ms":0.827,"dark_share":0.0028,"draw_calls":1044,"frame_ms":8.331,"gap_pixels":38304,"gpu_ms":6.749,"level":2,"mean_luma":0.2145,"pixels":1440000,"pose":"gallery_east","sky_expected":true}
+PROBE {"cpu_ms":0.981,"dark_share":0.0,"draw_calls":1664,"frame_ms":8.332,"gap_pixels":74172,"gpu_ms":7.077,"level":2,"mean_luma":0.2044,"pixels":1440000,"pose":"gallery_balustrade","sky_expected":true}
+PROBE {"cpu_ms":1.112,"dark_share":0.0,"draw_calls":2279,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":7.55,"level":2,"mean_luma":0.1907,"pixels":1440000,"pose":"royal_hall","sky_expected":false}
+PROBE {"cpu_ms":0.886,"dark_share":0.0,"draw_calls":1212,"frame_ms":8.333,"gap_pixels":0,"gpu_ms":6.755,"level":2,"mean_luma":0.1695,"pixels":1440000,"pose":"royal_hall_up","sky_expected":false}
+PROBE {"cpu_ms":0.437,"dark_share":0.0178,"draw_calls":157,"frame_ms":8.338,"gap_pixels":3560,"gpu_ms":5.442,"level":2,"mean_luma":0.1236,"pixels":1440000,"pose":"bedchamber","sky_expected":true}
+PROBE {"cpu_ms":0.622,"dark_share":0.0,"draw_calls":458,"frame_ms":8.422,"gap_pixels":3908,"gpu_ms":6.296,"level":2,"mean_luma":0.2223,"pixels":1440000,"pose":"alchemy_lab","sky_expected":true}
+PROBE {"cpu_ms":0.511,"dark_share":0.0,"draw_calls":458,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":6.035,"level":2,"mean_luma":0.1943,"pixels":1440000,"pose":"hall_of_memories","sky_expected":false}
+PROBE {"cpu_ms":0.547,"dark_share":0.0,"draw_calls":279,"frame_ms":8.334,"gap_pixels":0,"gpu_ms":5.852,"level":2,"mean_luma":0.2474,"pixels":1440000,"pose":"throne_room","sky_expected":false}
+PROBE {"cpu_ms":0.124,"dark_share":0.0,"draw_calls":160,"frame_ms":8.335,"gap_pixels":0,"gpu_ms":6.078,"level":2,"mean_luma":0.2512,"pixels":1440000,"pose":"throne_room_up","sky_expected":false}
+PROBE {"cpu_ms":1.06,"dark_share":0.0002,"draw_calls":2146,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":6.737,"level":2,"mean_luma":0.1883,"pixels":1440000,"pose":"hidden_stair_top","sky_expected":false}
+PROBE {"cpu_ms":0.999,"dark_share":0.028,"draw_calls":1708,"frame_ms":8.338,"gap_pixels":0,"gpu_ms":6.159,"level":1,"mean_luma":0.1235,"pixels":1440000,"pose":"hidden_stair_mid","sky_expected":false}
+PROBE {"cpu_ms":0.955,"dark_share":0.0788,"draw_calls":1213,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":5.646,"level":3,"mean_luma":0.1006,"pixels":1440000,"pose":"hidden_stair_bottom","sky_expected":false}
+PROBE {"cpu_ms":0.617,"dark_share":0.1541,"draw_calls":454,"frame_ms":8.337,"gap_pixels":0,"gpu_ms":5.423,"level":3,"mean_luma":0.1124,"pixels":1440000,"pose":"catacombs","sky_expected":false}
+PROBE {"cpu_ms":0.566,"dark_share":0.1865,"draw_calls":390,"frame_ms":8.328,"gap_pixels":0,"gpu_ms":5.534,"level":3,"mean_luma":0.0892,"pixels":1440000,"pose":"catacombs_up","sky_expected":false}
+PROBE {"cpu_ms":0.644,"dark_share":0.1862,"draw_calls":525,"frame_ms":8.331,"gap_pixels":0,"gpu_ms":5.572,"level":3,"mean_luma":0.1318,"pixels":1440000,"pose":"chapel_stair_foot","sky_expected":false}
+PROBE {"cpu_ms":0.667,"dark_share":0.2277,"draw_calls":529,"frame_ms":8.33,"gap_pixels":0,"gpu_ms":5.634,"level":3,"mean_luma":0.0663,"pixels":1440000,"pose":"lost_souls","sky_expected":false}
+PROBE {"cpu_ms":0.946,"dark_share":0.229,"draw_calls":1690,"frame_ms":8.332,"gap_pixels":0,"gpu_ms":6.191,"level":3,"mean_luma":0.0709,"pixels":1440000,"pose":"guardians_hall","sky_expected":false}
+PROBE {"cpu_ms":0.857,"dark_share":0.1855,"draw_calls":1040,"frame_ms":8.328,"gap_pixels":0,"gpu_ms":6.218,"level":3,"mean_luma":0.0979,"pixels":1440000,"pose":"crypt","sky_expected":false}
+PROBE {"cpu_ms":0.913,"dark_share":0.2921,"draw_calls":1475,"frame_ms":8.333,"gap_pixels":0,"gpu_ms":6.166,"level":3,"mean_luma":0.0598,"pixels":1440000,"pose":"crypt_up","sky_expected":false}
+PROBE {"cpu_ms":0.785,"dark_share":0.034,"draw_calls":666,"frame_ms":8.329,"gap_pixels":0,"gpu_ms":5.676,"level":3,"mean_luma":0.1397,"pixels":1440000,"pose":"heart_chamber","sky_expected":false}
+PROBE_DOOR {"door":"library_door","gap_pixels":4668,"open":0.5,"pose":"door_library_half_courtyard","progress":0.5}
+PROBE_DOOR {"door":"library_door","gap_pixels":0,"open":0.25,"pose":"door_library_quarter_inside","progress":0.25}
+PROBE_DOOR {"door":"library_door","gap_pixels":0,"open":1.0,"pose":"door_library_open_inside","progress":1.0}
+PROBE_DOOR {"door":"courtyard_gate","gap_pixels":0,"open":0.5,"pose":"door_portcullis_half","progress":0.5}
+PROBE_DOOR {"door":"stair_seal","gap_pixels":0,"open":0.5,"pose":"door_stair_seal_half","progress":0.5}
+PROBE_DOOR {"door":"hidden_door","gap_pixels":0,"open":0.5,"pose":"door_hidden_half","progress":0.5}
+PROBE_DOOR {"door":"chapel_trapdoor","gap_pixels":0,"open":0.5,"pose":"door_trapdoor_half","progress":0.5}
+PROBE_DOOR {"door":"chapel_trapdoor","gap_pixels":0,"open":0.5,"pose":"door_trapdoor_half_below","progress":0.5}
+PROBE_DOOR {"door":"prison_gate","gap_pixels":0,"open":0.5,"pose":"door_prison_half","progress":0.5}
+PROBE_DOOR {"door":"heart_door","gap_pixels":0,"open":0.5,"pose":"door_heart_half","progress":0.5}
+PROBE_DONE 39
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_scenario (servers/rendering/renderer_scene_cull.cpp:844)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)
+ERROR: BUG, indexing did not unpair geometries from light.
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:616)

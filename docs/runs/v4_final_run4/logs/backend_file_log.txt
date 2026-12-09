@@ -1,0 +1,73 @@
+Added after the run: the lines that this run's backends wrote to their file log, ~/Library/Application Support/MysteriousCastle/logs/backend.log,
+between 01:27:47 and 01:40:00 (the three offline routes of the exported app, then the input test's development backend).
+Compare offline_run_stdout.txt and logs/input_test.txt: a line written while the other model is loading reaches only this file,
+because llama-cpp-python points stderr at /dev/null during a load; after the loads the console carries on.
+
+2026-12-09 01:27:47,195 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app/Contents/Resources/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+2026-12-09 01:27:47,239 faiss.loader INFO Loading faiss.
+2026-12-09 01:27:47,257 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:27:49,820 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 2.58s
+2026-12-09 01:27:59,709 castle.narrator INFO area intro castle_gate by model in 6.61s
+2026-12-09 01:28:18,939 castle.narrator INFO area intro courtyard by model in 6.90s
+2026-12-09 01:28:36,244 castle.narrator INFO area intro library by model in 5.73s
+2026-12-09 01:28:48,405 castle.narrator INFO area intro barracks by model in 5.51s
+2026-12-09 01:28:54,864 castle.narrator INFO area intro chapel by model in 5.64s
+2026-12-09 01:29:01,401 castle.narrator INFO area intro royal_gallery fallback: LLMBusy model busy
+2026-12-09 01:29:03,607 castle.narrator INFO area intro east_stair by model in 5.31s
+2026-12-09 01:29:08,402 castle.narrator INFO area intro bedchamber fallback: LLMBusy model busy
+2026-12-09 01:29:09,679 castle.narrator INFO area intro royal_hall by model in 6.42s
+2026-12-09 01:29:20,132 castle.narrator INFO area intro hall_of_memories fallback: LLMBusy model busy
+2026-12-09 01:29:20,311 castle.narrator INFO area intro alchemy_lab by model in 7.28s
+2026-12-09 01:29:31,312 castle.narrator INFO area intro throne_room by model in 4.54s
+2026-12-09 01:30:17,698 castle.narrator INFO area intro catacombs fallback: LLMBusy model busy
+2026-12-09 01:30:19,839 castle.narrator INFO area intro hidden_stair by model in 5.05s
+2026-12-09 01:30:28,480 castle.narrator INFO area intro guardians_hall by model in 5.59s
+2026-12-09 01:30:39,095 castle.narrator INFO area intro crypt by model in 5.22s
+2026-12-09 01:30:54,368 castle.narrator INFO area intro lost_souls by model in 4.63s
+2026-12-09 01:31:28,585 castle.narrator INFO epilogue framing by model in 9.88s
+2026-12-09 01:31:33,214 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app/Contents/Resources/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+2026-12-09 01:31:33,263 faiss.loader INFO Loading faiss.
+2026-12-09 01:31:33,290 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:31:34,164 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 0.90s
+2026-12-09 01:31:44,297 castle.narrator INFO area intro castle_gate by model in 7.05s
+2026-12-09 01:31:59,805 castle.narrator INFO area intro library fallback: LLMBusy model busy
+2026-12-09 01:32:02,729 castle.narrator INFO area intro courtyard by model in 6.62s
+2026-12-09 01:32:06,872 castle.narrator INFO area intro royal_gallery fallback: LLMBusy model busy
+2026-12-09 01:32:07,204 castle.narrator INFO area intro royal_hall fallback: LLMBusy model busy
+2026-12-09 01:32:08,451 castle.narrator INFO area intro bedchamber fallback: LLMBusy model busy
+2026-12-09 01:32:09,970 castle.narrator INFO area intro alchemy_lab fallback: LLMBusy model busy
+2026-12-09 01:32:11,977 castle.narrator INFO area intro east_stair by model in 5.85s
+2026-12-09 01:32:18,359 castle.narrator INFO area intro throne_room by model in 5.09s
+2026-12-09 01:32:44,948 castle.narrator INFO area intro catacombs fallback: LLMBusy model busy
+2026-12-09 01:32:45,246 castle.narrator INFO area intro guardians_hall fallback: LLMBusy model busy
+2026-12-09 01:32:48,972 castle.narrator INFO area intro hidden_stair by model in 4.90s
+2026-12-09 01:32:58,997 castle.narrator INFO area intro crypt by model in 5.96s
+2026-12-09 01:33:09,930 castle.narrator INFO area intro heart_chamber by model in 5.17s
+2026-12-09 01:33:22,044 castle.narrator INFO epilogue framing by model in 8.08s
+2026-12-09 01:33:26,202 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/build/MysteriousCastle.app/Contents/Resources/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+2026-12-09 01:33:26,243 faiss.loader INFO Loading faiss.
+2026-12-09 01:33:26,259 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:33:26,867 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 0.62s
+2026-12-09 01:33:36,119 castle.narrator INFO area intro castle_gate by model in 6.09s
+2026-12-09 01:33:52,415 castle.narrator INFO area intro library fallback: LLMBusy model busy
+2026-12-09 01:33:55,502 castle.narrator INFO area intro courtyard by model in 6.80s
+2026-12-09 01:33:59,479 castle.narrator INFO area intro royal_gallery fallback: LLMBusy model busy
+2026-12-09 01:33:59,824 castle.narrator INFO area intro royal_hall fallback: LLMBusy model busy
+2026-12-09 01:34:01,034 castle.narrator INFO area intro bedchamber fallback: LLMBusy model busy
+2026-12-09 01:34:02,587 castle.narrator INFO area intro alchemy_lab fallback: LLMBusy model busy
+2026-12-09 01:34:03,694 castle.narrator INFO area intro east_stair by model in 4.97s
+2026-12-09 01:34:05,874 castle.narrator INFO area intro throne_room fallback: LLMBusy model busy
+2026-12-09 01:34:08,344 castle.narrator INFO area intro hall_of_memories by model in 4.54s
+2026-12-09 01:34:36,654 castle.narrator INFO area intro catacombs fallback: LLMBusy model busy
+2026-12-09 01:34:38,342 castle.narrator INFO area intro guardians_hall fallback: LLMBusy model busy
+2026-12-09 01:34:41,188 castle.narrator INFO area intro hidden_stair by model in 5.39s
+2026-12-09 01:34:50,692 castle.narrator INFO area intro crypt by model in 5.65s
+2026-12-09 01:35:09,859 castle.narrator INFO area intro heart_chamber by model in 5.79s
+2026-12-09 01:35:25,379 castle.narrator INFO epilogue framing fallback: ValueError contradicts_ending:Corvin remains
+2026-12-09 01:38:18,645 castle.server INFO model: ~/Files/courses/GenAI/FinalProject/MysteriousCastle_Offline3D/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf (loading)
+2026-12-09 01:38:18,721 faiss.loader INFO Loading faiss.
+2026-12-09 01:38:18,799 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:38:21,239 castle.llm INFO model Qwen_Qwen3.5-4B-Q4_K_M.gguf loaded in 2.43s
+2026-12-09 01:38:29,725 castle.narrator INFO area intro castle_gate by model in 6.81s
+2026-12-09 01:39:17,954 castle.narrator INFO area intro east_stair by model in 5.02s
+2026-12-09 01:39:31,758 castle.narrator INFO area intro royal_gallery by model in 6.05s

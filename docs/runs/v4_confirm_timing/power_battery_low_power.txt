@@ -1,0 +1,8 @@
+start 2026-12-09 00:01:22
+Now drawing from 'Battery Power'
+ -InternalBattery-0	85%; discharging; 5:12 remaining present: true
+ lowpowermode         1
+end 2026-12-09 00:06:39
+Now drawing from 'Battery Power'
+ -InternalBattery-0	83%; discharging; 4:12 remaining present: true
+ lowpowermode         1

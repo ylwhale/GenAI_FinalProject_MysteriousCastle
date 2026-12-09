@@ -1,0 +1,27 @@
+backend: build/MysteriousCastle.app/Contents/Resources/backend/castle_backend
+hello: ok=True intent=greeting applied=None confirm=None [None / None / None] flags={'key_stolen': False, 'aldric_offended': False, 'knight_trust': False}
+   line: Halt, stranger. Few come to Castle Morvane since the Hollow Night. State your business.
+steal: ok=True intent=steal applied=steal_key confirm=None [None / None / None] flags={'key_stolen': True, 'aldric_offended': True, 'knight_trust': False}
+   line: Thief! You have the key, but you have lost my trust - and you will feel my gauntlet for it.
+apology 1: ok=True intent=apologize applied=None confirm=forgive_player [Apologise to Sir Aldric for snatching his key? He would forgive you and trust you again. / Apologise / Not now] flags={'key_stolen': True, 'aldric_offended': True, 'knight_trust': False}
+   line: You took my key by force, and now you would make amends? Say it plainly, and I will hear it.
+confirm: Not now: ok=True intent=None applied=None confirm=None [None / None / None] flags={'key_stolen': True, 'aldric_offended': True, 'knight_trust': False}
+   line: As you wish. What lies between us stays as it is.
+apology 2: ok=True intent=apologize applied=None confirm=forgive_player [Apologise to Sir Aldric for snatching his key? He would forgive you and trust you again. / Apologise / Not now] flags={'key_stolen': True, 'aldric_offended': True, 'knight_trust': False}
+   line: You took my key by force, and now you would make amends? Say it plainly, and I will hear it.
+confirm: Apologise: ok=True intent=apologize applied=forgive_player confirm=None [None / None / None] flags={'key_stolen': True, 'aldric_offended': False, 'knight_trust': True}
+   line: An apology, honestly given. I forgive you, and my trust returns.
+ok   the theft is applied
+ok   apology 1 is offered, not applied
+ok   trust unchanged while asked
+ok   Not now changes nothing
+ok   apology 2 is offered again
+ok   Apologise applies it
+ok   trust restored, offence cleared
+CONFIRM_SMOKE PASS
+backend log tail:
+2026-12-09 01:27:44,448 castle.server INFO model: None (disabled)
+CASTLE_BACKEND_READY port=47997 model=disabled
+2026-12-09 01:27:44,467 faiss.loader INFO Loading faiss.
+2026-12-09 01:27:44,478 faiss.loader INFO Successfully loaded faiss.
+2026-12-09 01:27:45,011 castle.server INFO backend stopped

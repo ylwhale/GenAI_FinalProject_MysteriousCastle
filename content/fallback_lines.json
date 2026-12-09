@@ -27,6 +27,8 @@
     "confirm:condemn_aldric": "You would condemn me. Say it plainly, then, and I will bear it.",
     "confirm:enlist_aldric": "You would have my help, after what I did? Say it plainly, and I will give it.",
     "confirm_declined": "Take your time, stranger. I have waited three hundred years; I can wait for your judgement.",
+    "confirm:forgive_player": "You took my key by force, and now you would make amends? Say it plainly, and I will hear it.",
+    "confirm_declined:forgive_player": "As you wish. What lies between us stays as it is.",
     "greeting_again:confessed": "You again. I have told you all of it; now I await your judgement.",
     "greeting_again_named:confessed": "You again, {player}. I have told you all of it; now I await your judgement.",
     "small_talk:confessed": "Three hundred years I kept that lie at this gate. It is spoken now, and still the gate is cold.",

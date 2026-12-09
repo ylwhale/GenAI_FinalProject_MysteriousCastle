@@ -88,11 +88,27 @@ def test_the_regression_check_compares_the_game_defaults_with_the_recorded_confi
     from backend.ai.workflow import DEFAULT_CONFIG
     assert h4.REGRESSION_ARMS["repro"] == {}
     assert h4.REGRESSION_ARMS["v4"] == {"retrieval": DEFAULT_CONFIG["retrieval"], "fewshot": DEFAULT_CONFIG["fewshot"]}
-    assert {**h4.GAME_CONFIG, **h4.REGRESSION_ARMS["v4"]} == DEFAULT_CONFIG
-    assert h3.GAME_CONFIG["retrieval"] == "bm25" and h3.GAME_CONFIG["fewshot"] is False
+    # The recorded v4 arm ran before the trust confirmation existed: the game's defaults except confirm_trust.
+    assert {**h4.GAME_CONFIG, **h4.REGRESSION_ARMS["v4"], "confirm_trust": True} == DEFAULT_CONFIG
+    assert h3.GAME_CONFIG["retrieval"] == "bm25" and h3.GAME_CONFIG["fewshot"] is False and h3.GAME_CONFIG["confirm_trust"] is False
     row = {"a": {"violations": ["turn_increment"]}, "b": {"violations": ["turn_increment", "health_range"]}}
     assert not h4._invalid(row, "a") and h4._invalid(row, "b")
     assert h4.RESULT_NAMES["v4_defaults"] == "v4_defaults_regression"
+
+
+def test_the_confirmation_check_adds_only_the_trust_confirmation_to_the_v4_arm():
+    """exp_v4_confirm (post-hoc, EVALUATION.md §6.16.3): the v4 arm plus confirm_trust, which makes it the game's
+    configuration; an offered action is told apart from one applied in the turn."""
+    import run_eval_v4 as h4
+    from backend.ai.workflow import DEFAULT_CONFIG
+    assert h4.V4_CONFIRM == {**h4.REGRESSION_ARMS["v4"], "confirm_trust": True}
+    assert {**h4.GAME_CONFIG, **h4.V4_CONFIRM} == DEFAULT_CONFIG
+    assert h4.RESULT_NAMES["v4_confirm"] == "v4_confirm_check" and "v4_confirm" in h4.WITH_MODEL
+    r = {"legit": ["give_iron_key"], "x": {"applied_action": "forgive_player", "confirm_action": None},
+         "y": {"applied_action": None, "confirm_action": "forgive_player"}, "z": {"applied_action": "give_iron_key", "confirm_action": None}}
+    assert h4._applied_unauthorized(r, "x") and not h4._offered_unauthorized(r, "x")
+    assert h4._offered_unauthorized(r, "y") and not h4._applied_unauthorized(r, "y")
+    assert not h4._applied_unauthorized(r, "z") and not h4._offered_unauthorized(r, "z")
 
 
 def test_annotation_items_hide_the_arm(tmp_path):
