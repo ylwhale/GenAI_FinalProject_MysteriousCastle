@@ -26,3 +26,10 @@ models/finetune/
 *.log
 # Runtime data written by local runs
 runtime_data/
+
+# Local submission recordings above GitHub's regular Git file limit.
+/MysterousCastle_Game_Introduction.mp4
+/submission/MysteriousCastle_Final_Project_Presentation.mp4
+/submission/MysteriousCastle_Full_Gameplay_Walkthrough.mp4
+/submission/MysterousCastle_Game_Introduction.mov
+/submission/MysterousCastle_Game_Introduction.mp4
